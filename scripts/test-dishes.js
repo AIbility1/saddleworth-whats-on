@@ -48,6 +48,16 @@ const core = require('../api/_lib/core');
   await core.handleClaim({ id: V }, 'dev-admin');
   assert.equal((await add(pie)).status, 401);
   assert.equal((await add(pie, A, V, core.venueCode(V))).status, 200);
+  // ids go into the page's HTML: nothing but letters, digits and hyphens gets in
+  const bad = '"><img src=x onerror=alert(1)>', ev = { title: 'Quiz', category: 'quiz', time: '20:00', start: '2027-01-08' };
+  const post = (venueId, event) => core.handleEventUpsert({ venueId, client: A, event });
+  const good = await post('some-pub', ev);
+  assert.equal(good.status, 200, 'an ordinary listing still goes in');
+  assert.equal((await post('some-pub', { ...ev, id: (good.body || good.jsonBody || {}).event?.id })).status, 200, 'and can be edited');
+  assert.equal((await post('some-pub', { ...ev, id: 'some-pub-' + bad })).status, 400, 'script in a listing id');
+  assert.equal((await post('some-pub' + bad, ev)).status, 400, 'script in a venue id');
+  assert.equal((await core.handleRate({ venueId: '__proto__', client: A, stars: 3 })).status, 400);
+  assert.equal((await core.handleRate({ venueId: 'some-pub', eventId: '__proto__', client: A, stars: 3 })).status, 400);
   console.log('dishes: all checks passed');
 })().catch((e) => { console.error(e); process.exitCode = 1; })
   .finally(() => fs.rmSync(dir, { recursive: true, force: true }));

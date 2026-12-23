@@ -895,7 +895,7 @@
       const dim = query && !has &&
         !`${v.name} ${v.village} ${v.type} ${(v.tags || []).join(' ')}`.toLowerCase().includes(query) ? ' dim' : '';
       mh += `<button class="pin${has ? ' has' : ''}${sel}${dim}" style="left:${x}px;top:${y}px;--pc:${KINDG[g].c}"
-               data-v="${v.id}" title="${esc(v.name)}"
+               data-v="${esc(v.id)}" title="${esc(v.name)}"
                aria-label="${esc(v.name)}${has ? `: ${insts.length} listing${insts.length > 1 ? 's' : ''}` : ''}">
                <span class="bub">${KIND_EMOJI[v.kind] || '📍'}${has ? `<i class="cnt">${insts.length}</i>` : ''}</span></button>`;
     }
@@ -920,7 +920,7 @@
       const cat = CATS[inst.ev.category];
       const past = inst.date < today && !inst.ongoing;
       const end = inst.ev.end && inst.ev.start !== inst.ev.end ? ` → ${fmtShort(parseISO(inst.ev.end))}` : '';
-      lh += `<button class="evt${past ? ' past' : ''}" style="--pc:${GROUPS[cat.group]}" data-v="${inst.venue.id}" role="listitem">
+      lh += `<button class="evt${past ? ' past' : ''}" style="--pc:${GROUPS[cat.group]}" data-v="${esc(inst.venue.id)}" role="listitem">
         <span class="ico">${cat.emoji}</span>
         <span><span class="t">${esc(inst.ev.title)}</span>${inst.ev.demo ? '<span class="demo-tag">example</span>' : ''}<br>
           <span class="w">${esc(inst.venue.name)}${inst.ev.time ? ' · ' + esc(inst.ev.time) : ''}${end}${past ? ' · past' : ''}</span>
@@ -1731,7 +1731,7 @@
         (isClaimed || e2.owner === myOwner));
       $('f-mine').innerHTML = mine.length ? mine.map((e2) => `<div class="me"><span>${esc(e2.title)}${
         e2.recurrence ? ' · ' + (e2.recurrence.freq === 'weekly' ? 'weekly' : 'monthly') : e2.start ? ' · ' + e2.start : ''
-      }</span><span><button data-edit="${e2.id}">Edit</button> <button data-del="${e2.id}">Delete</button></span></div>`).join('')
+      }</span><span><button data-edit="${esc(e2.id)}">Edit</button> <button data-del="${esc(e2.id)}">Delete</button></span></div>`).join('')
         : `<p class="fsub" style="margin-top:6px">Nothing yet — your first listing is one form away.</p>`;
       for (const b of $('f-mine').querySelectorAll('[data-del]')) {
         b.onclick = async () => {
@@ -1928,11 +1928,11 @@
         const rows = (r.venues || []).map((v2) => `<div class="me"><span><b>${esc(v2.name)}</b>
           (${esc(v2.kind)}, ${esc(v2.village)}) · ${esc(v2.status)}<br>
           <span style="color:var(--muted)">${esc(v2.blurb || '')}<br>${esc(v2.email)} · code ${esc(v2.code)}</span></span>
-          <span>${v2.status === 'pending' ? `<button data-ap="${v2.id}">Approve</button>` : ''}
-          <button data-rj="${v2.id}">Remove</button></span></div>`).join('');
+          <span>${v2.status === 'pending' ? `<button data-ap="${esc(v2.id)}">Approve</button>` : ''}
+          <button data-rj="${esc(v2.id)}">Remove</button></span></div>`).join('');
         const evRows = events.filter((e2) => e2.community && !e2.pool).map((e2) => `<div class="me">
           <span>${esc(e2.title)} <span style="color:var(--muted)">@ ${esc((venues.get(e2._venueId) || {}).name || e2._venueId)}</span></span>
-          <button data-ed="${e2.id}" data-ev="${e2._venueId}">Remove</button></div>`).join('');
+          <button data-ed="${esc(e2.id)}" data-ev="${esc(e2._venueId)}">Remove</button></div>`).join('');
         $('a-list').innerHTML = `
           <b style="font-size:12px">Business submissions</b>
           ${rows || '<p class="fsub">None yet.</p>'}

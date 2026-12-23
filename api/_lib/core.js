@@ -37,8 +37,13 @@ const DISH_TYPES = [
   'vegetarian', 'vegan', 'gluten-free', 'kids',
   'lager', 'ale', 'stout', 'cider', 'red-wine', 'white-wine', 'rose-wine', 'fizz', 'cocktail', 'gin', 'whisky', 'low-alcohol',
 ];
-const SECRET = process.env.VENUE_CODE_SECRET || 'dev-secret-change-me';
-const ADMIN = process.env.ADMIN_CODE || 'dev-admin';
+// the fallbacks are for a laptop only: this repo is public, so on Azure a missing
+// setting must lock people out, never let them in with a code they can read here
+const HOSTED = !!process.env.WEBSITE_INSTANCE_ID;
+const SECRET = process.env.VENUE_CODE_SECRET || (HOSTED ? crypto.randomUUID() : 'dev-secret-change-me');
+const ADMIN = process.env.ADMIN_CODE || (HOSTED ? crypto.randomUUID() : 'dev-admin');
+// ids end up inside the page's HTML, so nothing else is let in
+const ID_OK = /^[a-z0-9-]+$/;
 // the illustrated map's bounds — a submitted pin must land on the drawing
 const LAT_TOP = 53.612, LAT_BOT = 53.506, LNG_L = -2.135, LNG_R = -1.9106;
 
@@ -153,6 +158,7 @@ const slug = (name) => name.toLowerCase().replace(/^the\s+/, '').replace(/&/g, '
 
 function validateEvent(venueId, input) {
   const e = input || {};
+  if (!ID_OK.test(venueId)) return { error: 'Which venue is this for?' }; // it becomes part of the listing's id
   const title = str(e.title, 80);
   if (!title) return { error: 'A title is required.' };
   // a listing can sit in more than one category (e.g. food + offer);
@@ -188,7 +194,7 @@ function validateEvent(venueId, input) {
   }
 
   if (e.id) {
-    if (typeof e.id !== 'string' || !e.id.startsWith(venueId + '-')) {
+    if (typeof e.id !== 'string' || e.id.length > 120 || !ID_OK.test(e.id) || !e.id.startsWith(venueId + '-')) {
       return { error: 'That listing does not belong to this venue.' };
     }
     out.id = e.id;
@@ -330,7 +336,8 @@ async function handleVenuesList() {
   const store = getStore();
   if (!store) return noStore();
   const [venues, ratings, claims, overrides, dishes] = await Promise.all(
-    [store.list('venues'), store.list('ratings'), store.list('claims'), store.list('overrides'), store.list('dishes')]);
+    [store.list('venues'), store.list('ratings'), store.list('claims'), store.list('overrides'),
+     store.list('dishes').catch(() => [])]);
   const agg = {}, eAgg = {}, dAgg = {};
   for (const r of ratings) {
     const bucket = r.dishId
@@ -436,7 +443,7 @@ async function handleClaim(body, code, principal) {
 async function handleDishAdd(body, code, principal) {
   const venueId = str(body && body.venueId, 80);
   const client = str(body && body.client, 64);
-  if (!/^[a-z0-9-]+$/.test(venueId) || client.length < 8) return json(400, { error: 'Bad request.' });
+  if (!ID_OK.test(venueId) || client.length < 8) return json(400, { error: 'Bad request.' });
   if (str(body.website2, 50)) return json(400, { error: 'Rejected.' }); // honeypot
   const store = getStore();
   if (!store) return noStore();
@@ -445,7 +452,8 @@ async function handleDishAdd(body, code, principal) {
   }
   const v = validateDish(venueId, body.dish);
   if (v.error) return json(400, { error: v.error });
-  const here = (await store.list('dishes')).filter((d) => d.venueId === venueId);
+  const all = await store.list('dishes'), here = all.filter((d) => d.venueId === venueId);
+  if (all.length >= 1500) return json(400, { error: 'The dish list is full for now. Please tell us instead.' });
   if (here.some((d) => slug(d.name) === slug(v.dish.name))) {
     return json(409, { error: 'That dish is already on the list — give it a rating instead.' });
   }
@@ -480,7 +488,7 @@ async function handleRate(body) {
   if (dishId && (!dishId.startsWith(venueId + '~') || !/^[a-z0-9~-]+$/.test(dishId))) {
     return json(400, { error: 'Bad request.' });
   }
-  if (!venueId || client.length < 8) return json(400, { error: 'Bad request.' });
+  if (!ID_OK.test(venueId) || (eventId && !ID_OK.test(eventId)) || client.length < 8) return json(400, { error: 'Bad request.' });
   if (!(stars >= 1 && stars <= 5)) return json(400, { error: 'Stars must be 1–5.' });
   const hash = crypto.createHash('sha256').update(client).digest('hex').slice(0, 16);
   await store.upsert('ratings', {
