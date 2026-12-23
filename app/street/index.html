@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Uppermill High Street in 3D — Saddleworth Live</title>
+<style>
+  :root { --accent: #c25a35; --ink: #2f2a26; --soft: #6b635b; --paper: #fffdf8; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; } [hidden] { display: none !important; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #22262c; font: 15px/1.45 system-ui, "Segoe UI", sans-serif; color: var(--ink); overscroll-behavior: none; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; outline: none; } canvas.drag { cursor: grabbing; }
+  button { font: inherit; color: inherit; cursor: pointer; } .panel { position: fixed; background: var(--paper); border: 0; border-radius: 14px; box-shadow: 0 4px 18px rgba(0, 0, 0, .28); }
+  #head { left: max(12px, env(safe-area-inset-left)); top: max(12px, env(safe-area-inset-top)); height: 44px; padding: 0 14px; display: flex; align-items: center; font-weight: 700; } #head { color: inherit; text-decoration: none; } #head i { color: var(--accent); font-style: normal; margin-left: 4px; }
+  #help { right: 12px; top: max(12px, env(safe-area-inset-top)); width: 44px; height: 44px; font-weight: 700; } #clock { right: 64px; top: max(12px, env(safe-area-inset-top)); height: 44px; padding: 0 14px; white-space: nowrap; } #clock b { color: var(--accent); }
+  #when { right: 12px; top: calc(64px + env(safe-area-inset-top)); width: min(320px, calc(100vw - 24px)); padding: 14px 16px; } #when label { display: flex; justify-content: space-between; font-weight: 600; } #when span { color: var(--soft); font-weight: 400; } #when input { width: 100%; height: 36px; margin: 0 0 6px; accent-color: var(--accent); } #now { width: 100%; min-height: 44px; border: 0; border-radius: 99px; background: var(--accent); color: #fff; font-weight: 600; }
+  #tips { left: 50%; bottom: 22px; transform: translateX(-50%); padding: 9px 16px; font-size: 14px; white-space: nowrap; transition: opacity .5s; } #tips.off { opacity: 0; pointer-events: none; }
+  #stick { display: none; position: fixed; left: calc(22px + env(safe-area-inset-left)); bottom: calc(26px + env(safe-area-inset-bottom)); width: 120px; height: 120px; border-radius: 50%; background: rgba(255, 253, 248, .22); border: 2px solid rgba(255, 253, 248, .65); touch-action: none; } #stick i { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px; border-radius: 50%; background: rgba(255, 253, 248, .9); }
+  #run { right: calc(16px + env(safe-area-inset-right)); bottom: calc(20px + env(safe-area-inset-bottom)); min-width: 92px; height: 48px; padding: 0 18px; border-radius: 99px; font-weight: 700; touch-action: manipulation; } #run[aria-pressed=true] { background: var(--accent); color: #fff; }
+  #load { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; background: #22262c; color: #f4efe6; transition: opacity .6s; z-index: 5; } #load b { font-size: 24px; display: block; } #load.off { opacity: 0; pointer-events: none; }
+  #about { inset: 0; margin: auto; width: min(520px, calc(100vw - 24px)); height: fit-content; max-height: calc(100vh - 24px); overflow: auto; padding: 18px 20px; z-index: 4; } #about h2 { margin: 0 0 6px; font-size: 19px; } #about p { margin: 8px 0; } #about a { color: var(--accent); } #about button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 99px; background: #f3ece2; font-weight: 600; }
+  @media (pointer: coarse) { #stick { display: block; } #run { bottom: calc(52px + env(safe-area-inset-bottom)); right: calc(22px + env(safe-area-inset-right)); min-width: 104px; height: 68px; } #tips { bottom: 168px; } }
+  #whatson { left: max(12px, env(safe-area-inset-left)); top: calc(64px + env(safe-area-inset-top)); height: 44px; padding: 0 16px; font-weight: 600; } #whatson b { display: inline-grid; place-content: center; min-width: 22px; height: 22px; margin-left: 5px; padding: 0 6px; border-radius: 99px; background: var(--accent); color: #fff; font-size: 13px; }
+  #wx { right: 12px; top: calc(64px + env(safe-area-inset-top)); height: 34px; padding: 0 14px; display: flex; align-items: center; font-size: 13px; border-radius: 99px; } body.carded #wx { visibility: hidden; }
+  #signs { position: fixed; inset: 0; pointer-events: none; overflow: hidden; } .sign { position: absolute; left: 0; top: 0; max-width: 150px; min-height: 44px; padding: 5px 11px 6px; border: 0; border-radius: 11px; background: rgba(255, 253, 248, .93); box-shadow: 0 2px 9px rgba(0, 0, 0, .3); text-align: left; line-height: 1.25; pointer-events: auto; touch-action: manipulation; } .sign.near { max-width: 210px; padding: 7px 14px 8px; }
+  .sign b { display: block; font-size: 13px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .sign span { display: block; font-size: 12px; color: var(--soft); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .sign.near b { font-size: 15px; } .sign em { display: block; font-style: normal; font-size: 13px; font-weight: 600; color: #a5431f; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .sign span::before, .state::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 6px; border-radius: 50%; background: #a49c92; } .open::before { background: #2e8b4f !important; } .closed::before { background: #b5382c !important; }
+  .side { right: 12px; top: calc(64px + env(safe-area-inset-top)); bottom: 12px; width: min(390px, calc(100vw - 24px)); padding: 18px 20px; overflow: auto; overscroll-behavior: contain; z-index: 3; } .side h2 { margin: 0 48px 0 0; font-size: 21px; line-height: 1.2; } .side h3 { margin: 18px 0 4px; font-size: 16px; } .side h4 { margin: 12px 0 2px; font-size: 14px; color: var(--soft); } .side p { margin: 6px 0; } .side a { color: #a5431f; } .side .kind { color: var(--soft); } .side .state { font-weight: 600; } .side .fine { font-size: 13px; color: var(--soft); }
+  .side .x { position: sticky; float: right; top: 0; width: 44px; height: 44px; margin: -8px -10px 0 0; border: 0; border-radius: 50%; background: #f3ece2; font-size: 16px; } .ev { padding: 9px 0; border-top: 1px solid #ece4d8; } .ev b, .ev small { display: block; } .ev small { color: var(--soft); font-size: 13px; } .ev button { min-height: 44px; margin-top: 6px; padding: 0 18px; border: 0; border-radius: 99px; background: var(--accent); color: #fff; font-weight: 600; }
+  .side summary { display: flex; justify-content: space-between; align-items: center; min-height: 46px; border-top: 1px solid #ece4d8; font-weight: 600; cursor: pointer; list-style: none; } .side summary::-webkit-details-marker { display: none; } .side summary span { color: var(--soft); font-weight: 400; } .dish { display: flex; justify-content: space-between; gap: 14px; padding: 6px 0; } .dish b { text-align: right; font-weight: 600; } .dish small { display: block; color: var(--soft); }
+  body.carded #run, body.carded #tips, body.carded #when { visibility: hidden; }
+  @media (max-width: 620px) { .side { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 72vh; border-radius: 18px 18px 0 0; padding-bottom: calc(18px + env(safe-area-inset-bottom)); } body.carded #stick, body.carded #signs { visibility: hidden; } }
+</style>
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Uppermill High Street in 3D. Use the arrow keys to walk."></canvas>
+<div id="signs"></div>
+<a id="head" class="panel" href="../" aria-label="Back to the Saddleworth Live map">‹&nbsp;Saddleworth <i>Live</i></a>
+<button id="whatson" class="panel">What’s on</button>
+<button id="clock" class="panel" aria-label="Change the time or the day"></button>
+<button id="help" class="panel" aria-label="About this street">?</button>
+<div id="wx" class="panel" hidden></div>
+<div id="when" class="panel" hidden><label for="hour">Time <span id="hourL"></span></label><input id="hour" type="range" min="0" max="23.75" step=".25"><label for="day">Day <span id="dayL"></span></label><input id="day" type="range" min="1" max="365" step="1"><button id="now">Back to now</button></div>
+<div id="tips" class="panel"></div>
+<button id="run" class="panel" aria-pressed="false">Run</button>
+<div id="stick" aria-hidden="true"><i></i></div>
+<section id="about" class="panel" hidden><h2>About this street</h2><p>A 3D model, not a photograph. You can walk the High Street, the square, New Street, Smithy Lane, the park and the stepping stones. Buildings, walls and paths stand in their true places. The shop and pub fronts are drawn by hand from street photographs, some of them a few years old, so a sign or a colour may be out of date. Rooms behind the windows, the playground colours, the Christmas lights and the plain houses are our own guesses.</p><p>Opening hours, menus and events come from the Saddleworth Live listings, and follow the clock at the top. The people, and where the musicians stand, are made up.</p><p>The sun, the lamps and the trees follow the real date and time in Uppermill. The weather is the real forecast for Uppermill, for the last two days and the week ahead. On other dates we show a usual sky. Weather data by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, CC BY 4.0.</p><p>Buildings, roads and the lamp positions: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>. Heights: Environment Agency, Open Government Licence. Modelled with reference to <a href="https://www.mapillary.com/" target="_blank" rel="noopener">Mapillary</a> photographs by mappo2 and others, CC BY-SA.</p><button>Close</button></section>
+<section id="card" class="panel side" aria-label="About this place" hidden></section>
+<section id="events" class="panel side" aria-label="What’s on" hidden></section>
+<div id="load"><div><b>Uppermill High Street</b><span id="load-t">Loading the street…</span></div></div>
+<script type="module" src="street.js"></script>
+</body>
+</html>
