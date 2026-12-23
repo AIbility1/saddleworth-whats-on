@@ -85,6 +85,8 @@ const CLOSED = new Set([
   'uppermill-cricket-club',  // duplicate OSM element of uppermill-cricket-and-bowling-club
   'black-ladd',              // shut (local knowledge)
   'clough-manor',            // shut (local knowledge)
+  'star-and-bean',           // a children's shop, not a café, and it moved in 2025
+  'red-square-vodka-bar',    // premises licence surrendered in 2020, no hygiene record (Dec 2026)
   'cafe-muse',               // stale OSM duplicate (2023 building tag) of muse, 23 High St
 ]);
 

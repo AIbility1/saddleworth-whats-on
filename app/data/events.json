@@ -117,28 +117,36 @@
         "Real ale",
         "Whit Friday favourite"
       ],
-      "hours": "Mo off; Tu-We 12:00-23:30; Th-Sa 12:00-24:00; Su 12:00-22:00"
+      "hours": "Mo off; Tu-We 12:00-23:30; Th-Sa 12:00-24:00; Su 12:00-22:00",
+      "address": "1 The Square, Dobcross, OL3 5AA",
+      "dropLinks": ["website"]
     },
     "navigation-inn": {
       "type": "Pub",
-      "blurb": "Canalside pub by the old wool warehouse where the narrowboats once loaded — pints on the towpath in summer.",
+      "blurb": "Canalside village pub on Wool Road with new landlords since autumn 2026. Tapas alongside pub classics.",
       "tags": [
-        "Canalside",
-        "Towpath seating",
-        "Real ale"
+        "New landlords 2026",
+        "Tapas",
+        "Canalside"
       ],
-      "hours": "Mo 17:00-22:00; Tu-Su 12:00-22:00"
+      "hours": "Mo 17:00-21:00; Tu off; We-Th 12:00-22:00; Fr-Sa 12:00-23:00; Su 12:00-21:00",
+      "address": "21-23 Wool Road, Dobcross, OL3 5NS"
     },
     "grandpa-greenes": {
       "type": "Ice cream & café",
-      "blurb": "Award-winning luxury ice cream served right on the canal towpath — deckchairs, ducks and sundaes with a view of the moors. Closes 2 September 2026 for a complete rebuild in reclaimed Cheshire brick with oak trusses; reopening expected winter 2026/27 — confirm nearer the time.",
+      "blurb": "Canalside café and ice cream parlour, reopened on 23 December 2026 after a complete rebuild. Breakfast, brunch, hot food and its own ice cream.",
       "tags": [
-        "Rebuilding late 2026",
+        "Reopened December 2026",
         "Award-winning ice cream",
         "Family friendly",
-        "Dog friendly"
+        "Canalside"
       ],
-      "hours": "Mo-Fr 10:00-16:00; Sa-Su 09:30-17:00"
+      "hours": "Mo-Su 09:00-17:00 (food until 16:30); closed Christmas Day",
+      "name": "Grandpa Greene’s",
+      "address": "Ward Lane, Diggle, OL3 5JT",
+      "links": {
+        "website": "https://grandpagreenes.co.uk/parlour"
+      }
     },
     "railway-inn": {
       "type": "Pub",
@@ -258,10 +266,14 @@
       "hours": "Mo off; Tu-Th 12:00-22:30 (food till 20:15); Fr-Sa 12:00-01:00 (food till 20:45); Su 12:00-22:30 (food till 18:45)"
     },
     "saddleworth-hotel": {
-      "blurb": "The moor-road hotel above Diggle. Scarlotti's, its Italian restaurant, is currently residents and private bookings only — a public reopening is planned for 2026.",
+      "blurb": "Scarlotti's, the hotel's restaurant, is open to residents and large private bookings only. A public reopening is planned for 2027, alongside a new spa.",
       "tags": [
         "Restaurant: residents only for now"
-      ]
+      ],
+      "address": "Huddersfield Road, Delph, OL3 5LX",
+      "links": {
+        "website": "https://www.saddleworthhotel.co.uk/scarlottis-ristorante/"
+      }
     },
     "granby-arms": {
       "hours": "Mo-Su 13:00-01:00"
@@ -273,10 +285,12 @@
       "hours": "Mo-Fr 15:00-23:00; Sa-Su 13:00-23:00"
     },
     "gate-inn": {
-      "hours": "Mo off; Tu-Th 17:00-23:00; Fr-Sa 12:00-24:00; Su 12:00-22:00"
+      "hours": "Mo off; Tu-Th 17:00-23:00; Fr-Sa 12:00-24:00; Su 12:00-22:00",
+      "dropLinks": ["website"]
     },
     "clarence": {
-      "hours": "Mo-Su from 12:00 (food to 20:00, Su to 19:00)"
+      "hours": "Mo-Su from 12:00 (food to 20:00, Su to 19:00)",
+      "dropLinks": ["website"]
     },
     "royal-george": {
       "hours": "Mo-Sa 12:00-23:00; Su 12:00-22:30"
@@ -291,10 +305,21 @@
       "hours": "Mo-Su from 12:00 (food last orders 19:30-20:30)"
     },
     "dinnerstone": {
-      "blurb": "Closed at the start of 2026 after twenty years. Acquisition by the Muse Group (Muse Bar & Eatery and the Farrars Arms) confirmed August 2026 — reopening date, name and hours still to be announced. Watch this space.",
+      "blurb": "Back open since 26 November 2026 under the Muse Group, who also run Muse and the Farrars Arms. European-inspired small plates, fresh pasta, sourdough pizzas, dry-aged steaks and a Sunday roast. Food until 8.15pm (7pm Sunday); the bar stays open later.",
       "tags": [
-        "Reopening under Muse Group"
-      ]
+        "Reopened November 2026",
+        "Dry-aged steaks",
+        "Sunday roast",
+        "Sourdough pizza"
+      ],
+      "address": "99-101 High Street, Uppermill, OL3 6BD",
+      "links": {
+        "website": "https://www.dinnerstoneuppermill.com/",
+        "phone": "01457 371778",
+        "instagram": "https://www.instagram.com/dinnerstone/"
+      },
+      "dropLinks": ["website"],
+      "hours": "Mo off; Tu-Th 12:00-22:00; Fr-Sa 12:00-23:30; Su 12:00-21:30"
     },
     "tame-valley-tennis-and-squash-club": {
       "village": "Greenfield",
@@ -379,9 +404,151 @@
         "Junior rugby league",
         "Tots sessions"
       ]
+    },
+    "greenes-bistro-and-parlour": {
+      "name": "Greene's",
+      "kind": "restaurant",
+      "type": "All-day restaurant & wine bar",
+      "hours": "Mo-Th 09:30-16:30; Fr-Sa 09:00-22:00; Su 09:00-18:30 (food stops 30 min to 2 hrs earlier)",
+      "blurb": "All-day restaurant and wine bar in King George V Park, relaunched in December 2026 by the Grandpa Greene's team. Brunch, Sunday roast and a Friday and Saturday evening menu with £19 steak.",
+      "tags": [
+        "Relaunched December 2026",
+        "Wine bar",
+        "Sunday roast",
+        "Dog friendly"
+      ]
+    },
+    "hei-hei": {
+      "blurb": "Temporarily closed after a serious fire on 6 September 2026. The owners say they will be back, and its ordering page shows it closed until 31 January 2027.",
+      "tags": [
+        "Temporarily closed"
+      ],
+      "hours": "Temporarily closed"
+    },
+    "grapes": {
+      "address": "161 St John Street, Lees, OL4 3DR",
+      "village": "Lees",
+      "blurb": "Closed since September 2026 for roof repairs and refurbishment. The team is aiming to reopen in June 2027.",
+      "tags": [
+        "Temporarily closed",
+        "Reopening planned June 2027"
+      ],
+      "hours": "Temporarily closed"
+    },
+    "milan-bar": {
+      "name": "Devonshire Arms Pub & Kitchen",
+      "village": "Lees",
+      "address": "13 Elliott Street, Lees, OL4 3DY",
+      "hours": "Mo-Tu off; We-Th 16:00-23:30; Fr 16:00-00:30; Sa 12:00-00:30; Su 12:00-23:30",
+      "blurb": "Pub and kitchen on Elliott Street, back under its old Devonshire Arms name after spells as Milan Bar and the Devi Lounge.",
+      "tags": [
+        "Renamed"
+      ]
+    },
+    "la-bella": {
+      "name": "Apollo's Greek Restaurant",
+      "village": "Lees",
+      "type": "Restaurant · greek",
+      "address": "57-59 High Street, Lees, OL4 3BN",
+      "links": {
+        "website": "https://apollosrestaurant.co.uk/"
+      },
+      "blurb": "Greek restaurant on Lees High Street serving kleftiko, souvlaki and moussaka, in the former La Bella.",
+      "tags": [
+        "Greek"
+      ]
+    },
+    "diggle-chippy": {
+      "address": "152 Huddersfield Road, Diggle, OL3 5PF",
+      "blurb": "Village chippy on Huddersfield Road. The previous owners retired in November 2026 after 19 years and new owners are taking over, so check it is open before you set off.",
+      "tags": [
+        "New owners 2026"
+      ]
+    },
+    "angel-inn": {
+      "village": "Lees",
+      "address": "2 Nicholson Street, Lees, OL4 3BW"
+    },
+    "chapter-one": {
+      "village": "Lees",
+      "address": "92 High Street, Lees, OL4 5AA"
+    },
+    "dele-coffe-house": {
+      "village": "Lees",
+      "address": "93 High Street, Lees, OL4 4LY"
+    },
+    "lees-spice-lounge": {
+      "village": "Lees",
+      "address": "73 High Street, Lees, OL4 3BN"
+    },
+    "lees-tandoori": {
+      "village": "Lees",
+      "address": "54 High Street, Lees, OL4 5AA"
+    },
+    "lucky-fortune": {
+      "village": "Lees",
+      "address": "97A High Street, Lees, OL4 4LY"
+    },
+    "masuma-express": {
+      "village": "Lees",
+      "address": "86 High Street, Lees, OL4 5AA"
+    },
+    "paach-baii": {
+      "village": "Lees",
+      "address": "69-71 High Street, Lees, OL4 3BN",
+      "dropLinks": ["website"]
+    },
+    "red-lion": {
+      "village": "Lees",
+      "address": "109 High Street, Lees, OL4 4LY"
+    },
+    "selwyns-english-fish-and-chips": {
+      "village": "Lees",
+      "address": "61 High Street, Lees, OL4 3BN"
+    },
+    "sub-space": {
+      "village": "Lees",
+      "address": "63 High Street, Lees, OL4 3BN"
+    },
+    "village-pantry": {
+      "village": "Lees",
+      "address": "1A Stamford Street, Lees, OL4 5AB"
+    },
+    "village-pizza": {
+      "village": "Lees",
+      "address": "75 High Street, Lees, OL4 3BN"
+    },
+    "limekiln-cafe": {
+      "dropLinks": ["website"]
+    },
+    "knox-fitness": {
+      "dropLinks": ["website"]
+    },
+    "satellite-centre": {
+      "dropLinks": ["website"]
     }
   },
   "customVenues": [
+    {
+      "id": "no-30-uppermill",
+      "name": "No. 30",
+      "type": "Bar & coffee house",
+      "kind": "pub",
+      "village": "Uppermill",
+      "lat": 53.54663,
+      "lng": -2.00715,
+      "address": "30 High Street, Uppermill, OL3 6HR",
+      "blurb": "Small wine bar and coffee house next to the Granby, with a terrace out front, live singers most weekends and an open mic on Thursdays.",
+      "tags": [
+        "Live music",
+        "Dog friendly",
+        "Front terrace"
+      ],
+      "links": {
+        "facebook": "https://www.facebook.com/p/No-30-Uppermill-61559324788064/"
+      },
+      "hours": "Mo-We off; Th-Fr 16:00-22:00; Sa 12:00-22:00; Su 12:00-21:00"
+    },
     {
       "id": "diggle-hotel",
       "name": "The Diggle Hotel",
@@ -2162,15 +2329,14 @@
       "lat": 53.54653,
       "lng": -2.0074,
       "address": "26a High Street, Uppermill, OL3 6HX",
-      "blurb": "Dim sum and Cantonese plates upstairs at 26a High Street, from the family behind Hei Hei below.",
+      "blurb": "Temporarily closed after a serious fire on 6 September 2026. The owners say they will be back; no reopening date yet.",
       "tags": [
-        "Dim sum",
-        "Evenings"
+        "Temporarily closed"
       ],
       "links": {
         "website": "https://www.hotduck.co.uk/"
       },
-      "hours": "Mo-Tu off; We-Sa from 17:00; Su 17:00-22:00"
+      "hours": "Temporarily closed"
     },
     {
       "id": "bay-leaf",
@@ -2258,9 +2424,219 @@
         "Two tables"
       ],
       "links": {}
+    },
+    {
+      "id": "rabbit-hole",
+      "name": "The Rabbit Hole",
+      "kind": "cafe",
+      "type": "Soda bar & pizza",
+      "village": "Uppermill",
+      "address": "Basement, 74-76 High Street, Uppermill, OL3 6AW",
+      "lat": 53.54828,
+      "lng": -2.00548,
+      "blurb": "Alice in Wonderland-themed soda bar in a High Street basement: mix-your-own sodas, slushes, soft-serve ice cream, cakes and build-your-own pizzas.",
+      "tags": [
+        "New November 2026",
+        "Family friendly",
+        "Build-your-own pizza"
+      ],
+      "links": {
+        "website": "https://www.uppermillrabbithole.co.uk/",
+        "facebook": "https://www.facebook.com/UppermillRabbitHole",
+        "instagram": "https://www.instagram.com/uppermillrabbithole",
+        "booking": "https://book.nomnom-app.net/4ab3e020"
+      },
+      "hours": "Mo-Tu off; We-Su 14:00-19:00"
+    },
+    {
+      "id": "taste-saddleworth",
+      "name": "TASTE Saddleworth",
+      "kind": "shop",
+      "type": "Wine & ale shop with tasting room",
+      "village": "Delph",
+      "address": "First floor, Rose & Crown Business Centre, 27 King Street, Delph, OL3 5DH",
+      "lat": 53.56821,
+      "lng": -2.02406,
+      "blurb": "Wine, real ale and snack shop with a small seated tasting room, upstairs in the former Rose & Crown pub next to the chippy. Over-18s only, no pets.",
+      "tags": [
+        "New October 2026",
+        "Tasting room",
+        "Over-18s"
+      ],
+      "links": {},
+      "hours": "Mo-We off; Th-Fr 14:00-21:00; Sa off; Su 14:00-18:00"
+    },
+    {
+      "id": "bozo-yard",
+      "name": "Bozo Yard",
+      "kind": "cafe",
+      "type": "Sandwich shop",
+      "village": "Lees",
+      "address": "Unit 2 Greene Parade, Thomas Street, Lees, OL4 5DA",
+      "lat": 53.53771,
+      "lng": -2.07126,
+      "blurb": "American-themed sandwich shop next door to Alora, from the same owner. Sandwiches, acai bowls, protein pancakes and smoothies.",
+      "tags": [
+        "New December 2026",
+        "Sandwiches"
+      ],
+      "links": {}
+    },
+    {
+      "id": "ruger-fjord",
+      "name": "Ruger Fjord",
+      "kind": "restaurant",
+      "type": "Sandwich bar & tasting menu",
+      "village": "Lees",
+      "address": "Unit 2, The Greaves Building, Hartshead Street, Lees, OL4 5EE",
+      "lat": 53.53714,
+      "lng": -2.06858,
+      "blurb": "Focaccia sandwich bar, with a seven-course tasting menu at evening sittings. Open Thursday to Sunday.",
+      "tags": [
+        "New June 2026",
+        "Focaccia sandwiches",
+        "Tasting menu"
+      ],
+      "links": {
+        "website": "https://rugerfjord.co.uk/",
+        "instagram": "https://www.instagram.com/ruger.fjord/"
+      },
+      "hours": "Mo-We off; Th-Su times vary, see their website"
+    },
+    {
+      "id": "alora-coffee",
+      "name": "Alora Coffee",
+      "kind": "cafe",
+      "type": "Coffee shop",
+      "village": "Lees",
+      "address": "Unit 1 Greene Parade, Thomas Street, Lees, OL4 5DA",
+      "lat": 53.53771,
+      "lng": -2.07141,
+      "blurb": "Coffee shop on Thomas Street serving iced coffees, matcha, pastries and sandwiches.",
+      "tags": [
+        "Coffee"
+      ],
+      "links": {}
+    },
+    {
+      "id": "society-by-whittles",
+      "name": "Society by Whittles",
+      "kind": "pub",
+      "type": "Bar & live music",
+      "village": "Lees",
+      "address": "72 High Street, Lees, OL4 5AA",
+      "lat": 53.53786,
+      "lng": -2.07222,
+      "blurb": "Smaller Lees sister to Oldham music venue Whittles, on the High Street. Live music and drinks. New in 2026, so check it is open before you travel.",
+      "tags": [
+        "New 2026",
+        "Live music"
+      ],
+      "links": {}
+    },
+    {
+      "id": "pick-me-up-co",
+      "name": "Pick Me Up Co",
+      "kind": "cafe",
+      "type": "Coffee shop",
+      "village": "Delph",
+      "address": "Saddleworth Business Centre, Huddersfield Road, Delph, OL3 5DF",
+      "lat": 53.56521,
+      "lng": -2.01921,
+      "blurb": "Independent coffee shop that began as a mobile coffee truck in 2022 and moved into Delph in January 2026.",
+      "tags": [
+        "New 2026",
+        "Coffee"
+      ],
+      "links": {}
+    },
+    {
+      "id": "loading-bay",
+      "name": "The Loading Bay",
+      "kind": "cafe",
+      "type": "Café, bistro & wine bar",
+      "village": "Diggle",
+      "address": "27 Sam Road, Diggle, OL3 5PU",
+      "lat": 53.56878,
+      "lng": -1.99243,
+      "blurb": "Family-run café, brunch spot and wine bar in Diggle’s former Co-op building.",
+      "tags": [
+        "Brunch",
+        "Wine bar"
+      ],
+      "links": {
+        "website": "https://www.the-loading-bay.uk/"
+      },
+      "hours": "Mo-Tu 08:00-16:00; We off; Th-Su 08:00-21:00"
+    },
+    {
+      "id": "salt-uppermill",
+      "name": "Salt",
+      "kind": "restaurant",
+      "type": "Modern British restaurant",
+      "village": "Uppermill",
+      "address": "113-115 High Street, Uppermill, OL3 6BD",
+      "lat": 53.54979,
+      "lng": -2.00547,
+      "blurb": "Modern British restaurant on the High Street, serving seasonal dishes. Linked with the Waggon Inn.",
+      "tags": [
+        "Modern British",
+        "Booking advised"
+      ],
+      "links": {
+        "website": "https://saltuppermill.co.uk/"
+      }
+    },
+    {
+      "id": "the-cotton",
+      "name": "The Cotton",
+      "kind": "restaurant",
+      "type": "Restaurant & sky bar · opening soon",
+      "village": "Scouthead",
+      "address": "Former St Paul’s Church, Huddersfield Road, Scouthead, OL4 4AG",
+      "lat": 53.54919,
+      "lng": -2.0452,
+      "soon": true,
+      "blurb": "A restaurant and sky bar in the former St Paul’s Church, under the original timber beams and stained glass, with afternoon tea and Sunday roasts. The menus and online booking are up, but we haven’t seen an opening date, so check before you travel.",
+      "tags": [
+        "Opening soon"
+      ],
+      "links": {
+        "website": "https://www.thecottonrestaurant.co.uk/",
+        "instagram": "https://www.instagram.com/thecottonrestaurant/",
+        "phone": "0161 526 8139"
+      }
     }
   ],
   "events": [
+    {
+      "id": "no30-open-mic",
+      "business": "no-30-uppermill",
+      "title": "Open Mic Night",
+      "category": "music",
+      "time": "20:00",
+      "recurrence": {
+        "freq": "weekly",
+        "day": "thu",
+        "from": "2027-01-07"
+      },
+      "description": "Open mic every Thursday from 8pm. Pop-up pizza from 5pm on some weeks.",
+      "source": "https://www.instagram.com/no30uppermill/"
+    },
+    {
+      "id": "no30-sunday-live",
+      "business": "no-30-uppermill",
+      "title": "Sunday Live Music",
+      "category": "music",
+      "time": "From 17:00",
+      "recurrence": {
+        "freq": "weekly",
+        "day": "sun",
+        "from": "2027-01-03"
+      },
+      "description": "A singer from 5pm most Sundays, and some Fridays from 8pm. The line-up goes up on their page each week.",
+      "source": "https://www.facebook.com/p/No-30-Uppermill-61559324788064/"
+    },
     {
       "id": "rushcart-2026",
       "business": "commie",
@@ -2300,8 +2676,8 @@
       "category": "community",
       "start": "2027-05-21",
       "time": "Walks in the morning · contests from late afternoon",
-      "description": "Next year’s great day: Whit Walks in the morning, then the village brass band contests into the night.",
-      "source": "https://en.wikipedia.org/wiki/Whit_Friday"
+      "description": "Whit Walks in the morning, then the village brass band contests into the night. Uppermill’s contest has appealed for volunteers and may not run, so check nearer the time.",
+      "source": "https://saddleworthwhitfriday.co.uk/"
     },
     {
       "id": "boarshurst-sunday-brass",
@@ -2364,19 +2740,21 @@
       "category": "community",
       "categories": ["community", "ent", "kids"],
       "start": "2026-12-05",
-      "time": "Runs from 5 December",
+      "time": "Until 2 January · times vary, check when booking",
       "description": "The Millgate’s festive show. Oh yes it is.",
-      "source": "https://millgateartscentre.co.uk/"
+      "source": "https://millgateartscentre.co.uk/events/pied-piper-of-hamelin/",
+      "end": "2027-01-02"
     },
     {
       "id": "millgate-analyst-2027",
       "business": "millgate-arts-centre",
-      "title": "Accidental Death of an Analyst",
-      "category": "community",
+      "title": "Accidental Death of an Anarchist",
+      "category": "ent",
       "start": "2027-02-06",
-      "time": "Week commencing 6 Feb",
-      "description": "Saddleworth Players, winter production.",
-      "source": "https://millgateartscentre.co.uk/saddleworth-players/"
+      "time": "19:30",
+      "description": "Saddleworth Players take on Dario Fo’s satire of police corruption, in Deborah McAndrew’s adaptation. The Players don’t usually perform on Mondays, so check dates when booking.",
+      "source": "https://millgateartscentre.co.uk/events/accidental-death-anarchist/",
+      "end": "2027-02-13"
     },
     {
       "id": "millgate-hayfever-2027",
@@ -2385,9 +2763,10 @@
       "category": "community",
       "categories": ["community", "ent"],
       "start": "2027-04-17",
-      "time": "Week commencing 17 Apr",
+      "time": "19:30",
       "description": "Noël Coward’s comedy of appalling manners, by the Saddleworth Players.",
-      "source": "https://millgateartscentre.co.uk/saddleworth-players/"
+      "source": "https://millgateartscentre.co.uk/events/hayfever-2/",
+      "end": "2027-04-24"
     },
     {
       "id": "millgate-monster-2027",
@@ -2395,9 +2774,10 @@
       "title": "A Monster Calls",
       "category": "community",
       "start": "2027-06-12",
-      "time": "Week commencing 12 Jun",
+      "time": "19:30",
       "description": "Patrick Ness’s modern classic on the Millgate stage.",
-      "source": "https://millgateartscentre.co.uk/saddleworth-players/"
+      "source": "https://millgateartscentre.co.uk/events/monster-calls/",
+      "end": "2027-06-19"
     },
     {
       "id": "diggle-blues-2026",
@@ -2523,9 +2903,11 @@
       "title": "New Year’s Eve Party",
       "category": "music",
       "start": "2026-12-31",
-      "time": "From 19:30",
-      "description": "See the year out on the brow of the hill.",
-      "source": "https://www.thewhitehart.co.uk/events/"
+      "time": "19:30 – 01:00",
+      "description": "Four-course dinner with wine and an inclusive bar until 23:45, live entertainment from Under The Covers and bacon muffins after midnight. Booking essential.",
+      "source": "https://www.thewhitehart.co.uk/event/saddleworth-new-years-eve-party/",
+      "categories": ["music", "food"],
+      "offer": "£149.50 per person"
     },
     {
       "id": "whitehart-set-menu-aug",
@@ -2554,31 +2936,6 @@
       "source": "https://www.thewhitehart.co.uk/event/may-dining-deals/"
     },
     {
-      "id": "navigation-classics-222",
-      "business": "navigation-inn",
-      "title": "Small Pub Classics — 2 for £22",
-      "category": "offer",
-      "categories": ["offer", "food"],
-      "time": "Tue–Fri (different list Sat)",
-      "start": "2026-08-13",
-      "end": "2027-08-31",
-      "offer": "£12.95 each · 2 for £22",
-      "description": "Fish & chips, scampi, gammon and more, Tuesday to Friday; a comfort-food list (suet pudding, fish pie, Irish stew) on Saturdays. Classic burgers also run at 2 for £25 any day.",
-      "source": "https://thenavigationdobcross.com/wp-content/uploads/2026/08/navi-menu-2026.pdf"
-    },
-    {
-      "id": "navigation-small-plates",
-      "business": "navigation-inn",
-      "title": "Light Bites — Small Plates",
-      "category": "offer",
-      "categories": ["offer", "food"],
-      "time": "Tue–Sat 12:00–16:00",
-      "start": "2026-08-13",
-      "end": "2027-08-31",
-      "offer": "£5 each · 3 for £12 · 4 for £15",
-      "source": "https://thenavigationdobcross.com/wp-content/uploads/2026/08/navi-menu-2026.pdf"
-    },
-    {
       "id": "42high-early-bird",
       "business": "42-high-st",
       "title": "Early Bird Menu",
@@ -2594,30 +2951,32 @@
     {
       "id": "abaco-small-plate-thu",
       "business": "caffe-grande-abaco",
-      "title": "Small Plate Thursday",
+      "title": "Small Plate Tuesday",
       "category": "food",
       "categories": ["food", "offer"],
-      "time": "Evening · food till 20:00",
+      "time": "Tuesday",
       "recurrence": {
         "freq": "weekly",
-        "day": "thu"
+        "day": "tue"
       },
       "offer": "3 small plates £25",
-      "description": "Three small plates for £25 plus weekly special dishes — bookings essential.",
+      "description": "Three small plates for £25, plus weekly special dishes.",
       "source": "https://caffegrandeabaco.com/food-%26-wine"
     },
     {
       "id": "abaco-241-pizza",
       "business": "caffe-grande-abaco",
-      "title": "2-for-1 Pizzas",
+      "title": "2-for-1 Pizza Monday",
       "category": "offer",
       "categories": ["offer", "food"],
-      "time": "Mon & Tue, all day",
-      "start": "2026-08-13",
-      "end": "2027-08-31",
+      "time": "Monday",
       "offer": "2-for-1 pizzas",
       "description": "Bookings essential.",
-      "source": "https://caffegrandeabaco.com/food-%26-wine"
+      "source": "https://caffegrandeabaco.com/food-%26-wine",
+      "recurrence": {
+        "freq": "weekly",
+        "day": "mon"
+      }
     },
     {
       "id": "abaco-241-classics",
@@ -2672,19 +3031,6 @@
       "end": "2026-08-28",
       "offer": "Kids' main £1 with any adult main",
       "source": "https://www.kingfisherpubsaddleworth.co.uk/kidsmealoffer"
-    },
-    {
-      "id": "kingfisher-moretti-fri",
-      "business": "kingfisher",
-      "title": "Moretti Friday",
-      "category": "offer",
-      "time": "16:00–19:00",
-      "recurrence": {
-        "freq": "weekly",
-        "day": "fri"
-      },
-      "offer": "2 pints of Birra Moretti £7",
-      "source": "https://www.kingfisherpubsaddleworth.co.uk/moretti-friday"
     },
     {
       "id": "waggon-summer-family",
@@ -2776,7 +3122,10 @@
       "title": "Friday DJ & Karaoke",
       "category": "ent",
       "time": "From 19:30",
-      "recurrence": { "freq": "weekly", "day": "fri" },
+      "recurrence": {
+        "freq": "weekly",
+        "day": "fri"
+      },
       "source": "https://www.weaversarmsoldham.co.uk/"
     },
     {
@@ -2785,7 +3134,10 @@
       "title": "Saturday Live Band",
       "category": "music",
       "time": "From 21:30",
-      "recurrence": { "freq": "weekly", "day": "sat" },
+      "recurrence": {
+        "freq": "weekly",
+        "day": "sat"
+      },
       "source": "https://www.weaversarmsoldham.co.uk/"
     },
     {
@@ -2794,7 +3146,10 @@
       "title": "Sunday DJ & Karaoke",
       "category": "ent",
       "time": "From 19:30",
-      "recurrence": { "freq": "weekly", "day": "sun" },
+      "recurrence": {
+        "freq": "weekly",
+        "day": "sun"
+      },
       "source": "https://www.weaversarmsoldham.co.uk/"
     },
     {
@@ -2803,7 +3158,10 @@
       "title": "Karaoke with DJ John",
       "category": "ent",
       "time": "From 21:00",
-      "recurrence": { "freq": "weekly", "day": "fri" },
+      "recurrence": {
+        "freq": "weekly",
+        "day": "fri"
+      },
       "source": "https://www.redlionoldham.co.uk/"
     },
     {
@@ -2812,7 +3170,10 @@
       "title": "Karaoke with DJ John",
       "category": "ent",
       "time": "From 21:00",
-      "recurrence": { "freq": "weekly", "day": "sat" },
+      "recurrence": {
+        "freq": "weekly",
+        "day": "sat"
+      },
       "source": "https://www.redlionoldham.co.uk/"
     },
     {
@@ -2821,7 +3182,10 @@
       "title": "Sunday Karaoke & Entertainment",
       "category": "ent",
       "time": "Evening",
-      "recurrence": { "freq": "weekly", "day": "sun" },
+      "recurrence": {
+        "freq": "weekly",
+        "day": "sun"
+      },
       "source": "https://camra.org.uk/pubs/granby-arms-uppermill-153152"
     },
     {
@@ -2829,10 +3193,15 @@
       "business": "royal-george",
       "title": "Off The Rails Comedy Club",
       "category": "ent",
-      "time": "Evening · ticketed",
-      "recurrence": { "freq": "monthly", "week": -1, "day": "sun" },
-      "description": "Stand-up night on the last Sunday of the month — tickets via the pub or Skiddle.",
-      "source": "https://royalgeorgesaddleworth.co.uk/"
+      "time": "20:00 · ticketed",
+      "recurrence": {
+        "freq": "monthly",
+        "week": -1,
+        "day": "sun",
+        "from": "2027-02-01"
+      },
+      "description": "Stand-up on the last Sunday of the month. Over-18s only. Tickets via Comedy In A Van.",
+      "source": "https://comedyinavan.co.uk/saddleworth/"
     },
     {
       "id": "dysarts-quiz-wed",
@@ -2840,7 +3209,10 @@
       "title": "Quiz Night",
       "category": "quiz",
       "time": "20:00",
-      "recurrence": { "freq": "weekly", "day": "wed" },
+      "recurrence": {
+        "freq": "weekly",
+        "day": "wed"
+      },
       "source": "https://www.robinsonsbrewery.com/pubs/dysarts-arms-mossley/"
     },
     {
@@ -2849,7 +3221,10 @@
       "title": "Quiz Night",
       "category": "quiz",
       "time": "20:00",
-      "recurrence": { "freq": "weekly", "day": "thu" },
+      "recurrence": {
+        "freq": "weekly",
+        "day": "thu"
+      },
       "source": "https://www.robinsonsbrewery.com/pubs/dysarts-arms-mossley/"
     },
     {
@@ -2858,7 +3233,10 @@
       "title": "Sunday Quiz",
       "category": "quiz",
       "time": "Evening",
-      "recurrence": { "freq": "weekly", "day": "sun" },
+      "recurrence": {
+        "freq": "weekly",
+        "day": "sun"
+      },
       "source": "https://camra.org.uk/pubs/clarence-greenfield-152531"
     },
     {
@@ -3407,34 +3785,6 @@
       "source": "https://www.the-clarence.co.uk/"
     },
     {
-      "id": "rg-pie",
-      "business": "royal-george",
-      "title": "Pie Night",
-      "category": "offer",
-      "time": "All day",
-      "recurrence": {
-        "freq": "weekly",
-        "day": "mon"
-      },
-      "offer": "Pie + free drink",
-      "description": "A pie and your first drink on the house.",
-      "source": "https://www.royalgeorgesaddleworth.co.uk/"
-    },
-    {
-      "id": "rg-chippy",
-      "business": "royal-george",
-      "title": "Chippy Tuesday",
-      "category": "offer",
-      "time": "All day",
-      "recurrence": {
-        "freq": "weekly",
-        "day": "tue"
-      },
-      "offer": "Fish & chips + free drink",
-      "description": "Large fish and chips with a free drink.",
-      "source": "https://www.royalgeorgesaddleworth.co.uk/"
-    },
-    {
       "id": "rg-wine",
       "business": "royal-george",
       "title": "Wine Wednesday",
@@ -3446,20 +3796,6 @@
       },
       "offer": "Rest of the bottle free",
       "description": "Buy two large glasses and keep the rest of the bottle.",
-      "source": "https://www.royalgeorgesaddleworth.co.uk/"
-    },
-    {
-      "id": "rg-burger",
-      "business": "royal-george",
-      "title": "Burger Night",
-      "category": "offer",
-      "time": "All day",
-      "recurrence": {
-        "freq": "weekly",
-        "day": "thu"
-      },
-      "offer": "Burger + free drink",
-      "description": "Thursday burgers with a drink included.",
       "source": "https://www.royalgeorgesaddleworth.co.uk/"
     },
     {
@@ -3543,9 +3879,9 @@
         "freq": "weekly",
         "day": "thu"
       },
-      "offer": "£39.95 for two",
+      "offer": "£45 for two",
       "description": "Two 35-day-aged 10oz sirloins and a bottle of wine in the Old Bell's brasserie. Fillet and king-prawn upgrades available.",
-      "source": "https://www.theoldbellinn.co.uk/brasserie-restaurant/"
+      "source": "https://www.theoldbellinn.co.uk/wp-content/uploads/2026/11/Steak-Day.pdf"
     },
     {
       "id": "ramshead-sunday-roast",
@@ -3637,18 +3973,6 @@
       "offer": "1/2/3 courses £16/£22/£28",
       "description": "The menu changes weekly — moorland views come as standard.",
       "source": "https://the-roebuck-inn.co.uk/sunday-lunch-menu/"
-    },
-    {
-      "id": "grapes-kids-eat-1",
-      "business": "grapes",
-      "title": "Kids Eat for £1",
-      "category": "offer",
-      "categories": ["offer", "kids", "food"],
-      "time": "Mon–Thu, food hours",
-      "start": "2026-08-13",
-      "end": "2027-08-31",
-      "offer": "Kids' meal £1 with any adult main",
-      "source": "https://www.grapespuboldham.com/"
     },
     {
       "id": "weavers-wine-wednesday",
@@ -4533,6 +4857,825 @@
       },
       "description": "Tooters (beginners), Training Band and Youth Band — Saturday mornings at the band club, with other times by arrangement. Instruments provided for starters; contact via delphyouthband.com.",
       "source": "https://www.actiontogether.org.uk/community-activities/community-activity-directory/105510"
+    },
+    {
+      "id": "st-chads-crib-2026",
+      "business": "sight-st-chads",
+      "title": "Crib Service at St Chad’s",
+      "category": "community",
+      "categories": ["community", "kids"],
+      "start": "2026-12-23",
+      "time": "16:00",
+      "description": "Crib service at the hilltop parish church the afternoon before Christmas Eve.",
+      "source": "https://www.cofeinsaddleworth.org.uk/benefice-advent-and-christmas-services-2026"
+    },
+    {
+      "id": "denshaw-carols-2026",
+      "business": "sight-christ-church-denshaw",
+      "title": "Christmas Eve Carol Service, Denshaw",
+      "category": "community",
+      "start": "2026-12-24",
+      "time": "15:00",
+      "description": "Carols at Christ Church Denshaw on Christmas Eve afternoon.",
+      "source": "https://www.cofeinsaddleworth.org.uk/benefice-advent-and-christmas-services-2026"
+    },
+    {
+      "id": "greenfield-tree-carols-2026",
+      "venue": {
+        "name": "Christmas tree, Greenfield village",
+        "village": "Greenfield",
+        "lat": 53.53541,
+        "lng": -2.00558
+      },
+      "title": "Carols Around the Tree, Greenfield",
+      "category": "community",
+      "categories": ["community", "music"],
+      "start": "2026-12-24",
+      "time": "18:00",
+      "description": "Christmas Eve carols around the tree in Greenfield village with St Mary’s Church.",
+      "source": "https://www.cofeinsaddleworth.org.uk/benefice-advent-and-christmas-services-2026"
+    },
+    {
+      "id": "lydgate-xmas-eve-2026",
+      "business": "sight-st-annes",
+      "title": "First Eucharist of Christmas, Lydgate",
+      "category": "community",
+      "start": "2026-12-24",
+      "time": "20:00",
+      "description": "St Anne’s Christmas Eve service, for anyone who would rather not wait until midnight.",
+      "source": "https://www.cofeinsaddleworth.org.uk/benefice-advent-and-christmas-services-2026"
+    },
+    {
+      "id": "midnight-kilngreen-2026",
+      "business": "kilngreen-church-hall",
+      "title": "Midnight Mass, Diggle",
+      "category": "community",
+      "start": "2026-12-24",
+      "time": "23:00",
+      "description": "Midnight Mass at Kilngreen Church.",
+      "source": "https://www.cofeinsaddleworth.org.uk/benefice-advent-and-christmas-services-2026"
+    },
+    {
+      "id": "midnight-parish-centre-2026",
+      "business": "st-chads-parish-centre",
+      "title": "Midnight Mass, Uppermill",
+      "category": "community",
+      "start": "2026-12-24",
+      "time": "23:00",
+      "description": "St Chad’s Midnight Mass, held down in the village at the Parish Centre rather than up at the church.",
+      "source": "https://www.cofeinsaddleworth.org.uk/benefice-advent-and-christmas-services-2026"
+    },
+    {
+      "id": "midnight-friezland-2026",
+      "venue": {
+        "name": "Christ Church Friezland",
+        "village": "Greenfield",
+        "lat": 53.535513,
+        "lng": -2.024574
+      },
+      "title": "Midnight Mass, Friezland",
+      "category": "community",
+      "start": "2026-12-24",
+      "time": "23:00",
+      "description": "Midnight Mass at Christ Church Friezland.",
+      "source": "https://www.cofeinsaddleworth.org.uk/benefice-advent-and-christmas-services-2026"
+    },
+    {
+      "id": "midnight-delph-2026",
+      "business": "sight-st-thomas-delph",
+      "title": "Midnight Communion, Delph",
+      "category": "community",
+      "start": "2026-12-24",
+      "time": "23:30",
+      "description": "Midnight Holy Communion at St Thomas Friarmere.",
+      "source": "https://www.cofeinsaddleworth.org.uk/benefice-advent-and-christmas-services-2026"
+    },
+    {
+      "id": "midnight-dobcross-2026",
+      "business": "sight-holy-trinity-dobcross",
+      "title": "Midnight Eucharist, Dobcross",
+      "category": "community",
+      "start": "2026-12-24",
+      "time": "23:30",
+      "description": "Midnight Eucharist at Holy Trinity Dobcross.",
+      "source": "https://www.cofeinsaddleworth.org.uk/benefice-advent-and-christmas-services-2026"
+    },
+    {
+      "id": "midnight-greenfield-2026",
+      "business": "sight-st-marys-greenfield",
+      "title": "Midnight Eucharist, Greenfield",
+      "category": "community",
+      "start": "2026-12-24",
+      "time": "23:30",
+      "description": "Midnight Eucharist at St Mary’s Greenfield.",
+      "source": "https://www.cofeinsaddleworth.org.uk/benefice-advent-and-christmas-services-2026"
+    },
+    {
+      "id": "xmas-day-denshaw-2026",
+      "business": "sight-christ-church-denshaw",
+      "title": "Christmas Day Service, Denshaw",
+      "category": "community",
+      "start": "2026-12-25",
+      "time": "09:30",
+      "description": "Christmas Day Eucharist (Book of Common Prayer) at Christ Church.",
+      "source": "https://www.cofeinsaddleworth.org.uk/benefice-advent-and-christmas-services-2026"
+    },
+    {
+      "id": "xmas-day-kilngreen-2026",
+      "business": "kilngreen-church-hall",
+      "title": "Christmas Day Service, Diggle",
+      "category": "community",
+      "start": "2026-12-25",
+      "time": "09:30",
+      "description": "Family Christmas Holy Communion at Kilngreen Church.",
+      "source": "https://www.cofeinsaddleworth.org.uk/benefice-advent-and-christmas-services-2026"
+    },
+    {
+      "id": "xmas-day-friezland-2026",
+      "venue": {
+        "name": "Christ Church Friezland",
+        "village": "Greenfield",
+        "lat": 53.535513,
+        "lng": -2.024574
+      },
+      "title": "Christmas Day Service, Friezland",
+      "category": "community",
+      "start": "2026-12-25",
+      "time": "10:00",
+      "description": "Christmas Day Eucharist at Christ Church.",
+      "source": "https://www.cofeinsaddleworth.org.uk/benefice-advent-and-christmas-services-2026"
+    },
+    {
+      "id": "xmas-day-lydgate-2026",
+      "business": "sight-st-annes",
+      "title": "Christmas Day Service, Lydgate",
+      "category": "community",
+      "start": "2026-12-25",
+      "time": "10:00",
+      "description": "Christmas Day Eucharist at St Anne’s.",
+      "source": "https://www.cofeinsaddleworth.org.uk/benefice-advent-and-christmas-services-2026"
+    },
+    {
+      "id": "xmas-day-delph-2026",
+      "business": "sight-st-thomas-delph",
+      "title": "Christmas Day Service, Delph",
+      "category": "community",
+      "start": "2026-12-25",
+      "time": "10:30",
+      "description": "Christmas Day Holy Communion at St Thomas Friarmere.",
+      "source": "https://www.cofeinsaddleworth.org.uk/benefice-advent-and-christmas-services-2026"
+    },
+    {
+      "id": "xmas-day-dobcross-2026",
+      "business": "sight-holy-trinity-dobcross",
+      "title": "Christmas Day Service, Dobcross",
+      "category": "community",
+      "start": "2026-12-25",
+      "time": "10:30",
+      "description": "Christmas Day Eucharist at Holy Trinity.",
+      "source": "https://www.cofeinsaddleworth.org.uk/benefice-advent-and-christmas-services-2026"
+    },
+    {
+      "id": "xmas-day-greenfield-2026",
+      "business": "sight-st-marys-greenfield",
+      "title": "Christmas Day Service, Greenfield",
+      "category": "community",
+      "start": "2026-12-25",
+      "time": "11:00",
+      "description": "Christmas Day Family Eucharist at St Mary’s.",
+      "source": "https://www.cofeinsaddleworth.org.uk/benefice-advent-and-christmas-services-2026"
+    },
+    {
+      "id": "xmas-day-uppermill-2026",
+      "business": "st-chads-parish-centre",
+      "title": "Christmas Day Service, Uppermill",
+      "category": "community",
+      "start": "2026-12-25",
+      "time": "11:00",
+      "description": "St Chad’s Christmas Day Eucharist, at the Parish Centre in the village.",
+      "source": "https://www.cofeinsaddleworth.org.uk/benefice-advent-and-christmas-services-2026"
+    },
+    {
+      "id": "benefice-service-dec27-2026",
+      "business": "sight-holy-trinity-dobcross",
+      "title": "Joint Service for All the Saddleworth Churches",
+      "category": "community",
+      "start": "2026-12-27",
+      "time": "10:30",
+      "description": "One Eucharist for the whole benefice. The other eight Church of England churches have no service this Sunday.",
+      "source": "https://www.cofeinsaddleworth.org.uk/benefice-advent-and-christmas-services-2026"
+    },
+    {
+      "id": "new-year-service-diggle-2027",
+      "business": "diggle-hotel",
+      "title": "New Year’s Day Outdoor Service",
+      "category": "community",
+      "start": "2027-01-01",
+      "time": "12:00",
+      "description": "Kilngreen Church sees in the year outdoors at the Diggle Hotel.",
+      "source": "https://www.cofeinsaddleworth.org.uk/benefice-advent-and-christmas-services-2026"
+    },
+    {
+      "id": "tractor-run-2026",
+      "venue": {
+        "name": "Village streets, Delph to Greenfield",
+        "village": "Saddleworth",
+        "lat": 53.5535,
+        "lng": -2.0085
+      },
+      "title": "Christmas Eve Tractor Parade",
+      "category": "community",
+      "categories": ["community", "kids"],
+      "start": "2026-12-24",
+      "time": "From 16:30 · about 18:05 in Uppermill",
+      "description": "Tractors of all shapes and sizes tour the villages: Old Bell Delph 16:35, Swan Dobcross 17:00, Gate Diggle 17:10, Veloce Uppermill 17:25, Royal George 17:40, King Bill 17:55, then back through Uppermill. All times are approximate, and there are charity collections on the way.",
+      "offer": "Free to watch",
+      "source": "https://saddind.co.uk/christmas-eve-tractor-parade-returns-to-bring-festive-cheer/"
+    },
+    {
+      "id": "uppermill-band-xmas-eve-2026",
+      "venue": {
+        "name": "Uppermill Square",
+        "village": "Uppermill",
+        "lat": 53.5473,
+        "lng": -2.0066
+      },
+      "title": "Uppermill Band in the Square",
+      "category": "music",
+      "start": "2026-12-24",
+      "time": "Time not published",
+      "description": "The band’s engagements list has it playing in Uppermill Square on Christmas Eve. No time is given, so check with the band.",
+      "source": "https://www.uppermillband.co.uk/Uppermill-Band-Engagements/"
+    },
+    {
+      "id": "abaco-xmas-eve-2026",
+      "business": "caffe-grande-abaco",
+      "title": "Live Music: Kieron McMahon",
+      "category": "music",
+      "start": "2026-12-24",
+      "time": "16:00–19:00",
+      "description": "Christmas Eve songs with Kieron McMahon.",
+      "source": "https://caffegrandeabaco.com/live-music"
+    },
+    {
+      "id": "abaco-boxing-day-2026",
+      "business": "caffe-grande-abaco",
+      "title": "Boxing Day Live Music: Reece Bowman",
+      "category": "music",
+      "start": "2026-12-26",
+      "time": "15:00–18:00",
+      "description": "Reece Bowman plays the afternoon. A second act, still to be named, is listed for 18:00 to 21:00.",
+      "source": "https://caffegrandeabaco.com/live-music"
+    },
+    {
+      "id": "abaco-dec27-2026",
+      "business": "caffe-grande-abaco",
+      "title": "Live Music: Kieron McMahon",
+      "category": "music",
+      "start": "2026-12-27",
+      "time": "15:00–18:00",
+      "description": "Kieron McMahon returns for the Sunday after Christmas.",
+      "source": "https://caffegrandeabaco.com/live-music"
+    },
+    {
+      "id": "abaco-live-fri",
+      "business": "caffe-grande-abaco",
+      "title": "Friday Live Music",
+      "category": "music",
+      "recurrence": {
+        "freq": "weekly",
+        "day": "fri",
+        "from": "2027-01-08"
+      },
+      "time": "See Abaco’s live music page",
+      "description": "Local musicians and singers play every Friday, Saturday and Sunday. The line-up goes up a few weeks ahead.",
+      "source": "https://caffegrandeabaco.com/live-music"
+    },
+    {
+      "id": "abaco-live-sat",
+      "business": "caffe-grande-abaco",
+      "title": "Saturday Live Music",
+      "category": "music",
+      "recurrence": {
+        "freq": "weekly",
+        "day": "sat",
+        "from": "2027-01-02"
+      },
+      "time": "See Abaco’s live music page",
+      "description": "Local musicians and singers play every Friday, Saturday and Sunday. The line-up goes up a few weeks ahead.",
+      "source": "https://caffegrandeabaco.com/live-music"
+    },
+    {
+      "id": "abaco-live-sun",
+      "business": "caffe-grande-abaco",
+      "title": "Sunday Live Music",
+      "category": "music",
+      "recurrence": {
+        "freq": "weekly",
+        "day": "sun",
+        "from": "2027-01-03"
+      },
+      "time": "Usually afternoon",
+      "description": "Local musicians and singers play every Friday, Saturday and Sunday. The line-up goes up a few weeks ahead.",
+      "source": "https://caffegrandeabaco.com/live-music"
+    },
+    {
+      "id": "dobcross-whistler-2026",
+      "business": "dobcross-band-social-club",
+      "title": "Festive Cheer with David Morris, World Champion Whistler",
+      "category": "music",
+      "categories": ["music", "community"],
+      "start": "2026-12-25",
+      "time": "12:00–15:00",
+      "description": "Christmas Day carols led by whistler David Morris with an all-star brass ensemble. It is always popular, so get there early for a seat.",
+      "offer": "Free entry",
+      "source": "https://www.dobcross.club/upcoming-events"
+    },
+    {
+      "id": "dobcross-nye-2026",
+      "business": "dobcross-band-social-club",
+      "title": "New Year’s Eve with Aaron Welby",
+      "category": "ent",
+      "categories": ["ent", "music"],
+      "start": "2026-12-31",
+      "time": "19:30 till late",
+      "description": "Community New Year’s Eve party run by the DVC. It was expected to sell out, with priority for Dobcross residents and past supporters, so check with the club before setting off (contact on its events page).",
+      "offer": "£18",
+      "source": "https://www.dobcross.club/upcoming-events"
+    },
+    {
+      "id": "dobcross-coffee-jan-2027",
+      "business": "dobcross-band-social-club",
+      "title": "Dobcross Coffee Shop",
+      "category": "food",
+      "categories": ["food", "community"],
+      "start": "2027-01-02",
+      "time": "10:00–12:00",
+      "description": "Morning snacks, cakes, coffee and tea at the band club. Bring a donation for the Oldham Foodbank basket.",
+      "offer": "Free entry",
+      "source": "https://www.dobcross.club/upcoming-events"
+    },
+    {
+      "id": "oldbell-boxing-day-2026",
+      "business": "old-bell-inn",
+      "title": "Boxing Day Menu",
+      "category": "food",
+      "start": "2026-12-26",
+      "time": "12:00–19:00",
+      "description": "A special menu, from rag pudding to roast sirloin. Booking is essential, with a £10 deposit per person.",
+      "source": "https://www.theoldbellinn.co.uk/wp-content/uploads/2026/11/Christmas-Festive-New-Year-2026-A4-Leaflet_compressed.pdf"
+    },
+    {
+      "id": "oldbell-nye-2026",
+      "business": "old-bell-inn",
+      "title": "New Year’s Eve with a DJ",
+      "category": "music",
+      "categories": ["music", "food"],
+      "start": "2026-12-31",
+      "time": "Food 12:00–20:00 · DJ from 21:00",
+      "description": "The restaurant and brasserie menu runs until eight, then a DJ takes the Old Bell into the new year.",
+      "source": "https://www.theoldbellinn.co.uk/wp-content/uploads/2026/11/Christmas-Festive-New-Year-2026-A4-Leaflet_compressed.pdf"
+    },
+    {
+      "id": "longsword-tour-2026",
+      "venue": {
+        "name": "Six Saddleworth pubs and clubs",
+        "village": "Saddleworth",
+        "lat": 53.5535,
+        "lng": -2.0085
+      },
+      "title": "Lordsmere Longswords Dance Tour",
+      "category": "community",
+      "categories": ["community", "ent"],
+      "start": "2026-12-27",
+      "time": "13:00–18:00 (start times by venue)",
+      "description": "Saddleworth Morris Men’s post-Christmas longsword tour: Wellington 13:00, White Lion Delph 14:00, Dobcross Band Club 15:00, Swan Dobcross 16:00, Navigation 17:00 and Cross Keys 18:00.",
+      "source": "https://saddind.co.uk/saddleworth-morris-men-announce-festive-longsword-dance-tour/"
+    },
+    {
+      "id": "otr-2026-12-27",
+      "business": "royal-george",
+      "title": "Off The Rails: Christian Reilly, Tony Carroll & Scott Bennett",
+      "category": "ent",
+      "start": "2026-12-27",
+      "time": "20:00–22:15",
+      "description": "Scott Bennett hosts Christian Reilly, Tony Carroll and Eddy Midgeley. This show has sold out. Over-18s only.",
+      "offer": "Sold out",
+      "source": "https://comedyinavan.co.uk/comedy-show/off-the-rails-comedy-club-saddleworth-27-december-2026/"
+    },
+    {
+      "id": "otr-2026-12-28",
+      "business": "royal-george",
+      "title": "Off The Rails: Tom Wrigglesworth, Faizan Shah & Mick Ferry",
+      "category": "ent",
+      "start": "2026-12-28",
+      "time": "20:00–22:15",
+      "description": "Mick Ferry hosts Tom Wrigglesworth, Faizan Shah and Oliver Bowler. This show has sold out. Over-18s only.",
+      "offer": "Sold out",
+      "source": "https://comedyinavan.co.uk/comedy-show/off-the-rails-comedy-club-saddleworth-28-december-2026/"
+    },
+    {
+      "id": "otr-2026-12-29",
+      "business": "royal-george",
+      "title": "Off The Rails: Stephen Bailey, Aaron Wood & Alex Stringer",
+      "category": "ent",
+      "start": "2026-12-29",
+      "time": "20:00–22:15",
+      "description": "Stephen Bailey tops the bill, with Mick Ferry as host. Tickets were still on sale when checked on 23 December. Over-18s only.",
+      "offer": "£15",
+      "source": "https://comedyinavan.co.uk/comedy-show/off-the-rails-comedy-club-saddleworth-29-december-2026/"
+    },
+    {
+      "id": "otr-moorhouse-2027-01-31",
+      "business": "royal-george",
+      "title": "Off The Rails: Justin Moorhouse Work in Progress",
+      "category": "ent",
+      "start": "2027-01-31",
+      "time": "16:00 and 20:00",
+      "description": "Justin Moorhouse tries out new material in two shows, with support from Tom Taylor. Over-18s only.",
+      "offer": "£13.20",
+      "source": "https://comedyinavan.co.uk/saddleworth/"
+    },
+    {
+      "id": "whitehart-barmy-bingo-2027",
+      "business": "white-hart",
+      "title": "Baggins Barmy Bingo",
+      "category": "ent",
+      "start": "2027-01-09",
+      "time": "19:00 for 19:30",
+      "description": "Bingo with dance-offs, a DJ and prizes from Coco Pops to space hoppers. Book ahead; tables seat eight or ten.",
+      "offer": "£10 including bingo tickets",
+      "source": "https://www.thewhitehart.co.uk/event/baggins-barmy-bingo/"
+    },
+    {
+      "id": "nurture-january-reset-2027",
+      "business": "nurture-saddleworth",
+      "title": "Nourish, Move, Restore: January Wellbeing Reset",
+      "category": "active",
+      "start": "2027-01-10",
+      "time": "14:00–16:00",
+      "description": "A Sunday afternoon wellbeing workshop, without the resolutions or restrictive diets.",
+      "source": "https://www.nurturesaddleworth.co.uk/"
+    },
+    {
+      "id": "museum-sga-winter-2027",
+      "business": "saddleworth-museum",
+      "title": "Saddleworth Group of Artists: Winter 2027",
+      "category": "community",
+      "start": "2027-01-16",
+      "end": "2027-02-27",
+      "time": "Thu–Sun 12:00–16:00 (first weekend Sat & Sun only)",
+      "description": "The annual winter exhibition of original local art, all for sale and free to view.",
+      "offer": "Free entry",
+      "source": "https://www.saddleworthmuseum.co.uk/event/the-saddleworth-group-of-artists-art-exhibition-winter-2027-3/"
+    },
+    {
+      "id": "museum-sga-preview-2027",
+      "business": "saddleworth-museum",
+      "title": "Meet the Saddleworth Group of Artists",
+      "category": "community",
+      "start": "2027-01-17",
+      "time": "Afternoon, listed as 1:30 to 3:30",
+      "description": "Official preview of the winter exhibition, with light refreshments and music. All welcome.",
+      "offer": "Free entry",
+      "source": "https://www.saddleworthmuseum.co.uk/event/all-welcome-official-preview-meet-the-artists-from-saddleworth-group-of-artists-3/"
+    },
+    {
+      "id": "film-midwinter-break-2027",
+      "business": "millgate-arts-centre",
+      "title": "Film Society: Midwinter Break (12A)",
+      "category": "ent",
+      "start": "2027-01-04",
+      "time": "19:30",
+      "description": "A long-married couple take a life-changing trip to Amsterdam. Guests are welcome alongside Saddleworth Film Society members.",
+      "offer": "£8 for guests",
+      "source": "https://millgateartscentre.co.uk/events/midwinter-break/"
+    },
+    {
+      "id": "film-just-an-illusion-2027",
+      "business": "millgate-arts-centre",
+      "title": "Film Society: Just An Illusion (12)",
+      "category": "ent",
+      "start": "2027-03-01",
+      "time": "19:30",
+      "description": "A French coming-of-age comedy set in the Paris suburbs of 1985, from Olivier Nakache and Éric Toledano. Guests are welcome alongside Saddleworth Film Society members.",
+      "offer": "£8 for guests",
+      "source": "https://millgateartscentre.co.uk/events/just-an-illusion/"
+    },
+    {
+      "id": "film-it-was-just-an-accident-2027",
+      "business": "millgate-arts-centre",
+      "title": "Film Society: It Was Just An Accident (12)",
+      "category": "ent",
+      "start": "2027-04-05",
+      "time": "19:30",
+      "description": "Jafar Panahi’s Iranian thriller about a man who thinks he has found his torturer. Guests are welcome alongside Saddleworth Film Society members.",
+      "offer": "£8 for guests",
+      "source": "https://millgateartscentre.co.uk/events/it-was-just-an-accident/"
+    },
+    {
+      "id": "film-comedie-francais-2027",
+      "business": "millgate-arts-centre",
+      "title": "Film Society: Comédie Française (15)",
+      "category": "ent",
+      "start": "2027-05-31",
+      "time": "19:30",
+      "description": "A backstage farce with members of the real Comédie-Française company. Guests are welcome alongside Saddleworth Film Society members.",
+      "offer": "£8 for guests",
+      "source": "https://millgateartscentre.co.uk/events/comedie-francais/"
+    },
+    {
+      "id": "solasta-quartet-2027",
+      "business": "millgate-arts-centre",
+      "title": "Solasta Saxophone Quartet",
+      "category": "music",
+      "start": "2027-02-17",
+      "time": "19:30–21:30",
+      "description": "Prize-winning young saxophonists from the RNCM play for Saddleworth Concerts Society.",
+      "offer": "Students £5",
+      "source": "https://millgateartscentre.co.uk/events/solasta-saxophone-quartet/"
+    },
+    {
+      "id": "agogo-quartet-2027",
+      "business": "millgate-arts-centre",
+      "title": "Agogo String Quartet",
+      "category": "music",
+      "start": "2027-03-17",
+      "time": "19:30–21:30",
+      "description": "A Manchester-based string quartet plays for Saddleworth Concerts Society.",
+      "offer": "Students £5",
+      "source": "https://millgateartscentre.co.uk/events/agogo-string-quartet/"
+    },
+    {
+      "id": "ntlive-motive-cue-2027",
+      "business": "millgate-arts-centre",
+      "title": "National Theatre Live: The Motive and the Cue",
+      "category": "ent",
+      "start": "2027-02-19",
+      "time": "19:30",
+      "description": "Mark Gatiss is John Gielgud and Johnny Flynn is Richard Burton in Jack Thorne’s play, on the big screen.",
+      "source": "https://millgateartscentre.co.uk/events/national-theatre-live-the-motive-and-the-cue/"
+    },
+    {
+      "id": "ntlive-virginia-woolf-2027",
+      "business": "millgate-arts-centre",
+      "title": "National Theatre Live: Who’s Afraid of Virginia Woolf?",
+      "category": "ent",
+      "start": "2027-03-19",
+      "time": "19:30",
+      "description": "Gillian Anderson and Billy Crudup in Edward Albee’s late-night battle of a marriage. It runs for about 3 hours 40 minutes.",
+      "source": "https://millgateartscentre.co.uk/events/national-theatre-live-whos-afraid-of-virginia-woolf/"
+    },
+    {
+      "id": "logan-paul-murphy-2027",
+      "business": "uppermill-civic-hall",
+      "title": "Legends of the 50s, 60s & 70s: Logan Paul Murphy",
+      "category": "music",
+      "start": "2027-02-05",
+      "time": "19:30",
+      "description": "A singer from Channel 4’s The Piano plays three decades of hits with a piano and a guitar.",
+      "offer": "From £21.95",
+      "source": "https://list.co.uk/whats-on/2976049-legends-of-the-50s-60s-and-70s"
+    },
+    {
+      "id": "wacky-woody-2027",
+      "business": "friezland-church-hall",
+      "title": "Wacky Woody’s Comedy Magic Show",
+      "category": "kids",
+      "start": "2027-02-19",
+      "time": "11:00 and 14:00",
+      "description": "Comedy magic for ages four to nine, in two shows.",
+      "offer": "From £9",
+      "source": "https://list.co.uk/whats-on/3198837-wacky-woody-s-comedy-magic-show"
+    },
+    {
+      "id": "rave-bingo-mar-2027",
+      "business": "uppermill-civic-hall",
+      "title": "Ultimate Rave Bingo",
+      "category": "ent",
+      "start": "2027-03-20",
+      "time": "Doors 17:30 · last entry 18:15 · ends 22:30",
+      "description": "Bingo, DJs, comedy and daft prizes. Over-18s only, and the organiser does not admit all-male groups.",
+      "offer": "£18–£21.50",
+      "source": "https://www.skiddle.com/whats-on/Oldham/Uppermill-Civic-Hall/Ultimate-Rave-Bingo--Saddleworth--Saturday-20th-March/43122217/"
+    },
+    {
+      "id": "smvc-friezland-2027",
+      "venue": {
+        "name": "Christ Church Friezland",
+        "village": "Greenfield",
+        "lat": 53.535513,
+        "lng": -2.024574
+      },
+      "title": "Saddleworth Male Voice Choir Charity Concert",
+      "category": "music",
+      "start": "2027-03-12",
+      "time": "Start time to be confirmed",
+      "description": "The choir sings at Christ Church Friezland in a charity concert.",
+      "source": "https://saddleworthmvc.org/concert-diary/"
+    },
+    {
+      "id": "new-chew-2027",
+      "business": "dovestone-sailing-club",
+      "title": "New Chew Navigation Race",
+      "category": "active",
+      "start": "2027-02-14",
+      "time": "08:00",
+      "description": "Saddleworth Runners’ demanding solo or pairs navigation event over rough moorland. Over-18s, pre-entry only.",
+      "offer": "£20–£22.50",
+      "source": "https://www.fellrunner.org.uk/races/76a1fe9e-c326-4779-a9c9-94a213eebe59"
+    },
+    {
+      "id": "windy-hill-2027",
+      "business": "rams-head-inn",
+      "title": "Windy Hill Fell Race",
+      "category": "active",
+      "start": "2027-02-21",
+      "time": "10:00",
+      "description": "Nearly 12 miles and 2,100 feet of climb from the Rams Head and back. Over-18s; entry on the day only if the 300 limit is not reached.",
+      "offer": "£16–£20",
+      "source": "https://www.fellrunner.org.uk/races/66d6d7d4-eef2-4627-89cb-d5c0d5fbdb70"
+    },
+    {
+      "id": "saddleworth-ress-2027",
+      "business": "saddleworth-cricket-bowling-and-tennis-club",
+      "title": "Saddleworth Ten Res’s",
+      "category": "active",
+      "start": "2027-03-06",
+      "time": "09:00 (early start 08:00)",
+      "description": "A 24-mile moorland race round the local reservoirs. Pre-entry only, and full kit is required.",
+      "offer": "£43–£45",
+      "source": "https://www.fellrunner.org.uk/races/0a51d14f-24bd-45e3-885d-836733d740d9"
+    },
+    {
+      "id": "cake-race-2027",
+      "business": "diggle-band-club",
+      "title": "The Cake Race",
+      "category": "active",
+      "start": "2027-05-01",
+      "time": "11:00",
+      "description": "A ten-mile fell race with as much cake as you can eat at the finish, and £5 off entry if you bake one. Over-18s.",
+      "offer": "£8–£12",
+      "source": "https://www.fellrunner.org.uk/races/52f46a1f-6b42-45f6-ae0e-614251881650"
+    },
+    {
+      "id": "art-trail-2027",
+      "venue": {
+        "name": "Studios, shops and cafés across the villages",
+        "village": "Saddleworth",
+        "lat": 53.5535,
+        "lng": -2.0085
+      },
+      "title": "Saddleworth Art Trail 2027",
+      "category": "community",
+      "start": "2027-05-01",
+      "end": "2027-05-03",
+      "time": "May bank holiday weekend",
+      "description": "Artists open their studios and show work in shops and cafés across the villages. More than 50 took part in 2026.",
+      "source": "https://saddind.co.uk/artists-wanted-for-saddleworth-art-trail-2027/"
+    },
+    {
+      "id": "model-railway-2027",
+      "business": "saddleworth-museum",
+      "title": "Saddleworth Charity Model Railway Exhibition",
+      "category": "community",
+      "categories": ["community", "kids"],
+      "start": "2027-05-01",
+      "end": "2027-05-03",
+      "time": "Sat 10:00–16:00 · Sun 10:30–16:00 · Mon 11:00–16:00",
+      "description": "Six layouts, traders and a raffle in aid of Guide Dogs, with refreshments by the Friends of the Museum. Cash only on the door.",
+      "offer": "£5 · children free with an adult",
+      "source": "https://www.saddleworthmuseum.co.uk/event/saddleworth-charity-model-railway-exhibition/"
+    },
+    {
+      "id": "diggle-blues-2027",
+      "business": "diggle-band-club",
+      "title": "Diggle Blues Festival 2027",
+      "category": "music",
+      "categories": ["music", "community"],
+      "start": "2027-06-18",
+      "end": "2027-06-20",
+      "time": "Friday evening to Sunday evening",
+      "description": "A weekend of indoor blues spread across Diggle’s venues, with donations welcome. The 2027 line-up is still to come.",
+      "offer": "Free",
+      "source": "https://www.digglebluesfestival.co.uk/"
+    },
+    {
+      "id": "wellifest-2027",
+      "venue": {
+        "name": "Well-i-Hole Farm",
+        "village": "Greenfield",
+        "lat": 53.53151,
+        "lng": -2.02375
+      },
+      "title": "Wellifest 2027",
+      "category": "music",
+      "categories": ["music", "community"],
+      "start": "2027-07-03",
+      "time": "Gates 12:00 · music 13:00–21:30",
+      "description": "Rotary’s charity music festival, with live bands, food, a bar and children’s activities. Parking on site is free but limited.",
+      "offer": "From £55",
+      "source": "https://list.co.uk/whats-on/3155149-wellifest"
+    },
+    {
+      "id": "beer-cider-festival-2027",
+      "business": "boarshurst-band-club",
+      "title": "Saddleworth Charity Beer & Cider Festival (date to be confirmed)",
+      "category": "food",
+      "categories": ["food", "community"],
+      "start": "2027-07-03",
+      "time": "To be confirmed",
+      "description": "Not announced yet. The 2026 festival was on Saturday 4 July, the first Saturday of the month, so this is a pencilled-in date.",
+      "source": "https://rob.camra.org.uk/viewnode.php?id=283072"
+    },
+    {
+      "id": "tour-de-france-femmes-2027",
+      "venue": {
+        "name": "Greenfield, Uppermill, Dobcross and Delph",
+        "village": "Saddleworth",
+        "lat": 53.5535,
+        "lng": -2.0085
+      },
+      "title": "Tour de France Femmes: Stage 1",
+      "category": "active",
+      "categories": ["active", "community"],
+      "start": "2027-07-30",
+      "time": "Times to be announced",
+      "description": "The women’s Tour comes past Dove Stone and through Greenfield, Uppermill, Dobcross and Delph on its Leeds to Manchester opening stage. Expect road closures.",
+      "offer": "Free to watch",
+      "source": "https://whatson.oldham.gov.uk/event/tour-de-france-femmes-avec-zwift/"
+    },
+    {
+      "id": "rushcart-2027",
+      "business": "church-inn",
+      "title": "Saddleworth Rushcart 2027 (date to be confirmed)",
+      "category": "community",
+      "start": "2027-08-21",
+      "end": "2027-08-22",
+      "time": "All weekend, details to follow",
+      "description": "Not confirmed by the Morris Men yet. The festival falls on the second weekend after 12 August, which makes it 21 and 22 August.",
+      "source": "https://calendarcustoms.com/articles/saddleworth-rushcart/"
+    },
+    {
+      "id": "waggon-chippy-tea",
+      "business": "waggon-inn",
+      "title": "Chippy Tea Friday",
+      "category": "food",
+      "categories": ["food", "offer"],
+      "recurrence": {
+        "freq": "weekly",
+        "day": "fri",
+        "from": "2027-01-08"
+      },
+      "time": "Friday, food hours",
+      "description": "Battered haddock, triple-cooked chips, mushy peas, bread and butter, and a pot of tea or a dandelion and burdock.",
+      "offer": "£18 per person",
+      "source": "https://www.thewaggoninn.co.uk/events/"
+    },
+    {
+      "id": "abaco-wellies-thu",
+      "business": "caffe-grande-abaco",
+      "title": "A Pair of Wellies Thursday",
+      "category": "food",
+      "categories": ["food", "offer"],
+      "recurrence": {
+        "freq": "weekly",
+        "day": "thu",
+        "from": "2027-01-07"
+      },
+      "time": "Thursday",
+      "description": "A choice of small plate and beef Wellington for two. Bookings only.",
+      "offer": "£50 per couple",
+      "source": "https://caffegrandeabaco.com/food-%26-wine"
+    },
+    {
+      "id": "oldoriginal-tapas-sat",
+      "business": "old-original-inn",
+      "title": "Saturday Afternoon Tapas",
+      "category": "food",
+      "recurrence": {
+        "freq": "weekly",
+        "day": "sat",
+        "from": "2027-01-09"
+      },
+      "time": "Afternoon",
+      "description": "The Thursday tapas menu gets a second outing on Saturday afternoons.",
+      "source": "https://www.theoldoriginal.co.uk/whats-on"
+    },
+    {
+      "id": "library-chat-choose",
+      "business": "uppermill-library",
+      "title": "Chat and Choose",
+      "category": "community",
+      "recurrence": {
+        "freq": "weekly",
+        "day": "fri",
+        "from": "2027-01-08"
+      },
+      "time": "14:00–15:00",
+      "description": "A brew, a chat and a good book to take home.",
+      "offer": "Free",
+      "source": "https://hla.oldham.gov.uk/event/chat-and-choose-2/2027-01-08/"
     }
   ]
 }

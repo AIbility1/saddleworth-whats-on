@@ -28,6 +28,8 @@ const ROUTES = {
   'POST /api/moderate': (body, code) => core.handleModerate(body, code),
   'POST /api/claim': (body, code) => core.handleClaim(body, code),
   'GET /api/pool': () => core.handlePool(),
+  'POST /api/dishes/submit': (body, code) => core.handleDishAdd(body, code),
+  'POST /api/dishes/delete': (body, code) => core.handleDishDelete(body, code),
   'POST /api/rate': (body) => core.handleRate(body),
 };
 
@@ -56,7 +58,7 @@ http.createServer((req, res) => {
 
   // static files
   let p = decodeURIComponent(url.pathname);
-  if (p === '/') p = '/index.html';
+  if (p.endsWith('/')) p += 'index.html';
   if (p === '/admin') p = '/admin.html';   // in production SWA does this rewrite (role-gated)
   const file = path.join(ROOT, p);
   if (!file.startsWith(ROOT) || p.startsWith('/.') || p.startsWith('/api/')) {

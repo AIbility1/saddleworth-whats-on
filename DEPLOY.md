@@ -44,7 +44,7 @@ the API returns a polite 503 and the site runs on the editorial data alone.
    **Free tier** (1000 RU/s + 25 GB free, one per subscription — the Pool
    League already uses its own account? then pick serverless, it's pennies at
    this scale). The database (`whatson`) and containers (`events`, `venues`,
-   `ratings`) are created automatically on first use.
+   `ratings`, `dishes`…) are created automatically on first use.
 2. Cosmos account → **Keys** → copy the **primary connection string**.
 3. Static Web App → **Environment variables** (Configuration) → add:
 

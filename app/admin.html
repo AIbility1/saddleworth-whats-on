@@ -113,6 +113,7 @@
   <p class="sub">Community moderation &amp; venue management · <a href="/">back to the map</a></p>
   <nav>
     <a href="#events">📋 Community events <b id="n-events"></b></a>
+    <a href="#dishes">🍽️ Dishes <b id="n-dishes"></b></a>
     <a href="#venues">🏠 Venue facts</a>
     <a href="#subs">📮 Submissions <b id="n-subs"></b></a>
     <a href="#verified">✓ Verified venues</a>
@@ -125,6 +126,13 @@
       Edit fixes titles, categories, tags and wording in place; Remove is the backstop for anything dodgy.</p>
     <div class="filterbar"><input id="ev-q" type="search" placeholder="Filter by title, venue, category…"></div>
     <div id="ev-list"></div>
+  </section>
+
+  <section id="dishes">
+    <h2>Dishes people have added</h2>
+    <p class="hint">Newest first. These go live straight away; Remove takes one off the map.
+      Dishes read from venues' own menus live in <code>data/food.json</code> and are not listed here.</p>
+    <div id="dish-list"></div>
   </section>
 
   <section id="venues">
@@ -178,7 +186,7 @@
   if (!cid) { cid = (crypto.randomUUID ? crypto.randomUUID() : 'admin' + Date.now()); localStorage.setItem('swo-cid', cid); }
 
   let venueNames = new Map();   // id → {name, village}
-  let community = { events: [], venues: [], overrides: [], claimed: [] };
+  let community = { events: [], venues: [], overrides: [], claimed: [], dishes: [] };
   let editorial = null;         // data/events.json (extras context for the venue editor)
 
   async function api(path, body) {
@@ -240,6 +248,26 @@
       };
     }
     for (const b of $('ev-list').querySelectorAll('[data-edit]')) b.onclick = () => openEdit(b.dataset.edit);
+  }
+
+  // ---------- dishes ----------
+  function renderDishes() {
+    const list = [...community.dishes].sort((a, b) => String(b.updated || '').localeCompare(String(a.updated || '')));
+    $('n-dishes').textContent = list.length ? '(' + list.length + ')' : '';
+    $('dish-list').innerHTML = list.map((d) => `<div class="row">
+      <div class="t">${esc(d.name)}${d.price ? ' · ' + esc(d.price) : ''}</div>
+      <div class="m">${esc(vname(d.venueId))} · ${esc((d.types || []).join(', '))} · added by <code>${esc((d.owner || '').slice(0, 6) || '?')}</code> · ${esc(fmtStamp(d.updated))}</div>
+      ${d.note ? `<div class="d">${esc(d.note)}</div>` : ''}
+      <div class="acts"><button class="danger" data-dd="${esc(d.id)}">Remove</button></div></div>`).join('') ||
+      '<p class="hint">None yet.</p>';
+    for (const b of $('dish-list').querySelectorAll('[data-dd]')) {
+      b.onclick = async () => {
+        const d = community.dishes.find((x) => x.id === b.dataset.dd);
+        if (!d || !confirm('Remove "' + d.name + '" from the map?')) return;
+        try { await api('dishes/delete', { venueId: d.venueId, id: d.id, client: cid }); await loadCommunity(); renderDishes(); }
+        catch (e) { alert(e.message); }
+      };
+    }
   }
 
   function openEdit(id) {
@@ -429,6 +457,7 @@
     community.venues = vn.venues || [];
     community.overrides = vn.overrides || [];
     community.claimed = vn.claimed || [];
+    community.dishes = vn.dishes || [];
     for (const v of community.venues) venueNames.set(v.id, { name: v.name, village: v.village || '', type: v.type });
     for (const e of community.events) {
       if (e.spot && !venueNames.has(e.venueId)) venueNames.set(e.venueId, { name: e.spot.name, village: 'Saddleworth' });
@@ -455,7 +484,7 @@
     const out = $('who-out');
     if (out) out.onclick = (e) => { e.preventDefault(); localStorage.removeItem('swo-admin'); location.reload(); };
     await Promise.all([loadStatic(), loadCommunity()]);
-    renderEvents(); renderOverrides(); renderClaimed(); renderModeration();
+    renderEvents(); renderDishes(); renderOverrides(); renderClaimed(); renderModeration();
   }
 
   (async () => {

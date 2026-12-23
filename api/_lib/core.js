@@ -11,6 +11,8 @@
      code (sent as x-venue-code header) can also delete any event.
    - Ratings are anonymous, one per browser per venue (re-rating replaces
      the old vote).
+   - Dishes work like events: anyone can add one, its author can remove it,
+     the admin can remove any. Each dish is rated separately from its venue.
    - Venue codes (HMAC of venueId) still exist in venueCode()/verify for a
      future "verified venue" tier, but nothing requires them today.
 
@@ -26,6 +28,15 @@ const path = require('path');
 const CATS = ['offer', 'food', 'music', 'quiz', 'ent', 'market', 'community', 'active', 'kids'];
 const DOWS = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 const KINDS = ['pub', 'cafe', 'restaurant', 'takeaway', 'shop', 'hall', 'attraction', 'club', 'sport'];
+// what a dish can be filed under — keep in step with "types" in app/data/food.json
+// (scripts/audit-food.js compares the two)
+const DISH_TYPES = [
+  'roast', 'steak', 'fish-chips', 'pie', 'burger', 'pizza', 'pasta', 'curry', 'chinese', 'thai', 'mexican',
+  'breakfast', 'brunch', 'afternoon-tea', 'sandwich', 'tapas', 'seafood', 'chicken', 'lamb', 'ribs-bbq',
+  'kebab-gyros', 'sausage-mash', 'salad', 'soup', 'cheese', 'dessert', 'cake', 'ice-cream', 'coffee',
+  'vegetarian', 'vegan', 'gluten-free', 'kids',
+  'lager', 'ale', 'stout', 'cider', 'red-wine', 'white-wine', 'rose-wine', 'fizz', 'cocktail', 'gin', 'whisky', 'low-alcohol',
+];
 const SECRET = process.env.VENUE_CODE_SECRET || 'dev-secret-change-me';
 const ADMIN = process.env.ADMIN_CODE || 'dev-admin';
 // the illustrated map's bounds — a submitted pin must land on the drawing
@@ -130,7 +141,7 @@ function getStore() {
   if (_store) return _store;
   if (process.env.COSMOS_CONNECTION) _store = new CosmosStore();
   else if (process.env.WEBSITE_INSTANCE_ID) return null; // Azure, no DB configured
-  else _store = new FileStore(path.join(__dirname, '..', '..', '.local-data'));
+  else _store = new FileStore(process.env.LOCAL_DATA_DIR || path.join(__dirname, '..', '..', '.local-data'));
   return _store;
 }
 
@@ -216,6 +227,20 @@ function validateVenue(input) {
   const site = str(v.website, 200);
   if (/^https?:\/\/\S+$/.test(site)) out.links = { website: site };
   return { venue: out };
+}
+
+// a dish somebody has added to a venue's food list
+function validateDish(venueId, input) {
+  const d = input || {};
+  const name = str(d.name, 60);
+  if (name.length < 3 || !slug(name)) return { error: 'What is it called?' };
+  const types = [...new Set(Array.isArray(d.types) ? d.types.filter((t) => DISH_TYPES.includes(t)) : [])].slice(0, 3);
+  if (!types.length) return { error: 'Pick at least one kind.' };
+  const out = { id: `${venueId}~c-${slug(name)}-${crypto.randomUUID().slice(0, 6)}`, venueId, name, types };
+  const price = str(d.price, 12); if (price) out.price = price;
+  const note = str(d.note, 80); if (note) out.note = note;
+  out.updated = new Date().toISOString();
+  return { dish: out };
 }
 
 // ---------- handlers (transport-agnostic) ----------
@@ -304,11 +329,13 @@ async function handleEventDelete(body, code, principal) {
 async function handleVenuesList() {
   const store = getStore();
   if (!store) return noStore();
-  const [venues, ratings, claims, overrides] = await Promise.all(
-    [store.list('venues'), store.list('ratings'), store.list('claims'), store.list('overrides')]);
-  const agg = {}, eAgg = {};
+  const [venues, ratings, claims, overrides, dishes] = await Promise.all(
+    [store.list('venues'), store.list('ratings'), store.list('claims'), store.list('overrides'), store.list('dishes')]);
+  const agg = {}, eAgg = {}, dAgg = {};
   for (const r of ratings) {
-    const bucket = r.eventId
+    const bucket = r.dishId
+      ? (dAgg[r.dishId] = dAgg[r.dishId] || { sum: 0, count: 0 })
+      : r.eventId
       ? (eAgg[r.eventId] = eAgg[r.eventId] || { sum: 0, count: 0 })
       : (agg[r.venueId] = agg[r.venueId] || { sum: 0, count: 0 });
     bucket.sum += r.stars; bucket.count++;
@@ -319,6 +346,9 @@ async function handleVenuesList() {
     venues: venues.filter((v) => v.status === 'approved').map(publicVenue),
     ratings: roll(agg),
     eventRatings: roll(eAgg),
+    dishRatings: roll(dAgg),
+    dishes: dishes.map(({ id, venueId, name, types, price, note, owner, updated }) =>
+      ({ id, venueId, name, types, price, note, owner, updated })),
     claimed: claims.map((c) => c.id),
     overrides,
   });
@@ -402,19 +432,60 @@ async function handleClaim(body, code, principal) {
   await store.upsert('claims', { id, claimed: new Date().toISOString() });
   return json(200, { ok: true, code: venueCode(id) });
 }
+// ---------- dishes: anyone can add one; its author or the admin can remove it ----------
+async function handleDishAdd(body, code, principal) {
+  const venueId = str(body && body.venueId, 80);
+  const client = str(body && body.client, 64);
+  if (!/^[a-z0-9-]+$/.test(venueId) || client.length < 8) return json(400, { error: 'Bad request.' });
+  if (str(body.website2, 50)) return json(400, { error: 'Rejected.' }); // honeypot
+  const store = getStore();
+  if (!store) return noStore();
+  if (await isClaimed(store, venueId) && !codeOk(venueId, code) && !adminOk(code, principal)) {
+    return json(401, { error: 'This venue manages its own listings — its code is needed.' });
+  }
+  const v = validateDish(venueId, body.dish);
+  if (v.error) return json(400, { error: v.error });
+  const here = (await store.list('dishes')).filter((d) => d.venueId === venueId);
+  if (here.some((d) => slug(d.name) === slug(v.dish.name))) {
+    return json(409, { error: 'That dish is already on the list — give it a rating instead.' });
+  }
+  if (here.length >= 60) return json(400, { error: 'This place already has a full list of dishes.' });
+  v.dish.owner = ownerHash(client);
+  await store.upsert('dishes', v.dish);
+  return json(200, { ok: true, dish: v.dish });
+}
+async function handleDishDelete(body, code, principal) {
+  const venueId = str(body && body.venueId, 80);
+  const client = str(body && body.client, 64);
+  const id = str(body && body.id, 160);
+  const store = getStore();
+  if (!store) return noStore();
+  const existing = (await store.list('dishes')).find((d) => d.id === id && d.venueId === venueId);
+  if (!existing) return json(404, { error: 'Dish not found.' });
+  if (existing.owner !== ownerHash(client) && !adminOk(code, principal) && !codeOk(venueId, code)) {
+    return json(403, { error: 'Only the person who added a dish can remove it.' });
+  }
+  await store.remove('dishes', id, venueId);
+  return json(200, { ok: true });
+}
 async function handleRate(body) {
   const store = getStore();
   if (!store) return noStore();
   const venueId = str(body && body.venueId, 80);
   const client = str(body && body.client, 64);
   const eventId = str(body && body.eventId, 120);
+  const dishId = str(body && body.dishId, 160);
   const stars = Number(body && body.stars);
+  // a dish id always starts with its venue: "church-inn~steak-pie"
+  if (dishId && (!dishId.startsWith(venueId + '~') || !/^[a-z0-9~-]+$/.test(dishId))) {
+    return json(400, { error: 'Bad request.' });
+  }
   if (!venueId || client.length < 8) return json(400, { error: 'Bad request.' });
   if (!(stars >= 1 && stars <= 5)) return json(400, { error: 'Stars must be 1–5.' });
   const hash = crypto.createHash('sha256').update(client).digest('hex').slice(0, 16);
   await store.upsert('ratings', {
-    id: eventId ? `e-${eventId}-${hash}` : `${venueId}-${hash}`,
-    venueId, ...(eventId ? { eventId } : {}), stars: Math.round(stars),
+    id: dishId ? `d-${dishId}-${hash}` : eventId ? `e-${eventId}-${hash}` : `${venueId}-${hash}`,
+    venueId, ...(dishId ? { dishId } : eventId ? { eventId } : {}), stars: Math.round(stars),
     updated: new Date().toISOString(),
   });
   return json(200, { ok: true });
@@ -477,5 +548,5 @@ module.exports = {
   venueCode, codeOk,
   handleEventsList, handleVerify, handleEventUpsert, handleEventDelete,
   handleVenuesList, handleVenueSubmit, handleModerate, handleClaim, handleRate,
-  handleVenueOverride, handlePool,
+  handleVenueOverride, handlePool, handleDishAdd, handleDishDelete,
 };

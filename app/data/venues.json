@@ -999,16 +999,6 @@
    "address": "109 High Street, Springhead, OL4 4LY"
   },
   {
-   "id": "red-square-vodka-bar",
-   "name": "Red Square Vodka Bar",
-   "type": "Pub",
-   "kind": "pub",
-   "village": "Springhead",
-   "lat": 53.53812,
-   "lng": -2.07215,
-   "address": "2 Elliot Street, Springhead, OL4 3DY"
-  },
-  {
    "id": "royal-british-legion-lees-and-district",
    "name": "Royal British Legion - Lees & District",
    "type": "Club",
@@ -1434,16 +1424,6 @@
    "links": {
     "website": "https://www.cofeinsaddleworth.org.uk/st-chad-saddleworth-parish-centre/"
    }
-  },
-  {
-   "id": "star-and-bean",
-   "name": "Star and Bean",
-   "type": "Café",
-   "kind": "cafe",
-   "village": "Uppermill",
-   "lat": 53.54925,
-   "lng": -2.00558,
-   "address": "97 High Street, Uppermill"
   },
   {
    "id": "cake-kitchen",

@@ -1,12 +1,13 @@
 # The data
 
-Three layers, deliberately separate:
+Four layers, deliberately separate:
 
 | Layer | What | Where it comes from |
 | --- | --- | --- |
 | `data/venues.json` | **The directory** — every pub, café, restaurant, takeaway, hall, museum and sports club in Saddleworth, with real names, coordinates and any contact details | **Baked from OpenStreetMap** by `scripts/build-venues.js` — don't hand-edit |
 | `data/events.json` | **The editorial layer** — venue blurbs/tags, walks, sights, and hand-curated events (verified real ones, each with a `source` URL) | Hand-written; the file you edit |
-| the **community API** (`api/`) | Day-to-day events, offers and voucher codes added by venues themselves; community-submitted businesses (moderated); star ratings | Cosmos DB in production, `.local-data/` files in dev |
+| `data/food.json` | **The food search** — dishes read off venues' own menus, with the source and the date it was checked | Hand-kept; see *The food search* below |
+| the **community API** (`api/`) | Dishes people add and every dish rating; day-to-day events, offers and voucher codes added by venues themselves; community-submitted businesses (moderated); star ratings | Cosmos DB in production, `.local-data/` files in dev |
 
 Re-running the bake scripts refreshes geography and the directory (new venues
 appear automatically as OSM learns about them) **without touching editorial or
@@ -32,6 +33,50 @@ community data**.
 - **Opening hours** come from OpenStreetMap where tagged (`hours` on baked
   venues) and render on the venue card.
 
+## The food search
+
+`data/food.json` has two parts: `types` (roast, steak, pie… each with a label, an
+emoji and the other words people type for it) and `venues`:
+
+```jsonc
+"old-bell-inn": {
+  "source": "https://…",          // the menu it was read from — always linked on the card
+  "checked": "2026-12-23",        // shown to visitors as "checked December 2026"
+  "from": "2027-02-01",            // optional: shut for now, so hide its dishes until this date
+  "stale": true,                  // optional: an old menu, so no prices and a warning
+  "dishes": [
+    { "name": "10oz sirloin steak", "types": ["steak"], "price": "£33", "note": "Thursdays only" }
+  ]
+}
+```
+
+- **Kinds** sit one level down: cut of steak, filling of pie, meat on the roast, grape of
+  wine. They live in `types.<type>.kinds` and are matched on the dish's **name**, so name dishes
+  as "10oz sirloin steak", not "steak". Where the name can't say, set it:
+  `"kinds": { "roast": ["beef", "pork"] }`.
+- **Prices to compare** come from `price`, or from `"sizes": [["8oz", 20], ["16oz", 30]]`
+  when one dish has several. Price per oz needs the weight in the name or the size.
+- **The Menu button** on a venue's card opens our own layout of its menu (`openMenu()`), built
+  from the same dishes. `"section": "Starters"` places a dish (otherwise its type decides);
+  `"types": []` keeps a side or a sauce on the menu but out of the search; `"complete": true`
+  on the venue drops the "a selection from their menu" line. Every menu shows in one order,
+  set by `COURSES` in app.js: starters, mains, sides, desserts, children, breakfast, then wines,
+  beer and spirits. A whole menu also has `"sections"` (its
+  parts, each with an optional `"when"`); a dish on two of their menus is listed
+  once, with `"also"` naming the other part and its price there, so it keeps one rating. Descriptions are our words, short.
+- **Drinks** go in a venue's own `drinks` block, `{ source, checked, list }`, with the drink
+  types (`lager`, `red-wine`…). The Food / Drinks switch appears once there is one.
+- **Only dishes seen on the venue's own menu.** Names and prices, never the menu's prose.
+- **Ratings belong to the dish**, filed under `venue-id~slug-of-the-name`. Renaming a
+  dish starts its ratings again. A price change is safe.
+- Results are ordered so that one 5-star vote does not beat forty 4.8s: every score
+  starts from three imaginary votes of 3.5 (`rollUp()` in `app.js`).
+- **Anyone can add a dish** from a venue's card. It is live straight away, its author can
+  remove it, and `/admin` can remove any.
+- A search has its own address to share: `/#food=steak`, `/#food=roast`.
+- A new type goes in both `food.json` and `DISH_TYPES` in `api/_lib/core.js`.
+- After any edit: `node scripts/audit-food.js`. After an API change: `node scripts/test-dishes.js`.
+
 ## Refreshing the baked data
 
 ```bash
@@ -56,6 +101,8 @@ count on the left panel makes a missing venue obvious quickly.
       "blurb": "One or two sentences of character.",
       "tags": ["Dog friendly", "Real ale"],
       "links": { "website": "https://…" },   // OSM's own links win on conflict
+      "name": "…", "kind": "…", "address": "…",   // optional: correct what OSM has
+      "dropLinks": ["website"],               // OSM still carries a dead link
       "photo": "assets/venues/church-inn.jpg",
       "menu": { "note": "…", "sections": [
         { "name": "Mains", "items": [
@@ -137,6 +184,9 @@ back to a year ahead):
 "recurrence": { "freq": "weekly",  "day": "sun",                  // seasonal:
                 "from": "2026-06-07", "until": "2026-09-06" }     //   summer Sundays only
 ```
+
+Regular events skip Christmas Day by themselves (`"christmas": true` keeps them on).
+To skip other dates, list them: `"except": ["2026-12-26", "2027-01-01"]`.
 
 `offer` (the little badge) is optional on any event, as are `time` and
 `description`. Dates are `YYYY-MM-DD`, local. One-off events silently age out

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Saddleworth What's On — events, pubs, walks &amp; things to do in Saddleworth | Saddleworth Live</title>
-<meta name="description" content="Saddleworth Live — a hand-drawn, explorable map of Saddleworth: every pub, café, restaurant, hall, walk and sight in the villages, with the events, offers and voucher codes venues publish themselves.">
+<meta name="description" content="Saddleworth Live — a hand-drawn, explorable map of Saddleworth: every pub, café, restaurant, hall, walk and sight in the villages, what's on, and who does the best steak, roast or fish and chips.">
 <link rel="canonical" href="https://www.saddleworthlive.co.uk/">
 <meta property="og:title" content="Saddleworth What's On — the villages, drawn by hand, run by you">
 <meta property="og:description" content="Every pub, café, hall, walk and sight in Saddleworth on one illustrated map — with the events and offers venues add themselves.">
@@ -102,13 +102,8 @@
   #side .mini:hover { background: var(--surface-3); color: var(--ink); }
   body.side-min #side > :not(.head) { display: none; }
   body.side-min #side .head { border-bottom: 0; }
-  body.side-min #side .sub, body.side-min #side .demo-chip { display: none; }
   #side h1 { font-size: 19px; font-weight: 700; line-height: 1.2; padding-right: 30px; }
   #side h1 em { font-style: normal; color: var(--accent); }
-  #side .sub { color: var(--muted); font-size: 12px; margin-top: 2px; }
-  .demo-chip { display: inline-block; margin-top: 9px; background: var(--surface-2);
-               color: var(--ink-soft); border-radius: 999px; padding: 3px 10px;
-               font-size: 11px; font-weight: 600; }
   #side .tools { padding: 12px 14px 10px; border-bottom: 1px solid var(--line); }
   .srow { display: flex; gap: 7px; }
   #filter-btn { flex: 0 0 auto; border: 0; border-radius: var(--r-sm); padding: 8px 13px;
@@ -139,6 +134,108 @@
   .chips-sub .chip { font-size: 11px; padding: 3.5px 9px 3.5px 7px; }
   .chips-lab { margin-top: 11px; font-size: 11px; font-weight: 700; color: var(--ink-soft); }
   .chips-lab span { font-weight: 400; color: var(--muted); }
+  /* ---- food search ---- */
+  #tabs { display: flex; gap: 2px; margin: 12px 14px 0; padding: 3px; background: var(--surface-2);
+          border-radius: var(--r-sm); flex: 0 0 auto; }
+  #tabs button { flex: 1; border: 0; background: none; border-radius: 8px; padding: 7px 8px; font: inherit;
+                 font-weight: 600; color: var(--muted); cursor: pointer; }
+  #tabs button i { font-style: normal; margin-right: 5px; }
+  #tabs button { white-space: nowrap; }
+  .tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 8px; padding: 6px 8px 12px; }
+  .tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; min-height: 84px; padding: 8px 4px;
+          border: 0; border-radius: 12px; background: var(--surface-2); color: var(--ink); font: inherit; cursor: pointer; text-align: center; }
+  .tile:hover { background: var(--surface-3); }
+  .tile i { font-style: normal; font-size: 24px; line-height: 1.2; }
+  .tile b { font-size: 12.5px; line-height: 1.25; font-weight: 600; }
+  .tile small { color: var(--muted); font-size: 11.5px; }
+  #food-types[hidden] { display: none !important; }
+  #tabs button[hidden] { display: none; }
+  @media (max-width: 1180px), (pointer: coarse) {
+    #tabs button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; font-size: 11.5px; }
+    #tabs button[hidden] { display: none; }
+    #tabs button i { font-size: 19px; line-height: 1.1; margin: 0; }
+    #tabs button[data-m][aria-pressed="true"] { box-shadow: none; background: var(--accent-soft); color: var(--accent-press); }
+  }
+  #tabs button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 4px rgba(0,0,0,0.12); }
+  #food-tools { display: none; padding: 12px 14px 4px; border-bottom: 1px solid var(--line); }
+  body.food #food-tools { display: block; }
+  body.food #side .tools, body.food #showing, body.food #timebar { display: none !important; }
+  body:not(.food) #food-sort { display: none; }
+  body.side-min.food #food-tools { display: none; }
+  #fq { flex: 1; min-width: 0; border: 0; border-radius: var(--r-sm); padding: 8px 11px; font: inherit;
+        background: var(--surface-2); color: var(--ink); }
+  #fq::placeholder { color: var(--muted); }
+  #fq:focus { outline: 2px solid var(--accent); outline-offset: -1px; }
+  #food-types small { font-weight: 500; opacity: 0.7; }
+  .fres { padding: 9px 8px 5px; border-bottom: 1px solid var(--line); }
+  .fres:last-child { border-bottom: 0; }
+  .fv { display: flex; align-items: baseline; gap: 6px; width: 100%; border: 0; background: none; padding: 0;
+        font: inherit; color: var(--ink); text-align: left; cursor: pointer; }
+  .fv:hover b { color: var(--accent); }
+  .fv span { color: var(--muted); font-size: 12px; }
+  .fv i { margin-left: auto; font-style: normal; font-weight: 700; font-size: 12.5px; white-space: nowrap; }
+  .dish-row { padding: 5px 0 6px; }
+  .dish-row .dl { display: flex; gap: 10px; justify-content: space-between; font-size: 13px; line-height: 1.35; }
+  .dish-row .dn { overflow-wrap: anywhere; min-width: 0; }
+  .dish-row .dp { font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink-soft); font-weight: 600; }
+  .dish-row .dx { color: var(--muted); font-size: 12px; }
+  .dish-row .rate-row.sm { margin-top: 2px; flex-wrap: wrap; }
+  .dish-row .rate-row.sm .stars button { font-size: 16px; padding: 3px 2px; }
+  .dish-row .linkish { font-size: 11px; }
+  /* one row of buttons under the search box: it scrolls sideways on touch screens */
+  .crow { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; padding: 10px 0 4px; }
+  #scen-side { display: flex; flex-wrap: wrap; gap: 7px; margin: 0; }
+  .crow .back { background: none; box-shadow: inset 0 0 0 1px var(--line); }
+  .crow .kind { background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+  .crow .kind.on { background: var(--accent-soft); color: var(--accent-press); box-shadow: inset 0 0 0 1.5px var(--accent); }
+  #when-btn { display: none; align-items: center; gap: 6px; border: 0; border-radius: 999px; font: inherit; font-weight: 700;
+              background: var(--ink); color: #fff; white-space: nowrap; cursor: pointer; }
+  #grab, #when-done, #when-back { display: none; }
+  #when-back { position: fixed; inset: 0; z-index: 60; background: rgba(0,0,0,.28); }
+  #when-done, #filters-done { width: 100%; min-height: 46px; margin-top: 14px; border: 0; border-radius: 999px; font: inherit;
+              font-weight: 700; font-size: 14px; background: var(--accent); color: #fff; cursor: pointer; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 16px; flex: 0 0 auto;
+         border-top: 1px solid var(--line); }
+  #side .bar #count { padding: 0; margin: 0; border: 0; min-width: 0; }
+  #food-sort { flex: 0 0 auto; border: 0; border-radius: 999px; background: var(--surface-2); color: var(--ink); font: inherit;
+               font-size: 12.5px; font-weight: 600; padding: 5px 10px; cursor: pointer; }
+  body.filters-open #side .bar, body.filters-open #list, body.filters-open #showing, body.filters-open #side .crow { display: none !important; }
+  body.filters-open #side .tools { overflow-y: auto; padding-bottom: 16px; }
+  /* a dish in the results: price and rating on the right, stars only when asked for */
+  .li { display: grid; grid-template-columns: 1fr auto; gap: 0 12px; align-items: start; }
+  .li .dn { font-size: 13.5px; line-height: 1.35; padding-top: 4px; overflow-wrap: anywhere; }
+  .li .dn:not(:has(small)) { padding-top: 11px; }
+  .li .dn small { display: block; color: var(--muted); font-size: 12px; }
+  .li .rt { display: flex; align-items: center; gap: 8px; }
+  .rbtn { border: 0; border-radius: 999px; background: var(--surface-2); color: var(--ink-soft); font: inherit; font-size: 12.5px;
+          font-weight: 600; padding: 4px 11px; cursor: pointer; white-space: nowrap; }
+  .rbtn.has { background: var(--accent-soft); color: var(--accent-press); }
+  .li .rate-row, .li .by { grid-column: 1 / -1; }
+  .li .by { color: var(--muted); font-size: 12px; }
+  .running { border-bottom: 1px solid var(--line); }
+  .running summary { cursor: pointer; padding: 11px 8px; font-weight: 600; font-size: 13px; color: var(--accent-press); }
+  .addlist { display: grid; gap: 9px; margin-top: 14px; }
+  .addlist button { text-align: left; border: 0; border-radius: var(--r-md); background: var(--surface-2); padding: 13px 15px;
+                    font: inherit; color: var(--ink); cursor: pointer; }
+  .addlist b { display: block; font-size: 14.5px; }
+  .addlist span { color: var(--muted); font-size: 12.5px; }
+  .dish-row .dp { text-align: right; }
+  .dish-row .dp small { font-weight: 500; color: var(--muted); }
+  .fv.cmp { justify-content: space-between; gap: 12px; padding: 8px; border-bottom: 1px solid var(--line); font-size: 13px; line-height: 1.4; }
+  .fv.cmp .cw { color: var(--ink); font-size: 13px; min-width: 0; overflow-wrap: anywhere; }
+  .fv.cmp em { font-style: normal; color: var(--ink-soft); }
+  .fv.cmp .cp { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .fv.cmp .cp b { font-size: 14px; color: var(--ink); }
+  .cmp-note { color: var(--muted); font-size: 12px; line-height: 1.45; margin: 4px 8px 6px; }
+  .foodhint { display: block; width: 100%; border: 0; border-radius: var(--r-md); padding: 9px 11px; margin: 4px 0;
+              background: var(--accent-soft); color: var(--ink); font: inherit; font-size: 12.5px; text-align: left; cursor: pointer; }
+  .foodhint:hover { background: rgba(193, 95, 60, 0.16); }
+  #venue details summary { cursor: pointer; color: var(--accent); font-weight: 600; font-size: 12.5px; padding: 4px 0; }
+  #venue .fsrc { color: var(--muted); font-size: 11.5px; line-height: 1.5; margin-top: 6px; }
+  #venue .fsrc a { color: var(--accent); }
+  .btn-dish { margin-top: 8px; border: 0; border-radius: 999px; padding: 6px 13px; font: inherit; font-size: 12px;
+              font-weight: 600; background: var(--surface-2); color: var(--ink); cursor: pointer; }
+  .btn-dish:hover { background: var(--surface-3); }
   .legend-note { color: var(--muted); font-size: 11px; margin-top: 9px; line-height: 1.5; }
 
   /* one-tap scenario shortcuts — plain task language, set dates + filters together */
@@ -154,7 +251,6 @@
                 color: var(--accent); cursor: pointer; }
   .chip-clear:hover { background: var(--accent); color: #fff; }
   .chip-clear[hidden] { display: none; }
-  #scen-wrap { display: none; }
 
   #showing { margin: 8px 14px 0; padding: 6px 10px; border-radius: var(--r-sm);
              background: var(--accent-soft); color: var(--ink-soft); font-size: 11.5px; }
@@ -318,30 +414,43 @@
                   color: var(--ink-soft); }
   #dates button:hover { background: var(--surface-3); color: var(--ink); }
 
-  /* ---- the menu sheet ---- */
-  #menu-back { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4); z-index: 60;
-               display: none; align-items: center; justify-content: center; padding: 18px; }
+  /* ---- the menu: one layout for every venue ---- */
+  #menu-back { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4); z-index: 60; display: none; place-items: center;
+               align-items: center; justify-content: center; }
   #menu-back.open { display: flex; }
-  #menu { width: min(430px, 94vw); max-height: min(660px, calc(100dvh - 40px));
-          overflow-y: auto; overscroll-behavior: contain; background: var(--surface);
-          border-radius: var(--r-lg); padding: 26px 28px 28px;
-          box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35); position: relative; }
-  #menu .rule { border: 0; border-top: 1px solid var(--line); margin: 14px 0 0; }
-  #menu h2 { text-align: center; font-size: 21px; font-weight: 700; }
-  #menu .mn-sub { text-align: center; color: var(--muted); font-size: 12px; margin-top: 2px; }
-  #menu .mn-note { text-align: center; font-size: 10px; font-weight: 600; color: var(--muted);
-                   margin-top: 10px; text-transform: uppercase; letter-spacing: 0.1em; }
-  #menu h3 { text-align: center; font-size: 11px; font-weight: 700; text-transform: uppercase;
-             letter-spacing: 0.08em; margin: 20px 0 8px; color: var(--accent); }
-  #menu .dish { margin: 10px 0; }
-  #menu .dish .row { display: flex; align-items: baseline; gap: 8px; }
-  #menu .dish .n { font-weight: 600; font-size: 13.5px; }
-  #menu .dish .dots { flex: 1; border-bottom: 1.5px dotted var(--surface-3);
-                      transform: translateY(-3px); }
-  #menu .dish .p { font-weight: 600; font-size: 13.5px; white-space: nowrap;
-                   font-variant-numeric: tabular-nums; }
-  #menu .dish .desc { color: var(--muted); font-size: 12px; margin-top: 1px; }
-  #menu .close { position: absolute; top: 12px; right: 12px; width: 28px; height: 28px;
+  #menu { position: relative; width: min(560px, 94vw); max-height: min(860px, calc(100dvh - 40px)); overflow-y: auto;
+          background: #fffdf8; border-radius: var(--r-lg); box-shadow: var(--shadow); padding: 0 24px 24px; overscroll-behavior: contain; }
+  #menu:focus { outline: none; }
+  #menu .mtop { position: sticky; top: 0; z-index: 2; background: #fffdf8; margin: 0 -24px; padding: 20px 24px 0; border-bottom: 1px solid var(--line); }
+  #menu h2 { text-align: center; font: italic 700 27px/1.15 Georgia, "Times New Roman", serif; padding: 0 40px; }
+  #menu .mn-sub { text-align: center; color: var(--muted); font-size: 13px; margin-top: 3px; }
+  #menu .mn-note { text-align: center; color: var(--muted); font-size: 12.5px; margin-top: 14px; }
+  #menu .mjump { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 4px -24px 0; padding: 9px 24px 11px; }
+  #menu .mjump::-webkit-scrollbar { display: none; }
+  #menu .mjump .scen { flex: 0 0 auto; background: transparent; }
+  #menu h3 { font: italic 700 19px/1.2 Georgia, "Times New Roman", serif; color: var(--accent-press); margin: 26px 0 4px;
+             letter-spacing: 0; text-transform: none; }
+  #menu h3 { font-size: 24px; margin-top: 30px; }
+  #menu h4 { font-size: 14px; font-weight: 700; margin: 18px 0 2px; }
+  #menu .mwhen { color: var(--muted); font-size: 12.5px; margin: 0 0 2px; }
+  .mi { display: grid; grid-template-columns: 1fr auto 44px; gap: 0 8px; align-items: start; padding: 8px 0; border-bottom: 1px solid rgba(0,0,0,.05); }
+  .mi .mn { font-size: 14.5px; line-height: 1.4; overflow-wrap: anywhere; }
+  .mi .mn small { display: block; color: var(--muted); font-size: 12.5px; }
+  .mi abbr { text-decoration: none; font-size: 10px; font-weight: 700; color: #35784b; margin-left: 6px; }
+  .mi .dp { font-size: 14.5px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; line-height: 1.4; }
+  .mi .dp small { font-weight: 500; color: var(--muted); font-size: 12px; }
+  .mi .mr { grid-column: 3; border: 0; background: none; min-height: 40px; margin: -9px 0; font: inherit; font-size: 17px; color: var(--muted); cursor: pointer; }
+  .mi .mr.has { font-size: 12.5px; font-weight: 700; color: var(--accent-press); }
+  .mi .rate-row { grid-column: 1 / -1; }
+  #menu .mfoot { color: var(--muted); font-size: 12px; line-height: 1.5; margin-top: 24px; }
+  #menu .mfoot a { color: var(--accent-press); }
+  #venue .links a.go { background: var(--accent); color: #fff; }
+  .seemenu { display: block; padding: 10px 0; font-size: 13px; }
+  @media (max-width: 760px) {
+    #menu-back { align-items: flex-end; }
+    #menu { width: 100%; max-height: calc(100dvh - 12px); border-radius: 20px 20px 0 0; padding-bottom: calc(24px + env(safe-area-inset-bottom)); }
+  }
+  #menu .close { position: absolute; top: 12px; right: 12px; width: 42px; height: 42px;
                  border-radius: 50%; border: 0; background: var(--surface-2);
                  cursor: pointer; font-size: 13px; color: var(--ink-soft); }
   #menu .close:hover { background: var(--surface-3); color: var(--ink); }
@@ -415,6 +524,10 @@
   body.placing #credit { display: none; }
 
   /* ---- zoom control: buttons + a vertical zoom bar ---- */
+  #street-btn { position: fixed; right: 14px; top: 76px; z-index: 15; min-height: 44px; padding: 0 16px; display: flex; align-items: center;
+                background: var(--accent); color: #fff; font-size: 14px; font-weight: 700; text-decoration: none;
+                border-radius: 999px; box-shadow: 0 4px 14px rgba(0,0,0,.22); }
+  #street-btn[hidden] { display: none; }
   #zoomctl { position: fixed; right: 14px; bottom: 44px; z-index: 15; display: flex;
              flex-direction: column; align-items: center; border-radius: var(--r-md);
              box-shadow: var(--shadow); border: 1px solid var(--hairline);
@@ -435,57 +548,77 @@
   #z-bar:focus-visible { outline: none; }
   #z-bar:focus-visible::-webkit-slider-thumb { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-  /* ---- mobile toggle ---- */
-  #side-toggle { display: none; position: fixed; top: 12px; left: 12px; z-index: 40;
-                 border: 1px solid var(--hairline); background: var(--surface);
-                 box-shadow: var(--shadow); border-radius: 999px; padding: 8px 15px;
-                 font: inherit; font-weight: 600; font-size: 13px; color: var(--ink);
-                 cursor: pointer; }
-  #side-toggle b { color: var(--accent); }
 
-  @media (max-width: 900px) {
-    /* small screens: the time window returns to a stacked bar at the bottom
-       (thumb-reachable) and the credit hides */
-    #timebar { top: auto; bottom: 8px; left: 12px; right: 12px; display: block;
-               padding: 10px 14px 11px; }
-    #presets { margin-bottom: 10px; }
+  /* ================= phones and tablets =================
+     Phones: tabs by the thumb, and one sheet that drags up over the map.
+     Tablets: the same controls in a full-height side panel, tabs at its foot.
+     Desktop keeps the floating panel and the date bar. */
+  @media (max-width: 1180px), (pointer: coarse) {
+    #q, #fq { font-size: 16px; min-height: 44px; padding: 10px 14px; border-radius: 999px; }  /* 16px stops iOS zooming in */
+    #filter-btn, #food-clear { min-height: 44px; min-width: 44px; border-radius: 999px; padding: 0 15px; font-size: 13.5px; }
+    .crow { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 -14px; padding: 9px 14px 10px;
+            -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+    .crow::-webkit-scrollbar { display: none; }
+    .crow > * , #scen-side > * { flex: 0 0 auto; }
+    #scen-side { display: contents; }
+    .scen, #when-btn, #filters .chip { min-height: 40px; padding: 0 15px; font-size: 13.5px; }
+    #when-btn { display: inline-flex; }
+    #side .tools, #food-tools { padding-bottom: 0; }
+    #food-sort { min-height: 40px; font-size: 13.5px; }
+    .rbtn { min-height: 40px; }
+    .fv { min-height: 40px; align-items: center; }
+    .dish-row .rate-row.sm .stars button { font-size: 27px; padding: 6px 7px; }
+    #venue .close { width: 42px; height: 42px; font-size: 16px; }
+    .btn-dish, #venue .links a { min-height: 40px; display: inline-flex; align-items: center; padding: 0 16px; font-size: 13.5px; }
+    #tabs button { min-height: 56px; }
+    /* dates open from the "This week" button instead of living on the map */
+    #timebar { display: none; }
+    body.when-open #timebar { display: block; z-index: 61; padding: 16px; left: 12px; right: auto; top: auto; transform: none;
+                              width: min(420px, calc(100vw - 24px)); bottom: 12px; }
+    body.when-open #when-back { display: block; }
+    #presets { flex-wrap: wrap; gap: 6px; background: none; padding: 0; margin-bottom: 16px; }
+    #presets button { min-height: 44px; flex: 1 1 30%; background: var(--surface-2); border-radius: 999px; font-size: 13.5px; }
+    #presets button.on { background: var(--accent); color: #fff; }
     .slider { min-width: 0; }
-    #dates { justify-content: space-between; margin-top: 3px; }
-    #credit { bottom: 130px; }
-    #zoomctl { bottom: 176px; }
-    #venue { top: 14px; max-height: calc(100dvh - 155px); }
-    #side { max-height: calc(100dvh - 155px); }
+    #dates { justify-content: space-between; margin-top: 6px; }
+    #dates button { width: 44px; height: 44px; }
+    #when-done { display: block; }
+    /* side panel (tablets) */
+    #side { top: 0; left: 0; bottom: 0; width: 380px; max-height: none; border-radius: 0 var(--r-lg) var(--r-lg) 0; }
+    body.side-min #side { bottom: auto; }
+    #side #tabs { order: 9; margin: 0; padding: 4px 6px calc(4px + env(safe-area-inset-bottom)); border-radius: 0;
+                  background: var(--surface); border-top: 1px solid var(--line); }
+    #venue { top: 0; left: 0; right: auto; bottom: 0; width: 380px; max-height: none; z-index: 30;
+             border-radius: 0 var(--r-lg) var(--r-lg) 0; }
+    #credit { left: auto; right: 14px; bottom: 14px; transform: none; }
+    #zoomctl { bottom: 62px; right: 14px; }
+    #zoomctl button { width: 44px; height: 44px; }
+    #z-bar { display: none; }
+    body.placing #side, body.placing #tabs { display: none; }
   }
   @media (max-width: 760px) {
-    #side-toggle { display: block; }
-    #side { display: none; }
-    body.side-open #side { display: flex; top: 56px; max-height: calc(100dvh - 200px); }
-    #venue { top: 56px; max-height: calc(100dvh - 200px); }
-    /* phones keep the +/- buttons (no slider), sat beside the time bar and
-       matching its height exactly */
-    #z-bar { display: none; }
-    #zoomctl { bottom: 8px; right: 10px; height: 114px; }
-    #zoomctl button { width: 36px; height: auto; flex: 1; }
-    #timebar { right: 56px; }
-    /* stack, bottom-up: date bar → credit → preset chips */
-    #credit { bottom: 126px; }
-    /* the scenario shortcuts ride above the time bar, full width, with
-       arrows so the overflow is obvious */
-    #side .scen-row { display: none; }
-    #scen-wrap { display: flex; align-items: center; gap: 3px; position: fixed;
-                 left: 6px; right: 6px; bottom: 154px; z-index: 16; }
-    #scen-float { display: flex; gap: 6px; flex: 1; min-width: 0; overflow-x: auto;
-                  scrollbar-width: none; padding: 2px; -webkit-overflow-scrolling: touch; }
-    #scen-float::-webkit-scrollbar { display: none; }
-    .scr-btn { flex: 0 0 auto; width: 25px; height: 29px; border: 1px solid var(--hairline);
-               border-radius: 999px; background: var(--surface); box-shadow: var(--shadow-sm);
-               color: var(--ink-soft); font-size: 15px; font-weight: 700; line-height: 1;
-               cursor: pointer; padding: 0 0 2px; }
-    .scr-btn:disabled { opacity: 0.3; }
-    #scen-float .scen { flex: 0 0 auto; background: var(--surface);
-                        box-shadow: var(--shadow-sm); border: 1px solid var(--hairline); }
-    #scen-float .scen.on { background: var(--accent); color: #fff; border-color: var(--accent); }
+    :root { --nav: calc(62px + env(safe-area-inset-bottom)); }
+    #tabs { position: fixed; left: 0; right: 0; bottom: 0; height: var(--nav); margin: 0; z-index: 25; border-radius: 0;
+            padding: 3px 8px env(safe-area-inset-bottom); background: var(--surface); border-top: 1px solid var(--line); }
+    #side { top: auto; right: 0; bottom: var(--nav); width: auto; height: var(--sheet, 176px); border-radius: 20px 20px 0 0;
+            border-bottom: 0; box-shadow: 0 -6px 24px rgba(0,0,0,.13); transition: height .26s cubic-bezier(.2,.8,.3,1); }
+    #side.dragging { transition: none; }
+    body[data-sheet="half"] { --sheet: 56dvh; }
+    body[data-sheet="full"] { --sheet: calc(100dvh - var(--nav) - 10px); }
+    #side .head { display: none; }
+    #grab { display: grid; place-items: center; height: 26px; flex: 0 0 auto; width: 100%; border: 0; background: none;
+            cursor: grab; touch-action: none; }
+    #grab::before { content: ""; width: 40px; height: 5px; border-radius: 3px; background: var(--surface-3); }
+    .bar { touch-action: none; }
+    #side .tools, #food-tools { padding-top: 0; border-bottom: 0; }
+    #venue { left: 0; right: 0; top: auto; bottom: 0; width: auto; height: auto; max-height: 72dvh; border-radius: 20px 20px 0 0; }
+    #credit { top: 14px; left: 14px; right: auto; bottom: auto; }
+    #zoomctl { top: 14px; right: 12px; bottom: auto; }
+    #street-btn { left: 14px; right: auto; top: 50px; }
+    body.when-open #timebar { left: 0; right: 0; bottom: 0; width: auto; border-radius: 20px 20px 0 0;
+                              padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
   }
+  @media (prefers-reduced-motion: reduce) { #side { transition: none; } }
 
   /* ---- day & night ---- */
   #night-veil, #lamp-layer, #moon, #stars, #eclipse-sun { opacity: 0;
@@ -601,25 +734,33 @@ offers venues publish themselves. It needs JavaScript to draw the map.</p></nosc
   </div>
 </div>
 
-<button id="side-toggle" aria-expanded="false">📋 <b>List&nbsp;&amp;&nbsp;filters</b></button>
-<div id="scen-wrap">
-  <button class="scr-btn" id="scen-l" aria-label="Scroll shortcuts left">‹</button>
-  <div id="scen-float" role="group" aria-label="Quick shortcuts"></div>
-  <button class="scr-btn" id="scen-r" aria-label="Scroll shortcuts right">›</button>
-</div>
-
 <aside id="side" class="panel">
+  <button id="grab" aria-label="Make the list bigger or smaller"></button>
   <div class="head" id="side-head" title="Collapse / expand">
     <button class="mini" id="side-mini" aria-label="Minimise panel">▾</button>
     <h1>Saddleworth <em>What&rsquo;s&nbsp;On</em></h1>
-    <p class="sub">Every venue, walk and event in the villages — kept live by the community</p>
-    <span class="demo-chip">Free listings for local venues</span>
+  </div>
+  <nav id="tabs" aria-label="What are you looking for?">
+    <button data-m="events" aria-pressed="true"><i>📅</i>What’s on</button>
+    <button data-m="food" aria-pressed="false"><i>🍽️</i>Food</button>
+    <button data-m="drink" aria-pressed="false" hidden><i>🍷</i>Drinks</button>
+    <button data-m="add"><i>➕</i>Add</button>
+  </nav>
+  <div id="food-tools">
+    <div class="srow">
+      <input id="fq" type="search" maxlength="60" placeholder="Steak, roast, fish and chips…" aria-label="Search food and drink" enterkeyhint="search">
+      <button id="food-clear" class="chip-clear" hidden aria-label="Clear the search">✕</button>
+    </div>
+    <div class="crow" id="food-types" role="group" aria-label="Kinds of food and drink"></div>
   </div>
   <div class="tools">
-    <div class="scen-row" id="scen-side" role="group" aria-label="Quick shortcuts"></div>
     <div class="srow">
-      <input id="q" type="search" placeholder="Try “offers”, “quiz”, a venue or village…" aria-label="Search venues, villages and events">
+      <input id="q" type="search" placeholder="Quiz, offers, a pub, a village…" aria-label="Search venues, villages and events" enterkeyhint="search">
       <button id="filter-btn" aria-expanded="false" aria-controls="filters">Filters</button>
+    </div>
+    <div class="crow">
+      <button id="when-btn" aria-haspopup="dialog">📅 <span id="when-lab">This week</span> ▾</button>
+      <div id="scen-side" role="group" aria-label="Quick shortcuts"></div>
     </div>
     <div id="filters" class="collapsed">
       <p class="chips-lab">Show only these <b>places</b> <span>— tap one to focus on it, tap again for everything</span></p>
@@ -627,21 +768,18 @@ offers venues publish themselves. It needs JavaScript to draw the map.</p></nosc
       <p class="chips-lab">Show only these <b>kinds of event</b></p>
       <div class="chips chips-sub" id="cat-chips" role="group" aria-label="Filter events by type"></div>
       <p class="legend-note">Every pin is a real place — colour &amp; icon show what it is. A
-        <span style="color:var(--accent);font-weight:700">coral badge</span> means it has events or offers in the dates below.</p>
+        <span style="color:var(--accent);font-weight:700">coral badge</span> means it has events or offers on your dates.</p>
+      <button id="filters-done">Show results</button>
     </div>
   </div>
   <p id="showing" style="display:none"></p>
-  <p id="count"></p>
+  <div class="bar"><p id="count" aria-live="polite"></p><select id="food-sort" aria-label="Order" hidden></select></div>
   <div id="list" role="list"></div>
-  <div class="foot">
-    <b>Know what's on?</b> Tap a pin and add it, free ·
-    <a href="#" id="add-walk">➕ add a walk or event</a> ·
-    <a href="#" id="add-biz">add a business</a>
-  </div>
 </aside>
 
 <aside id="venue" class="panel" role="dialog" aria-modal="false" aria-label="Venue details"></aside>
 
+<div id="when-back"></div>
 <div id="timebar" class="panel">
   <div id="presets" role="group" aria-label="Quick date ranges"></div>
   <div class="slider">
@@ -659,10 +797,11 @@ offers venues publish themselves. It needs JavaScript to draw the map.</p></nosc
     <span class="d" id="d-hi"></span>
     <button id="fwd" title="Slide window forward">›</button>
   </div>
+  <button id="when-done">Done</button>
 </div>
 
 <div id="menu-back">
-  <div id="menu" role="dialog" aria-modal="true" aria-label="Menu"></div>
+  <div id="menu" tabindex="-1" role="dialog" aria-modal="true" aria-label="Menu"></div>
 </div>
 
 <div id="form-back">
@@ -670,6 +809,7 @@ offers venues publish themselves. It needs JavaScript to draw the map.</p></nosc
 </div>
 <div id="pin-toast">Tap the map where the place is 📍 &nbsp;<small>(Esc to cancel)</small></div>
 
+<a id="street-btn" href="street/index.html" hidden>🚶 Walk Uppermill in 3D</a>
 <div id="zoomctl">
   <button id="z-in" aria-label="Zoom in">+</button>
   <input id="z-bar" type="range" min="0" max="1000" value="0" aria-label="Zoom level">

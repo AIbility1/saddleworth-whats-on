@@ -10,6 +10,43 @@ Format: one section per sweep date; per item — verdict, key sources, recheck h
 
 ---
 
+## 23 Dec 2026 sweep (venues, events to summer 2027, menus for the food search; 4 web agents)
+
+### Venues
+- **Dinnerstone: open since 26 Nov 2026** under the Muse Group. Official site is
+  dinnerstoneuppermill.com (hours and menus). dinnerstone.co.uk is only a holding page and
+  dinnerstoneuppermill.co.uk an "under construction" page.
+- **The Cotton (former St Paul's Church, Scouthead): not confirmed open.** Oldham Times first look
+  17 Dec; its site thecottonrestaurant.co.uk has menus, hours and live booking but no opening
+  date. Pinned with `soon: true`. **When it opens:** delete `soon` and its 31 dishes appear.
+- **Added:** Rabbit Hole, TASTE, Bozo Yard, Ruger Fjord, Alora Coffee, Society by Whittles,
+  Pick Me Up Co, The Loading Bay, Salt.
+- **Temporarily closed:** Hei Hei and Hot Duck (fire 6 Sep; Hei Hei's ordering page says until
+  31 Jan 2027), The Grapes in Lees (aims for June 2027), Saddleworth Hotel (public reopening 2027).
+- **Renamed:** Milan Bar is the Devonshire Arms; La Bella is Apollo's.
+- **Removed:** Red Square Vodka Bar (licence surrendered 2020), Star and Bean (a children's shop).
+- **Not pinned:** CharCuteCafe, 76 High Street (coming soon; licence objections reported Oct 2026).
+- **Links dropped:** Limekiln Cafe (domain now serves spam), Gate Inn, Clarence, Swan
+  Dobcross, Paach Baii, Knox Fitness, Satellite Centre (certificate error: may come back).
+- **Event sources now dead** (visitors never see these; not proof the event ended):
+  42high-early-bird, rangers-training, babyballet-greenfield-sat, dobcross-youth-band (both),
+  farmers-market, the three clarion rides, tame-valley-camps, waggon-moo-mondays,
+  whitehart-chippy-tea, clarence-steak, clarence-beers.
+
+### Events
+- 69 added, 13 listings corrected or removed. Church of England Christmas services come from
+  cofeinsaddleworth.org.uk. Methodist and Catholic times: not found.
+- Removed on "gone from the pub's own site" evidence, not a stated ending: Kingfisher Moretti
+  Friday; Royal George pie, chippy and burger nights.
+- **Not changed:** Bounce & Rhyme. The library calendar says Thursday 14:00, but it is poorly
+  kept. Ring the library.
+- New Year's Eve events found at White Hart, Old Bell and Dobcross Band Club only.
+
+### Menus
+- Dishes for 31 places. No dated current menu found for Shalimar, Kobe, Dysarts Arms or Sweet
+  and Smooth, so those show no prices.
+- Not found online means just that: many places only post menus on Facebook, which was not read.
+
 ## 13 Aug 2026 sweep (user feedback round: locations, Muse hours, food offers; 2 web agents + OSM audit)
 
 ### Venue coordinates (SETTLED — audited & fixed; method below)
@@ -280,3 +317,24 @@ Format: one section per sweep date; per item — verdict, key sources, recheck h
 - **Dobcross Youth Band** — Tue+Fri CONFIRMED; start time conflicted (18:00 per 2021
   own-site page vs 18:30 per bbe.org.uk snippet, JS-walled). Cards now say "beginners
   first — confirm start", contact 07828 099296. Recheck only via bbe page in a browser.
+
+### Whole menus and drinks (23 Dec 2026)
+- Read in full from the venues' own menus for 24 places (21 whole, 3 in part): names, prices, sizes and diet marks only,
+  with any description in our own words. Drinks from venue lists, or CAMRA for cask ales.
+- **Part only:** Old Bell Inn (its main, Sunday and pudding menus are Word files we have not opened),
+  Royal George (no children's or events menu), Kingfisher (lunch set, kids, small plates, seasonal).
+- **Not readable:** Saddleworth Pizza (page built by script), Taste Saddleworth (no menu published).
+- **No date on the menu:** Dinnerstone, Kings Arms, Tunnel End Pies, Apollo's. Shown as current, and
+  the menu says it is undated. **Over a year old, so no prices:** Village Manor eat-in café.
+- **Price doubts:** 42 High St daytime truffle fries (£1.50, left out), Kingfisher Sunday brownie
+  (£6.26 as printed), Waggon full English (two prices, unexplained), Roebuck's gluten-free menu
+  differs from its main one by up to £1.50. Waggon Merlot and Albariño bottles left out.
+- CAMRA lists K's Bar, 187 Oldham Road, Springhead (page from April 2024): not on our map, check it trades.
+
+### No. 30, Uppermill (23 Dec 2026, spotted by Ryan)
+- Missing from the site until now. Bar and coffee house at 30 High Street, opened May 2024 in the old Weaver & Wilde
+  (Oldham Times, 15 May 2024). Still trading: Instagram posts for 17 and 20 Dec 2026 and a Christmas hours notice.
+- **Hours** are from its Facebook page, which says they were set about 3 years ago. Its Christmas notice shows it also
+  opening on days it is normally shut, so check them again in January.
+- **Music:** open mic every Thursday 8pm (own poster). Sunday singers from 5pm on 1, 8 and 22 Nov and 20 Dec, so listed as
+  "most Sundays". Friday 8pm acts are not weekly, so only mentioned. Both listed from January, not over Christmas.

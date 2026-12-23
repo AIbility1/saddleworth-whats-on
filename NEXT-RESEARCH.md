@@ -3,7 +3,7 @@
 **Read `RESEARCH-LOG.md` first** — it records what was already checked (with
 dates, sources and dead ends). Give research agents the "already checked" list
 so they don't re-crawl the same ground. Everything below is genuinely open as
-of 12 Aug 2026; recheck dates come from the log.
+of 23 Dec 2026; recheck dates come from the log.
 
 ---
 
@@ -22,9 +22,14 @@ and deploy.
   (Saddleworth Round Table)
 - Village Christmas switch-ons (Delph/Dobcross/Greenfield/Diggle/Springhead) —
   recheck mid-Nov (saddind.co.uk what's-on guide)
-- Grandpa Greene's reopening (closes 2 Sep; "Dec 2026" vs "2027" conflict) —
-  recheck ~Nov 2026, update card + hours
-- Dinnerstone under Muse Group — recheck ~Oct 2026 for name/date/hours
+- The Cotton, Scouthead: opening date — recheck weekly until open, then delete `soon`
+- Grandpa Greene's: settled hours and a menu after the 23 Dec reopening — recheck mid-Jan
+- Hei Hei (shown closed to 31 Jan 2027) and Hot Duck — recheck late Jan
+- CharCuteCafe, Uppermill: licence outcome and opening — recheck late Jan
+- Waggon Inn dishes: prices are from its 28 Dec to 2 Jan menu — recheck early Jan
+- Angel Inn (Lees), Bounce & Rhyme day and time: need a phone call
+- Regular events whose source page has died (list in the log, 23 Dec sweep): find a new source or remove
+- Uppermill Whit Friday contest: may not run in 2027 — recheck Mar
 - 2027 re-seeds when announced: GMCL cricket Saturdays (7 clubs + juniors),
   Diggle Blues (June), Whit Friday (21 May 2027 seeded), Rushcart, Beer & Cider
   Festival (1st Sat Jul), sailing programme, Diggle AC match nights (May–Sep)
@@ -79,6 +84,9 @@ and deploy.
   (CLOSED/ALWAYS lists in build-venues.js carry local corrections; shop kinds
   — bakery/deli/cheese/farm/confectionery — bake as kind `shop` since Aug 2026)
 - Pool-league season rollover happens automatically via /api/pool
+
+- Whole menus: finish Old Bell Inn (Word files), Royal George and Kingfisher; Loading Bay's wine menu — late January
+- K's Bar, Springhead: still trading? On CAMRA, not on our map
 
 **Rules:** only sourced facts; mark expected dates "confirm nearer the time";
 closed venues go in the CLOSED list; the user's local knowledge overrides web
