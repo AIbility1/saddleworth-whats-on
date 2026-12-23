@@ -6,8 +6,10 @@ const $ = (i) => document.getElementById(i), clamp = (v, a, b) => Math.min(b, Ma
 const touch = matchMedia('(pointer: coarse)').matches, Q = new URLSearchParams(location.search), canvas = $('c');
 const LAT = 53.548 * Math.PI / 180, LON = -2.006;
 
+// Azure labels the file as gzip and the browser unpacks it on the way in; a plain server does not
+const unpack = (b) => { const h = new Uint8Array(b, 0, 2); return h[0] === 0x1f && h[1] === 0x8b ? new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : b; };
 (async () => {
-  const [D, bin] = await Promise.all([fetch('data/street.json').then((r) => r.json()), fetch('data/street.gz').then((r) => new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())]);
+  const [D, bin] = await Promise.all([fetch('data/street.json').then((r) => r.json()), fetch('data/street.gz').then((r) => r.arrayBuffer()).then(unpack)]);
   const rd = new T.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   rd.toneMapping = T.ACESFilmicToneMapping; rd.shadowMap.enabled = true; rd.shadowMap.type = T.PCFShadowMap; rd.shadowMap.autoUpdate = false;
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(60, 1, .08, 2600), aniso = Math.min(8, rd.capabilities.getMaxAnisotropy());
