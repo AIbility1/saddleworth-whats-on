@@ -31,6 +31,18 @@ Not modelled by hand: anything outside the centre. The country round it is built
 - Christmas lights on the Hare and Hounds' eaves.
 - The Conservative Club: the front, its one door and the flagpole are from a 2026 street photo. The lawn's slope and the garden tables are a guess.
 
+## Side roads in Lees and Delph (`village-roads.mjs`)
+
+`node scripts/street/village-roads.mjs lees <work folder>` reads the map and survey file that `village-vdata.mjs` made and the ground plan the model was painted from, and writes `app/street/data/<village>/roads.json` and `steps.json`. It first checks that the map lines up with the model along the main street (0.11 m out at most in Lees, 0.28 m in Delph) and stops if it does not. Every opening is measured on the ground plan, so nothing is typed in by hand. Run it again whenever a village is rebuilt.
+
+`app/street/openings.js` uses the result when a village has `openings: true` in `villages.js`: it curves the kerbs round each opening, joins the pavements and yellow lines, lays each side road to one even slope as it meets the main street, kerbs the short side pavements that were only painted, takes away paving that ran across a road, and keeps grass out of the flags. Uppermill does not use it.
+
+To check a village: `node scripts/street/check/world.mjs "http://localhost:8130/street/index.html?still&v=lees"`. Reasons in `check/known.json` carry a `village`; one without it is for Uppermill.
+
+Roads, steps and crossings: © OpenStreetMap contributors, ODbL. Heights: Environment Agency LIDAR, Open Government Licence v3.
+
+Guesses: that every named side road has give way lines and that yellow lines turn the corner with the kerb wherever the main street has them; the corner radius (2.4 m, less where the pavement is narrow); that a yard or drive has neither. The junction at Athens Way in Lees is drawn without give way lines because its layout is not known.
+
 ## Getting in and out
 
 `app/js/app.js` reads `street/data/places.json`. If it is there, the main map shows "Walk Uppermill in 3D" and each listed place gets a "See it in 3D" link (`street/index.html?at=<place id>`, handled by `life.visit`). Without the file neither appears, so the map can be published without the street.
