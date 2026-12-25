@@ -9,6 +9,8 @@
     "dobcross-2":   { "area": "dobcross",   "dir": "r/dobcross-2/",    "box": [-1440, 300, 652, 1500] },
     "delph-1":      { "area": "delph",      "dir": "r/delph-1/",       "box": [-3600, -300, 1500, 4900] },
     "west-1":       { "area": "west",       "dir": "r/west-1/",        "box": [300, 1250, 652, 1500] },
-    "west-2":       { "area": "west",       "dir": "r/west-2/",        "box": [-300, 4000, 1500, 4000] }
+    "west-2":       { "area": "west",       "dir": "r/west-2/",        "box": [-300, 2200, 1500, 4000] },
+    "west-3":       { "area": "west",       "dir": "r/west-3/",        "box": [2200, 4000, 1500, 2800] },
+    "west-4":       { "area": "west",       "dir": "r/west-4/",        "box": [2200, 4000, 2800, 4000] }
   }
 }
