@@ -1,0 +1,18 @@
+{ "about": "The villages you can go to in the 3D map, in metres in the scene. r: how near its middle counts as being there. tile: the piece of country it needs. at: where you are put down, and which way you face, when that is not simply the nearest road. sign: how it is written on a road sign, false for none.",
+  "villages": [
+    { "id": "uppermill", "n": "Uppermill", "x": 0, "z": 8, "r": 330, "tile": "home", "at": [25, 9.3, 1.02] },
+    { "id": "dobcross", "n": "Dobcross", "x": -769, "z": 984, "r": 260, "tile": "dobcross-2" },
+    { "id": "diggle", "n": "Diggle", "x": -2539, "z": 313, "r": 420, "tile": "dobcross-1" },
+    { "id": "greenfield", "n": "Greenfield", "x": 1145, "z": -87, "r": 330, "tile": "home" },
+    { "id": "dovestone", "n": "Dovestone", "x": 652, "z": -2693, "r": 380, "tile": "greenfield-2" },
+    { "id": "grasscroft", "n": "Grasscroft", "x": 1837, "z": 994, "r": 280, "tile": "greenfield-1" },
+    { "id": "lydgate", "n": "Lydgate", "x": 2526, "z": 1274, "r": 260, "tile": "greenfield-1" },
+    { "id": "grotton", "n": "Grotton", "x": 2793, "z": 2040, "r": 280, "tile": "west-2" },
+    { "id": "springhead", "n": "Springhead", "x": 2842, "z": 3091, "r": 230, "tile": "west-2" },
+    { "id": "lees", "n": "Lees", "x": 3211, "z": 3164, "r": 260, "tile": "west-2", "at": [3222.1, 3168.9, 0.15] },
+    { "id": "austerlands", "n": "Austerlands", "x": 1616, "z": 3213, "r": 260, "tile": "west-2" },
+    { "id": "scouthead", "n": "Scouthead", "x": 682, "z": 2850, "r": 260, "tile": "west-2" },
+    { "id": "delph", "n": "Delph", "x": -1259, "z": 2150, "r": 300, "tile": "delph-1", "at": [-1260.5, 2135.3, -4.12] },
+    { "id": "denshaw", "n": "Denshaw", "x": -2974, "z": 4438, "r": 280, "tile": "delph-1" },
+    { "id": "castleshaw", "n": "Castleshaw", "x": -3531, "z": 1685, "r": 300, "tile": "delph-1" }
+  ] }
