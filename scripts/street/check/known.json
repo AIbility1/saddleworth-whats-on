@@ -55,5 +55,6 @@
   {"rule":"8","x":-1689,"z":1937,"r":10,"why":"Dale Lane runs between two drystone walls that the map puts under 3 m apart."},
   {"rule":"9","x":-1710,"z":1793,"r":8,"why":"Dale Lane: two field walls come to the edge of a lane under 3 m wide."},
   {"rule":"8","x":-1240,"z":4701,"r":10,"why":"Mantley Lane runs between two drystone walls that the map puts under 3 m apart."},
-  {"rule":"9","x":-1264,"z":2206,"r":6,"why":"A short wall that stands in the car park, as on the map."}
+  {"rule":"9","x":-1264,"z":2206,"r":6,"why":"A short wall that stands in the car park, as on the map."},
+  {"rule":"4","x":-317,"z":1620,"r":6,"why":"Shutt Lane meets its bridge over the old railway path with a rise of 17 cm in half a metre, the very edge of the rule."}
 ]
