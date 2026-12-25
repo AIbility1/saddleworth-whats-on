@@ -102,6 +102,8 @@ export function landmarks(kit) {
     if (b.lat) { const uv = lattice(), B = G.greenfield_signs ||= new Build(); for (const p of b.lat) { const q = [0, 3, 6, 9].map((i) => p.slice(i, i + 3)), N = cross(q[0], q[1], q[2]); B.quad(...q, N, uv); } }
     if (b.bits) for (const [f, e] of b.bits) bits(G, plane([f[0], f[1]], [f[2], f[3]], [-f[3], f[2]]), n, e, f[4]); }
 
+  // pubs and clubs have their downstairs windows lit from dusk
+  const PUBS = new Set([948540731, 948540729, 324212565, 522868144, 952148498, 747617154, 552758975, 1021920228, 522868091, 522948181, 987618197]); for (const set of [fronts, places]) for (const b of set.b) if (PUBS.has(b.id)) for (const w of b.w) for (const e of w[6]) if (e[0] < 2 && e[3] < 2.6) e[8] = 1;
   const byHand = new Set(places.b.map((b) => b.id)); for (const set of [fronts, places]) for (const b of set.b) { if (set === fronts && byHand.has(b.id)) continue; const e = { x: b.x, z: b.z, r: b.near || 5, put: (_, G) => build(G, set.n, b) }; if (b.add) { e.free = 1; for (const r of b.r) { const P = two(r.p), xs = P.map((p) => p[0]), zs = P.map((p) => p[1]), k = P.reduce((m, p, i) => { const q = P[(i + 1) % P.length], L = Math.hypot(q[0] - p[0], q[1] - p[1]); return L > m.L ? { L, a: Math.atan2(-(q[1] - p[1]), q[0] - p[0]) } : m; }, { L: 0, a: 0 }), c = Math.cos(k.a), s = Math.sin(k.a), us = P.map((p) => p[0] * c - p[1] * s), vs = P.map((p) => p[0] * s + p[1] * c); solid((Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...zs) + Math.max(...zs)) / 2, Math.max(...us) - Math.min(...us), Math.max(...vs) - Math.min(...vs), k.a); } } else e.id = b.id; list.push(e); }
   return list;
 }
