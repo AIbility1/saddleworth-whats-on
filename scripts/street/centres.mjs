@@ -4,6 +4,8 @@
 import fs from 'node:fs'; import zlib from 'node:zlib'; import path from 'node:path'; import { fileURLToPath } from 'node:url';
 const HERE = path.dirname(fileURLToPath(import.meta.url)), DATA = path.join(HERE, '../../app/street/data'), R = process.argv[2] ? path.resolve(process.argv[2]) : path.join(DATA, 'r'), read = (f) => JSON.parse(fs.readFileSync(f, 'utf8')), OUT = path.join(DATA, 'r/centres.json');
 const gz = (f) => { const b = fs.readFileSync(f); return b[0] === 31 ? zlib.gunzipSync(b) : b; }, med = (L) => L.sort((a, b) => a - b)[L.length >> 1], twos = (p) => { const o = []; for (let i = 0; i < p.length; i += 2) o.push([p[i], p[i + 1]]); return o; };
+// what a centre has only as a plain block and an area's own module (app/street/r) draws properly: middle, which way it lies, half its length and breadth, in metres in the scene
+const CUT = { lees: [[3361.9, 3134.1, .4374, .8993, 21.4, 11.4]] }; // St Thomas, Leesfield
 const out = {};
 for (const [id, tile] of [['lees', 'west-4'], ['delph', 'delph-1']]) {
   const dir = path.join(R.replace(/\{\}/, tile), R.includes('{}') ? '' : tile); if (!fs.existsSync(path.join(dir, 'around.json'))) { console.log(id, 'waits for', dir); continue; }
@@ -23,6 +25,6 @@ for (const [id, tile] of [['lees', 'west-4'], ['delph', 'delph-1']]) {
   const near = pts.filter(([x, z]) => x > K.x0 + 4 && x < K.x0 + (K.nx - 1) * K.s - 4 && z > K.z0 + 4 && z < K.z0 + (K.ny - 1) * K.s - 4), dy = near.map(([x, z]) => { const [u, v] = to(x, z), i = Math.round((u - A.x0) / A.s), j = Math.round((v - A.z0) / A.s); if (i < 0 || j < 0 || i >= A.nx || j >= A.nz) return NaN; return h[j * A.nx + i] / A.hs - H[Math.round((z - K.z0) / K.s) * K.nx + Math.round((x - K.x0) / K.s)] / 100; }).filter(Number.isFinite), y = med([...dy]), off = dy.map((v) => Math.abs(v - y)).sort((p, q) => p - q);
   console.log(id, 'turn', (a * 180 / Math.PI).toFixed(3), 'to', tx.toFixed(2), tz.toFixed(2), 'roads', best.n + '/' + pts.length, 'mean', best.e.toFixed(3), '95%', best.worst.toFixed(3), 'height', y.toFixed(2), 'half within', off[off.length >> 1]?.toFixed(2), '95%', off[Math.floor(off.length * .95)]?.toFixed(2));
   const path_ = D.path.filter((p, i) => i % 12 === 0 && Math.abs(p[0]) < 235).map((p) => to(p[0], p[1] + 8.2).map((v) => +v.toFixed(1))); // the main street, along the middle of the road
-  out[id] = { tile, turn: +a.toFixed(6), x: +tx.toFixed(3), z: +tz.toFixed(3), y: +y.toFixed(3), street: path_ };
+  out[id] = { tile, turn: +a.toFixed(6), x: +tx.toFixed(3), z: +tz.toFixed(3), y: +y.toFixed(3), street: path_, ...(CUT[id] ? { cut: CUT[id] } : {}) };
 }
 if (Object.keys(out).length) fs.writeFileSync(OUT, JSON.stringify(out) + '\n');

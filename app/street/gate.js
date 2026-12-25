@@ -14,9 +14,9 @@ export function makeGate({ rd, scene, cam, targets }) {
   return {
     frame() { // before each picture
       if (fresh.length) { for (const o of fresh) hold(o); fresh = []; }
-      if (todo.length && busy < 3) { const E = todo.splice(0, 4), was = rd.getRenderTarget(), few = { traverse: (f) => E.forEach((e) => f(e.m)), traverseVisible() {} }; busy++; // the lights are the scene's own
+      for (const t0 = performance.now(); todo.length && busy < 6 && performance.now() - t0 < 6;) { const E = todo.splice(0, 1), was = rd.getRenderTarget(), few = { traverse: (f) => E.forEach((e) => f(e.m)), traverseVisible() {} }; busy++; // the lights are the scene's own
         const all = targets.map((t) => { rd.setRenderTarget(t); return rd.compileAsync(few, cam, scene); }); rd.setRenderTarget(was);
-        Promise.race([Promise.all(all), new Promise((ok) => setTimeout(ok, 15000))]).catch((e) => console.error('gate', e)).then(() => { busy--; for (const e of E) { e.done = true; ready.push(...e.L); e.L = []; e.m = null; } }); }
+        Promise.race([Promise.all(all), new Promise((ok) => setTimeout(ok, 45000))]).catch((e) => console.error('gate', e)).then(() => { busy--; for (const e of E) { e.done = true; ready.push(...e.L); e.L = []; e.m = null; } }); }
       for (let room = 3e6; ready.length && room > 0;) { const h = ready.shift(); room -= bytes(h.m); show(h); } // about 3 MB at once
       if (!busy && !todo.length && !ready.length && calls.length) { for (const f of calls) f(); calls = []; } },
     all() { fresh = []; todo = []; ready = []; for (const h of [...shut]) show(h); for (const e of kinds.values()) { e.done = true; e.L = []; } }, // for the tests and for jumps: everything, now
