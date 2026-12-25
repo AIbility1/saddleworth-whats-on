@@ -106,20 +106,22 @@
   "1232981013": { "w": 5.2, "side": 0, "src": "photographs: no pavement round the Square, the setts meet the road" }
  },
  "skip": [
+  966475737,
   45277427,
   27100756
  ],
  "tags": {
+  "1214808903": { "highway": "path", "src": "the survey shows level ground here, so no flight of steps is drawn" },
   "8726461155": { "amenity": null, "man_made": null, "emergency": null, "src": "the seat by the memorial is drawn by hand" },
   "8726461154": { "amenity": null, "man_made": null, "emergency": null, "src": "the red kiosk beside the Swan is drawn by hand" },
   "8961113415": { "amenity": null, "man_made": null, "emergency": null, "src": "the red kiosk on Dobcross New Road is drawn by hand" }
  },
  "add": [
   { "tags": { "landuse": "retail" }, "p": [ [ -852.2, 567.2 ], [ -866.4, 568.2 ], [ -866.9, 556.4 ], [ -851.6, 557 ] ], "closed": 1, "src": "street photographs: tarmac in front of the Navigation, cars parked on it" },
-  { "tags": { "landuse": "retail" }, "p": [ [ -2561.3, 285.5 ], [ -2562.1, 296.5 ], [ -2553, 297 ], [ -2552, 285 ] ], "closed": 1, "src": "guess: tarmac in front of the Diggle Hotel" },
+  { "tags": { "landuse": "retail" }, "p": [ [ -2561.3, 285.5 ], [ -2562.1, 296.5 ], [ -2553, 297 ], [ -2552, 285 ] ], "closed": 1, "src": "open photograph: tarmac in front of the Diggle Hotel" },
   { "tags": { "highway": "residential", "lane_markings": "yes", "lanes": "2", "lit": "yes", "maxspeed": "20 mph", "name": "Platt Lane", "surface": "asphalt", "sidewalk": "no" }, "p": [ [ -545.83, 906.58 ], [ -552.14, 929.74 ] ], "src": "OpenStreetMap, cut in two here so that the pavement starts beyond the Square, as photographs show" },
   { "tags": { "highway": "residential", "lane_markings": "yes", "lanes": "2", "lit": "yes", "maxspeed": "20 mph", "name": "Platt Lane", "surface": "asphalt", "sidewalk": "left" }, "p": [ [ -552.14, 929.74 ], [ -555.66, 942.68 ], [ -560.77, 968.16 ], [ -560.05, 984.93 ], [ -557.15, 997.93 ], [ -552.75, 1006.83 ], [ -515.79, 1077.86 ], [ -503.92, 1129.28 ], [ -501.48, 1166.41 ], [ -500.97, 1200.89 ], [ -498.97, 1251.49 ], [ -504.48, 1285.15 ], [ -515.79, 1323.93 ], [ -521.89, 1338.78 ], [ -527.39, 1356.73 ] ], "src": "OpenStreetMap, cut in two here so that the pavement starts beyond the Square, as photographs show" },
-  { "tags": { "highway": "residential", "lit": "yes", "maxspeed": "20 mph", "name": "Woods Lane", "surface": "asphalt", "sidewalk": "right" }, "p": [ [ -535.99, 895.35 ], [ -534.95, 910.23 ], [ -532.24, 917.16 ], [ -527.07, 922.02 ], [ -520.14, 927.02 ] ], "src": "OpenStreetMap, cut in two here so that the pavement starts beyond the Square, as photographs show" },
+  { "tags": { "highway": "residential", "lit": "yes", "maxspeed": "20 mph", "name": "Woods Lane", "surface": "asphalt", "sidewalk": "no" }, "p": [ [ -535.99, 895.35 ], [ -534.95, 910.23 ], [ -532.24, 917.16 ], [ -527.07, 922.02 ], [ -520.14, 927.02 ] ], "src": "OpenStreetMap, cut in two here so that the pavement starts beyond the Square, as photographs show" },
   { "tags": { "highway": "residential", "lit": "yes", "maxspeed": "20 mph", "name": "Woods Lane", "surface": "asphalt", "sidewalk": "both" }, "p": [ [ -520.14, 927.02 ], [ -519.93, 927.17 ], [ -475.45, 943.26 ], [ -467.99, 946.21 ], [ -450.39, 952.55 ], [ -435.09, 958.05 ], [ -432.23, 959.08 ], [ -424.03, 961.62 ], [ -413.24, 964.96 ], [ -397.2, 969.59 ], [ -384.4, 972.68 ], [ -364.69, 976.3 ], [ -345.96, 978.18 ], [ -322.38, 980.43 ], [ -289.57, 983.55 ], [ -250.63, 986.69 ], [ -209.86, 987.55 ], [ -205.37, 987.64 ] ], "src": "OpenStreetMap, cut in two here so that the pavement starts beyond the Square, as photographs show" },
   { "tags": { "landuse": "retail" }, "p": [ [ -1886.5, 639.3 ], [ -1893, 639 ], [ -1896.7, 639.4 ], [ -1908.3, 641 ], [ -1914, 643 ], [ -1913.5, 647 ], [ -1886.5, 643 ] ], "closed": 1, "src": "street photographs of Huddersfield Road, Diggle, 2023-2026 (Mapillary, CC BY-SA, looked at only): paving from the road to the shop and the two houses" },
   { "tags": { "landuse": "retail" }, "p": [ [ -1913.5, 642.7 ], [ -1950.6, 646.8 ], [ -1950.4, 649.5 ], [ -1913.7, 646.5 ] ], "closed": 1, "src": "street photographs of Huddersfield Road, Diggle, 2023-2026 (Mapillary, CC BY-SA, looked at only): paving to the nursery" },
