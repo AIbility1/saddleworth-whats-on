@@ -187,7 +187,7 @@ export function landmarks(kit) {
     mass(G, f, { ...red, a: 0, b: 11.8, c: 6, d: 12.7, eave: 5, ridge: 7.4, ops: { v1: [...row(3, 0, 11.6, 3, 1.5, 1.1, R), ...row(3, 0, 11.6, .9, 1.8, 1.3, R)] } }); mass(G, f, { ...red, a: 10.7, b: 15.3, c: 10.2, d: 15.4, eave: 3.2, ridge: 5, along: 'v' });
     sign(G, X.v0[0], 'old', 8.4, 13, f.g + 2.62, f.g + 3.14); block(get('west_red'), X.v0[0], 0, 15.6, f.g + 4.98, f.g + 5.12, .2, .3);
     // the white wall round the tables in front
-    for (const [p, q] of [[[.2, -2.5], [4, -2.5]], [[5.8, -2.5], [15.4, -2.5]], [[.2, -2.5], [.2, -.2]], [[15.4, -2.5], [15.4, -.2]], [[4, -2.5], [4, -1.6]], [[5.8, -2.5], [5.8, -1.6]]]) { const [x0, z0] = f.at(...p), [x1, z1] = f.at(...q), L = Math.hypot(x1 - x0, z1 - z0), m = [(x0 + x1) / 2, (z0 + z1) / 2], h = Math.max(land(x0, z0), land(x1, z1)), yw = Math.atan2(-(z1 - z0), x1 - x0); get('render').box(m[0], h - .7, h + .85, m[1], L + .2, .22, yw); get('trim').box(m[0], h + .85, h + .92, m[1], L + .28, .3, yw); }
+    for (const [p, q] of [[[.2, -1.8], [4, -1.8]], [[5.8, -1.8], [15.4, -1.8]], [[.2, -1.8], [.2, -.2]], [[15.4, -1.8], [15.4, -.2]], [[4, -1.8], [4, -1]], [[5.8, -1.8], [5.8, -1]]]) { const [x0, z0] = f.at(...p), [x1, z1] = f.at(...q), L = Math.hypot(x1 - x0, z1 - z0), m = [(x0 + x1) / 2, (z0 + z1) / 2], h = Math.max(land(x0, z0), land(x1, z1)), yw = Math.atan2(-(z1 - z0), x1 - x0); get('render').box(m[0], h - .7, h + .85, m[1], L + .2, .22, yw); get('trim').box(m[0], h + .85, h + .92, m[1], L + .28, .3, yw); }
   });
 
   // ---------- the Congregational church at Springhead: a plain nave between two pedimented ends
