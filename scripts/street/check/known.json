@@ -1,4 +1,6 @@
 [
+  {"rule":10,"x":339,"z":-799,"why":"the map counts 4 steps here; the 1 m survey sees level ground. Somebody should look."},
+  {"rule":10,"x":1067,"z":-297,"why":"the map counts 3 steps here; the 1 m survey sees level ground. Somebody should look."},
   {"village":"lees","rule":"3","x":-38,"z":-3,"r":6,"why":"A traffic island stands in the middle of this opening and the map draws the road straight through it. Cars pass on either side."},
   {"village":"lees","rule":"8","x":-39,"z":1,"r":6,"why":"A traffic island stands in the middle of this opening and the map draws the road straight through it. Cars pass on either side."},
   {"village":"lees","rule":"9","x":-39,"z":1,"r":6,"why":"A traffic island stands in the middle of this opening and the map draws the road straight through it. Cars pass on either side."},
