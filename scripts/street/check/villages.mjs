@@ -4,7 +4,7 @@
 //  1. the middle is within 150 m of OpenStreetMap's own point (osm: latitude, longitude), or `why` gives the reason it is not
 //  2. the tile named holds the middle and the place you are put down, which is within r of the middle, so that the name you see is the right one
 //  3. you are put down on a road, a lane or a pavement that the map has, with 1 m free all round and no wall or tree within 3 m in front of you
-//  4. signs.json was worked out from these middles: each name board stands where its village begins, and a village with sign: false has none
+//  4. signs.json was worked out from these middles: each name board stands where its village begins, and off the pavement, and a village with sign: false has none
 import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib';
 // the same sum as in around/lib.mjs, which cannot be used here because it opens a whole tile
 const c = Math.cos(53.5488 * Math.PI / 180); const scene = (lat, lon) => { const X = (lon + 2.0055) * 111320 * c * .99985 + .5, Y = (lat - 53.5488) * 111290 - .8; return [-(X + 17.71) * .5167 - (Y + 88.08) * .8562, -((X + 17.71) * .8562 - (Y + 88.08) * .5167)]; };
@@ -31,5 +31,6 @@ for (const v of V) {
 const by = new Map(V.map((v) => [v.n, v])), seen = new Set([...S.gates.map((g) => g[3]), ...S.posts.flatMap((p) => p.slice(2).map((a) => a[0]))]);
 for (const n of seen) if (!by.has(n) || by.get(n).sign === false) bad.push(n + ': on a road sign but not one of the villages with signs. Run signs.mjs');
 for (const [x, z, , n] of S.gates) { const v = by.get(n); if (v && Math.abs(Math.hypot(x - v.x, z - v.z) - v.r) > 75) say(v, `a name board at ${x}, ${z} is ${Math.hypot(x - v.x, z - v.z).toFixed(0)} m from the middle, not about ${v.r}. Run signs.mjs`); }
+for (const [x, z, yaw, n] of S.gates) for (const t of T.values()) if (inside(t.box, x, z)) { const { A, PV } = load(t), w = .32 + n.length * .055; if ([-w, 0, w].some((o) => PV[Math.min(A.fz - 1, Math.max(0, Math.round(z - Math.sin(yaw) * o - A.z0))) * A.fx + Math.min(A.fx - 1, Math.max(0, Math.round(x + Math.cos(yaw) * o - A.x0)))] > 100)) bad.push(`${n}: a name board stands on the pavement at ${x}, ${z}`); break; }
 for (const v of V) if (v.sign !== false && !seen.has(v.n)) say(v, 'on no road sign at all. Run signs.mjs');
 for (const b of bad) console.log(b); console.log(V.length + ' villages, ' + (bad.length ? bad.length + ' to put right' : 'all right')); process.exit(bad.length ? 1 : 0);
