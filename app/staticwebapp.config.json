@@ -16,7 +16,7 @@
   },
   "navigationFallback": {
     "rewrite": "/index.html",
-    "exclude": ["/data/*", "/js/*", "/assets/*", "*.png", "*.jpg", "*.svg", "*.ico", "*.js", "*.css", "*.json"]
+    "exclude": ["/data/*", "/js/*", "/assets/*", "*.png", "*.jpg", "*.svg", "*.ico", "*.js", "*.css", "*.json", "*.gz"]
   },
   "mimeTypes": {
     ".json": "application/json"
