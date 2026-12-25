@@ -1,6 +1,4 @@
 [
-  {"rule":10,"x":339,"z":-799,"why":"the map counts 4 steps here; the 1 m survey sees level ground. Somebody should look."},
-  {"rule":10,"x":1067,"z":-297,"why":"the map counts 3 steps here; the 1 m survey sees level ground. Somebody should look."},
   {"village":"lees","rule":"3","x":-38,"z":-3,"r":6,"why":"A traffic island stands in the middle of this opening and the map draws the road straight through it. Cars pass on either side."},
   {"village":"lees","rule":"8","x":-39,"z":1,"r":6,"why":"A traffic island stands in the middle of this opening and the map draws the road straight through it. Cars pass on either side."},
   {"village":"lees","rule":"9","x":-39,"z":1,"r":6,"why":"A traffic island stands in the middle of this opening and the map draws the road straight through it. Cars pass on either side."},
@@ -52,5 +50,13 @@
   {"village":"delph","rule":"8","x":4,"z":70,"r":6,"why":"The buildings on the map leave less than a car and a half of room here."},
   {"village":"delph","rule":"8","x":-71,"z":-24,"r":6,"why":"The buildings on the map leave less than a car and a half of room here."},
   {"village":"delph","rule":"9","x":-71,"z":-24,"r":6,"why":"The buildings on the map leave less than a car and a half of room here."},
-  {"village":"delph","rule":"10","x":-126,"z":84,"r":6,"why":"The survey shows no rise worth a step here, so the ground is left as a slope."}
+  {"village":"delph","rule":"10","x":-126,"z":84,"r":6,"why":"The survey shows no rise worth a step here, so the ground is left as a slope."},
+  {"rule":"7","x":-3064,"z":4145,"r":8,"why":"Denshaw Fold is an unpaved lane that ends in the yard between the houses, as the map has it."},
+  {"rule":"8","x":-1689,"z":1937,"r":10,"why":"Dale Lane runs between two drystone walls that the map puts under 3 m apart."},
+  {"rule":"9","x":-1710,"z":1793,"r":8,"why":"Dale Lane: two field walls come to the edge of a lane under 3 m wide."},
+  {"rule":"8","x":-1240,"z":4701,"r":10,"why":"Mantley Lane runs between two drystone walls that the map puts under 3 m apart."},
+  {"rule":"9","x":-1264,"z":2206,"r":6,"why":"A short wall that stands in the car park, as on the map."},
+  {"rule":"4","x":-317,"z":1620,"r":6,"why":"Shutt Lane meets its bridge over the old railway path with a rise of 17 cm in half a metre, the very edge of the rule."},
+  {"rule":10,"x":339,"z":-799,"why":"the map counts 4 steps here; the 1 m survey sees level ground. Somebody should look."},
+  {"rule":10,"x":1067,"z":-297,"why":"the map counts 3 steps here; the 1 m survey sees level ground. Somebody should look."}
 ]
