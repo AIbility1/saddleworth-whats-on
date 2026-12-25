@@ -2608,6 +2608,21 @@
         "instagram": "https://www.instagram.com/thecottonrestaurant/",
         "phone": "0161 526 8139"
       }
+    },
+    {
+      "id": "albion-farm",
+      "name": "Albion Farm Shop & Café",
+      "type": "Farm shop & café",
+      "kind": "shop",
+      "village": "Delph",
+      "lat": 53.5587,
+      "lng": -2.0333,
+      "address": "Albion Farm, Oldham Road, Delph, OL3 5RQ",
+      "blurb": "Working farm on the Oldham Road with a farm shop, a café for all-day breakfasts, light lunches and afternoon tea, and the Turkey Shed for events.",
+      "tags": ["Farm shop", "Café", "Events shed"],
+      "links": {
+        "website": "https://www.albionfarmshop.co.uk/"
+      }
     }
   ],
   "events": [
@@ -2742,10 +2757,11 @@
       "category": "community",
       "categories": ["community", "ent", "kids"],
       "start": "2026-12-05",
-      "time": "Until 2 January · times vary, check when booking",
-      "description": "The Millgate’s festive show. Oh yes it is.",
+      "time": "26 & 27 Dec 11:00, 15:00 · 28–30 Dec 14:00, 18:00 · New Year’s Eve 12:00 · 2 Jan 14:00, 18:00",
+      "description": "The Millgate’s festive show. Oh yes it is. No shows on New Year’s Day. Only some performances still had tickets in the week before Christmas, so book ahead.",
       "source": "https://millgateartscentre.co.uk/events/pied-piper-of-hamelin/",
-      "end": "2027-01-02"
+      "end": "2027-01-02",
+      "offer": "Adults £22–£23 · children £20–£21"
     },
     {
       "id": "millgate-analyst-2027",
@@ -3578,7 +3594,10 @@
       "time": "Evening",
       "recurrence": {
         "freq": "weekly",
-        "day": "thu"
+        "day": "thu",
+        "except": [
+          "2026-12-31"
+        ]
       },
       "offer": "2 starters + 2 mains £20",
       "description": "Thursday curry club.",
@@ -5201,7 +5220,7 @@
       "categories": ["ent", "music"],
       "start": "2026-12-31",
       "time": "19:30 till late",
-      "description": "Community New Year’s Eve party run by the DVC. It was expected to sell out, with priority for Dobcross residents and past supporters, so check with the club before setting off (contact on its events page).",
+      "description": "Community New Year’s Eve party run by the DVC; the club opens at 16:00. It was expected to sell out, with priority for Dobcross residents and past supporters, so check with the club before setting off (contact on its events page).",
       "offer": "£18",
       "source": "https://www.dobcross.club/upcoming-events"
     },
@@ -5678,6 +5697,73 @@
       "description": "A brew, a chat and a good book to take home.",
       "offer": "Free",
       "source": "https://hla.oldham.gov.uk/event/chat-and-choose-2/2027-01-08/"
+    },
+    {
+      "id": "whitelion-nye-2026",
+      "business": "white-lion",
+      "title": "New Year’s Eve Party: DJ & Karaoke",
+      "category": "ent",
+      "categories": ["ent", "music"],
+      "start": "2026-12-31",
+      "time": "From 20:00",
+      "description": "A DJ and karaoke see the old year out in Delph. All welcome, and no ticket or price is mentioned.",
+      "source": "https://whiteliondelph.co.uk/events/dj-karaoke/"
+    },
+    {
+      "id": "turkey-shed-nye-2026",
+      "business": "albion-farm",
+      "title": "New Year’s Eve at the Turkey Shed (sold out)",
+      "category": "music",
+      "categories": ["music", "food"],
+      "start": "2026-12-31",
+      "time": "19:00–02:00",
+      "description": "Sold out. Live music from Shenanigans with a buffet included. Over-18s only.",
+      "source": "https://www.eventbrite.com/e/new-years-eve-202627-the-turkey-shed-tickets-2003286623217"
+    },
+    {
+      "id": "threecrowns-nye-2026",
+      "business": "three-crowns",
+      "title": "New Year’s Eve at the Three Crowns",
+      "category": "ent",
+      "categories": ["ent", "music"],
+      "start": "2026-12-31",
+      "time": "20:00–01:00",
+      "description": "Music, drinks and a toast at midnight. Tickets are sold at the bar; the price is not published.",
+      "offer": "Tickets at the bar",
+      "source": "https://allevents.in/oldham/new-years-eve/200031158707947"
+    },
+    {
+      "id": "society-nye-2026",
+      "business": "society-by-whittles",
+      "title": "New Year’s Eve: The Reet Beautiful South",
+      "category": "music",
+      "categories": ["music", "ent"],
+      "start": "2026-12-31",
+      "time": "From 19:00",
+      "description": "Live Beautiful South and Paul Heaton songs, then a DJ past midnight, with a glass of prosecco for the toast. Ask the venue about tickets, as no price is published.",
+      "source": "https://allevents.in/oldham/new-years-eve-the-reet-beautiful-south/200030820688211"
+    },
+    {
+      "id": "kingfisher-nye-kids-2026",
+      "business": "kingfisher",
+      "title": "New Year’s Eve Kids’ Disco Party",
+      "category": "kids",
+      "categories": ["kids", "ent"],
+      "start": "2026-12-31",
+      "time": "13:00–15:00",
+      "description": "An early New Year’s Eve for little ones, with a disco and a children’s entertainer. No ticket or price is mentioned.",
+      "source": "https://www.kingfisherpubsaddleworth.co.uk/whats-on"
+    },
+    {
+      "id": "kingfisher-nye-disco-2026",
+      "business": "kingfisher",
+      "title": "New Year’s Eve Disco",
+      "category": "ent",
+      "categories": ["ent", "kids"],
+      "start": "2026-12-31",
+      "time": "17:00–22:30",
+      "description": "The evening disco, billed by the pub as a children’s party. The pub itself stays open until 1am.",
+      "source": "https://www.kingfisherpubsaddleworth.co.uk/whats-on"
     }
   ]
 }
