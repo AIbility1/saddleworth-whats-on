@@ -64,6 +64,8 @@ What the build does so that a new tile keeps the rules, wherever the map data le
 - pavement stops at the first wall or house, and a kerb alone runs on where there is no room for paving; there is no kerb across the mouth of a lane or a private road; the kerb runs up to a bridge's own;
 - a bridge, and the road each side of it, take their height from the survey of what is on top, because the ground survey has bridges taken out;
 - signs, poles, bins, benches and stops that would stand in a road stand beside it;
+- where trees hide a bridge's end from above, its height is the line of its own deck, and the ground beyond is a straight line to the first good survey;
+- a roof on posts (`building=roof`) is not a house: it is listed under `canopies` in `around.json` as `[ground, top, x, z, ...]` for the page to draw;
 - **guesses:** a road that stops with nothing there gets a fence across its end; roofs steeper than .64 a metre across are taken as a badly seen eave and flattened by lifting it.
 
 For a quick trial, give a box in place of a name: `node build.mjs 0,400,700,1000 DOWNLOADS OUT`.
