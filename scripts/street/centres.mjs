@@ -22,6 +22,7 @@ for (const [id, tile] of [['lees', 'west-4'], ['delph', 'delph-1']]) {
   const M = A.nx * A.nz, h = new Int32Array(M); for (let j = 0, k = 0; j < A.nz; j++) for (let i = 0; i < A.nx; i++, k++) { const d = (G[k] | G[k + M] << 8) << 16 >> 16; h[k] = d + (i ? h[k - 1] : 0) + (j ? h[k - A.nx] : 0) - (i && j ? h[k - A.nx - 1] : 0); } // as app/street/sheets.js reads them
   const near = pts.filter(([x, z]) => x > K.x0 + 4 && x < K.x0 + (K.nx - 1) * K.s - 4 && z > K.z0 + 4 && z < K.z0 + (K.ny - 1) * K.s - 4), dy = near.map(([x, z]) => { const [u, v] = to(x, z), i = Math.round((u - A.x0) / A.s), j = Math.round((v - A.z0) / A.s); if (i < 0 || j < 0 || i >= A.nx || j >= A.nz) return NaN; return h[j * A.nx + i] / A.hs - H[Math.round((z - K.z0) / K.s) * K.nx + Math.round((x - K.x0) / K.s)] / 100; }).filter(Number.isFinite), y = med([...dy]), off = dy.map((v) => Math.abs(v - y)).sort((p, q) => p - q);
   console.log(id, 'turn', (a * 180 / Math.PI).toFixed(3), 'to', tx.toFixed(2), tz.toFixed(2), 'roads', best.n + '/' + pts.length, 'mean', best.e.toFixed(3), '95%', best.worst.toFixed(3), 'height', y.toFixed(2), 'half within', off[off.length >> 1]?.toFixed(2), '95%', off[Math.floor(off.length * .95)]?.toFixed(2));
-  out[id] = { tile, turn: +a.toFixed(6), x: +tx.toFixed(3), z: +tz.toFixed(3), y: +y.toFixed(3) };
+  const path_ = D.path.filter((p, i) => i % 12 === 0 && Math.abs(p[0]) < 235).map((p) => to(p[0], p[1] + 8.2).map((v) => +v.toFixed(1))); // the main street, along the middle of the road
+  out[id] = { tile, turn: +a.toFixed(6), x: +tx.toFixed(3), z: +tz.toFixed(3), y: +y.toFixed(3), street: path_ };
 }
 if (Object.keys(out).length) fs.writeFileSync(OUT, JSON.stringify(out) + '\n');
