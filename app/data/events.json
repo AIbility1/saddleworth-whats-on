@@ -2948,7 +2948,10 @@
       "time": "17:00–18:30",
       "recurrence": {
         "freq": "weekly",
-        "day": "fri"
+        "day": "fri",
+        "except": [
+          "2027-01-01"
+        ]
       },
       "offer": "£19 per person",
       "source": "https://www.thewhitehart.co.uk/event/may-dining-deals/"
@@ -3526,10 +3529,13 @@
       "recurrence": {
         "freq": "monthly",
         "week": -1,
-        "day": "fri"
+        "day": "fri",
+        "except": [
+          "2027-03-26"
+        ]
       },
       "offer": "£45pp · 3 courses",
-      "description": "The bottomless one, last Friday of the month.",
+      "description": "The bottomless one, usually the last Friday of the month. 2027 dates so far: 29 January, 26 February, 19 March and 30 April.",
       "source": "https://www.museuppermill.com/"
     },
     {
@@ -3540,7 +3546,11 @@
       "time": "12:00–15:00 & 17:00–20:15",
       "recurrence": {
         "freq": "weekly",
-        "day": "mon"
+        "day": "mon",
+        "except": [
+          "2026-12-28",
+          "2027-01-04"
+        ]
       },
       "offer": "2 steaks + sides + drinks from £39",
       "description": "Two steaks, two sides, two sauces and two drinks — rump £39, sirloin £49, fillet £59.",
@@ -3854,12 +3864,12 @@
       "title": "Fixed Price Menu",
       "category": "offer",
       "categories": ["offer", "food"],
-      "time": "Mon–Fri from 4pm · Sat & Sun 1–5pm",
+      "time": "Sun–Fri while food is served · Sat 13:00–17:00",
       "start": "2026-08-13",
       "end": "2027-08-31",
       "offer": "2 courses £17 · 3 for £20",
-      "description": "The Old Original's set menu, most of the week.",
-      "source": "https://www.theoldoriginal.co.uk/menu.pdf"
+      "description": "The Old Original’s set menu. The Christmas version ended on 22 December, so ring to check it is on over New Year.",
+      "source": "https://www.theoldoriginal.co.uk/menus"
     },
     {
       "id": "oldoriginal-curry-mon",
@@ -4233,7 +4243,11 @@
       "time": "09:00–10:00",
       "recurrence": {
         "freq": "weekly",
-        "day": "sat"
+        "day": "sat",
+        "except": [
+          "2026-12-26",
+          "2027-01-02"
+        ]
       },
       "description": "The play-phase academy that feeds the junior league teams — term-time Saturdays on the school astro.",
       "source": "https://www.saddleworthfc.org/"
@@ -4441,7 +4455,10 @@
       "time": "10:00–10:30 (term time)",
       "recurrence": {
         "freq": "weekly",
-        "day": "tue"
+        "day": "tue",
+        "except": [
+          "2026-12-29"
+        ]
       },
       "offer": "Free",
       "description": "Songs, rhymes and stories for under-5s with the library team, then free play.",
@@ -4468,7 +4485,10 @@
       "time": "Tuesday evenings",
       "recurrence": {
         "freq": "weekly",
-        "day": "tue"
+        "day": "tue",
+        "except": [
+          "2026-12-29"
+        ]
       },
       "description": "All three sections of the 20th Oldham Scout Group meet at the Methodist Centre — ages 6 to 14.",
       "source": "https://www.uppermillmethodistchurch.org.uk/20th-oldham-scout-group"
@@ -4729,7 +4749,10 @@
       "time": "17:00–18:00 · term time",
       "recurrence": {
         "freq": "weekly",
-        "day": "mon"
+        "day": "mon",
+        "except": [
+          "2026-12-28"
+        ]
       },
       "description": "Saddleworth 3Ds' first-kicks academy for four-to-sevens, with thirty-plus junior teams to grow into. As listed on the club site — confirm with coach Mark Aston (07429 159854).",
       "source": "https://saddleworth3ds.club/football-academy"
@@ -4742,7 +4765,10 @@
       "time": "20:00 · term time",
       "recurrence": {
         "freq": "weekly",
-        "day": "tue"
+        "day": "tue",
+        "except": [
+          "2026-12-29"
+        ]
       },
       "description": "The Saddleworth & Oldham Rock Choir rehearses weekly in term time — night and venue per the 2024 listing, so book a free taster via rockchoir.com to confirm before turning up.",
       "source": "https://www.joinachoir.com/uk/england/greater-manchester/saddleworth-oldham-evening-rock-choir/"
@@ -4809,7 +4835,10 @@
       "time": "17:00–19:30 · term time",
       "recurrence": {
         "freq": "weekly",
-        "day": "tue"
+        "day": "tue",
+        "except": [
+          "2026-12-29"
+        ]
       },
       "description": "Strength & Flexibility (17:00, 6–16s), Acro skills, flips & tricks (17:30) and Contemporary (18:30, 7–18s) with the not-for-profit SSD CIC. Book via their ClassForKids page.",
       "source": "https://saddleworth-school-of-dance.classforkids.io/"
@@ -4822,7 +4851,10 @@
       "time": "18:00–19:00 · term time",
       "recurrence": {
         "freq": "weekly",
-        "day": "wed"
+        "day": "wed",
+        "except": [
+          "2026-12-30"
+        ]
       },
       "description": "Breakdance for 7–16s at the Civic Hall — book via ClassForKids.",
       "source": "https://saddleworth-school-of-dance.classforkids.io/"
@@ -4835,7 +4867,10 @@
       "time": "17:00–20:45 · term time",
       "recurrence": {
         "freq": "weekly",
-        "day": "thu"
+        "day": "thu",
+        "except": [
+          "2026-12-31"
+        ]
       },
       "description": "Street Dance for 5/6s (17:00), Acro Dance 7–16s (17:30), then Street Dance for 7–10s (18:45) and 11–17s (19:45). Book via ClassForKids.",
       "source": "https://saddleworth-school-of-dance.classforkids.io/"
@@ -4848,7 +4883,10 @@
       "time": "Beavers 18:00 · Cubs 19:00 · Scouts 20:15 · term time",
       "recurrence": {
         "freq": "weekly",
-        "day": "tue"
+        "day": "tue",
+        "except": [
+          "2026-12-29"
+        ]
       },
       "description": "Beavers from six, Cubs at seven and Scouts at quarter-past eight, every Tuesday in term time at the Methodist Centre. Times per the official Scouts group finder — the group’s own site lists slightly different hours, so double-check when joining.",
       "source": "https://www.scouts.org.uk/groups/10016719?slug=20th-Oldham-Uppermill-Methodist"
@@ -5139,16 +5177,6 @@
       "source": "https://caffegrandeabaco.com/live-music"
     },
     {
-      "id": "abaco-boxing-day-2026",
-      "business": "caffe-grande-abaco",
-      "title": "Boxing Day Live Music: Reece Bowman",
-      "category": "music",
-      "start": "2026-12-26",
-      "time": "15:00–18:00",
-      "description": "Reece Bowman plays the afternoon. A second act, still to be named, is listed for 18:00 to 21:00.",
-      "source": "https://caffegrandeabaco.com/live-music"
-    },
-    {
       "id": "abaco-dec27-2026",
       "business": "caffe-grande-abaco",
       "title": "Live Music: Kieron McMahon",
@@ -5180,7 +5208,7 @@
       "recurrence": {
         "freq": "weekly",
         "day": "sat",
-        "from": "2027-01-02"
+        "from": "2027-01-09"
       },
       "time": "See Abaco’s live music page",
       "description": "Local musicians and singers play every Friday, Saturday and Sunday. The line-up goes up a few weeks ahead.",
@@ -5194,7 +5222,7 @@
       "recurrence": {
         "freq": "weekly",
         "day": "sun",
-        "from": "2027-01-03"
+        "from": "2027-01-10"
       },
       "time": "Usually afternoon",
       "description": "Local musicians and singers play every Friday, Saturday and Sunday. The line-up goes up a few weeks ahead.",
@@ -5764,6 +5792,442 @@
       "time": "17:00–22:30",
       "description": "The evening disco, billed by the pub as a children’s party. The pub itself stays open until 1am.",
       "source": "https://www.kingfisherpubsaddleworth.co.uk/whats-on"
+    },
+    {
+      "id": "pack-walk-2026",
+      "venue": {
+        "name": "Castleshaw car park",
+        "village": "Delph",
+        "lat": 53.57954,
+        "lng": -2.00619
+      },
+      "title": "Christmas Pack Walk for Dogs",
+      "category": "active",
+      "categories": ["active", "community"],
+      "start": "2026-12-27",
+      "time": "11:00",
+      "description": "An easy 2.5-mile walk with no stiles, from Castleshaw to Cavallo Coffee Box on Millcroft Lane, Delph. Fancy dress welcome. Raises money for Gundog Haven Rescue.",
+      "offer": "£6 donation per dog",
+      "source": "https://saddind.co.uk/step-out-with-four-legged-friends-on-festive-pack-walk/"
+    },
+    {
+      "id": "society-dec27-2026",
+      "business": "society-by-whittles",
+      "title": "Sunday Session: Burke n Hoff",
+      "category": "music",
+      "start": "2026-12-27",
+      "time": "Doors 16:00 · band 18:00",
+      "description": "Live band for the Sunday after Christmas, starting later than usual because of the football.",
+      "source": "https://allevents.in/oldham/sunday-sessions-burke-n-hoff/200031346744658"
+    },
+    {
+      "id": "kingfisher-quiz-dec30-2026",
+      "business": "kingfisher",
+      "title": "End of Year Quiz",
+      "category": "quiz",
+      "start": "2026-12-30",
+      "time": "20:00–22:30",
+      "description": "One last pub quiz before 2027.",
+      "source": "https://www.kingfisherpubsaddleworth.co.uk/whats-on"
+    },
+    {
+      "id": "abaco-jan1-2027",
+      "business": "caffe-grande-abaco",
+      "title": "New Year’s Day Live Music: Kieron McMahon",
+      "category": "music",
+      "start": "2027-01-01",
+      "time": "18:00–21:00",
+      "description": "Kieron McMahon sings in the new year.",
+      "source": "https://caffegrandeabaco.com/live-music"
+    },
+    {
+      "id": "abaco-jan2-2027",
+      "business": "caffe-grande-abaco",
+      "title": "Live Music: Reece Bowman, then Charlie Whittaker",
+      "category": "music",
+      "start": "2027-01-02",
+      "time": "15:00–18:00 and 18:00–21:00",
+      "description": "Reece Bowman plays the afternoon and Charlie Whittaker the evening.",
+      "source": "https://caffegrandeabaco.com/live-music"
+    },
+    {
+      "id": "abaco-jan3-2027",
+      "business": "caffe-grande-abaco",
+      "title": "Sunday Live Music (act to be announced)",
+      "category": "music",
+      "start": "2027-01-03",
+      "time": "16:00–19:00",
+      "description": "The act was still to be named when we checked on Christmas Day.",
+      "source": "https://caffegrandeabaco.com/live-music"
+    },
+    {
+      "id": "hyrox-sim-jan-2027",
+      "venue": {
+        "name": "HyFit HQ, Warth Mill",
+        "village": "Diggle",
+        "lat": 53.56738,
+        "lng": -1.99507
+      },
+      "title": "HYROX Sim: Race Rehearsal",
+      "category": "active",
+      "categories": ["active", "kids"],
+      "start": "2027-01-10",
+      "time": "Ages 10–15 from 09:00 · adults 11:00–15:20 starts",
+      "description": "Eight 1km runs and eight workout stations, alone or as a pair, ten days before the Manchester race. Beginners and non-members welcome. Enter online first.",
+      "offer": "Adults £20 solo, £30 a pair · ages 10–15 £12, £20 a pair",
+      "source": "https://thehyfitgames.co.uk/hyrox-sim"
+    },
+    {
+      "id": "she-matters-springhead",
+      "business": "springhead-community-centre",
+      "title": "She Matters: Women’s Mental Health Group",
+      "category": "community",
+      "start": "2027-01-13",
+      "time": "19:00",
+      "description": "First session at its new home. A women-only group for talking about mental health in a safe space. Sessions are on Wednesdays from January; ask the group which weeks.",
+      "source": "https://allevents.in/oldham/she-matters/200031191626907"
+    },
+    {
+      "id": "society-open-mic-2nd",
+      "business": "society-by-whittles",
+      "title": "Open Mic Night with Dan Fielden",
+      "category": "music",
+      "recurrence": {
+        "freq": "monthly",
+        "week": 2,
+        "day": "thu",
+        "from": "2027-01-14"
+      },
+      "time": "20:00",
+      "description": "Play, sing, or have a go at acoustic karaoke with the words in front of you. Second and fourth Thursday of the month.",
+      "source": "https://allevents.in/oldham/open-mic-night-hosted-by-dan-fielden/200031296870403"
+    },
+    {
+      "id": "society-open-mic-4th",
+      "business": "society-by-whittles",
+      "title": "Open Mic Night with Dan Fielden",
+      "category": "music",
+      "recurrence": {
+        "freq": "monthly",
+        "week": 4,
+        "day": "thu",
+        "from": "2027-01-14"
+      },
+      "time": "20:00",
+      "description": "Play, sing, or have a go at acoustic karaoke with the words in front of you. Second and fourth Thursday of the month.",
+      "source": "https://allevents.in/oldham/open-mic-night-hosted-by-dan-fielden/200031296870403"
+    },
+    {
+      "id": "royalgeorge-line-dancing",
+      "business": "royal-george",
+      "title": "Toe The Lime: Social Line Dancing",
+      "category": "active",
+      "categories": ["active", "ent"],
+      "recurrence": {
+        "freq": "weekly",
+        "day": "thu",
+        "from": "2027-01-14"
+      },
+      "time": "19:00",
+      "description": "Beginner-friendly line dancing upstairs at the Royal George. No need to book; the bar is open beforehand.",
+      "offer": "£5, cash on the door",
+      "source": "https://allevents.in/oldham/toe-the-lime-social-line-dancing-greenfield/200031346744704"
+    },
+    {
+      "id": "railway-joy-diversion-2027",
+      "business": "railway-inn",
+      "title": "Joy Diversion: Joy Division Tribute",
+      "category": "music",
+      "start": "2027-01-23",
+      "time": "20:00",
+      "description": "A full Joy Division set from the Manchester tribute band, with support from Stepford Wives.",
+      "source": "https://allevents.in/oldham/joy-diversion-the-joy-division-tribute-oldham/200030896253723"
+    },
+    {
+      "id": "christmas-tree-collection-2027",
+      "venue": {
+        "name": "Your doorstep, OL postcodes",
+        "village": "Saddleworth",
+        "lat": 53.5535,
+        "lng": -2.0085
+      },
+      "title": "Christmas Tree Collection for Forget Me Not Hospice",
+      "category": "community",
+      "start": "2027-01-07",
+      "end": "2027-01-22",
+      "time": "Book online before 10 January",
+      "description": "Volunteers collect real Christmas trees from homes across Saddleworth and recycle them, raising money for the children’s hospice.",
+      "offer": "From £12 a tree",
+      "source": "https://saddind.co.uk/give-your-christmas-tree-a-second-life-with-hospice-collection-service/"
+    },
+    {
+      "id": "nurture-baby-reflexology-2027",
+      "business": "nurture-saddleworth",
+      "title": "Five-Week Baby Reflexology Course",
+      "category": "kids",
+      "recurrence": {
+        "freq": "weekly",
+        "day": "wed",
+        "from": "2027-01-06",
+        "until": "2027-02-03"
+      },
+      "time": "12:00–13:00",
+      "description": "For babies from 4 weeks to 12 months and their grown-ups. One course over five Wednesdays, so book before the first.",
+      "offer": "£50 for five weeks",
+      "source": "https://www.nurturesaddleworth.co.uk/"
+    },
+    {
+      "id": "threecrowns-pie",
+      "business": "three-crowns",
+      "title": "Pie Night",
+      "category": "offer",
+      "categories": ["offer", "food"],
+      "recurrence": {
+        "freq": "weekly",
+        "day": "wed"
+      },
+      "time": "16:00–20:00",
+      "description": "Any two pies: meat and potato, chicken and mushroom, or cheese and onion, with mash, veg and gravy.",
+      "offer": "2 for £20",
+      "source": "https://allevents.in/oldham/pie-night-every-wednesday2-for-20/200031312723735"
+    },
+    {
+      "id": "threecrowns-burger",
+      "business": "three-crowns",
+      "title": "Burger Night",
+      "category": "offer",
+      "categories": ["offer", "food"],
+      "recurrence": {
+        "freq": "weekly",
+        "day": "thu"
+      },
+      "time": "16:00–20:00",
+      "description": "Two burgers for one price, from cheese and bacon to halloumi and vegan.",
+      "offer": "2 for £20",
+      "source": "https://allevents.in/oldham/burger-night-every-thursday-2-for-20/200031373681551"
+    },
+    {
+      "id": "threecrowns-chippy",
+      "business": "three-crowns",
+      "title": "Chippy Tea Friday",
+      "category": "offer",
+      "categories": ["offer", "food"],
+      "recurrence": {
+        "freq": "weekly",
+        "day": "fri",
+        "from": "2027-01-08"
+      },
+      "time": "From 16:00",
+      "description": "Two chippy teas for one price every Friday.",
+      "offer": "2 for £20",
+      "source": "https://allevents.in/oldham/chippy-tea-every-fry-day-2-for-20/200031355613352"
+    },
+    {
+      "id": "spicelounge-tapas",
+      "business": "lees-spice-lounge",
+      "title": "Indian Tapas Night",
+      "category": "food",
+      "categories": ["food", "offer"],
+      "recurrence": {
+        "freq": "weekly",
+        "day": "wed"
+      },
+      "time": "Evening",
+      "description": "Poppadoms and chutneys, then small plates picked in three steps, with a side, rice, nan and salad.",
+      "offer": "£18.95 per person",
+      "source": "https://www.leesspicelounge.co.uk/"
+    },
+    {
+      "id": "whitelion-early-bird",
+      "business": "white-lion",
+      "title": "Early Bird Menu",
+      "category": "offer",
+      "categories": ["offer", "food"],
+      "start": "2026-12-28",
+      "end": "2027-08-31",
+      "time": "Mon–Thu 12:00–14:30 & 16:30–18:00 · Fri 12:00–14:30",
+      "description": "A shorter menu at lunch and teatime on weekdays.",
+      "offer": "1/2/3 courses £8.95/£10.95/£12.95",
+      "source": "https://whiteliondelph.co.uk/events/early-bird-menu/"
+    },
+    {
+      "id": "digglelock-sunday-roast",
+      "business": "diggle-lock",
+      "title": "First-Sunday Roast",
+      "category": "food",
+      "recurrence": {
+        "freq": "monthly",
+        "week": 1,
+        "day": "sun",
+        "from": "2027-02-01"
+      },
+      "time": "From 15:00",
+      "description": "Diggle Lock serves a Sunday roast once a month, on the first Sunday.",
+      "source": "https://www.digglelock.co.uk/"
+    },
+    {
+      "id": "roebuck-boxing-day-2026",
+      "business": "roebuck-inn",
+      "title": "Boxing Day Menu",
+      "category": "food",
+      "start": "2026-12-26",
+      "time": "From 12:00",
+      "description": "A set menu for Boxing Day with views over Strinesdale. Ring 0161 624 7819 to check for a table.",
+      "offer": "2 courses £27 · 3 for £32",
+      "source": "https://the-roebuck-inn.co.uk/boxing-day-menu/"
+    },
+    {
+      "id": "apollos-greek-night-2027-01-22",
+      "business": "la-bella",
+      "title": "Greek Night",
+      "category": "ent",
+      "categories": ["ent", "food", "music"],
+      "start": "2027-01-22",
+      "time": "Evening",
+      "description": "Four-course set menu with live bouzouki, Greek dancing and plate smashing. Book on 0161 560 2560; a deposit is needed.",
+      "source": "https://apollosrestaurant.co.uk/event/"
+    },
+    {
+      "id": "apollos-greek-night-2027-02-19",
+      "business": "la-bella",
+      "title": "Greek Night: Valentine’s Special",
+      "category": "ent",
+      "categories": ["ent", "food", "music"],
+      "start": "2027-02-19",
+      "time": "Evening",
+      "description": "Four-course set menu with live bouzouki, Greek dancing and plate smashing. Book on 0161 560 2560; a deposit is needed.",
+      "source": "https://apollosrestaurant.co.uk/event/"
+    },
+    {
+      "id": "apollos-greek-night-2027-03-19",
+      "business": "la-bella",
+      "title": "Greek Night",
+      "category": "ent",
+      "categories": ["ent", "food", "music"],
+      "start": "2027-03-19",
+      "time": "Evening",
+      "description": "Four-course set menu with live bouzouki, Greek dancing and plate smashing. Book on 0161 560 2560; a deposit is needed.",
+      "offer": "£30 per person",
+      "source": "https://apollosrestaurant.co.uk/event/"
+    },
+    {
+      "id": "apollos-greek-night-2027-04-24",
+      "business": "la-bella",
+      "title": "Greek Night",
+      "category": "ent",
+      "categories": ["ent", "food", "music"],
+      "start": "2027-04-24",
+      "time": "Evening",
+      "description": "Four-course set menu with live bouzouki, Greek dancing and plate smashing. Book on 0161 560 2560; a deposit is needed.",
+      "offer": "£30 per person",
+      "source": "https://apollosrestaurant.co.uk/event/"
+    },
+    {
+      "id": "apollos-greek-night-2027-06-18",
+      "business": "la-bella",
+      "title": "Greek Night",
+      "category": "ent",
+      "categories": ["ent", "food", "music"],
+      "start": "2027-06-18",
+      "time": "Evening",
+      "description": "Four-course set menu with live bouzouki, Greek dancing and plate smashing. Book on 0161 560 2560; a deposit is needed.",
+      "offer": "£30 per person",
+      "source": "https://apollosrestaurant.co.uk/event/"
+    },
+    {
+      "id": "apollos-greek-night-2027-08-28",
+      "business": "la-bella",
+      "title": "Greek Night",
+      "category": "ent",
+      "categories": ["ent", "food", "music"],
+      "start": "2027-08-28",
+      "time": "Evening",
+      "description": "Four-course set menu with live bouzouki, Greek dancing and plate smashing. Book on 0161 560 2560; a deposit is needed.",
+      "offer": "£30 per person",
+      "source": "https://apollosrestaurant.co.uk/event/"
+    },
+    {
+      "id": "apollos-greek-night-2027-09-17",
+      "business": "la-bella",
+      "title": "Greek Night",
+      "category": "ent",
+      "categories": ["ent", "food", "music"],
+      "start": "2027-09-17",
+      "time": "Evening",
+      "description": "Four-course set menu with live bouzouki, Greek dancing and plate smashing. Book on 0161 560 2560; a deposit is needed.",
+      "offer": "£30 per person",
+      "source": "https://apollosrestaurant.co.uk/event/"
+    },
+    {
+      "id": "apollos-greek-night-2027-10-22",
+      "business": "la-bella",
+      "title": "Greek Night",
+      "category": "ent",
+      "categories": ["ent", "food", "music"],
+      "start": "2027-10-22",
+      "time": "Evening",
+      "description": "Four-course set menu with live bouzouki, Greek dancing and plate smashing. Book on 0161 560 2560; a deposit is needed.",
+      "offer": "£30 per person",
+      "source": "https://apollosrestaurant.co.uk/event/"
+    },
+    {
+      "id": "apollos-greek-night-2027-11-19",
+      "business": "la-bella",
+      "title": "Greek Night",
+      "category": "ent",
+      "categories": ["ent", "food", "music"],
+      "start": "2027-11-19",
+      "time": "Evening",
+      "description": "Four-course set menu with live bouzouki, Greek dancing and plate smashing. Book on 0161 560 2560; a deposit is needed.",
+      "offer": "£30 per person",
+      "source": "https://apollosrestaurant.co.uk/event/"
+    },
+    {
+      "id": "apollos-greek-night-2027-12-04",
+      "business": "la-bella",
+      "title": "Greek Night",
+      "category": "ent",
+      "categories": ["ent", "food", "music"],
+      "start": "2027-12-04",
+      "time": "Evening",
+      "description": "Four-course set menu with live bouzouki, Greek dancing and plate smashing. Book on 0161 560 2560; a deposit is needed.",
+      "offer": "£30 per person",
+      "source": "https://apollosrestaurant.co.uk/event/"
+    },
+    {
+      "id": "apollos-greek-night-2027-12-09",
+      "business": "la-bella",
+      "title": "Greek Night",
+      "category": "ent",
+      "categories": ["ent", "food", "music"],
+      "start": "2027-12-09",
+      "time": "Evening",
+      "description": "Four-course set menu with live bouzouki, Greek dancing and plate smashing. Book on 0161 560 2560; a deposit is needed.",
+      "offer": "£30 per person",
+      "source": "https://apollosrestaurant.co.uk/event/"
+    },
+    {
+      "id": "apollos-greek-night-2027-12-17",
+      "business": "la-bella",
+      "title": "Greek Night",
+      "category": "ent",
+      "categories": ["ent", "food", "music"],
+      "start": "2027-12-17",
+      "time": "Evening",
+      "description": "Four-course set menu with live bouzouki, Greek dancing and plate smashing. Book on 0161 560 2560; a deposit is needed.",
+      "offer": "£30 per person",
+      "source": "https://apollosrestaurant.co.uk/event/"
+    },
+    {
+      "id": "muse-brunch-dark-mar-2027",
+      "business": "muse",
+      "title": "Brunch After Dark — Bottomless",
+      "category": "food",
+      "start": "2027-03-19",
+      "time": "19:00–21:00",
+      "offer": "£45pp · 3 courses",
+      "description": "March’s bottomless brunch is a week early, on the 19th.",
+      "source": "https://www.museuppermill.com/"
     }
   ]
 }
