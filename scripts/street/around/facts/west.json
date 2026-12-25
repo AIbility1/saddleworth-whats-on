@@ -17,13 +17,13 @@
    "hand": 1,
    "s": "dark",
    "n": "Grotton station house",
-   "src": "opened 1856, closed 1955, now a private house; windows a guess"
+   "src": "opened 1856, closed 1955, now a private house; Geograph 3584338; windows a guess"
   },
   "595505429": {
    "hand": 1,
    "s": "dark",
    "n": "The Three Crowns",
-   "src": "camra.org.uk (18th-century coaching inn); heights from the survey; window places a guess"
+   "src": "camra.org.uk (18th-century coaching inn); Geograph 5963984, 4694822, 2669624; heights from the survey; exact window places a guess"
   },
   "595505444": {
    "s": "dark",
@@ -49,15 +49,15 @@
   },
   "948398028": {
    "hand": 1,
-   "s": "brick",
+   "s": "render",
    "n": "Co-op, the old Grotton Hotel",
-   "src": "begun 1938, last pint 2011, Co-op since February 2012: saddind.co.uk; brick is a guess"
+   "src": "begun 1938, last pint 2011, Co-op since February 2012: saddind.co.uk; Geograph 5963687, 4137960 (white walls, curved corner); the lettering today is a guess"
   },
   "965748121": {
    "hand": 1,
    "s": "dark",
    "n": "Springhead Congregational Church",
-   "src": "plan from the map, heights from the survey; windows a guess"
+   "src": "Geograph 2731188; plan from the map, heights from the survey; the far end is a guess"
   },
   "1009623284": {
    "gone": 1,
@@ -90,33 +90,33 @@
   },
   "1369778594": {
    "hand": 1,
-   "s": "dark",
+   "s": "render",
    "n": "The Old Original Inn",
-   "src": "map and survey; window places a guess"
+   "src": "Geograph 602652, 3227728, 4694843 (cream walls, red surrounds, white wall in front); heights from the survey; the back is a guess"
   },
   "1372356370": {
    "s": "brick",
-   "src": "guess"
+   "src": "dark red-brown brick: Geograph 1548723, 936352"
   },
   "1372356371": {
    "s": "brick",
-   "src": "guess"
+   "src": "dark red-brown brick: Geograph 1548723, 936352"
   },
   "1372356372": {
    "s": "brick",
-   "src": "guess"
+   "src": "dark red-brown brick: Geograph 1548723, 936352"
   },
   "1372356373": {
    "s": "brick",
-   "src": "guess"
+   "src": "dark red-brown brick: Geograph 1548723, 936352"
   },
   "1372356374": {
    "s": "brick",
-   "src": "guess"
+   "src": "dark red-brown brick: Geograph 1548723, 936352"
   },
   "1484336013": {
    "gone": 1,
-   "src": "the mill chimney, drawn in west.js, 21.3 m by the survey"
+   "src": "the mill chimney, drawn in west.js: round, dark stone, Geograph 2669576, 3265877 (one written source calls it brick); 21.3 m to the top of the bush by the survey"
   },
   "1489748105": {
    "s": "dark",
@@ -130,5 +130,6 @@
   "OS OpenMap Local: Contains Ordnance Survey data (c) Crown copyright and database right 2026",
   "planning.data.gov.uk listed buildings, OGL v3; entries read at britishlistedbuildings.co.uk",
   "warmemorialsonline.org.uk 220534 (Austerlands)"
- ]
+ ],
+ "photographs": "Looked at, never shown or copied: Waterhead Bus Terminus, Paul Anderson (geograph.org.uk/photo/295563); Shaw Street Grotton, Paul Anderson (geograph.org.uk/photo/385112); The Old Original, Scouthead, michael ely (geograph.org.uk/photo/602652); Village Manor Bakery, Waterhead, michael ely (geograph.org.uk/photo/936352); Shepherds Boy, Waterhead, michael ely (geograph.org.uk/photo/936359); Waterhead, hill, Mike Faherty (geograph.org.uk/photo/1548716); Waterhead, shops, Mike Faherty (geograph.org.uk/photo/1548723); Scouthead:  Crossroads. Doctor Lane Head, Dr Neil Clifton (geograph.org.uk/photo/2007544); Scouthead:  Doctor Lane Cottages, Dr Neil Clifton (geograph.org.uk/photo/2008940); Scouthead:  Starting Chair, Dr Neil Clifton (geograph.org.uk/photo/2008953); The Star Inn, Scouthead, David Dixon (geograph.org.uk/photo/2257791); Austerlands chimney, Michael Fox (geograph.org.uk/photo/2460493); Austerlands Chimney, David Dixon (geograph.org.uk/photo/2669576); Red Lion, Austerlands, David Dixon (geograph.org.uk/photo/2669582); Huddersfield Road, David Dixon (geograph.org.uk/photo/2669584); The Red Lion at Austerlands, David Dixon (geograph.org.uk/photo/2669587); Austerlands War Memorial, David Dixon (geograph.org.uk/photo/2669597); War Memorial, Austerlands, David Dixon (geograph.org.uk/photo/2669604); Austerlands War Memorial, David Dixon (geograph.org.uk/photo/2669613); Three Crowns Inn, David Dixon (geograph.org.uk/photo/2669624); Welcome to Lees, Steven Haslington (geograph.org.uk/photo/2673215); Stone Breaks Road, David Dixon (geograph.org.uk/photo/2731184); Springhead Congregational Church, David Dixon (geograph.org.uk/photo/2731188); The Old Original, Scouthead, Alexander P Kapp (geograph.org.uk/photo/3227728); Unfinished house near Austerlands..., Alexander P Kapp (geograph.org.uk/photo/3265875); Austerlands Chimney, Alexander P Kapp (geograph.org.uk/photo/3265877); Huddersfield Road near Austerlands..., Alexander P Kapp (geograph.org.uk/photo/3265879); Roadworks on Huddersfield Road,..., Alexander P Kapp (geograph.org.uk/photo/3265882); Huddersfield Road with Old Lane to the..., Alexander P Kapp (geograph.org.uk/photo/3265884); Thorpe Lane, Austerlands, Alexander P Kapp (geograph.org.uk/photo/3265886); Oldham Road, Grotton, Gerald England (geograph.org.uk/photo/3542644); Oldham Road, Grotton, Gerald England (geograph.org.uk/photo/3542650); Oldham Road, Springhead, Gerald England (geograph.org.uk/photo/3542659); Grotton &amp; Springhead station (remains),..., Ben Brooksbank (geograph.org.uk/photo/3584338); The Co-op and Grotton One, John Slater (geograph.org.uk/photo/4137960); Bulls Head, Waterhead, John Slater (geograph.org.uk/photo/4192734); The Three Crowns at Scouthead, John Slater (geograph.org.uk/photo/4694822); The Old Original, Scouthead, John Slater (geograph.org.uk/photo/4694843); A669 Oldham Road, Grotton, Colin Pyle (geograph.org.uk/photo/5605881); Weaver&#039;s Windows, Bob Harvey (geograph.org.uk/photo/5918953); Shops on Oldham Road, Grotton, JThomas (geograph.org.uk/photo/5963684); Shops on Brooklands Drive, Grotton, JThomas (geograph.org.uk/photo/5963686); Co-operative food store, Grotton, JThomas (geograph.org.uk/photo/5963687); Oldham Road, Grotton, JThomas (geograph.org.uk/photo/5963688); Austerlands War Memorial, JThomas (geograph.org.uk/photo/5963725); Heywood Avenue, Austerlands, JThomas (geograph.org.uk/photo/5963979); Houses on Heywood Avenue, Austerlands, JThomas (geograph.org.uk/photo/5963980); The Three Crowns, Scouthead, JThomas (geograph.org.uk/photo/5963984); House on Oldham Road (A62), JThomas (geograph.org.uk/photo/5964044); A62, Scouthead, JThomas (geograph.org.uk/photo/5964382); House on Oldham Road, Springhead, JThomas (geograph.org.uk/photo/5964396); Chinese restaurant on Oldham Road, Delph, JThomas (geograph.org.uk/photo/5965084); Majestic Mill, Waterhead, Chris Allen (geograph.org.uk/photo/6727529); Route of former railway at Grotton, Kevin Waterhouse (geograph.org.uk/photo/7409992). All CC BY-SA 2.0."
 }

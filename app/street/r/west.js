@@ -1,7 +1,8 @@
 // Scouthead, Austerlands, Springhead, Grotton and the edge of Lees: the buildings people here would know on sight.
 // Plans are from the map, heights from the 1 m aerial survey, the rest from the listed building entries, news reports and open
 // photographs (learnt from, never shown). Every source, and every guess, is written down in scripts/street/around/facts/west.json.
-import { SHOPS } from './west.shops.js';
+import { SHOPS, WEAVERS } from './west.shops.js';
+export const weavers = WEAVERS;
 
 export function landmarks(kit) {
   const { Build, MAT, FAR, M, land, skin, T, board, hash, plane, poly, rect, block, head, wallOf, tracery, plank, louvre, uvs, solid } = kit;
@@ -10,7 +11,7 @@ export function landmarks(kit) {
 
   // ---------- one sheet of signs: name, background, lettering, words, and a typeface
   const SERIF = 'Georgia, "Times New Roman", serif', SANS = '"Segoe UI", Arial, sans-serif';
-  const SIGNS = { cotton: ['#23221f', '#e6dcc4', 'T H E   C O T T O N', SERIF], crowns: ['#1f2b22', '#d9b65c', 'THE THREE CROWNS', SERIF], coop: ['#d9dcd8', '#17786f', 'co-op food', SANS], old: ['#2a2622', '#dccb9c', 'THE OLD ORIGINAL', SERIF], grapes: ['#24202e', '#d8c690', 'THE GRAPES', SERIF], storage: ['#20427a', '#f1f1ec', 'SADDLEWORTH SELF STORAGE', SANS], leesbrook: ['#8f8672', '#2b2620', 'LEESBROOK MILL 1884', SERIF], spinners: ['#23392c', '#e0cf98', 'THE SPINNERS ARMS', SERIF], peels: ['#301d1c', '#dcc88e', 'PEELS ARMS', SERIF] };
+  const SIGNS = { cotton: ['#23221f', '#e6dcc4', 'T H E   C O T T O N', SERIF], crowns: ['#efe9da', '#2a2420', 'The Three Crowns', SERIF], coop: ['#eceeea', '#1b6a86', 'co-op food', SANS], old: ['#8e1b1c', '#f0dfae', 'The Old Original', SERIF], grapes: ['#24202e', '#d8c690', 'THE GRAPES', SERIF], storage: ['#20427a', '#f1f1ec', 'SADDLEWORTH SELF STORAGE', SANS], leesbrook: ['#8f8672', '#2b2620', 'LEESBROOK MILL 1884', SERIF], spinners: ['#23392c', '#e0cf98', 'THE SPINNERS ARMS', SERIF], peels: ['#301d1c', '#dcc88e', 'PEELS ARMS', SERIF] };
   for (const s of SHOPS) SIGNS[s.k] ||= [s.bg, s.fg, s.t, s.serif ? SERIF : SANS];
   const keys = Object.keys(SIGNS), CW = 512, CH = Math.min(64, Math.floor(1024 / Math.ceil((keys.length + 1) / 2)));
   const cell = (k) => { const i = keys.indexOf(k); return [(i % 2) * CW, Math.floor(i / 2) * CH]; };
@@ -21,6 +22,7 @@ export function landmarks(kit) {
   MAT.west_sign = new T.MeshStandardMaterial({ side: T.DoubleSide, roughness: .55, map: sheet }); skin(MAT.west_sign, 'signs'); MAT.west_sign.customProgramCacheKey = () => 'west-sign'; FAR.west_sign = [.08, .08, .075];
   // white painted stone, worn a little, and the bronze of the soldier
   MAT.west_bronze = new T.MeshStandardMaterial({ side: T.DoubleSide, roughness: .5, metalness: .35, color: new T.Color(.052, .062, .05) }); skin(MAT.west_bronze, 'iron'); MAT.west_bronze.customProgramCacheKey = () => 'west-bronze'; FAR.west_bronze = [.05, .06, .05];
+  MAT.west_red = new T.MeshStandardMaterial({ side: T.DoubleSide, roughness: .6, color: new T.Color(.27, .022, .024) }); skin(MAT.west_red, 'iron'); MAT.west_red.customProgramCacheKey = () => 'west-red'; FAR.west_red = [.24, .03, .03];
   const signUV = (k, turn, part = [0, 1]) => { const [x, y] = cell(k), a = (x + 3 + (CW - 6) * part[0]) / 1024, b = (x + 3 + (CW - 6) * part[1]) / 1024, t = 1 - (y + 1) / 1024, u = 1 - (y + CH - 1) / 1024, [l, r] = turn > 0 ? [a, b] : [b, a]; return [[l, u], [r, u], [r, t], [l, t]]; };
   const sign = (G, F, k, a, b, y0, y1, d = .1) => { const get = G0(G); block(get('black'), F, a - .04, b + .04, y0 - .04, y1 + .04, 0, d - .01); rect(get('west_sign'), F, a, b, y0, y1, d, signUV(k, F.turn)); };
 
@@ -88,25 +90,29 @@ export function landmarks(kit) {
   // ---------- the Three Crowns, Scouthead: a low coaching inn at the end of its row
   put(1763.5, 2746.9, 6, (b, G) => {
     const f = frame([.3115, -.9502], [.9502, .3115], -2069.6, 2519.2, 119.3), get = G0(G), up = (c) => ({ c, sill: 3.55, w: 1.15, h: 1.1, kind: 1 }), dn = (c, w = 1.5) => ({ c, sill: 1.05, w, h: 1.35, kind: 1, lights: w > 1.4 ? 2 : 1 });
-    const X = mass(G, f, { a: 5.1, b: 13.7, c: 0, d: 21.4, along: 'v', eave: 5.5, ridge: 7.4, ops: { u1: [up(2), up(5.2), up(8.4), up(11.4), up(15.2), up(18.6), dn(2.2), dn(5.6), dn(9.4), dn(16.4), dn(19.2), { c: 13.3, door: 1, w: 1, h: 2, col: 2 }], v1: [{ c: 2.6, sill: 3.4, w: 1, h: 1.1 }, { c: 5.8, sill: 1, w: 1.2, h: 1.3 }] }, stacks: [{ u: 9.4, v: .6 }, { u: 9.4, v: 10.4 }, { u: 9.4, v: 20.8 }] });
+    const X = mass(G, f, { a: 5.1, b: 13.7, c: 0, d: 21.4, along: 'v', eave: 5.5, ridge: 7.4, ops: { u1: [up(2), up(5.2), up(8.4), up(11.4), up(15.2), up(18.6), dn(2.2), dn(5.6), dn(16.4), dn(19.2), { c: 9.2, door: 1, w: 1, h: 2, col: 3 }], v1: [{ c: 2.6, sill: 3.4, w: 1, h: 1.1 }, { c: 5.8, sill: 1, w: 1.2, h: 1.3 }] }, stacks: [{ u: 9.4, v: .6 }, { u: 9.4, v: 10.4 }, { u: 9.4, v: 20.8 }] });
     mass(G, f, { a: 0, b: 5.1, c: 10.6, d: 21.4, along: 'v', eave: 5, ridge: 6.5, ops: { u0: [...row(3, 0, 10.8, 3.3, 1.1, 1.1), ...row(3, 0, 10.8, .95, 1.2, 1.25)] } });
-    mass(G, f, { a: 13.7, b: 15.2, c: 12.2, d: 14.4, eave: 2.5, ridge: 3.3, along: 'u', over: .06, ops: { u1: [{ c: 1.1, door: 1, w: 1, h: 2, col: 2 }] } });
-    sign(G, X.u1[0], 'crowns', 6.7, 11.5, f.g + 2.72, f.g + 3.24); sign(G, X.v1[0], 'crowns', 2.4, 6.6, f.g + 2.5, f.g + 3);
+    mass(G, f, { a: 13.7, b: 15.2, c: 12.2, d: 14.4, eave: 2.5, ridge: 3.3, along: 'u', over: .06, ops: { u1: [{ c: 1.1, sill: .9, w: 1, h: 1.2 }], v0: [{ c: .8, door: 1, w: .9, h: 1.95, col: 3 }] } });
+    mass(G, f, { a: 5.6, b: 8.4, c: 21.4, d: 23.1, eave: 2.4, ridge: 3.4, along: 'v', over: .06, ops: { v1: [{ c: 1.4, door: 1, w: .95, h: 1.95, col: 3 }] } });
+    sign(G, X.u1[0], 'crowns', 5.6, 8.4, f.g + 3.75, f.g + 4.15); sign(G, X.v1[0], 'crowns', 2.9, 5.7, f.g + 5, f.g + 5.5);
   });
 
   // ---------- the war memorial at Austerlands: a tapering column 13 ft 4 in high under a capped bugle, on a two-part plinth and a platform
   stand(2011, 2959, 2.4, (b, G) => {
-    const get = G0(G), S = get('ashlar'), [x, z] = [2011, 2959], y = 1.21, g = land(x, z), yw = -.32; S.box(x, g - .5, g + .16, z, 3.1, 3.1, yw, { foot: .7 }); S.box(x, g + .16, g + .32, z, 2.3, 2.3, yw); S.box(x, g + .32, g + 1.02, z, 1.3, 1.3, yw); S.box(x, g + 1.02, g + 1.1, z, 1.42, 1.42, yw); S.box(x, g + 1.1, g + 1.62, z, 1.02, 1.02, yw); S.box(x, g + 1.62, g + 1.7, z, 1.12, 1.12, yw); S.box(x, g + 1.7, g + 3.62, z, .74, .74, yw, { taper: .74 }); S.box(x, g + 3.62, g + 3.74, z, .74, .74, yw); S.box(x, g + 3.74, g + 3.9, z, .88, .88, yw); S.box(x, g + 3.9, g + 4.06, z, .6, .6, yw, { taper: .7 }); void y;
-    const B = get('ashlar'), P = (i) => [x + Math.cos(yw) * (-.3 + i * .15), g + 4.16 + Math.sin(i * .8) * .05, z - Math.sin(yw) * (-.3 + i * .15)]; for (let i = 0; i < 4; i++) B.bar(P(i), P(i + 1), .06 + i * .016, { sides: 6 });
-    for (let i = 0; i < 8; i++) { const a = yw + i * Math.PI / 4 + .39, r = 2.7, px = x + Math.cos(a) * r, pz = z + Math.sin(a) * r, h = land(px, pz); S.box(px, h - .3, h + .62, pz, .24, .24, yw); S.box(px, h + .62, h + .76, pz, .24, .24, yw, { taper: .3 }); } solid(x, z, 2.3, 2.3, yw);
+    const get = G0(G), S = get('ashlar'), [x, z] = [2011, 2959], g = land(x, z), yw = -.32, c = Math.cos(yw), s = Math.sin(yw), at = (a, y, d) => [x + a * c + d * s, g + y, z - a * s + d * c], tier = (w, y0, y1, t = 1) => S.box(x, g + y0, g + y1, z, w, w, yw, { taper: t });
+    tier(2.25, -.5, .17); tier(1.95, .17, .34); tier(1.62, .34, .86, .93); tier(1.34, .86, 1.42, .95); tier(1.08, 1.42, 2.72, .88); tier(1.14, 2.72, 2.8); tier(1.22, 2.8, 2.9); tier(.98, 2.9, 3.26, .97); tier(1.06, 3.26, 3.34); tier(.76, 3.34, 3.46); tier(.5, 3.46, 3.6);
+    for (let q = 0; q < 4; q++) { const a = yw + q * Math.PI / 2, n = [Math.sin(a), Math.cos(a)], F = plane([x + n[0] * .52, z + n[1] * .52], [n[1], -n[0]], n), arc = Array.from({ length: 9 }, (_, i) => [Math.cos(Math.PI - i * Math.PI / 8) * .44, g + 2.86 + Math.sin(i * Math.PI / 8) * .3]); for (let i = 0; i < 8; i++) S.bar(F.P(...arc[i], .06), F.P(...arc[i + 1], .06), .055); const w = Array.from({ length: 13 }, (_, i) => [Math.cos(i / 6 * Math.PI) * .17, g + 1.14 + Math.sin(i / 6 * Math.PI) * .19]); for (let i = 0; i < 12; i++) S.bar(F.P(...w[i], .13), F.P(...w[i + 1], .13), .034); }
+    // the shrouded bugle: a stack of coils and its mouthpiece
+    for (const [y, r] of [[3.66, .17], [3.77, .145], [3.88, .12]]) for (let i = 0; i < 10; i++) { const p = i / 10 * 6.2832, q = (i + 1) / 10 * 6.2832; S.bar(at(Math.cos(p) * r, y, Math.sin(p) * r), at(Math.cos(q) * r, y + .02, Math.sin(q) * r), .055, { sides: 6 }); } S.bar(at(0, 3.55, 0), at(0, 4.06, 0), .075, { sides: 8 });
+    for (let i = 0; i < 12; i++) { const e = Math.floor(i / 3), u = (i % 3 - 1) * 1.45, [a, d] = [[u, 2.2], [2.2, -u], [-u, -2.2], [-2.2, u]][e], [px, , pz] = at(a + [.72, 0, -.72, 0][e], 0, d + [0, -.72, 0, .72][e]), h = land(px, pz); S.box(px, h - .3, h + .74, pz, .36, .36, yw, { taper: .74 }); S.box(px, h + .74, h + .8, pz, .265, .265, yw, { taper: .55 }); } solid(x, z, 2.2, 2.2, yw);
   });
 
-  // ---------- Austerlands: the mill's chimney, left on the far side of the turnpike when the road was moved
-  stand(2158.5, 3216.7, 3, (b, G) => { const get = G0(G), [x, z] = [2158.5, 3216.7], g = land(x, z), yw = .54; chimney(get, x, z, g, { top: CHIM.austerlands - g, base: 3.5, r0: 1.55, r1: 1.0, yw, plinth: 5 }); solid(x, z, 3.5, 3.5, yw); });
+  // ---------- Austerlands: the mill's chimney, over the turnpike from the mill: round, of dark stone, its crown gone and a bush growing in the top
+  stand(2158.5, 3216.7, 3, (b, G) => { const get = G0(G), [x, z] = [2158.5, 3216.7], g = land(x, z), yw = .54, top = CHIM.austerlands - g - 1.1; chimney(get, x, z, g, { top, base: 3.9, r0: 1.72, r1: 1.3, yw, plinth: 1.3, sides: 20, mat: 'dark', plain: 1 }); const W = get('wood'); for (let i = 0; i < 9; i++) { const a = i * 2.4, r = .25 + hash(i, 3) * .7, y = g + top - .4, m = [x + Math.cos(a) * r * .6, y + .8, z + Math.sin(a) * r * .6]; W.bar([x + Math.cos(a) * r * .3, y, z + Math.sin(a) * r * .3], m, .03); for (const k of [-.5, .4]) W.bar(m, [x + Math.cos(a + k) * r * 1.3, y + 1.1 + hash(i, k) * .7, z + Math.sin(a + k) * r * 1.3], .016); } solid(x, z, 3.9, 3.9, yw); });
   const CHIM = { austerlands: 112.3, leesbrook: 44.3 };
-  function chimney(get, x, z, g, { top, base, r0, r1, yw = 0, plinth = 4, sides = 8, mat = 'brick' }) { const B = get(mat), S = get('trim'); if (plinth) { B.box(x, g - .6, g + plinth, z, base, base, yw, { foot: .6 }); S.box(x, g + plinth, g + plinth + .3, z, base + .3, base + .3, yw); }
+  function chimney(get, x, z, g, { top, base, r0, r1, yw = 0, plinth = 4, sides = 8, mat = 'brick', plain = 0 }) { const B = get(mat), S = get(plain ? mat : 'trim'); if (plinth) { B.box(x, g - .6, g + plinth, z, base, base, yw, { foot: .6 }); S.box(x, g + plinth, g + plinth + .3, z, base + .3, base + .3, yw); }
     const shell = (a, y0, c, y1, m = B) => { for (let i = 0; i < sides; i++) { const p = yw + (i - .5) / sides * 6.2832, q = yw + (i + .5) / sides * 6.2832, k = (p + q) / 2, P = (r, y, t) => [x + Math.cos(t) * r, y, z + Math.sin(t) * r], w = 6.2832 * a / sides; m.quad(P(a, y0, p), P(a, y0, q), P(c, y1, q), P(c, y1, p), [Math.cos(k), (a - c) / Math.max(.1, y1 - y0), Math.sin(k)], [[i * w, y0], [i * w + w, y0], [i * w + w, y1], [i * w, y1]]); } };
-    const y0 = plinth ? g + plinth + .3 : g - .6, T1 = g + top, n = 5; for (let i = 0; i < n; i++) shell(r0 + (r1 - r0) * i / n, y0 + (T1 - 1.6 - y0) * i / n, r0 + (r1 - r0) * (i + 1) / n, y0 + (T1 - 1.6 - y0) * (i + 1) / n); shell(r1, T1 - 1.6, r1 + .28, T1 - 1.2, S); shell(r1 + .28, T1 - 1.2, r1 + .28, T1 - .9, S); shell(r1 + .28, T1 - .9, r1 + .05, T1 - .7, S); shell(r1 + .05, T1 - .7, r1, T1); shell(r1, T1, r1 - .3, T1, S); shell(r1 - .3, T1, r1 - .3, T1 - 1.5, get('black')); }
+    const y0 = plinth ? g + plinth + .3 : g - .6, T1 = g + top, n = 5; for (let i = 0; i < n; i++) shell(r0 + (r1 - r0) * i / n, y0 + (T1 - 1.6 - y0) * i / n, r0 + (r1 - r0) * (i + 1) / n, y0 + (T1 - 1.6 - y0) * (i + 1) / n); if (plain) shell(r1, T1 - 1.6, r1, T1); else { shell(r1, T1 - 1.6, r1 + .28, T1 - 1.2, S); shell(r1 + .28, T1 - 1.2, r1 + .28, T1 - .9, S); shell(r1 + .28, T1 - .9, r1 + .05, T1 - .7, S); shell(r1 + .05, T1 - .7, r1, T1); } shell(r1, T1, r1 - .3, T1, S); shell(r1 - .3, T1, r1 - .3, T1 - 1.5, get('black')); }
 
   // ---------- St John the Baptist at Hey, 1742 and 1772, with the octagonal bell turret on its west gable
   put(2643.1, 3199.8, 7, (b, G) => {
@@ -149,14 +155,14 @@ export function landmarks(kit) {
   });
   stand(3474.4, 3375.9, 4, (b, G) => { const get = G0(G), g = land(3474.4, 3375.9); chimney(get, 3474.4, 3375.9, g, { top: CHIM.leesbrook - g, base: 5, r0: 2.35, r1: 1.6, plinth: 0, sides: 16 }); solid(3474.4, 3375.9, 4.6, 4.6, 0); });
 
-  // ---------- the Grotton Hotel, begun in 1938 and the Co-op since 2012: two hipped wings round a turned corner, in brick
+  // ---------- the Grotton Hotel, begun in 1938 and the Co-op since 2012: white walls, a dark slate roof and a curved corner over tall gridded windows
   put(2687, 2158, 7, (b, G) => {
-    const f = frame([.803, -.596], [.596, .803], 856.6, 3325.6, 39.7), get = G0(G), win = (n, a, b_) => [...row(n, a, b_, 6.5, 1.7, 1.5, { kind: 2, lights: 2 }), ...row(n, a, b_, 3.35, 1.9, 1.7, { kind: 2, lights: 2 })];
-    const A = mass(G, f, { a: 5.5, b: 22.8, c: 0, d: 7.2, roof: 'hip', eave: 8.9, ridge: 11.6, mat: 'brick', trim: 'lintel', eaves: .45, ops: { v0: win(4, 1, 17), u1: win(1, 1, 6.2) }, stacks: [{ u: 20.6, v: 3.6, w: 1.3 }] });
-    const C = mass(G, f, { a: .2, b: 7.4, c: 5.5, d: 18.3, along: 'v', roof: 'hip', eave: 8.9, ridge: 11.6, mat: 'brick', trim: 'lintel', eaves: .45, ops: { u0: win(3, 1.5, 12.4), v1: win(1, 1, 6.2) }, stacks: [{ u: 3.8, v: 16, w: 1.3 }] });
-    tent(G, f, [[6.6, -.05], [3.1, 1.7], [1, 4.8], [.1, 7.6], [7, 7]], 8.9, [6.9, 6.2], 12.1, { mat: 'brick', ops: { 0: [{ c: 2, sill: 6.5, w: 1.6, h: 1.5, kind: 2 }], 1: [{ c: 1.9, sill: 6.5, w: 1.6, h: 1.5, kind: 2 }, { c: 1.9, door: 1, w: 1.9, h: 2.3, kind: 2 }], 2: [{ c: 1.5, sill: 6.5, w: 1.4, h: 1.5, kind: 2 }] } });
-    mass(G, f, { a: 7.2, b: 16, c: 7, d: 18.2, eave: 6.6, roof: 'flat', mat: 'brick', ops: { v1: [{ c: 4, door: 1, w: 2.2, h: 2.4, kind: 4, col: 1 }] } }); mass(G, f, { a: 15.8, b: 25.4, c: 7, d: 18.3, eave: 9, roof: 'flat', mat: 'brick', trim: 'lintel', ops: { u1: win(3, 0, 11.3), v1: win(2, 0, 9.6) } });
-    sign(G, A.v0[0], 'coop', 5, 11.4, f.g + 5.35, f.g + 6.05, .14); sign(G, C.u0[0], 'coop', 3.6, 9, f.g + 5.35, f.g + 6, .14);
+    const f = frame([.803, -.596], [.596, .803], 856.6, 3325.6, 39.7), get = G0(G), wh = { mat: 'render', trim: 'lintel' }, win = (n, a, b_) => [...row(n, a, b_, 6.6, 1.5, 1.3, { kind: 0, lights: 2 }), ...row(n, a, b_, 3.6, 1.5, 1.2, { kind: 0, lights: 2 })], big = (n, a, b_) => [...row(n, a, b_, 6.5, 1.35, 1.6, { kind: 0 }), ...row(n, a, b_, 1.1, 1.75, 2.9, { kind: 0, lights: 2 })];
+    const A = mass(G, f, { ...wh, a: 6.4, b: 22.8, c: 0, d: 7.2, roof: 'hip', hip: 3.4, eave: 8.9, ridge: 11.5, eaves: .55, sides: ['v0', 'u1'], ops: { v0: [...win(3, 5.4, 16), ...big(2, .4, 4.6), { c: 8.2, door: 1, w: 1.6, h: 2.3, kind: 3, col: 1 }], u1: win(1, 1, 6.2) } });
+    const C = mass(G, f, { ...wh, a: .2, b: 7.4, c: 7, d: 18.3, along: 'v', roof: 'hip', hip: 3.4, eave: 8.9, ridge: 11.5, eaves: .55, sides: ['u0', 'v1'], ops: { u0: [...win(2, 4.6, 11), ...big(2, .3, 4.4)], v1: win(1, 1, 6.2) } });
+    tent(G, f, [[6.6, 0], [4.4, .7], [2.6, 2.1], [1.2, 4.1], [.4, 6.4], [.2, 7.3], [7, 7]], 8.9, [6.9, 6.4], 11.9, { mat: 'render', ops: Object.fromEntries([0, 1, 2, 3].map((i) => [i, [{ c: 1.18, sill: 6.5, w: 1.3, h: 1.6, kind: 0 }, { c: 1.18, sill: 1.1, w: 1.65, h: 2.9, kind: 0, lights: 2 }]])) });
+    mass(G, f, { ...wh, a: 7.2, b: 16, c: 7, d: 18.2, eave: 6.6, roof: 'flat', ops: { v1: [{ c: 4, door: 1, w: 2.2, h: 2.4, kind: 4, col: 1 }] } }); mass(G, f, { ...wh, a: 15.8, b: 25.4, c: 7, d: 18.3, eave: 9, roof: 'flat', ops: { u1: win(3, 0, 11.3), v1: win(2, 0, 9.6) } });
+    for (const [F, L] of [A.v0, C.u0]) block(get('lintel'), F, 0, L, f.g + 5.0, f.g + 5.14, 0, .12); sign(G, A.v0[0], 'coop', .6, 5, f.g + 5.3, f.g + 5.9, .14); sign(G, C.u0[0], 'coop', .5, 4.6, f.g + 5.3, f.g + 5.9, .14);
   });
 
   // ---------- the old station house at Grotton, 1856, a private house now
@@ -176,18 +182,21 @@ export function landmarks(kit) {
 
   // ---------- the Old Original, up at Doctor Lane Head
   put(738.8, 2456, 6, (b, G) => {
-    const f = frame([.4733, .8809], [-.8809, .4733], 2504.8, 505.7, 169), up = row(4, .4, 15.2, 3.4, 1.7, 1.05, { lights: 3, kind: 1 }), dn = [2, 5.4, 13.4].map((c) => ({ c, sill: .95, w: 1.9, h: 1.2, lights: 3, kind: 1 }));
-    const X = mass(G, f, { a: 0, b: 15.6, c: 0, d: 6.2, eave: 5.1, ridge: 6.9, ops: { v0: [...up, ...dn, { c: 9.4, door: 1, w: 1.1, h: 2, col: 1, jambs: 1 }], u1: [{ c: 3, sill: 3, w: 1.1, h: 1.1 }] }, stacks: [{ u: .8, v: 3.1 }, { u: 11, v: 3.1 }] });
-    mass(G, f, { a: 0, b: 11.8, c: 6, d: 12.7, eave: 5, ridge: 7.4, ops: { v1: [...row(3, 0, 11.6, 3, 1.5, 1.1, { lights: 2 }), ...row(3, 0, 11.6, .9, 1.8, 1.3, { lights: 2 })] } }); mass(G, f, { a: 10.7, b: 15.3, c: 10.2, d: 15.4, eave: 3.2, ridge: 5, along: 'v' });
-    sign(G, X.v0[0], 'old', 6.6, 12.2, f.g + 2.65, f.g + 3.2);
+    const f = frame([.4733, .8809], [-.8809, .4733], 2504.8, 505.7, 169), get = G0(G), R = { jambs: 1, kind: 2, lights: 1 }, red = { mat: 'render', trim: 'west_red' };
+    const X = mass(G, f, { ...red, a: 0, b: 15.6, c: 0, d: 6.2, eave: 5.1, ridge: 6.9, ops: { v0: [{ c: 13.7, sill: 3.55, w: 1.5, h: 1, ...R }, { c: 7.7, sill: 3.55, w: 1.5, h: 1, ...R }, { c: 2, sill: 3.55, w: 1.5, h: 1, ...R }, { c: 13.7, sill: 1, w: 1.5, h: 1.2, ...R }, { c: 7.7, sill: 1, w: 2.2, h: 1.25, ...R }, { c: 2, sill: 1, w: 1.5, h: 1.2, ...R }, { c: 11.5, door: 1, w: 1, h: 2, col: 3, jambs: 1 }, { c: 4.9, door: 1, w: 1, h: 2.1, col: 3, jambs: 1 }] }, stacks: [{ u: 10.4, v: 2.4 }, { u: 1.2, v: 3.1 }, { u: 12.6, v: 4.6, pots: 1, w: .7 }] });
+    mass(G, f, { ...red, a: 0, b: 11.8, c: 6, d: 12.7, eave: 5, ridge: 7.4, ops: { v1: [...row(3, 0, 11.6, 3, 1.5, 1.1, R), ...row(3, 0, 11.6, .9, 1.8, 1.3, R)] } }); mass(G, f, { ...red, a: 10.7, b: 15.3, c: 10.2, d: 15.4, eave: 3.2, ridge: 5, along: 'v' });
+    sign(G, X.v0[0], 'old', 8.4, 13, f.g + 2.62, f.g + 3.14); block(get('west_red'), X.v0[0], 0, 15.6, f.g + 4.98, f.g + 5.12, .2, .3);
+    // the white wall round the tables in front
+    for (const [p, q] of [[[.2, -2.5], [4, -2.5]], [[5.8, -2.5], [15.4, -2.5]], [[.2, -2.5], [.2, -.2]], [[15.4, -2.5], [15.4, -.2]], [[4, -2.5], [4, -1.6]], [[5.8, -2.5], [5.8, -1.6]]]) { const [x0, z0] = f.at(...p), [x1, z1] = f.at(...q), L = Math.hypot(x1 - x0, z1 - z0), m = [(x0 + x1) / 2, (z0 + z1) / 2], h = Math.max(land(x0, z0), land(x1, z1)), yw = Math.atan2(-(z1 - z0), x1 - x0); get('render').box(m[0], h - .7, h + .85, m[1], L + .2, .22, yw); get('trim').box(m[0], h + .85, h + .92, m[1], L + .28, .3, yw); }
   });
 
   // ---------- the Congregational church at Springhead: a plain nave between two pedimented ends
   put(2706.4, 2337, 9, (b, G) => {
-    const f = frame([.0199, .9998], [-.9998, .0199], 2369.4, -2670.1, 52.2), get = G0(G), side = [...row(5, 0, 26, 4.5, 1.2, 1.9, { rise: .6 }), ...row(5, 0, 26, 1.4, 1.2, 1.4)];
-    mass(G, f, { a: 3.4, b: 29.8, c: 3.9, d: 17.4, eave: 7.1, ridge: 10.9, over: 0, ops: { v0: side, v1: side } });
-    for (const [a, b_, k] of [[0, 3.5, 'u0'], [29.7, 32, 'u1']]) { const X = mass(G, f, { a, b: b_, c: 3.7, d: 17.6, eave: 9, roof: 'flat', cover: 'slate', ops: { [k]: k === 'u0' ? [...row(3, 1, 12.9, 5.1, 1.4, 2, { rise: .7 }), { c: 6.95, door: 1, w: 1.9, h: 2.4, rise: .95 }, { c: 2.9, sill: 1.6, w: 1.2, h: 2, rise: .6 }, { c: 11, sill: 1.6, w: 1.2, h: 2, rise: .6 }] : [] } }), F = X[k][0]; poly(get('dark'), F, [[0, f.g + 9], [13.9, f.g + 9], [6.95, f.g + 11.4]]); poly(get('dark'), { ...F, n: F.n.map((v) => -v), turn: -F.turn }, [[0, f.g + 9], [13.9, f.g + 9], [6.95, f.g + 11.4]], .3); for (const u of [0, 13.9]) get('trim').bar(F.P(u, f.g + 9.1, -.1), F.P(6.95, f.g + 11.5, -.1), .2); }
-    mass(G, f, { a: 32, b: 41.8, c: .8, d: 17.4, eave: 5.2, ridge: 7, along: 'v', ops: { u1: row(4, .5, 16, 1.4, 1.2, 1.8), v0: row(2, .5, 9, 1.4, 1.2, 1.8) } });
+    const f = frame([.0199, .9998], [-.9998, .0199], 2369.4, -2670.1, 52.2), side = row(6, .5, 23, 3.4, 1.15, 1.9, { rise: .85 }), wing = { along: 'v', eave: 7.4, ridge: 10.8, cope: 1, over: .02 }, up = (n, L) => [...row(n, 1, L, 5.2, 1.05, 1.5, { kind: 1 }), ...row(n, 1, L, 1.9, 1.05, 1.6, { kind: 1 })];
+    mass(G, f, { a: 4.4, b: 28, c: 3.9, d: 17.4, eave: 6.5, ridge: 10.4, over: 0, sides: ['v0', 'v1'], ops: { v0: side, v1: side } });
+    mass(G, f, { ...wing, a: 0, b: 4.5, c: 3.5, d: 17.7, ops: { u0: [...up(4, 13.2), { c: 7.1, door: 1, w: 1.3, h: 2.2, col: 2 }], v0: [{ c: 2.25, sill: 5.2, w: 1.4, h: 1.5, kind: 0 }], v1: [{ c: 2.25, sill: 5.2, w: 1.4, h: 1.5, kind: 0 }] } });
+    mass(G, f, { ...wing, a: 27.9, b: 32.3, c: 2.6, d: 17.7, ops: { v0: [{ c: 2.2, sill: 3.4, w: 1.5, h: 2, rise: 1.1 }], v1: [{ c: 2.2, sill: 3.4, w: 1.5, h: 2, rise: 1.1 }] } });
+    mass(G, f, { a: 32.3, b: 41.8, c: .8, d: 17.4, eave: 6.4, roof: 'flat', cover: 'slate', ops: { u1: [...row(4, .5, 16, 4, 1.2, 1.4), ...row(4, .5, 16, 1.4, 1.2, 1.4)], v0: row(2, .5, 9, 3, 1.2, 1.6) } });
   });
 
   // ---------- Lees war memorial, 1921: a soldier in bronze holding his rifle, on a tall stone pedestal
