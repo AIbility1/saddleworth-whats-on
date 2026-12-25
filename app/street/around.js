@@ -194,6 +194,8 @@ export async function makeAround({ dir, rd, scene, cam, me, U, M, D, skin, trees
   function chop(b) { const m = new Map(); for (let i = 0; i < b.i.length; i += 3) { const k = b.i[i] * 3, key = Math.floor(b.p[k] / 200) + ',' + Math.floor(b.p[k + 2] / 200); if (!m.has(key)) m.set(key, []); m.get(key).push(b.i[i], b.i[i + 1], b.i[i + 2]); } return [...m.values()].map((I) => { const q = new Build(), at = new Map(); for (const i of I) { let k = at.get(i); if (k === undefined) { k = q.p.length / 3; at.set(i, k); q.p.push(b.p[i * 3], b.p[i * 3 + 1], b.p[i * 3 + 2]); q.n.push(...b.n.slice(i * 4, i * 4 + 4)); q.u.push(b.u[i * 2], b.u[i * 2 + 1]); q.a.push(...b.a.slice(i * 4, i * 4 + 4)); } q.i.push(k); } return q; }); }
 
   // ---------- trees: real ones close by, pictures of the same ones beyond
+  // no shrub grows up through a bridge
+  { const keep = [], off = [[0, 0], [1.5, 0], [-1.5, 0], [0, 1.5], [0, -1.5], [1.1, 1.1], [-1.1, -1.1], [1.1, -1.1], [-1.1, 1.1]]; for (let i = 0; i < A.trees.length; i += 3) if (A.trees[i + 2] >= 5.5 || !off.some(([a, b]) => onDeck(A.trees[i] + a, A.trees[i + 1] + b))) keep.push(A.trees[i], A.trees[i + 1], A.trees[i + 2]); A.trees = keep; }
   const kit = trees.kit(), TN = A.trees.length / 3, kinds = kit.kinds.length, tk = new Uint8Array(TN), ty = new Float32Array(TN), far = kit.kinds.map(() => []), old = kit.sets(); for (let i = 0; i < TN; i++) { const x = A.trees[i * 3], z = A.trees[i * 3 + 1], h = A.trees[i * 3 + 2]; ty[i] = land(x, z) - .12; tk[i] = h < 5.5 ? 3 : Math.floor(hash(x, z) * 3); far[tk[i]].push(i); }
   // the village's own trees join in with a picture each, shown only from a distance
   for (const s of old) for (const t of s.list) { t.slot = far[s.kind].length; far[s.kind].push(t); }

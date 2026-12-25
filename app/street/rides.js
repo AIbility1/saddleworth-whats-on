@@ -111,7 +111,7 @@ function car(m) {
 }
 const BUILD = { bike, scooter, car };
 
-export function makeRides({ scene, cam, me, U, room, surf, yc, kerbs, onStreet, walk: WK, ground, noCar, beyond, onChange }) {
+export function makeRides({ scene, cam, me, U, room, surf, yc, kerbs, onStreet, walk: WK, ground, noCar, mouth, beyond, onChange }) {
   let kind = 'walk', now = RIDES.walk, model = null, v = 0, steer = 0, lean = 0, slope = 0, look = 0, held = false, shut = false; const made = {}, P = paint(U);
 
   // ---------- where a car may go: road wide enough for it, joined to the main street
@@ -123,11 +123,12 @@ export function makeRides({ scene, cam, me, U, room, surf, yc, kerbs, onStreet, 
     for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) { const x = X(i), z = Z(j), k = j * NX + i; if (onStreet(x, z)) { const o = z - yc(x), q = kerbs(x); main[k] = tar[k] = o > q[0] && o < q[1] ? 1 : 0; } else tar[k] = im[0][k * 4] + im[1][k * 4] > 128 ? 1 : 0; }
     // where a side road meets the pavement of the main street, the kerb is dropped and a car may cross
     for (let i = 1; i < NX - 1; i++) { const x = X(i), q = kerbs(x), m = yc(x); for (const [from, to, dir] of [[q[0], q[2] - 4, -1], [q[1], q[3] + 4, 1]]) { const run = []; for (let o = from; dir < 0 ? o > to : o < to; o += dir * S) { const j = Math.round((m + o - WK.z0) / S), k = j * NX + i; if (j < 1 || j >= NZ - 1) break; if (!onStreet(x, Z(j)) && tar[k]) { for (const n of run) tar[n] = cross[n] = 1; break; } run.push(k); } } }
+    if (mouth) for (let j = 1; j < NZ - 1; j++) for (let i = 1; i < NX - 1; i++) { const k = j * NX + i; if (!tar[k] && mouth(X(i), Z(j))) tar[k] = cross[k] = 1; } // side roads run straight in
     const ok = (k, i, j) => tar[k] && room(X(i), Z(j)) > .5 && i && j && i < NX - 1 && j < NZ - 1 && (main[k] || !noCar.some(([a, b, c, e]) => X(i) > a && X(i) < b && Z(j) > c && Z(j) < e));
     const spread = (d) => { const D1 = S, D2 = S * Math.SQRT2; for (let j = 1; j < NZ; j++) for (let i = 1; i < NX - 1; i++) { const k = j * NX + i; d[k] = Math.min(d[k], d[k - 1] + D1, d[k - NX] + D1, d[k - NX - 1] + D2, d[k - NX + 1] + D2); } for (let j = NZ - 2; j >= 0; j--) for (let i = NX - 2; i > 0; i--) { const k = j * NX + i; d[k] = Math.min(d[k], d[k + 1] + D1, d[k + NX] + D1, d[k + NX + 1] + D2, d[k + NX - 1] + D2); } return d; };
     const d = new Float32Array(NX * NZ); for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) { const k = j * NX + i; d[k] = ok(k, i, j) ? far : 0; } spread(d);
     // footpaths are tarmac too: leave out anything too narrow for a road, except the main street itself
-    const wide = new Float32Array(NX * NZ).fill(9); for (let k = 0; k < d.length; k++) if (d[k] >= 1.75 || (main[k] && d[k] >= 1)) wide[k] = 0; spread(wide); for (let k = 0; k < d.length; k++) d[k] = wide[k] < 1.6 && d[k] ? far : 0; spread(d);
+    const wide = new Float32Array(NX * NZ).fill(9); for (let k = 0; k < d.length; k++) if (d[k] >= 1.5 || (main[k] && d[k] >= 1)) wide[k] = 0; spread(wide); for (let k = 0; k < d.length; k++) d[k] = wide[k] < 1.6 && d[k] ? far : 0; spread(d);
     const seen = new Uint8Array(NX * NZ), q = []; for (let k = 0; k < d.length; k++) if (main[k] && d[k] >= 1.2) { seen[k] = 1; q.push(k); }
     while (q.length) { const k = q.pop(); for (const n of [k - 1, k + 1, k - NX, k + NX]) if (!seen[n] && d[n] >= 1) { seen[n] = 1; q.push(n); } }
     for (let k = 0; k < d.length; k++) if (d[k] >= 1 && !seen[k]) d[k] = 0; DF = d;

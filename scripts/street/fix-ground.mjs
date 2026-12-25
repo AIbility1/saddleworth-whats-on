@@ -1,0 +1,19 @@
+// Small corrections to the baked High Street ground plan (app/street/data/ground1.png and ground2.png), a quarter of a metre a dot.
+// ground1: red tarmac, green flags, blue grass. ground2: red setts, green water. Safe to run again.
+import fs from 'node:fs';
+import zlib from 'node:zlib';
+import { png } from './around/png.mjs';
+const dir = new URL('../../app/street/data/', import.meta.url), D = JSON.parse(fs.readFileSync(new URL('street.json', dir)));
+const f1 = new URL('ground1.png', dir), f2 = new URL('ground2.png', dir), A = png(f1), B = png(f2), { x0, z0 } = D.walk, P = D.path;
+const yc = (x) => { const f = Math.min(Math.max(x - P[0][0], 0), P.length - 1.001), i = Math.floor(f); return P[i][1] + (P[i + 1][1] - P[i][1]) * (f - i); };
+let n = 0;
+const paint = ([xa, za, xb, zb], test, to) => { for (let j = 0; j < A.H; j++) for (let i = 0; i < A.W; i++) { const x = x0 + (i + .5) / 4, z = z0 + (j + .5) / 4; if (x < xa || x > xb || z < za || z > zb || !test(x, z, z - yc(x))) continue; const k = j * A.W + i; [A, B].forEach((I, q) => { for (let c = 0; c < I.ch; c++) I.out[k * I.ch + c] = c === 3 ? 255 : to[q][c] || 0; }); n++; } };
+const TAR = [[255, 0, 0], [0, 0, 0]], SETTS = [[0, 0, 0], [255, 0, 0]];
+// the setts in front of Dinnerstone run right up to the road beside Buckley's
+paint([-122, 30, -100, 43.5], (x, z, o) => o > 13.7 && x < -115.1 + .61 * (z - 30.3) - 2, SETTS);
+// that road, and the one beside the Commie, are tarmac from side to side
+paint([-122, 26, -98, 44], (x, z, o) => { const m = -115.1 + .61 * (z - 30.3); return o > 13.2 && x > m - 2 && x < m + 3.1; }, TAR);
+paint([-146, 10, -122, 34], (x, z, o) => { const m = -130.7 + .728 * (z - 25); return o < .4 && z > 12 && x > m - 2.6 && x < m + (o < -1.5 ? 2.9 : 1.7); }, TAR);
+const crc = (b) => { let c = ~0; for (const v of b) { c ^= v; for (let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0xedb88320 : c >>> 1; } return ~c >>> 0; }, chunk = (t, d) => { const b = Buffer.concat([Buffer.from(t), d]), l = Buffer.alloc(4), c = Buffer.alloc(4); l.writeUInt32BE(d.length); c.writeUInt32BE(crc(b)); return Buffer.concat([l, b, c]); };
+const write = (f, I) => { const st = I.W * I.ch, raw = Buffer.alloc((st + 1) * I.H); for (let y = 0; y < I.H; y++) { raw[y * (st + 1)] = y ? 2 : 0; for (let i = 0; i < st; i++) raw[y * (st + 1) + 1 + i] = (I.out[y * st + i] - (y ? I.out[(y - 1) * st + i] : 0)) & 255; } const h = Buffer.alloc(13); h.writeUInt32BE(I.W, 0); h.writeUInt32BE(I.H, 4); h[8] = 8; h[9] = { 1: 0, 3: 2, 4: 6 }[I.ch]; fs.writeFileSync(f, Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', h), chunk('IDAT', zlib.deflateSync(raw, { level: 9 })), chunk('IEND', Buffer.alloc(0))])); };
+write(f1, A); write(f2, B); console.log(n + ' dots corrected');
