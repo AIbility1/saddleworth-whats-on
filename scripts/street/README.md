@@ -57,6 +57,8 @@ Run these from an empty working folder outside the repo; the downloads are about
 6. `node <repo>/scripts/street/around/alive.mjs out`: parking bays, the network people walk on, picnic tables, and fields for sheep. Writes `alive.json`.
 7. Copy those files into `app/street/data/` (not `top.png`, which is only a picture to check by).
 
+The rules every part of this world must keep are in `RULES.md`; `node scripts/street/check/world.mjs` tests them (start the preview first). Run it before anything is published.
+
 What is real and what is a guess:
 
 - **From the map:** roads, paths, canal, locks, railway, walls, fences, hedges, buildings and their heights, trees, bus stops, litter and grit bins, electricity poles, speed limits, street names, stiles and gates, rock edges, the line of every named route and who may use it.

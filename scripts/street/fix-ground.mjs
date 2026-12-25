@@ -18,6 +18,8 @@ paint([-122, 26, -98, 44], (x, z, o) => { const m = -115.1 + .61 * (z - 30.3); r
 paint([-156, 48, -140, 66], (x, z, o) => { const m = -153 + .643 * (z - 52.4); return o > 13.2 && x > m - 1.6 && x < m + 2.8; }, TAR);
 // no stray flags at the foot of the steps at the end of Chapel Street, no tarmac in the pavement of Court Street
 paint([-157, -6, -145, 2], (x, z) => Math.abs(x + 130.7 - .728 * (z - 25)) < 2.3, TAR);
+paint([-81, 86, -74.5, 91.6], (x, z) => x > -80 + (z - 86) * .9, TAR); // the fork of Hopkinson Close
+paint([65, -30, 70, -26.5], () => true, TAR); // a hole in Spring Street
 paint([26.6, -34, 32, 1.2], () => true, [[0, 255, 0], [0, 0, 0]]);
 paint([-146, 10, -122, 34], (x, z, o) => { const m = -130.7 + .728 * (z - 25); return o < .4 && z > 12 && x > m - 2.6 && x < m + (o < -1.5 ? 2.9 : 1.7); }, TAR);
 const crc = (b) => { let c = ~0; for (const v of b) { c ^= v; for (let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0xedb88320 : c >>> 1; } return ~c >>> 0; }, chunk = (t, d) => { const b = Buffer.concat([Buffer.from(t), d]), l = Buffer.alloc(4), c = Buffer.alloc(4); l.writeUInt32BE(d.length); c.writeUInt32BE(crc(b)); return Buffer.concat([l, b, c]); };
