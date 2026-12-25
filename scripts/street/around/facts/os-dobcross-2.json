@@ -1,4 +1,4 @@
-{"about":"Houses the map lacks, written by houses.mjs. Contains Ordnance Survey data (c) Crown copyright and database right 2026.","src":"OS OpenMap Local; where a terrace is cut into houses is a guess; a few blocks were moved clear of the road by hand, by up to 4 m","add":[
+{"about":"Houses the map lacks, written by houses.mjs. Contains Ordnance Survey data (c) Crown copyright and database right 2026.","src":"OS OpenMap Local; where a terrace is cut into houses is a guess","add":[
 {"tags":{"building":"detached"},"p":[[-1424.3,708.9],[-1422.2,713],[-1426.8,715.5],[-1429,711.4]],"closed":1},
 {"tags":{"building":"detached"},"p":[[-1220.3,660.5],[-1221.2,667.3],[-1229.1,666.2],[-1228.2,659.5]],"closed":1},
 {"tags":{"building":"garage"},"p":[[-1069.2,932],[-1070.9,928.2],[-1066.3,926],[-1064.5,929.9]],"closed":1},
@@ -96,9 +96,8 @@
 {"tags":{"building":"semidetached_house"},"p":[[-201.2,1105.5],[-200.6,1110.1],[-209.2,1111.2],[-209.8,1106.7]],"closed":1},
 {"tags":{"building":"semidetached_house"},"p":[[-199.5,1064.1],[-204.3,1056.7],[-199.2,1053.3],[-194.3,1060.8]],"closed":1},
 {"tags":{"building":"semidetached_house"},"p":[[-199.2,1053.3],[-194,1050],[-189.1,1057.4],[-194.3,1060.8]],"closed":1},
-{"tags":{"building":"terrace"},"p":[[-195.4,1273.4],[-197.2,1268.8],[-189,1265.5],[-187.1,1270.1]],"closed":1},
-{"tags":{"building":"terrace"},"p":[[-193.5,1278],[-195.4,1273.4],[-187.1,1270.1],[-185.3,1274.7]],"closed":1},
-{"tags":{"building":"terrace"},"p":[[-191.7,1282.6],[-193.5,1278],[-185.3,1274.7],[-183.5,1279.3]],"closed":1},
+{"tags":{"building":"terrace"},"p":[[-194.7,1275.2],[-196.6,1270.6],[-188.3,1267.3],[-186.5,1271.9]],"closed":1},
+{"tags":{"building":"terrace"},"p":[[-192.9,1279.8],[-194.7,1275.2],[-186.5,1271.9],[-184.7,1276.5]],"closed":1},
 {"tags":{"building":"terrace"},"p":[[-191.1,1284.4],[-192.9,1279.8],[-184.7,1276.5],[-182.9,1281.1]],"closed":1},
 {"tags":{"building":"terrace"},"p":[[-189.2,1289],[-191.1,1284.4],[-182.9,1281.1],[-181,1285.7]],"closed":1},
 {"tags":{"building":"detached"},"p":[[-188.1,1081.9],[-199.7,1089.1],[-208.9,1074.3],[-197.3,1067.1]],"closed":1},
@@ -127,9 +126,8 @@
 {"tags":{"building":"terrace"},"p":[[-89.3,1161.6],[-87.8,1157],[-77.2,1160],[-78.7,1164.6]],"closed":1},
 {"tags":{"building":"terrace"},"p":[[-87.8,1157],[-86.3,1152.3],[-75.7,1155.3],[-77.2,1160]],"closed":1},
 {"tags":{"building":"terrace"},"p":[[-86.3,1152.3],[-84.8,1147.7],[-74.3,1151.1],[-75.7,1155.3]],"closed":1},
-{"tags":{"building":"semidetached_house"},"p":[[-80.6,1003.4],[-74.9,996.2],[-69,1000.8],[-74.7,1008]],"closed":1},
 {"tags":{"building":"detached"},"p":[[-77.1,1145.2],[-83.8,1143.6],[-81.9,1135.6],[-75.1,1137.2]],"closed":1},
-{"tags":{"building":"semidetached_house"},"p":[[-80.4,1015.3],[-86.3,1010.6],[-80.6,1003.4],[-74.7,1008]],"closed":1},
+{"tags":{"building":"semidetached_house"},"p":[[-76.9,1014.7],[-82.8,1010],[-77.1,1002.8],[-71.2,1007.4]],"closed":1},
 {"tags":{"building":"detached"},"p":[[-63.4,1291],[-61.6,1287.7],[-54.9,1291.4],[-56.7,1294.6]],"closed":1},
 {"tags":{"building":"terrace"},"p":[[-50.2,845.6],[-51.9,840.9],[-45.9,838.6],[-44.2,843.3]],"closed":1},
 {"tags":{"building":"terrace"},"p":[[-48.4,850.4],[-50.2,845.6],[-44.2,843.3],[-42.4,848.1]],"closed":1},

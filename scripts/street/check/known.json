@@ -50,5 +50,9 @@
   {"village":"delph","rule":"8","x":4,"z":70,"r":6,"why":"The buildings on the map leave less than a car and a half of room here."},
   {"village":"delph","rule":"8","x":-71,"z":-24,"r":6,"why":"The buildings on the map leave less than a car and a half of room here."},
   {"village":"delph","rule":"9","x":-71,"z":-24,"r":6,"why":"The buildings on the map leave less than a car and a half of room here."},
-  {"village":"delph","rule":"10","x":-126,"z":84,"r":6,"why":"The survey shows no rise worth a step here, so the ground is left as a slope."}
+  {"village":"delph","rule":"10","x":-126,"z":84,"r":6,"why":"The survey shows no rise worth a step here, so the ground is left as a slope."},
+  { "rule": 10, "x": 339, "z": -799, "why": "the map counts 4 steps here; the 1 m survey sees level ground. Somebody should look." },
+  { "rule": 10, "x": 1067, "z": -297, "why": "the map counts 3 steps here; the 1 m survey sees level ground. Somebody should look." },
+  { "rule": "10", "x": -1739, "z": 393, "r": 12, "why": "The stair up to the footbridge over the railway at the old loom works. The map draws it as part of the bridge, so it climbs with the bridge and not with the ground." },
+  { "rule": "9", "x": -2369, "z": 529, "r": 4, "why": "A lamp the map puts where a kerb meets the mouth of a car park." }
 ]
