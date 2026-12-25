@@ -98,14 +98,20 @@
   "1434560725": { "st": 3, "s": "dark", "src": "listed building: 1 and 3 Streethouse Lane, entry 1068145" }
  },
  "roads": {
-  "27100756": { "side": 2, "src": "OpenStreetMap: pavement on the right; photographs agree" },
+  "27100756": { "side": 3, "src": "photographs: a pavement on both sides, narrow on the north" },
   "45277427": { "side": 1, "src": "OpenStreetMap: pavement on the left" },
   "1232981013": { "w": 5.2, "side": 0, "src": "photographs: no pavement round the Square, the setts meet the road" }
  },
  "tags": {
+  "8726461155": { "amenity": null, "src": "the seat by the memorial is drawn by hand" },
   "8726461154": { "amenity": null, "src": "the red kiosk beside the Swan is drawn by hand" },
   "8961113415": { "amenity": null, "src": "the red kiosk on Dobcross New Road is drawn by hand" }
  },
+ "add": [
+  { "tags": { "landuse": "retail", "name": "the Square" }, "p": [ [ -537.6, 901.6 ], [ -536.9, 905 ], [ -536.6, 909.4 ], [ -535.4, 914 ], [ -533.8, 917.5 ], [ -535.7, 922.2 ], [ -546, 919.4 ], [ -545.4, 914.2 ], [ -543.4, 908 ], [ -541.2, 904.6 ] ], "closed": 1, "src": "photographs: setts, no grass; the setts are drawn by hand on top" },
+  { "tags": { "landuse": "retail" }, "p": [ [ -542.9, 897.3 ], [ -544.7, 901.7 ], [ -548.5, 904.8 ], [ -551.6, 903.8 ], [ -550.2, 900.4 ], [ -549.1, 895.7 ] ], "closed": 1, "src": "photographs: the raised terrace of the Swan, paved" },
+  { "tags": { "landuse": "retail" }, "p": [ [ -438.6, 950 ], [ -428, 954.6 ], [ -428.6, 956.2 ], [ -439.2, 951.8 ] ], "closed": 1, "src": "photographs: the shop opens straight on to paving" }
+ ],
  "poles": {
   "Woods Lane": 1,
   "Huddersfield Road": 1
