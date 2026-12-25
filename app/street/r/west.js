@@ -116,6 +116,9 @@ export function landmarks(kit) {
     const shell = (a, y0, c, y1, m = B) => { for (let i = 0; i < sides; i++) { const p = yw + (i - .5) / sides * 6.2832, q = yw + (i + .5) / sides * 6.2832, k = (p + q) / 2, P = (r, y, t) => [x + Math.cos(t) * r, y, z + Math.sin(t) * r], w = 6.2832 * a / sides; m.quad(P(a, y0, p), P(a, y0, q), P(c, y1, q), P(c, y1, p), [Math.cos(k), (a - c) / Math.max(.1, y1 - y0), Math.sin(k)], [[i * w, y0], [i * w + w, y0], [i * w + w, y1], [i * w, y1]]); } };
     const y0 = plinth ? g + plinth + .3 : g - .6, T1 = g + top, n = 5; for (let i = 0; i < n; i++) shell(r0 + (r1 - r0) * i / n, y0 + (T1 - 1.6 - y0) * i / n, r0 + (r1 - r0) * (i + 1) / n, y0 + (T1 - 1.6 - y0) * (i + 1) / n); if (plain) shell(r1, T1 - 1.6, r1, T1); else { shell(r1, T1 - 1.6, r1 + .28, T1 - 1.2, S); shell(r1 + .28, T1 - 1.2, r1 + .28, T1 - .9, S); shell(r1 + .28, T1 - .9, r1 + .05, T1 - .7, S); shell(r1 + .05, T1 - .7, r1, T1); } shell(r1, T1, r1 - .3, T1, S); shell(r1 - .3, T1, r1 - .3, T1 - 1.5, get('black')); }
 
+  // ---------- the mill itself is low sheds now, a storage firm's: its board on the wall by the road (what it says is known, how it looks is a guess)
+  { const f = frame([.5428, .8399], [-.8399, .5428], 3818.8, -107.6, 88.9), [x, z] = f.at(14, 27); stand(x, z, 1, (b, G) => { const F = plane(f.at(9, 27.05), f.al, f.n); sign(G, F, 'storage', 0, 7.5, lowest(F, 7.5) + 2.5, lowest(F, 7.5) + 3.3, .1); }); }
+
   // ---------- St John the Baptist at Hey, 1742 and 1772, with the octagonal bell turret on its west gable
   put(2643.1, 3199.8, 7, (b, G) => {
     const f = frame([-.7095, -.7047], [.7047, -.7095], -4146.5, -418.3, 35.8), get = G0(G), tier = (sill, h, rise) => row(8, 1.2, 29.6, sill, 1.35, h, { rise, church: 1, lights: 2 });
