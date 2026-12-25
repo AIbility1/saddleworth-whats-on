@@ -849,8 +849,142 @@
    "src": "listed: https://historicengland.org.uk/listing/the-list/list-entry/undefined"
   }
  },
- "zones": [],
- "roads": {},
+ "zones": [
+  {
+   "p": [
+    [1960, -460],
+    [2150, -460],
+    [2150, -260],
+    [1960, -260]
+   ],
+   "k": [
+    "semidetached_house",
+    "detached",
+    "residential",
+    "house"
+   ],
+   "mix": {
+    "buff": 0.45,
+    "brick": 0.3,
+    "render": 0.25
+   },
+   "src": "Dacres: later houses; the mix of walls is a guess"
+  },
+  {
+   "p": [
+    [2800, -300],
+    [3000, -300],
+    [3000, -20],
+    [2800, -20]
+   ],
+   "k": [
+    "semidetached_house",
+    "detached",
+    "residential",
+    "house"
+   ],
+   "mix": {
+    "buff": 0.45,
+    "brick": 0.3,
+    "render": 0.25
+   },
+   "src": "Lower Hey Lane, Dale Avenue and Cote Lane: later houses; the mix of walls is a guess"
+  },
+  {
+   "p": [
+    [2660, -140],
+    [2800, -140],
+    [2800, 30],
+    [2660, 30]
+   ],
+   "k": [
+    "semidetached_house",
+    "detached",
+    "residential",
+    "house"
+   ],
+   "mix": {
+    "buff": 0.45,
+    "brick": 0.3,
+    "render": 0.25
+   },
+   "src": "Moorlands, Wharmton View and Alphin Close: later houses; the mix of walls is a guess"
+  },
+  {
+   "p": [
+    [2600, 600],
+    [2950, 600],
+    [2950, 800],
+    [2600, 800]
+   ],
+   "k": [
+    "semidetached_house",
+    "detached",
+    "residential",
+    "house"
+   ],
+   "mix": {
+    "buff": 0.45,
+    "brick": 0.3,
+    "render": 0.25
+   },
+   "src": "Mossley Road and Hollins: later houses; the mix of walls is a guess"
+  },
+  {
+   "p": [
+    [2050, 1130],
+    [2330, 1130],
+    [2330, 1420],
+    [2050, 1420]
+   ],
+   "k": [
+    "semidetached_house",
+    "detached",
+    "residential",
+    "house"
+   ],
+   "mix": {
+    "buff": 0.45,
+    "brick": 0.3,
+    "render": 0.25
+   },
+   "src": "St Anne’s Crescent, Beechfield and North View: later houses; the mix of walls is a guess"
+  },
+  {
+   "p": [
+    [1660, 330],
+    [1800, 330],
+    [1800, 480],
+    [1660, 480]
+   ],
+   "k": [
+    "semidetached_house",
+    "detached",
+    "residential",
+    "house"
+   ],
+   "mix": {
+    "buff": 0.45,
+    "brick": 0.3,
+    "render": 0.25
+   },
+   "src": "Oaklands Park: later houses; the mix of walls is a guess"
+  }
+ ],
+ "roads": {
+  "402147689": {
+   "skip": 1,
+   "src": "the station footbridge, drawn by hand in greenfield.js"
+  },
+  "402147690": {
+   "skip": 1,
+   "src": "the station footbridge, drawn by hand in greenfield.js"
+  },
+  "402147692": {
+   "skip": 1,
+   "src": "the station footbridge, drawn by hand in greenfield.js"
+  }
+ },
  "tags": {},
  "add": [
   {
