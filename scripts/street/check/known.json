@@ -1,1 +1,4 @@
-[]
+[
+  { "rule": 10, "x": 339, "z": -799, "why": "the map counts 4 steps here; the 1 m survey sees level ground. Somebody should look." },
+  { "rule": 10, "x": 1067, "z": -297, "why": "the map counts 3 steps here; the 1 m survey sees level ground. Somebody should look." }
+]
