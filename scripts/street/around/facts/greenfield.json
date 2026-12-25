@@ -985,27 +985,17 @@
    "src": "the station footbridge, drawn by hand in greenfield.js"
   }
  },
- "tags": {},
- "add": [
-  {
-   "tags": {
-    "barrier": "wall",
-    "wall": "stone",
-    "height": "1"
-   },
-   "p": [
-    [1156.7, -2613],
-    [1148.4, -2612.7],
-    [1140.5, -2610.8],
-    [1126, -2607.7],
-    [1121.6, -2606.5],
-    [970.7, -2568.8],
-    [954.2, -2563.9],
-    [938.6, -2557.7]
-   ],
-   "src": "the wave wall: Commons 158197088 and the survey"
+ "tags": {
+  "85393214": {
+   "highway": "path",
+   "src": "guess: past the last house the survey shows no road surface or bridge at the river"
+  },
+  "411264700": {
+   "natural": null,
+   "src": "the link between the two lodges runs under Well-i-Hole Road: the map has it in a tunnel"
   }
- ],
+ },
+ "add": [],
  "skip": [],
  "poles": {}
 }
