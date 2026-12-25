@@ -10,7 +10,7 @@ import { makeWeather } from './weather.js';
 import { makeSky } from './sky.js';
 import { AIR } from './air.js';
 import { read, usual } from './climate.js';
-import { DAMP, WET, WETLAND, WHITE, RIPPLE, MIRROR, SHEEN, SHEENLAND } from './damp.js';
+import { DAMP, WET, WETLAND, WETSETT, WHITE, RIPPLE, MIRROR, SHEEN, SHEENLAND } from './damp.js';
 import { village } from './villages.js';
 import { makeAround } from './around.js';
 import { makeGrass } from './grass.js';
@@ -78,6 +78,7 @@ const unpack = (b) => { const h = new Uint8Array(b, 0, 2); return h[0] === 0x1f 
           ${name === 'yard' || name === 'lane' ? 'diffuseColor.rgb*=.7+.5*n1+.25*(n2-.5);' : name === 'grass' || name === 'hill' ? 'diffuseColor.rgb*=uGrass*(.6+.5*n1+.35*n2+.3*(n3-.5));' : ''}${!stone && !tar && !flag && mp.noise ? 'diffuseColor.rgb*=1.+uNz*(n3+n2-1.);' : ''}`)
         .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
           ${grd ? WETLAND : ''}
+          ${grd ? WETSETT : ''}
           ${tar || flag ? WET(flag) : ''}`)
         .replace('#include <normal_fragment_maps>', `${WHITE({ tar, flag, grd, slate })}
 vec3 nFlat=normal;\n${mp.tex ? 'vec3 mapN=vec3((texture2DGradEXT(normalMap,vNormalMapUv+pO,gx,gy).xy*2.-1.)*normalScale,0.);mapN.z=sqrt(max(.05,1.-dot(mapN.xy,mapN.xy)));normal=normalize(tbn*mapN);' : '#include <normal_fragment_maps>'}\n${tar || flag ? `normal=normalize(mix(normal,nFlat,max(wPool*.95,wetK*.45)));${RIPPLE}` : ''}${grd ? 'normal=normalize(mix(normal,nFlat,clamp(wGr+wWat+wSe,0.,1.)));if(wWat>.3){vec3 wp=vec3(vW.x*2.2+uT*.55,uT*.35,vW.z*2.2);vec3 wn=vec3(vn(wp)-.5,0.,vn(wp+17.)-.5)*.22*.6+vec3(vn(wp*3.1)-.5,0.,vn(wp*3.1+5.)-.5)*.16;normal=normalize(normal+(viewMatrix*vec4(wn,0.)).xyz*wWat*.38);}if(wSe>.3){normal=normalize(normal+(vec3(dFdx(sH),dFdy(sH),0.))*-.35*wSe);}' : ''}`)

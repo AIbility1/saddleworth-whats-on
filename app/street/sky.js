@@ -65,7 +65,7 @@ export function makeSky({ rd, scene, cam, U, lat, lon, axis, hill, floor, touch 
     const see = clamp(w.vis, 40, 45000), fog = 3 / see + w.fall * (w.snowing ? .0030 : .0007), sigma = clamp(fog, .00010, .05), thick = ss(3000, 400, see), H = K[2].map((v, j) => lerp(v * .92, (v * .55 + K[4][j] * .45) * .92, thick * day)), D = A.d; D.set([...H, sigma], 0); D.set([...K[3].map((v) => v * (1 - .5 * thick)), 0], 4); D.set([SU.sunD.value.x, SU.sunD.value.y, SU.sunD.value.z, 0], 8); D.set([w.mist * .0075 * lerp(1, .25, ss(8, 24, deg)), 11, floor, 0], 16);
     scene.fog.density = sigma; scene.fog.color.setRGB(...H); SU.haze.value = sigma; SU.deep.value = lerp(180, 420, thick);
     // ----- how the eye settles: a grey day is dim, but not as dim as the numbers
-    expo = K[7] * lerp(1, 1.10, dim * day * (1 - kt)) * lerp(1, .93, w.lying * day * (1 - .6 * dim));
+    expo = K[7] * lerp(1, 1.10, dim * day * (1 - kt)) * lerp(1, .76, w.lying * day * (1 - .6 * dim));
     const dayN = Math.floor(ms / 864e5); if (seed !== dayN) { seed = dayN; run[0] = (dayN * 37.7) % 211; run[1] = (dayN * 19.3) % 197; run[2] = (dayN * 11.9) % 173; run[3] = (dayN * 29.1) % 181; run[4] = (dayN * 7.7) % 163; run[5] = (dayN * 5.3) % 151; first = true; }
     shade(true); envA && envA.dispose(); envA = pm.fromScene(skyS, 0, .1, 10); scene.environment = envA.texture;
     scene.environmentIntensity = lerp(1.25, 1.42, ss(-4, 10, deg)) * lerp(1, .72, ss(3, 14, deg) * (1 - dim)) + 1.5 * ss(-3, -9, deg) + 1.70 * dim * ss(-2, 6, deg);
