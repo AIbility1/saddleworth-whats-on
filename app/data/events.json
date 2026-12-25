@@ -548,6 +548,12 @@
     },
     "fresca": {
       "hours": "Mo-We off; Th-Sa 12:00-21:30; Su 12:00-20:00"
+    },
+    "42-high-st": {
+      "dropLinks": ["phone"],
+      "links": {
+        "phone": "+44 1457 761858"
+      }
     }
   },
   "customVenues": [
@@ -6040,7 +6046,7 @@
         "from": "2027-01-08"
       },
       "time": "From 16:00",
-      "description": "Two chippy teas for one price every Friday.",
+      "description": "Any two: battered haddock, scampi, meat and potato pie or cheese and onion pie, with triple-cooked chips.",
       "offer": "2 for £20",
       "source": "https://allevents.in/oldham/chippy-tea-every-fry-day-2-for-20/200031355613352"
     },

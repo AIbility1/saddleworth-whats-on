@@ -1144,7 +1144,7 @@
  },
  "venues": {
   "42-high-st": {
-   "source": "http://42high.co.uk/wp-content/uploads/2026/10/42_High_St_Evening_Menu_Vector_Full_Page_Balanced-1.pdf",
+   "source": "https://42high.co.uk/wp-content/uploads/2026/10/42_High_St_Evening_Menu_Vector_Full_Page_Balanced-1.pdf",
    "checked": "2026-12-23",
    "dishes": [
     {
@@ -2167,10 +2167,10 @@
    ],
    "complete": true,
    "menus": [
-    ["Daytime menu", "http://42high.co.uk/wp-content/uploads/2026/10/42_High_St_Daytime_Menu_Vector_Breakfast_Spacing_Final.pdf"],
-    ["Evening menu", "http://42high.co.uk/wp-content/uploads/2026/10/42_High_St_Evening_Menu_Vector_Full_Page_Balanced-1.pdf"],
-    ["Sunday menu", "http://42high.co.uk/wp-content/uploads/2026/02/42-Day-Sunday-Menu-Jan26.pdf"],
-    ["Children's menu", "http://42high.co.uk/wp-content/uploads/2026/02/42-Kids-Menu-A4.pdf"]
+    ["Daytime menu", "https://42high.co.uk/wp-content/uploads/2026/10/42_High_St_Daytime_Menu_Vector_Breakfast_Spacing_Final.pdf"],
+    ["Evening menu", "https://42high.co.uk/wp-content/uploads/2026/10/42_High_St_Evening_Menu_Vector_Full_Page_Balanced-1.pdf"],
+    ["Sunday menu", "https://42high.co.uk/wp-content/uploads/2026/02/42-Day-Sunday-Menu-Jan26.pdf"],
+    ["Children's menu", "https://42high.co.uk/wp-content/uploads/2026/02/42-Kids-Menu-A4.pdf"]
    ]
   },
   "albion-tap": {
@@ -23959,6 +23959,156 @@
     ["Main menu, June 2026", "https://whiteliondelph.co.uk/wp-content/uploads/sites/176/2026/10/White-Lion-Main-JUN26.pdf"],
     ["Sunday menu (sample, changes weekly)", "https://whiteliondelph.co.uk/wp-content/uploads/sites/176/2026/10/Sunday_Menu_Recreated-1-1.pdf"],
     ["Children's menu, June 2026", "https://whiteliondelph.co.uk/wp-content/uploads/sites/176/2026/10/White-Lion-Kids-JUN26.pdf"]
+   ]
+  },
+  "three-crowns": {
+   "source": "https://allevents.in/oldham/burger-night-every-thursday-2-for-20/200031373681551",
+   "checked": "2026-12-25",
+   "dishes": [
+    {
+     "name": "Meat & potato pie",
+     "types": ["pie"],
+     "note": "Pie night, Wednesdays 4-8pm; any 2 for £20",
+     "section": "Pies",
+     "when": "Pie night, Wednesdays 4-8pm"
+    },
+    {
+     "name": "Chicken & mushroom pie",
+     "types": ["pie", "chicken"],
+     "note": "Pie night, Wednesdays 4-8pm; any 2 for £20",
+     "section": "Pies",
+     "when": "Pie night, Wednesdays 4-8pm"
+    },
+    {
+     "name": "Cheese & onion pie",
+     "types": ["pie", "vegetarian"],
+     "note": "Pie night, Wednesdays 4-8pm; any 2 for £20",
+     "section": "Pies",
+     "when": "Pie night, Wednesdays 4-8pm"
+    },
+    {
+     "name": "Cheese & bacon burger",
+     "types": ["burger"],
+     "note": "Burger night, Thursdays 4-8pm; any 2 for £20",
+     "section": "Burgers",
+     "when": "Burger night, Thursdays 4-8pm"
+    },
+    {
+     "name": "Double cheese burger",
+     "types": ["burger"],
+     "note": "Burger night, Thursdays 4-8pm; any 2 for £20",
+     "section": "Burgers",
+     "when": "Burger night, Thursdays 4-8pm"
+    },
+    {
+     "name": "American burger",
+     "types": ["burger", "ribs-bbq"],
+     "desc": "With pulled pork",
+     "note": "Burger night, Thursdays 4-8pm; any 2 for £20",
+     "section": "Burgers",
+     "when": "Burger night, Thursdays 4-8pm"
+    },
+    {
+     "name": "Salt & pepper chicken burger",
+     "types": ["burger", "chicken"],
+     "note": "Burger night, Thursdays 4-8pm; any 2 for £20",
+     "section": "Burgers",
+     "when": "Burger night, Thursdays 4-8pm"
+    },
+    {
+     "name": "Katsu chicken burger",
+     "types": ["burger", "chicken"],
+     "note": "Burger night, Thursdays 4-8pm; any 2 for £20",
+     "section": "Burgers",
+     "when": "Burger night, Thursdays 4-8pm"
+    },
+    {
+     "name": "Crispy halloumi burger",
+     "types": ["burger", "vegetarian"],
+     "note": "Burger night, Thursdays 4-8pm; any 2 for £20",
+     "section": "Burgers",
+     "when": "Burger night, Thursdays 4-8pm"
+    },
+    {
+     "name": "Vegan burger",
+     "types": ["burger", "vegan"],
+     "note": "Burger night, Thursdays 4-8pm; any 2 for £20",
+     "section": "Burgers",
+     "when": "Burger night, Thursdays 4-8pm"
+    },
+    {
+     "name": "Battered haddock & chips",
+     "types": ["fish-chips"],
+     "note": "Chippy tea, Fridays from 4pm; any 2 for £20",
+     "section": "Chippy tea",
+     "when": "Chippy tea, Fridays from 4pm"
+    },
+    {
+     "name": "Breaded scampi & chips",
+     "types": ["seafood"],
+     "note": "Chippy tea, Fridays from 4pm; any 2 for £20",
+     "section": "Chippy tea",
+     "when": "Chippy tea, Fridays from 4pm"
+    },
+    {
+     "name": "Chip shop curry sauce",
+     "types": [],
+     "price": "£2.50",
+     "note": "Chippy tea, Fridays from 4pm",
+     "section": "Chippy tea",
+     "when": "Chippy tea, Fridays from 4pm"
+    },
+    {
+     "name": "Gravy",
+     "types": [],
+     "price": "£2.50",
+     "note": "Chippy tea, Fridays from 4pm",
+     "section": "Chippy tea",
+     "when": "Chippy tea, Fridays from 4pm"
+    },
+    {
+     "name": "Two battered sausages",
+     "types": [],
+     "price": "£5",
+     "note": "Chippy tea, Fridays from 4pm",
+     "section": "Chippy tea",
+     "when": "Chippy tea, Fridays from 4pm"
+    },
+    {
+     "name": "Breaded calamari",
+     "types": ["seafood"],
+     "price": "£6",
+     "note": "Chippy tea, Fridays from 4pm",
+     "section": "Chippy tea",
+     "when": "Chippy tea, Fridays from 4pm"
+    },
+    {
+     "name": "Buttered bread, 2 slices",
+     "types": [],
+     "price": "£1",
+     "note": "Chippy tea, Fridays from 4pm",
+     "section": "Chippy tea",
+     "when": "Chippy tea, Fridays from 4pm"
+    }
+   ],
+   "sections": [
+    {
+     "name": "Pies",
+     "when": "Pie night, Wednesdays 4-8pm"
+    },
+    {
+     "name": "Burgers",
+     "when": "Burger night, Thursdays 4-8pm"
+    },
+    {
+     "name": "Chippy tea",
+     "when": "Chippy tea, Fridays from 4pm"
+    }
+   ],
+   "menus": [
+    ["Pie night, Wednesdays", "https://allevents.in/oldham/pie-night-every-wednesday2-for-20/200031312723735"],
+    ["Burger night, Thursdays", "https://allevents.in/oldham/burger-night-every-thursday-2-for-20/200031373681551"],
+    ["Chippy tea, Fridays", "https://allevents.in/oldham/chippy-tea-every-fry-day-2-for-20/200031355613352"]
    ]
   }
  }
