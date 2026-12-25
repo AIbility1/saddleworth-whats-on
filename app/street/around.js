@@ -5,6 +5,7 @@ import { LEAVES } from './look.js';
 import { Build, ears, clip, clamp, lerp, hash, board } from './build.js';
 import { makeLandmarks } from './landmarks.js';
 import { WEAR } from './country.js';
+import { makeSteps } from './steps.js';
 import { byteAt, colourAt, fetchSheets } from './sheets.js';
 
 const LISTS = ['b', 'lines', 'trees', 'lamps', 'decks', 'rails', 'canal', 'water', 'locks', 'stops', 'kerbs', 'give', 'bits', 'pitch', 'gates', 'roads', 'ride', 'take', 'ways', 'rocks'];
@@ -27,7 +28,7 @@ export async function makeAround({ piece, world, rd, scene: stage, me, U, M, ski
   const DK = A.decks.map((d) => { const p = []; for (let i = 0; i < d.p.length; i += 3) p.push([d.p[i], d.p[i + 1], d.p[i + 2]]); const xs = p.map((q) => q[0]), zs = p.map((q) => q[2]), g = d.w + .6; return { ...d, p, b: [Math.min(...xs) - g, Math.max(...xs) + g, Math.min(...zs) - g, Math.max(...zs) + g] }; });
   world.decks.set(piece.id, DK); const { onDeck, clear } = world, block = (x, z, w, d, yaw = 0) => world.block(x, z, w, d, yaw, piece.id);
   const isOver = (h, x, z) => h && me.y > h.y - 1.3 && (me.y > h.y - .8 || h.y - land(x, z) < 1.1);
-  const surf = (x, z) => { const h = onDeck(x, z); if (isOver(h, x, z)) return h.y + (h.d.w - h.d.r > 1 && h.o > h.d.r ? .13 : .02); if (core.onStreet(x, z) || inCore(x, z)) return core.surf(x, z); return land(x, z) + .12 * Math.min(1, grid(PV, x, z) / 200); };
+  let flights = null; const surf = (x, z) => { const h = onDeck(x, z); if (isOver(h, x, z)) return h.y + (h.d.w - h.d.r > 1 && h.o > h.d.r ? .13 : .02); if (core.onStreet(x, z) || inCore(x, z)) return core.surf(x, z); const f = flights && flights.height(x, z); if (f !== null && f !== undefined && f !== false) return f; return land(x, z) + .12 * Math.min(1, grid(PV, x, z) / 200); };
   const room = (x, z) => { const b = clear(x, z), h = onDeck(x, z); if (isOver(h, x, z)) { const e = h.y - land(x, z) < .5 && !inCore(x, z, 5) ? grid(CL, x, z) / 255 : 0; return Math.min(b, Math.max(e, clamp(h.in - (h.d.k === 's' ? .12 : .02), 0, 1))); } return Math.min(b, inCore(x, z, 5) ? core.room(x, z) : grid(CL, x, z) / 255); };
   const car = (x, z) => { if (core.onStreet(x, z) && !inCore(x, z, 5)) { const o = z - core.yc(x), k = core.kerbs(x), v = Math.min(o - k[0], k[1] - o); if (v > 0) return Math.min(2.5, v); } return grid(CR, x, z) / 102; };
 
@@ -166,6 +167,8 @@ export async function makeAround({ piece, world, rd, scene: stage, me, U, M, ski
   const adopt = (L, V = []) => { const again = new Set(); for (const e of L) if (e.free) { if (!mine(e.x, e.z) || e.x === X1 && !lone(X1 + 1, e.z) || e.z === Z1 && !lone(e.x, Z1 + 1)) continue; const c = cellAt(e.x, e.z); if (c.f.includes(e)) continue; c.f.push(e); again.add(c); if (!all.includes(c)) all.push(c); } for (const c of all) if (c.b.some((b) => world.finds(L, b) || V.some((e) => Math.hypot(e[0] - b.mid[0], e[1] - b.mid[1]) < 2.5))) again.add(c); for (const c of again) { strike(c, 'near', 'fine', 'far'); c.done = false; pending.add(c); } if (again.size) queue = sortP(); };
   const all = [...cells.values()].filter((c) => c.b.length || c.w.length || c.l.length), pending = new Set(all);
   const CLOSE = touch ? 150 : 300, off = (c, x, z) => Math.hypot(Math.max(0, Math.abs(c.x - x) - CH / 2), Math.max(0, Math.abs(c.z - z) - CH / 2)); let want = [];
+  // buildings that stand under something better (the hand-built centre of a village) are left out; null puts them back
+  const omit = (f) => { for (const c of all) { const was = c.b0 || c.b, b = f ? was.filter((q) => { world.finds([], q); return !f(...q.mid); }) : was; if (b.length === c.b.length) continue; c.b0 = f ? was : null; c.b = b; strike(c, 'near', 'fine', 'far'); c.done = false; pending.add(c); } queue = sortP(); };
   function reveal(x, z) { want = []; for (const c of all) { if (!c.done) continue; const d = off(c, x, z); if (!c.near && d < CLOSE && (c.b.length || c.f.length)) want.push([d, c]); else if (c.near && d > CLOSE * 1.8) strike(c, 'near', 'fine'); const n = !!c.near && d < (touch ? 70 : 200); if (c.near) { c.near.visible = n; c.fine.visible = d < (touch ? 45 : 130); } c.bits.visible = d < (touch ? 45 : 130); c.mid.visible = d < (touch ? 420 : 700); if (c.far) c.far.visible = !n; } for (const r of roadside) r.g.visible = Math.hypot(Math.max(0, Math.abs(r.x - x) - 48), Math.max(0, Math.abs(r.z - z) - 48)) < (touch ? 130 : 210); want.sort((a, b) => a[0] - b[0]); }
 
   // ---------- water in the canal, its banks, locks, bridges and the railway
@@ -252,6 +255,8 @@ export async function makeAround({ piece, world, rd, scene: stage, me, U, M, ski
   // ways through where the village's own walking map stops short: a level path, or a slope, from the ground at one end to the ground at the other
   const ways = (A.ways || []).map(([k, x, z, u, v]) => { const p = [[x, core.surf(x, z), z], [u, core.surf(u, v), v]], d = { k: 'way', way: k, w: 1.15, r: 1.15, p, b: [Math.min(x, u) - 2, Math.max(x, u) + 2, Math.min(z, v) - 2, Math.max(z, v) + 2] }; DK.push(d); return d; });
   const ridden = new Map(); for (const [w, ...p] of A.ride) for (let i = 2; i < p.length; i += 2) { const L = Math.hypot(p[i] - p[i - 2], p[i + 1] - p[i - 1]), n = Math.max(1, Math.ceil(L / 4)); for (let k = 0; k < n; k++) { const a = [p[i - 2] + (p[i] - p[i - 2]) * k / n, p[i - 1] + (p[i + 1] - p[i - 1]) * k / n, p[i - 2] + (p[i] - p[i - 2]) * (k + 1) / n, p[i - 1] + (p[i + 1] - p[i - 1]) * (k + 1) / n, w + 1.1]; for (let x = Math.floor((Math.min(a[0], a[2]) - 3) / 8); x <= (Math.max(a[0], a[2]) + 3) / 8; x++) for (let z = Math.floor((Math.min(a[1], a[3]) - 3) / 8); z <= (Math.max(a[1], a[3]) + 3) / 8; z++) { const q = x + ',' + z; if (!ridden.has(q)) ridden.set(q, []); ridden.get(q).push(a); } } }
+  // flights of steps out here; the village draws its own
+  { const L = await fetch(dir + 'steps.json').then((r) => (r.ok ? r.json() : [])).catch(() => []); flights = makeSteps({ list: L.filter(([f]) => mine(f[0], f[1]) && !(home && f.every((v, i) => (i % 2 ? v > core.box[2] + 2 && v < core.box[3] - 2 : Math.abs(v) < core.box[1] - 2)))), ground: land, mats: { stone: MAT.kerb, iron: MAT.iron } }); for (const o of flights.meshes) { o.castShadow = false; scene.add(o); } }
   // may you ride here? The village and the roads, yes; elsewhere only a cycle path, a bridleway or a track that allows it
   const rideable = (x, z) => { if (inCore(x, z, -2) || core.onStreet(x, z) || grid(CR, x, z) > 6) return true; for (const [a, b, c, d, w] of ridden.get(Math.floor(x / 8) + ',' + Math.floor(z / 8)) || []) { const ex = c - a, ez = d - b, t = clamp(((x - a) * ex + (z - b) * ez) / (ex * ex + ez * ez || 1), 0, 1); if (Math.hypot(x - a - ex * t, z - b - ez * t) < w) return true; } const h = onDeck(x, z); return !!h && h.d.r > 1.2; };
   { const im = mC.image, c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const q = c.getContext('2d', { willReadFrequently: true }); q.drawImage(im, 0, 0); A.coverPx = q.getImageData(0, 0, c.width, c.height).data; c.width = 0; }
@@ -260,7 +265,7 @@ export async function makeAround({ piece, world, rd, scene: stage, me, U, M, ski
   // the three dots of the ground's pictures at a spot, for the grass
   const dots = (x, z, to) => { const i = clamp(Math.round(x - X0), 0, FX - 1), j = clamp(Math.round(z - Z0), 0, FZ - 1); to[0] = colourAt(SH.G[0], i, j); to[1] = colourAt(SH.G[1], i, j); to[2] = colourAt(SH.G[2], i, j); return to; };
   const named = (x, z) => { let best = null; for (const r of names) for (let i = 2; i < r.p.length; i += 2) { const a = r.p[i - 2], b = r.p[i - 1], ex = r.p[i] - a, ez = r.p[i + 1] - b, t = clamp(((x - a) * ex + (z - b) * ez) / (ex * ex + ez * ez || 1), 0, 1), d = Math.hypot(x - a - ex * t, z - b - ez * t); if (d < 9 && (!best || d < best.d)) best = { d, n: r.n }; } return best; };
-  return { id: piece.id, dir, home, box: [X0, X1, Z0, Z1], A, G: SH.G, ways, rideable, wild, walls, stacks, landIn, gridIn, land, surf, room, car, inCore, lampAt, dots, named, adopt, work, choose,
+  return { id: piece.id, dir, home, box: [X0, X1, Z0, Z1], A, G: SH.G, ways, rideable, wild, walls, stacks, landIn, gridIn, land, surf, room, car, inCore, lampAt, dots, named, adopt, omit, work, choose,
     get left() { return pending.size; }, next: () => (queue.length ? off(queue[0], me.x, me.z) : want.length ? want[0][0] : 1e9), finish: () => { while (queue.length) work(1000); reveal(me.x, me.z); while (want.length) work(1000); cx = 1e9; },
     // another piece has come or gone beside this one: the patches along the edge are cut again, to lean the same way as the ground they meet
     edges: () => { for (const [k, t] of tiles) if (t && t.userData.edge) { shown.delete(t); lose(t); tiles.delete(k); } cx = 1e9; },
