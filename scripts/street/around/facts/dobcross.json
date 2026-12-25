@@ -34,8 +34,10 @@
   "595172792": { "st": 2, "s": "dark", "src": "listed building: The Holden Smithy, entry 1164379; listed building: 25 and 27 Spurn Lane, entry 1068139" },
   "595172859": { "hand": 1, "n": "Diggle Village Shop", "src": "street photographs of Huddersfield Road, Diggle, 2023-2026 (Mapillary, CC BY-SA, looked at only)" },
   "595172878": { "hand": 1, "src": "street photographs of Huddersfield Road, Diggle, 2023-2026 (Mapillary, CC BY-SA, looked at only)" },
+  "595172894": { "e": 6.4, "r": 8.5, "src": "height: the survey has one false point here (472 m up), so it follows the rest of the house" },
   "595172931": { "st": 3, "s": "dark", "src": "listed building: 5 Spurn Lane, entry 1356410" },
   "595173861": { "st": 3, "s": "dark", "src": "listed building: Holly Grove House, entry 1356404" },
+  "595173875": { "e": 5.7, "r": 7.7, "src": "height: the survey sees a tree over half of it, so it follows the other half" },
   "595173883": { "hand": 1, "n": "Diggle Junction", "src": "street photographs of Huddersfield Road, Diggle, 2023-2026 (Mapillary, CC BY-SA, looked at only)" },
   "595227174": { "st": 2, "s": "dark", "src": "listed building: Cockleshell Cottage, entry 1068159" },
   "595227187": { "st": 3, "s": "dark", "src": "listed building: 32 Sandy Lane and 1 Long Lane, entry 1164246" },
@@ -73,6 +75,7 @@
   "966475735": { "st": 2, "s": "dark", "src": "listed building: 6 Church Fields, entry 1162433" },
   "968751598": { "hand": 1, "n": "Dobcross Band Club", "src": "one low building from the survey; the front is a guess from its 1967 wooden club house" },
   "1004290709": { "st": 2, "s": "dark", "src": "listed building: 9 Sugar Lane, entry 1356415" },
+  "1004290711": { "e": 7, "r": 9, "src": "height: the survey sees a tree over it, so it follows the houses next door" },
   "1004290717": { "st": 3, "s": "dark", "src": "listed building: Bridge House, entry 1068146" },
   "1004294659": { "st": 2, "s": "dark", "src": "listed building: Lower Cottage, entry 1068147; listed building: Hillcot, entry 1068187" },
   "1004294661": { "st": 2, "s": "dark", "src": "listed building: Hillside Cottage, entry 1163751" },
@@ -117,6 +120,7 @@
   "8961113415": { "amenity": null, "man_made": null, "emergency": null, "src": "the red kiosk on Dobcross New Road is drawn by hand" }
  },
  "add": [
+  { "tags": { "building": "industrial" }, "p": [ [ -2170.1, 531.2 ], [ -2166.6, 535.1 ], [ -2162.7, 531.6 ], [ -2166.2, 527.7 ] ], "closed": 1, "hand": 1, "e": 15.5, "id": "dobcross_warth_tower", "src": "the tank tower of Warth Mill, which the survey took for a tree; drawn with the mill" },
   { "tags": { "landuse": "retail" }, "p": [ [ -852.2, 567.2 ], [ -866.4, 568.2 ], [ -866.9, 556.4 ], [ -851.6, 557 ] ], "closed": 1, "src": "street photographs: tarmac in front of the Navigation, cars parked on it" },
   { "tags": { "landuse": "retail" }, "p": [ [ -2561.3, 285.5 ], [ -2562.1, 296.5 ], [ -2553, 297 ], [ -2552, 285 ] ], "closed": 1, "src": "open photograph: tarmac in front of the Diggle Hotel" },
   { "tags": { "highway": "residential", "lane_markings": "yes", "lanes": "2", "lit": "yes", "maxspeed": "20 mph", "name": "Platt Lane", "surface": "asphalt", "sidewalk": "no" }, "p": [ [ -545.83, 906.58 ], [ -552.14, 929.74 ] ], "src": "OpenStreetMap, cut in two here so that the pavement starts beyond the Square, as photographs show" },
