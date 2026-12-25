@@ -1,0 +1,134 @@
+{
+ "about": "What the builder is told about the west: Scouthead, Austerlands, Springhead, Grotton, Waterhead and the edge of Lees. Buildings marked hand are drawn in app/street/r/west.js. The houses the map lacks, and the walling of ordinary rows, are in west-2.json.",
+ "buildings": {
+  "522976810": {
+   "hand": 1,
+   "s": "brick",
+   "n": "Leesbrook Mill",
+   "src": "listed building entry 1253536: 1884 by J. Stott, four storeys and basement, 25 bays"
+  },
+  "552758907": {
+   "hand": 1,
+   "s": "dark",
+   "n": "The Cotton",
+   "src": "St Paul's, 1889, architect Ruben Dransfield, dressed stone from Crimble: manchestervictorianarchitects.org.uk. Closed as a church 2004. Restaurant, sky bar and spa in the making, signs up, not open on 17 December 2026: saddind.co.uk, theoldhamtimes.co.uk 26821169, thecottonrestaurant.co.uk/about. Plan from the map, heights from the 1 m survey. Guesses: the windows, the tower's openings, the lettering's style. An outdoor pool has been planned and is left out: nothing found says it is built."
+  },
+  "552759149": {
+   "hand": 1,
+   "s": "dark",
+   "n": "Grotton station house",
+   "src": "opened 1856, closed 1955, now a private house; windows a guess"
+  },
+  "595505429": {
+   "hand": 1,
+   "s": "dark",
+   "n": "The Three Crowns",
+   "src": "camra.org.uk (18th-century coaching inn); heights from the survey; window places a guess"
+  },
+  "595505444": {
+   "s": "dark",
+   "n": "The Spinners Arms",
+   "src": "map; stone a guess"
+  },
+  "631830317": {
+   "hand": 1,
+   "s": "dark",
+   "n": "St John the Baptist, Hey",
+   "src": "listed building entry 1309497: 1742, extended 1772; eight bays, two tiers of windows, octagonal cupola with clock faces"
+  },
+  "837055802": {
+   "hand": 1,
+   "s": "dark",
+   "n": "St Thomas, Leesfield",
+   "src": "listed building entry 1068071: 1848 by E. H. Shellard, tower 1855"
+  },
+  "837058456": {
+   "s": "dark",
+   "n": "St Agnes",
+   "src": "map and survey"
+  },
+  "948398028": {
+   "hand": 1,
+   "s": "brick",
+   "n": "Co-op, the old Grotton Hotel",
+   "src": "begun 1938, last pint 2011, Co-op since February 2012: saddind.co.uk; brick is a guess"
+  },
+  "965748121": {
+   "hand": 1,
+   "s": "dark",
+   "n": "Springhead Congregational Church",
+   "src": "plan from the map, heights from the survey; windows a guess"
+  },
+  "1009623284": {
+   "gone": 1,
+   "src": "the chimney of Leesbrook Mill, drawn in west.js, 39.4 m by the survey"
+  },
+  "1122067629": {
+   "s": "dark",
+   "n": "Saddleworth Self Storage",
+   "src": "Austerlands Mill, 1819 by William Beaumont, burnt 1884, rebuilt, later cut down: Oldham mill strategy appendix 1"
+  },
+  "1122067630": {
+   "s": "dark",
+   "src": "part of Austerlands Mill"
+  },
+  "1162030567": {
+   "s": "dark",
+   "n": "The Front House",
+   "src": "map; stone a guess"
+  },
+  "1193733902": {
+   "s": "dark",
+   "n": "Springhead Liberal Club",
+   "src": "map and survey; stone a guess"
+  },
+  "1193743856": {
+   "hand": 1,
+   "s": "dark",
+   "n": "The Grapes",
+   "src": "listed building entry 1356417: 1741, barn attached with segmental cart arch"
+  },
+  "1369778594": {
+   "hand": 1,
+   "s": "dark",
+   "n": "The Old Original Inn",
+   "src": "map and survey; window places a guess"
+  },
+  "1372356370": {
+   "s": "brick",
+   "src": "guess"
+  },
+  "1372356371": {
+   "s": "brick",
+   "src": "guess"
+  },
+  "1372356372": {
+   "s": "brick",
+   "src": "guess"
+  },
+  "1372356373": {
+   "s": "brick",
+   "src": "guess"
+  },
+  "1372356374": {
+   "s": "brick",
+   "src": "guess"
+  },
+  "1484336013": {
+   "gone": 1,
+   "src": "the mill chimney, drawn in west.js, 21.3 m by the survey"
+  },
+  "1489748105": {
+   "s": "dark",
+   "n": "Peels Arms",
+   "src": "map; stone a guess"
+  }
+ },
+ "sources": [
+  "OpenStreetMap contributors, ODbL",
+  "Environment Agency 1 m composite survey, OGL v3",
+  "OS OpenMap Local: Contains Ordnance Survey data (c) Crown copyright and database right 2026",
+  "planning.data.gov.uk listed buildings, OGL v3; entries read at britishlistedbuildings.co.uk",
+  "warmemorialsonline.org.uk 220534 (Austerlands)"
+ ]
+}
