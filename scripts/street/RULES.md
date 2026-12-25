@@ -1,0 +1,33 @@
+# Rules for the 3D world
+
+These hold everywhere: every village, road and path, now and as the map grows. Most came from someone local spotting what was wrong. Build to them by default, so a new area is right before anybody looks at it. `check/world.mjs` tests the ones marked **(checked)** across the whole map. Run it before anything is published. A new rule goes here first, then into the checker, then into the code that builds the thing, and never only into the one place where the fault was seen.
+
+## Where the truth comes from
+1. What someone local tells us, then the aerial height survey, then the map, then photographs, then a guess. Guesses are listed in README.md and never stated as fact.
+2. Build from data with general code. A hand-made fix for one spot is the last resort, and is kept as a line of data (`villages.js`, `fix-ground.mjs`), not as code.
+
+## Roads
+3. **A road is never crossed by a pavement, kerb, wall or step. (checked)** Where one road meets another, the tarmac or setts carry straight on. The pavement and its kerb stop and turn the corner (`mouths.js`).
+4. **Roads meet at the same level. (checked)** No lip, hump or dip along the middle of any road.
+5. **Kerbs and yellow lines join up.** Round a corner they run on without a gap or a sideways jump.
+6. **A carriageway lies a kerb's drop below the pavement beside it, about 13 cm, with a kerb you can see. (checked)** Setts and cobbles used as a road count as carriageway (`levels.js`).
+7. **A road goes only as far as it really goes, and ends in something. (checked)** Another road, steps, a wall, a gate, a building or a turning place. It never fades out into grass.
+8. **Everything a car may use, a car fits through. (checked)** Loops can be driven all the way round.
+9. **Nothing stands in a road. (checked)** No lamppost, pole, sign, bin, tree or parked thing in the way.
+
+## Paths and steps
+10. **Steps on the map are steps in the model, (checked)** with a handrail where the map says so (`steps.js`).
+11. Everywhere a person can really walk can be walked: no invisible walls, no falling through, nowhere to get stuck.
+
+## Surfaces
+12. **Setts and cobbles are separate stones,** each one domed, with sunken joints, so they catch the light and wet one by one. The same goes for anything laid by hand: flags, walls and slates are never one flat printed sheet.
+
+## What grows and what stands
+13. **Nothing grows through tarmac, setts, paving or a bridge. (checked)** A few small tufts at the foot of a wall are the most. Leaves gather against walls, not across the road.
+14. Nothing floats and nothing is sunk: chimneys stand on roofs, poles and doorsteps on the ground, things on the setts at the level of the setts.
+15. Poles and cabinets never stand in front of a door.
+16. No ruler-straight change from one ground to another unless there is an edge there in real life.
+
+## Before it is published
+17. The checker finds nothing new. Whatever it does find is fixed, or written in `check/known.json` with the reason.
+18. It is looked at from eye level and from above, on a phone size too, at each kind of place that changed, by someone who did not build it.

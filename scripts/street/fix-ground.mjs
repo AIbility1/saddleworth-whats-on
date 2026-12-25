@@ -10,7 +10,9 @@ let n = 0;
 const paint = ([xa, za, xb, zb], test, to) => { for (let j = 0; j < A.H; j++) for (let i = 0; i < A.W; i++) { const x = x0 + (i + .5) / 4, z = z0 + (j + .5) / 4; if (x < xa || x > xb || z < za || z > zb || !test(x, z, z - yc(x))) continue; const k = j * A.W + i; [A, B].forEach((I, q) => { for (let c = 0; c < I.ch; c++) I.out[k * I.ch + c] = c === 3 ? 255 : to[q][c] || 0; }); n++; } };
 const TAR = [[255, 0, 0], [0, 0, 0]], SETTS = [[0, 0, 0], [255, 0, 0]];
 // the setts in front of Dinnerstone run right up to the road beside Buckley's
-paint([-122, 30, -100, 43.5], (x, z, o) => o > 13.7 && x < -115.1 + .61 * (z - 30.3) - 2, SETTS);
+paint([-152, 30, -100, 66], (x, z, o) => o > 13.5 && z < 43.5 + .66 * (-118 - x) && x < -115.1 + .61 * (z - 30.3) - 2 && x > -153 + .643 * (z - 52.4) + 2.4 && x < -114.4, SETTS);
+// the trees and the bus shelter stand on a wide pavement, with the setts behind it
+paint([-152, 28, -114, 58], (x, z, o) => o > 13.5 && o < 17.5 && x < -115.1 + .61 * (z - 30.3) - 2 && x > -153 + .643 * (z - 52.4) + 2.4, [[0, 255, 0], [0, 0, 0]]);
 // that road, and the one beside the Commie, are tarmac from side to side
 paint([-122, 26, -98, 44], (x, z, o) => { const m = -115.1 + .61 * (z - 30.3); return o > 13.2 && x > m - 2 && x < m + 3.1; }, TAR);
 paint([-146, 10, -122, 34], (x, z, o) => { const m = -130.7 + .728 * (z - 25); return o < .4 && z > 12 && x > m - 2.6 && x < m + (o < -1.5 ? 2.9 : 1.7); }, TAR);
