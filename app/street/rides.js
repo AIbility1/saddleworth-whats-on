@@ -112,12 +112,13 @@ export function makeRides({ scene, cam, me, U, room, surf, yc, kerbs, onStreet, 
 
   // ---------- where a car may go: road wide enough for it, joined to the main street
   let DF = null; const NX = WK.nx, NZ = WK.ny, S = WK.s, cell = (x, z) => [Math.round((x - WK.x0) / S), Math.round((z - WK.z0) / S)];
+  const cross = new Uint8Array(NX * NZ); /* pavement a car may drive over but is never parked on */
   function roads() {
     const im = ground.map((g) => { const c = document.createElement('canvas'); c.width = NX; c.height = NZ; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(g.image, 0, 0, NX, NZ); return x.getImageData(0, 0, NX, NZ).data; });
     const X = (i) => WK.x0 + i * S, Z = (j) => WK.z0 + j * S, tar = new Uint8Array(NX * NZ), main = new Uint8Array(NX * NZ), far = 4;
     for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) { const x = X(i), z = Z(j), k = j * NX + i; if (onStreet(x, z)) { const o = z - yc(x), q = kerbs(x); main[k] = tar[k] = o > q[0] && o < q[1] ? 1 : 0; } else tar[k] = im[0][k * 4] + im[1][k * 4] > 128 ? 1 : 0; }
     // where a side road meets the pavement of the main street, the kerb is dropped and a car may cross
-    for (let i = 1; i < NX - 1; i++) { const x = X(i), q = kerbs(x), m = yc(x); for (const [from, to, dir] of [[q[0], q[2] - 4, -1], [q[1], q[3] + 4, 1]]) { const run = []; for (let o = from; dir < 0 ? o > to : o < to; o += dir * S) { const j = Math.round((m + o - WK.z0) / S), k = j * NX + i; if (j < 1 || j >= NZ - 1) break; if (!onStreet(x, Z(j)) && tar[k]) { for (const n of run) tar[n] = 1; break; } run.push(k); } } }
+    for (let i = 1; i < NX - 1; i++) { const x = X(i), q = kerbs(x), m = yc(x); for (const [from, to, dir] of [[q[0], q[2] - 4, -1], [q[1], q[3] + 4, 1]]) { const run = []; for (let o = from; dir < 0 ? o > to : o < to; o += dir * S) { const j = Math.round((m + o - WK.z0) / S), k = j * NX + i; if (j < 1 || j >= NZ - 1) break; if (!onStreet(x, Z(j)) && tar[k]) { for (const n of run) tar[n] = cross[n] = 1; break; } run.push(k); } } }
     const ok = (k, i, j) => tar[k] && room(X(i), Z(j)) > .5 && i && j && i < NX - 1 && j < NZ - 1 && (main[k] || !noCar.some(([a, b, c, e]) => X(i) > a && X(i) < b && Z(j) > c && Z(j) < e));
     const spread = (d) => { const D1 = S, D2 = S * Math.SQRT2; for (let j = 1; j < NZ; j++) for (let i = 1; i < NX - 1; i++) { const k = j * NX + i; d[k] = Math.min(d[k], d[k - 1] + D1, d[k - NX] + D1, d[k - NX - 1] + D2, d[k - NX + 1] + D2); } for (let j = NZ - 2; j >= 0; j--) for (let i = NX - 2; i > 0; i--) { const k = j * NX + i; d[k] = Math.min(d[k], d[k + 1] + D1, d[k + NX] + D1, d[k + NX + 1] + D2, d[k + NX - 1] + D2); } return d; };
     const d = new Float32Array(NX * NZ); for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) { const k = j * NX + i; d[k] = ok(k, i, j) ? far : 0; } spread(d);
@@ -128,7 +129,7 @@ export function makeRides({ scene, cam, me, U, room, surf, yc, kerbs, onStreet, 
     for (let k = 0; k < d.length; k++) if (d[k] >= 1 && !seen[k]) d[k] = 0; DF = d;
   }
   const road = (x, z) => { const u = clamp((x - WK.x0) / S, 0, NX - 1.001), w = clamp((z - WK.z0) / S, 0, NZ - 1.001), i = Math.floor(u), j = Math.floor(w), a = u - i, b = w - j, k = j * NX + i; return (DF[k] * (1 - a) + DF[k + 1] * a) * (1 - b) + (DF[k + NX] * (1 - a) + DF[k + NX + 1] * a) * b; };
-  function nearest(x, z) { let best = null, bd = 1e9; const [a, b] = cell(x, z), R = 90; for (let j = Math.max(1, b - R); j < Math.min(NZ - 1, b + R); j++) for (let i = Math.max(1, a - R); i < Math.min(NX - 1, a + R); i++) { if (DF[j * NX + i] < 1.5) continue; const d = (i - a) ** 2 + (j - b) ** 2; if (d < bd) { bd = d; best = [WK.x0 + i * S, WK.z0 + j * S]; } } return best; }
+  function nearest(x, z) { let best = null, bd = 1e9; const [a, b] = cell(x, z), R = 90; for (let j = Math.max(1, b - R); j < Math.min(NZ - 1, b + R); j++) for (let i = Math.max(1, a - R); i < Math.min(NX - 1, a + R); i++) { if (DF[j * NX + i] < 1.5 || cross[j * NX + i]) continue; const d = (i - a) ** 2 + (j - b) ** 2; if (d < bd) { bd = d; best = [WK.x0 + i * S, WK.z0 + j * S]; } } return best; }
   const clearRun = (x, z, yaw, F, r) => { let n = 0; for (; n < 40; n++) if (F(x - Math.sin(yaw) * n, z - Math.cos(yaw) * n) < r) break; return n; };
 
   // glide along an edge instead of stopping dead at it
@@ -137,10 +138,11 @@ export function makeRides({ scene, cam, me, U, room, surf, yc, kerbs, onStreet, 
   function set(k) {
     if (!RIDES[k] || k === kind) return kind; if (model) model.g.visible = false; kind = k; now = RIDES[k]; v = steer = lean = look = 0; me.vx = me.vz = 0; me.clear = now.clear || .75; model = null;
     if (k !== 'walk') { model = made[k] ||= BUILD[k](P.m); if (!model.g.parent) scene.add(model.g); model.g.visible = true; me.pitch = k === 'car' ? -.03 : -.1; }
-    if (k === 'car') { if (!DF) roads(); if (road(me.x, me.z) < 1.2) { const p = nearest(me.x, me.z); if (p) [me.x, me.z] = p; else { onChange(kind = 'walk', now = RIDES.walk); model.g.visible = false; model = null; me.clear = .75; return kind; } 
+    if (k === 'car') { if (!DF) roads(); const [ci, cj] = cell(me.x, me.z); if (road(me.x, me.z) < 1.2 || cross[Math.round(cj) * NX + Math.round(ci)]) { const p = nearest(me.x, me.z); if (p) [me.x, me.z] = p; else { onChange(kind = 'walk', now = RIDES.walk); model.g.visible = false; model = null; me.clear = .75; return kind; } }
       // point it along the road: the way you were already facing if the road goes there, otherwise the nearest way that does
-      let best = me.yaw, most = -1e9; for (let i = -18; i <= 18; i++) { const h = me.yaw + i * Math.PI / 18; let d = 0; while (d < 30 && road(me.x - Math.sin(h) * d, me.z - Math.cos(h) * d) >= 1) d += .5; const n = d - Math.abs(i) * .55; if (n > most) { most = n; best = h; } } me.yaw = best; }
-      let best = me.yaw, bs = -1; for (let i = 0; i < 24; i++) { const a = me.yaw + i / 24 * Math.PI * 2, s = clearRun(me.x, me.z, a, road, 1) * (1.15 + .35 * Math.cos(a - me.yaw)); if (s > bs) { bs = s; best = a; } } me.yaw = best; }
+      let best = me.yaw, most = -1e9; for (let i = -18; i <= 18; i++) { const h = me.yaw + i * Math.PI / 18; let d = 0; while (d < 30 && road(me.x - Math.sin(h) * d, me.z - Math.cos(h) * d) >= 1) d += .5; const n = d - Math.abs(i) * (d < 10 ? .2 : .55) - (d < 10 ? 20 : 0); if (n > most) { most = n; best = h; } } me.yaw = best;
+      // and on the left
+      const lx = -Math.cos(best), lz = Math.sin(best), to = (g) => { let d = 0; while (d < 12 && road(me.x + lx * g * d, me.z + lz * g * d) >= 1) d += .25; return d; }, L = to(1), W = L + to(-1); if (W > 3 && W < 12) { for (const share of [.2, .3, .4, .5]) { const m = L - W * share, x = me.x + lx * m, z = me.z + lz * m; if (clearRun(x, z, best, road, 1.3) >= Math.min(20, clearRun(me.x, me.z, best, road, 1))) { me.x = x; me.z = z; break; } } } }
     me.y = surf(me.x, me.z); onChange(kind, now); return kind;
   }
   function step(dt, f, r) {
