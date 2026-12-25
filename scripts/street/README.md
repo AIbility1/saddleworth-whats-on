@@ -20,6 +20,7 @@ Not modelled by hand: anything outside the centre. The country round it is built
 ## What the viewer does (app/street)
 
 - `street.js`: the scene, walking, date, time and light.
+- `hours.js`: opening hours, usual and dated ("26 Dec closed"), read from the listings; `node scripts/street/test-hours.mjs` checks it.
 - `life.js`: open and closed signs, menus, chalkboards, people and events. It reads the site's own `venues.json`, `events.json` and `food.json`, so a listing change shows up here without a rebuild. Its menu order and hours rules copy `app/js/app.js`: change both together. One-day events, like the Santa Dash, only show on their own date.
 - `look.js`: how light becomes a picture. The camera curve is used on every screen. Computers also get soft shade in corners and under things, a slight glow and faint grain. Add `?fine=1` or `?fine=0` to the address to force those on or off. It also draws the leaves on hedges and baskets.
 - `weather.js`: fetches the weather from Open-Meteo and draws rain and snow: three days back and a week ahead from the forecast, and earlier days from their record of past forecasts, asked for only when somebody picks one. Other dates, or no internet, get an ordinary sky for the time of year and no weather label.

@@ -5,34 +5,12 @@ import { makePeople } from './people.js';
 import { makeBeasts } from './beasts.js';
 import { makeCars } from './cars.js';
 import { makeTraffic } from './traffic.js';
+import { clock, parseHours, status } from './hours.js';
+export { parseHours, status };
 const $ = (i) => document.getElementById(i), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const DAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'], LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], DOW = { sun: 0, mon: 1, tue: 2, wed: 3, thu: 4, fri: 5, sat: 6 }, DAY = 864e5;
 const hm = (t) => { const m = /^(\d{1,2})[:.](\d\d)$/.exec(t); return m ? +m[1] + +m[2] / 60 : null; };
-const clock = (h) => { h = ((h % 24) + 24) % 24; const m = Math.round(h % 1 * 60), H = Math.floor(h); if (!m && H === 0) return 'midnight'; if (!m && H === 12) return 'noon'; return `${H % 12 || 12}${m ? ':' + String(m).padStart(2, '0') : ''}${H < 12 ? 'am' : 'pm'}`; };
-
-// ---------- opening hours: "Mo-Th 12:00-24:00; Fr-Sa 12:00-00:30; Su off"
-export function parseHours(s) {
-  if (!s || /temporarily closed/i.test(s)) return null; const week = Array(7).fill(null); let any = false;
-  for (const part of s.replace(/\([^)]*\)/g, '').split(';')) {
-    const m = /^\s*((?:Mo|Tu|We|Th|Fr|Sa|Su)(?:\s*[-,]\s*(?:Mo|Tu|We|Th|Fr|Sa|Su))*)\s+(.*)$/.exec(part); if (!m) continue; const days = [];
-    for (const r of m[1].split(',')) { const [a, b] = r.trim().split(/\s*-\s*/).map((d) => DAYS.indexOf(d)); for (let d = a, n = 0; n < 7; n++, d = (d + 1) % 7) { days.push(d); if (b === undefined || d === b) break; } }
-    const spans = [...m[2].matchAll(/(\d{1,2}[:.]\d\d)\s*[-–]\s*(\d{1,2}[:.]\d\d)/g)].map((x) => { const a = hm(x[1]); let b = hm(x[2]); if (b <= a) b += 24; return [a, b]; }), from = /from\s+(\d{1,2}[:.]\d\d)/.exec(m[2]);
-    if (from) spans.push([hm(from[1]), null]); if (!spans.length && !/off|closed/i.test(m[2])) continue; any = true; for (const d of days) week[d] = spans;
-  }
-  return any ? week : null;
-}
-// state: open | closed | unknown. A place that only lists an opening time is taken to be open until 11pm.
-export function status(hours, dow, hr, md) {
-  if (/temporarily closed/i.test(hours || '')) return { state: 'closed', text: 'Closed for now' };
-  const w = parseHours(hours); if (!w) return { state: 'unknown', text: 'Hours not listed' };
-  if (md === '12-25') return /closed christmas/i.test(hours) ? { state: 'closed', text: 'Closed for Christmas Day' } : { state: 'unknown', text: 'Christmas Day hours not listed' };
-  const y = (w[(dow + 6) % 7] || []).find(([, b]) => b && b > 24 && hr < b - 24); if (y) return { state: 'open', text: `Open until ${clock(y[1])}` };
-  const now = (w[dow] || []).find(([a, b]) => hr >= a && hr < (b ?? 23)); if (now) return { state: 'open', text: now[1] ? `Open until ${clock(now[1])}` : `Open from ${clock(now[0])}` };
-  const later = (w[dow] || []).find(([a]) => a > hr); if (later) return { state: 'closed', text: `Closed, opens at ${clock(later[0])}` };
-  for (let i = 1; i < 8; i++) { const d = (dow + i) % 7; if (w[d] && w[d].length) return { state: 'closed', text: `Closed, opens ${i === 1 ? 'tomorrow' : LONG[d]} at ${clock(w[d][0][0])}` }; }
-  return { state: 'closed', text: 'Closed' };
-}
 
 // ---------- which days an event falls on (dates are UTC midnights)
 const iso = (s) => Date.parse(s + 'T00:00Z');
