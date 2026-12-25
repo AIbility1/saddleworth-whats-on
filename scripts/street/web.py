@@ -131,6 +131,7 @@ for f in json.load(open(D+'/feat_scene.json')):
     if f['k']!='street-light' or 0<o<17 or not(AX0+6<x<AX1-6 and AY0+6<y<AY1-6) or covered((x,y)) or 19<x<26 or nearest((x,y))>12 or any(math.hypot(x-q[0],y-q[1])<14 for q in LAMPS): continue
     rr=min(ROUTE,key=lambda q:math.hypot(q[0]-x,q[1]-y));d=Vector((rr[0]-x,rr[1]-y));d=d.normalized() if d.length>.1 else Vector((1,0));k=KL[int((y-AY0)/MS),int((x-AX0)/MS)]
     if k==TAR: x-=d.x*max(0,3.2-math.hypot(rr[0]-x,rr[1]-y));y-=d.y*max(0,3.2-math.hypot(rr[0]-f['p'][0],rr[1]-f['p'][1]))
+    if math.hypot(x+102.2,y-28.6)<1: x,y=-102.24,27.03   # New Street: onto the pavement, between the two doors
     z=ground(x,y);tube('pole',(x,y,z),(x,y,z+1.2),.075,10);tube('pole',(x,y,z+1.2),(x,y,z+5.8),.05,8);tube('black',(x,y,z+5.8),(x+d.x*.6,y+d.y*.6,z+5.9),.03,6);box('black',x+d.x*.7-.2,x+d.x*.7+.2,y+d.y*.7-.2,y+d.y*.7+.2,z+5.86,z+5.94);box('led',x+d.x*.7-.14,x+d.x*.7+.14,y+d.y*.7-.14,y+d.y*.7+.14,z+5.845,z+5.859);LAMPS.append((x+d.x*.7,y+d.y*.7,z+5.8))
 print('lamps in all',len(LAMPS),'trees',len(INST));CELL=26
 def hashed(L,p=lambda q:q):

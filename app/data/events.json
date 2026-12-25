@@ -467,6 +467,7 @@
     },
     "angel-inn": {
       "village": "Lees",
+      "hours": "Mo-Th 12:00-24:00; Fr-Sa 11:00-01:00; Su 12:00-23:00",
       "address": "2 Nicholson Street, Lees, OL4 3BW"
     },
     "chapter-one": {
@@ -474,6 +475,7 @@
       "address": "92 High Street, Lees, OL4 5AA"
     },
     "dele-coffe-house": {
+      "name": "Dele Coffee House",
       "village": "Lees",
       "address": "93 High Street, Lees, OL4 4LY"
     },

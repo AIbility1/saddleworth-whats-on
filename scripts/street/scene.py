@@ -263,6 +263,11 @@ for b_ in W['b']:   # no roof steeper than about 42 degrees: the odd bad survey 
     for r_ in ([b_] if 'ridge' in b_ else [v for v in b_.values() if isinstance(v,dict) and 'ridge' in v]+[w for v in b_.values() if isinstance(v,list) for w in v if isinstance(w,dict) and 'ridge' in w]):
         if not r_.get('flat'): r_['ridge']=min(r_['ridge'],r_['eave']+.9*max(r_['half'],1.5))
 def H(r,x,y): return r['eave'] if r.get('flat') else r['ridge']-min(1,abs(-math.sin(r['a'])*x+math.cos(r['a'])*y-r['m'])/max(r['half'],.1))*(r['ridge']-r['eave'])
+def gwas(x,y):   # the ground before the three lanes were eased, so no plain window moves
+    global HT
+    h,HT=HT,HTW
+    try: return ground(x,y)
+    finally: HT=h
 for bi,b in enumerate(W['b']):
     if b['id'] in (316893048,767366943) or b['id'] in GONE: continue
     c=loc(b['p'][0][0],b['p'][0][1])
@@ -292,14 +297,14 @@ for bi,b in enumerate(W['b']):
             nx,ny=(q[1]-p[1])/L,-(q[0]-p[0])/L
             sg_=1 if ccw else -1;mo_=((p[0]+q[0])/2+nx*sg_*.9,(p[1]+q[1])/2+ny*sg_*.9)
             if L>2.5 and not gr_ and (AX0+5<mo_[0]<AX1-5 and AY0+5<mo_[1]<AY1-4 and nearest(mo_)<30 or abs(mo_[1]+yc(mo_[0])+6.7)<34) and not covered(mo_):
-                e=min(za,zb);cnt=max(1,int(L/2.5));g0=ground(*mo_);dr=random.randrange(cnt) if L>4 else -1
+                e=min(za,zb);cnt=max(1,int(L/2.5));g0=gwas(*mo_);dr=random.randrange(cnt) if L>4 else -1
                 for fl in range(3):
                     zc=g0+.95+fl*2.7
                     if zc+1.5>e: break
                     for w in range(cnt):
                         u=(w+.5)/cnt
                         def at(du,o,z): uu=u+du/L;return (p[0]+(q[0]-p[0])*uu+nx*o*sg_,p[1]+(q[1]-p[1])*uu+ny*o*sg_,z)
-                        if ground(*at(0,.6,0)[:2])>zc-.25: continue
+                        if gwas(*at(0,.6,0)[:2])>zc-.25: continue
                         sur='lintel' if m!='render' else 'white'
                         if fl==0 and (w==dr or (dr>=0 and w%4==dr%4 and w!=dr)):
                             zd=ground(*at(0,.6,0)[:2])+.05;c_=DC[(bi+w)%len(DC)];quad(sur,[at(-.68,.03,zd),at(.68,.03,zd),at(.68,.03,zd+2.35),at(-.68,.03,zd+2.35)]);quad(c_,[at(-.46,.045,zd),at(.46,.045,zd),at(.46,.045,zd+2.1),at(-.46,.045,zd+2.1)]);quad('kerb',[at(-.7,.4,zd),at(.7,.4,zd),at(.7,.0,zd),at(-.7,.0,zd)]);quad('kerb',[at(-.7,.4,zd-.3),at(.7,.4,zd-.3),at(.7,.4,zd),at(-.7,.4,zd)])

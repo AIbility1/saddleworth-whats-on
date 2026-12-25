@@ -27,7 +27,10 @@ and deploy.
 - Hei Hei (shown closed to 31 Jan 2027) and Hot Duck — recheck late Jan
 - CharCuteCafe, Uppermill: licence outcome and opening — recheck late Jan
 - Waggon Inn dishes: prices are from its 28 Dec to 2 Jan menu — recheck early Jan
-- Angel Inn (Lees), Bounce & Rhyme day and time: need a phone call
+- Sub Space, 63 High Street, Lees: a 2026 street photo shows a "Lees Convenience Store" sign there. Not known locally (23 Dec). Recheck Jan
+- Paach Baii, 69-71 High Street, Lees: black and pink front in Sep 2026, repainted cream with no sign by 19 Dec. Still trading? Not known locally (23 Dec). Recheck Jan
+- Angel Inn (Lees): are the Thursday quiz and Fri/Sat karaoke still on? Hours are in (CAMRA, Sep 2026)
+- Bounce & Rhyme day and time: need a phone call
 - Regular events whose source page has died (list in the log, 23 Dec sweep): find a new source or remove
 - Uppermill Whit Friday contest: may not run in 2027 — recheck Mar
 - 2027 re-seeds when announced: GMCL cricket Saturdays (7 clubs + juniors),

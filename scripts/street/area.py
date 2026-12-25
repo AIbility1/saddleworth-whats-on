@@ -115,6 +115,11 @@ HT=np.where((_lx>-.3)&(_lx<13.3)&(_ld>-.8)&(_ld<6.2)&~COR,np.maximum(HT,gz(_ox)+
 # the Conservative Club's garden: held up behind its front wall, with a path climbing from the gate to the door
 CCY=[(-56.6,-25.2),(-57.6,-16.5),(-62.1,-16.5),(-72.0,-17.4),(-71.7,-29.5),(-68.8,-26.5),(-63.1,-25.8)];_t=np.clip((-17-YY)/8,0,1)
 HT=np.where(inpoly(XX,YY,CCY)&~COR,gzv(XX)+.12+1.55*_t,HT)
+# three lanes leave the pavement on one even slope, instead of rising to a hump first: beside Saints Cafe, School Street, and the passage up to the yard behind the High Street
+HTW=HT.copy()   # as it was: the plain back windows keep their places
+for _d,_L,_x0,_x1 in ((OO-13.7,12,-25,-11.5),(-.2-OO,11,109,121.5),(-.2-OO,10.5,-53,-43)):
+    _y=np.where(OO>6.7,-(13.7+_L),.2+_L)-ycv(XX);_ze=samp(HT,(XX-AX0)/AS,(_y-AY0)/AS);_t=np.clip(_d/_L,0,1);_s=.5*_t+.5*_t*_t*(3-2*_t);_w=np.clip((XX-_x0)/1.5,0,1)*np.clip((_x1-XX)/1.5,0,1)
+    HT=np.where((_d>0)&(_d<_L)&(_w>0)&~COR,HT*(1-_w)+((gzv(XX)+.1)*(1-_s)+_ze*_s)*_w,HT)
 _g5=ground
 def ground(x,y): return hat(HT,x,y) if AX0<x<AX1 and AY0<y<AY1 else _g5(x,y)
 # ---- decks over the water: Moorgate Street bridge and the stepping stones

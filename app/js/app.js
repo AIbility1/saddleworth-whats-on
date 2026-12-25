@@ -331,12 +331,33 @@
   // Ratings are per dish, so "best steak" means the steak, not the pub.
   let FOOD = {};               // type key → {label, emoji, words}
   let baseDishes = [], communityDishes = [], foodInfo = {};
-  // places you can stand outside in the 3D street; without its files there is no button and no link
-  let street3d = {};
-  fetch('street/data/places.json').then((r) => (r.ok ? r.json() : {})).then((p) => {
-    street3d = p;
-    $('street-btn').hidden = !Object.keys(p).length;
-  }).catch(() => {});
+  // places you can stand outside in the 3D streets: place id → its link. A village without its files has no button and no links
+  const STREETS = [{ name: 'Uppermill', dir: '', q: '' }, { name: 'Lees', dir: 'lees/', q: 'v=lees' }, { name: 'Delph', dir: 'delph/', q: 'v=delph' }];
+  const street3d = {};
+  Promise.all(STREETS.map((s) => fetch(`street/data/${s.dir}places.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})))).then((all) => {
+    const there = STREETS.filter((s, i) => {
+      const ids = Object.keys(all[i]);
+      for (const id of ids) street3d[id] = `street/index.html?${s.q ? s.q + '&' : ''}at=${id}`;
+      return ids.length;
+    });
+    const btn = $('street-btn'), pick = $('street-pick'), url = (s) => 'street/index.html' + (s.q ? '?' + s.q : '');
+    btn.hidden = !there.length;
+    if (!there.length) return;
+    btn.href = url(there[0]);
+    btn.textContent = `🚶 Walk ${there[0].name} in 3D`;
+    if (there.length < 2) return;
+    // more than one village: the button opens a short list instead
+    btn.textContent = '🚶 Walk a village in 3D';
+    btn.setAttribute('role', 'button');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', 'street-pick');
+    pick.innerHTML = there.map((s) => `<a href="${url(s)}">${s.name}</a>`).join('');
+    const show = (on) => { pick.hidden = !on; btn.setAttribute('aria-expanded', String(on)); };
+    btn.addEventListener('click', (e) => { e.preventDefault(); show(pick.hidden); });
+    btn.addEventListener('keydown', (e) => { if (e.key === ' ') { e.preventDefault(); show(pick.hidden); } });
+    document.addEventListener('pointerdown', (e) => { if (!pick.hidden && !pick.contains(e.target) && !btn.contains(e.target)) show(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !pick.hidden) { show(false); btn.focus(); } });
+  });
   let mode = 'events';         // which face the side panel shows: events | food
   let openFood = null;         // the venue whose "more dishes" fold is open
   let foodType = null, foodQ = '', foodAllTypes = false;
@@ -1054,7 +1075,7 @@
     const L = v.links || {};
     const links = [];
     if (!v.soon && baseDishes.some((d) => d.venueId === id && !byCamra(d))) links.push(`<a href="#" class="go" data-menu="1">📖 Menu</a>`);
-    if (street3d[id]) links.push(`<a href="street/index.html?at=${esc(id)}">🚶 See it in 3D</a>`);
+    if (street3d[id]) links.push(`<a href="${esc(street3d[id])}">🚶 See it in 3D</a>`);
     if (L.booking) links.push(`<a href="${esc(L.booking)}" target="_blank" rel="noopener">Book ↗</a>`);
     if (L.website) links.push(`<a href="${esc(L.website)}" target="_blank" rel="noopener">Website ↗</a>`);
     if (L.facebook) links.push(`<a href="${esc(L.facebook)}" target="_blank" rel="noopener">Facebook ↗</a>`);

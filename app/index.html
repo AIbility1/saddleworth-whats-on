@@ -527,7 +527,11 @@
   #street-btn { position: fixed; right: 14px; top: 76px; z-index: 15; min-height: 44px; padding: 0 16px; display: flex; align-items: center;
                 background: var(--accent); color: #fff; font-size: 14px; font-weight: 700; text-decoration: none;
                 border-radius: 999px; box-shadow: 0 4px 14px rgba(0,0,0,.22); }
-  #street-btn[hidden] { display: none; }
+  #street-btn[hidden], #street-pick[hidden] { display: none; }
+  #street-pick { position: fixed; right: 14px; top: 126px; z-index: 16; min-width: 150px; padding: 6px; display: flex; flex-direction: column;
+                 background: var(--surface); border-radius: var(--r-md); box-shadow: var(--shadow); }
+  #street-pick a { min-height: 44px; padding: 0 14px; font-size: 14px; display: flex; align-items: center; border-radius: 10px; color: inherit; font-weight: 600; text-decoration: none; }
+  #street-pick a:hover, #street-pick a:focus-visible { background: var(--accent-soft); }
   #zoomctl { position: fixed; right: 14px; bottom: 44px; z-index: 15; display: flex;
              flex-direction: column; align-items: center; border-radius: var(--r-md);
              box-shadow: var(--shadow); border: 1px solid var(--hairline);
@@ -615,6 +619,7 @@
     #credit { top: 14px; left: 14px; right: auto; bottom: auto; }
     #zoomctl { top: 14px; right: 12px; bottom: auto; }
     #street-btn { left: 14px; right: auto; top: 50px; }
+    #street-pick { left: 14px; right: auto; top: 100px; }
     body.when-open #timebar { left: 0; right: 0; bottom: 0; width: auto; border-radius: 20px 20px 0 0;
                               padding-bottom: calc(16px + env(safe-area-inset-bottom)); }
   }
@@ -810,6 +815,7 @@ offers venues publish themselves. It needs JavaScript to draw the map.</p></nosc
 <div id="pin-toast">Tap the map where the place is 📍 &nbsp;<small>(Esc to cancel)</small></div>
 
 <a id="street-btn" href="street/index.html" hidden>🚶 Walk Uppermill in 3D</a>
+<nav id="street-pick" aria-label="Villages in 3D" hidden></nav>
 <div id="zoomctl">
   <button id="z-in" aria-label="Zoom in">+</button>
   <input id="z-bar" type="range" min="0" max="1000" value="0" aria-label="Zoom level">

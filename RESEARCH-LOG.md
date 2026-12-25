@@ -19,6 +19,9 @@ Format: one section per sweep date; per item — verdict, key sources, recheck h
 - **The Cotton (former St Paul's Church, Scouthead): not confirmed open.** Oldham Times first look
   17 Dec; its site thecottonrestaurant.co.uk has menus, hours and live booking but no opening
   date. Pinned with `soon: true`. **When it opens:** delete `soon` and its 31 dishes appear.
+- **Angel Inn, Lees: open** (local knowledge, 23 Dec; also marked open by CAMRA). Hours from its CAMRA page,
+  camra.org.uk/pubs/angel-inn-lees-153207, last updated 12 Sep 2026. The 15:30 openings on rob.camra.org.uk
+  are the Angel in **Royton**. Quiz Thursdays and karaoke Fri/Sat are on useyourlocal.com, undated: not seeded.
 - **Added:** Rabbit Hole, TASTE, Bozo Yard, Ruger Fjord, Alora Coffee, Society by Whittles,
   Pick Me Up Co, The Loading Bay, Salt.
 - **Temporarily closed:** Hei Hei and Hot Duck (fire 6 Sep; Hei Hei's ordering page says until

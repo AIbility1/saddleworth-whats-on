@@ -1,0 +1,39 @@
+{
+ "id": "lees",
+ "name": "Lees",
+ "title": "Lees High Street",
+ "lat": 53.5386,
+ "lon": -2.0722,
+ "half": 330,
+ "swan": [
+  -140,
+  50
+ ],
+ "street": [
+  "High Street",
+  "Oldham Road"
+ ],
+ "from": [
+  53.538,
+  -2.07416
+ ],
+ "to": [
+  53.53751,
+  -2.06964
+ ],
+ "along": [
+  -300,
+  300
+ ],
+ "lampkerb": true,
+ "sidelamps": [
+  [
+   -30,
+   7,
+   -26.3,
+   8.2,
+   -1,
+   0
+  ]
+ ]
+}

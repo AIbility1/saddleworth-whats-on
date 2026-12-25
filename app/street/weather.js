@@ -1,13 +1,13 @@
-// The real weather over Uppermill, from the same forecast the main site uses (Open-Meteo): two days back, a week ahead.
+// The real weather over the village, from the same forecast the main site uses (Open-Meteo): two days back, a week ahead.
 import * as T from './lib/three.street.js';
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), F = 'weather_code,cloud_cover,precipitation,snowfall,visibility,wind_speed_10m,wind_direction_10m,temperature_2m';
-const URL_ = `https://api.open-meteo.com/v1/forecast?latitude=53.55&longitude=-2.005&current=${F}&hourly=${F},snow_depth&past_days=2&forecast_days=7&timeformat=unixtime&timezone=GMT`;
+const urlFor = ([la, lo]) => `https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=${F}&hourly=${F},snow_depth&past_days=2&forecast_days=7&timeformat=unixtime&timezone=GMT`;
 const NAME = (c, cloud) => (c >= 95 ? 'Thunder' : c >= 85 || (c >= 71 && c <= 77) ? 'Snow' : [65, 67, 82].includes(c) ? 'Heavy rain' : c >= 80 || c >= 61 ? 'Rain' : c >= 51 ? 'Drizzle' : c === 45 || c === 48 ? 'Fog' : cloud > 85 ? 'Overcast' : cloud > 45 ? 'Cloudy' : cloud > 15 ? 'Some cloud' : 'Clear');
 
-export function makeWeather({ scene, cam, axis, onNews }) {
+export function makeWeather({ where, scene, cam, axis, onNews }) {
   let H = null, now = null, forced = null;
   const row = (o, i) => { const g = (k) => (i === undefined ? o[k] : o[k][i]); return { code: g('weather_code'), cloud: g('cloud_cover') ?? 50, rain: g('precipitation') || 0, snow: g('snowfall') || 0, vis: g('visibility'), wind: g('wind_speed_10m') || 0, dir: g('wind_direction_10m') || 0, temp: g('temperature_2m') }; };
-  const load = () => fetch(URL_).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((j) => { H = j.hourly; now = { t: j.current.time * 1000, ...row(j.current) }; onNews(); }).catch(() => { /* no forecast: the street keeps its usual sky */ });
+  const load = () => fetch(urlFor(where)).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((j) => { H = j.hourly; now = { t: j.current.time * 1000, ...row(j.current) }; onNews(); }).catch(() => { /* no forecast: the street keeps its usual sky */ });
   // null when the moment is outside the forecast
   function at(ms) {
     if (forced) return forced; if (!H) return null; const i = Math.round((ms / 1000 - H.time[0]) / 3600); if (i < 0 || i >= H.time.length || H.weather_code[i] === null) return null;
