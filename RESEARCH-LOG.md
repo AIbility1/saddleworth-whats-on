@@ -10,6 +10,51 @@ Format: one section per sweep date; per item — verdict, key sources, recheck h
 
 ---
 
+## 25 Dec 2026 sweep (Boxing Day to end of January, New Year's Eve, holiday hours; 1 agent)
+
+Counts: 40 events added, 1 removed; 1 venue added (Albion Farm); holiday hours on 17 venues; usual hours put right or
+filled in for 9 more; Three Crowns food nights added to the food search.
+
+### New Year's Eve
+- **Listed:** White Hart, Dobcross Band Club, Old Bell (already in, rechecked), White Lion, Three Crowns, Society by
+  Whittles, Kingfisher (two discos), Turkey Shed at Albion Farm (sold out), panto matinee at the Millgate.
+- **Three Crowns and Society** come from their event entries as copied by allevents.in; neither has its own page. No prices.
+- **Kingfisher:** its event data marks everything as free, which looks like a default setting, so we do not say "free".
+- **Our Place, Uppermill:** a "1st Birthday" at 16:00 on 31 Dec is on oazis.app, which blocks readers. Its own site
+  does not mention it. Not listed.
+- **Open late but no event published:** Royal George, Weavers Arms (both to 01:00), Waggon, Salt, Ram's Head, Old Original.
+- **Nothing found for:** Commercial, Granby, Hare & Hounds, Cross Keys, Church Inn, Albion Tap, No. 30, Railway, Wellington,
+  King William, Clarence, Diggle Hotel, Gate, Swan (Delph and Dobcross), Red Lion, Devonshire Arms, Navigation, Farrars.
+- **Traps:** Boarshurst's Eventbrite party is 31 Dec **2025**. Albion Farm's own What's On page is last winter's programme
+  (its weekdays fit 2025/26), so only its Eventbrite page was used.
+
+### Events
+- **Removed:** Abaco's Boxing Day set (Reece Bowman): the live music page no longer lists anything that day.
+- **Paused:** Boarshurst Sunday Brass. The club's own event list stops at 29 Nov 2026 (19:30 starts, two or three a month,
+  not weekly). Recheck mid-January and list the dates it gives.
+- **Panto times** are from the dates and prices poster on the Millgate's page; volunteer shift times agree.
+- **Skipped over the holiday:** term-time groups 28 to 31 Dec, ballet to 2 Jan (own term dates), Mini Kickers on Boxing Day
+  (leisure centre shut), Moo Mondays 28 Dec and 4 Jan, White Hart chippy tea 1 Jan, White Lion curry night on 31 Dec.
+- **Muse bottomless brunch:** March 2027 is the 19th, not the last Friday.
+- **42 High St early bird:** the menu PDF is gone (404), though the site still links to it. Price unconfirmed; the event says so.
+- **Not listed:** White Lion bingo, Saturday DJs and Sunday singers (nothing published after December); Navigation pizza day and
+  breakfasts ("coming in the New Year", no date); Saddleworth WI 6 Jan (its site is down); historical society talks (nothing
+  for 2027); Tameside Ramblers' January walks (none start here); New Year's Day walks or dips (none found).
+
+### Hours
+- Waggon, White Hart, Ram's Head, Royal George, Weavers, Kingfisher, Old Original, Old Bell, Salt, Lees Spice Lounge, Village
+  Manor, Navigation and the museum: own sites. Libraries: oldham.gov.uk Christmas closures. Pool: oldhamactive.co.uk bank
+  holiday page. Society: closed 3 Jan (allevents). **The dated parts come out after 8 January.**
+- Usual hours from own sites: Muse (closed Tuesdays too), Dobcross Village Store, Tyromancer, Old Cobblers, Kobe Coffee, Diggle
+  Lock, Fresca, Apollo's, Ruger Fjord.
+- 42 High St's phone is now 01457 761858 on its own site.
+
+### Food
+- Menus were read on 23 Dec and not re-read. No January offers were published by the pubs and restaurants checked.
+- Lees Spice Lounge: the takeaway menu is dated Oct 2024, so no dishes added.
+
+---
+
 ## 23 Dec 2026 sweep (venues, events to summer 2027, menus for the food search; 4 web agents)
 
 ### Venues

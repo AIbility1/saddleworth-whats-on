@@ -3,7 +3,7 @@
 **Read `RESEARCH-LOG.md` first** — it records what was already checked (with
 dates, sources and dead ends). Give research agents the "already checked" list
 so they don't re-crawl the same ground. Everything below is genuinely open as
-of 23 Dec 2026; recheck dates come from the log.
+of 25 Dec 2026; recheck dates come from the log.
 
 ---
 
@@ -22,6 +22,17 @@ and deploy.
   (Saddleworth Round Table)
 - Village Christmas switch-ons (Delph/Dobcross/Greenfield/Diggle/Springhead) —
   recheck mid-Nov (saddind.co.uk what's-on guide)
+- **After 8 Jan 2027: take the dated New Year hours back out** of events.json (search the hours for "Dec" and "Jan"): Waggon, White
+  Hart, Ram's Head, Royal George, Weavers, Kingfisher, Old Original, Old Bell, Salt, Lees Spice Lounge, Village Manor,
+  Navigation, museum, both libraries, leisure centre, Society by Whittles
+- Boarshurst Sunday Brass: paused, as the club lists nothing after 29 Nov 2026. Recheck mid-Jan (boarshurstbandclub.co.uk/event-list)
+- January line-ups: White Lion (bingo, DJs, Sunday singers), Abaco, Society by Whittles. Recheck first week of Jan
+- 42 High St early bird price: the menu PDF is gone, so ring 01457 761858
+- She Matters, Springhead Community Centre: weekly or not? First session 13 Jan
+- Diggle Lock: is the first-Sunday roast on 3 Jan? Listed from February
+- Navigation: pizza day and breakfasts start date; Three Crowns: hours under the new managers
+- White Hart January dining deals: none published on 25 Dec. Recheck early Jan
+- HyFit Games, Diggle: 21 Mar, 9 May, 10-11 Jul, 19 Sep and 6-7 Nov 2027 (thehyfitgames.co.uk). Add when entries open
 - The Cotton, Scouthead: opening date — recheck weekly until open, then delete `soon`
 - Grandpa Greene's: settled hours and a menu after the 23 Dec reopening — recheck mid-Jan
 - Hei Hei (shown closed to 31 Jan 2027) and Hot Duck — recheck late Jan
