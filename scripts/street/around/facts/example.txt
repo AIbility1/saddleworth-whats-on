@@ -1,0 +1,22 @@
+{
+  "about": "What the builder of tiles is told that the map and the survey do not know. Every part is optional. This is an example (.txt, so it is not read): copy it to <area>.json.",
+  "buildings": {
+    "123456789": { "n": "The Example Arms", "s": "dark", "st": 3, "src": "https://www.geograph.org.uk/photo/..." },
+    "123456790": { "s": "brick", "e": 5.4, "r": 8.1, "src": "guess" },
+    "123456791": { "hand": 1, "n": "Example Church", "src": "listing 0000000" },
+    "123456792": { "gone": 1, "src": "pulled down, aerial view 2026" }
+  },
+  "zones": [
+    { "p": [[100, 200], [300, 200], [300, 400], [100, 400]], "mix": { "brick": 0.8, "render": 0.2 }, "src": "street photographs, 2025" },
+    { "p": [[100, 200], [300, 200], [300, 400], [100, 400]], "k": ["terrace", "church"], "mix": { "dark": 1 }, "src": "guess" }
+  ],
+  "roads": { "234567890": { "w": 7.3, "side": 3, "src": "measured on the survey" }, "234567891": { "skip": 1, "src": "a gate, not a road" } },
+  "tags": { "345678901": { "surface": "sett", "lit": "yes", "oneway": null, "src": "street photograph" } },
+  "add": [
+    { "tags": { "building": "house" }, "p": [[10, 20], [18, 20], [18, 28], [10, 28]], "closed": 1, "st": 2, "s": "dark", "id": "area_name", "src": "survey" },
+    { "tags": { "barrier": "wall" }, "p": [[10, 30], [40, 32]], "src": "guess" },
+    { "tags": { "highway": "bus_stop", "name": "Example Lane" }, "p": [[12, 35]], "src": "TfGM" }
+  ],
+  "skip": ["456789012"],
+  "poles": { "Example Street": 1, "Other Lane": 0 }
+}

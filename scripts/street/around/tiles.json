@@ -1,0 +1,14 @@
+{
+  "about": "The tiles the 3D map is built in. box: [x0, x1, z0, z1] in metres, always even numbers. Boxes may touch and never overlap. area: which facts file and which module in app/street/r it belongs to. dir: where its files live under app/street/data.",
+  "margin": 60,
+  "tiles": {
+    "home":         { "area": "home",       "dir": "",                 "box": [-1440, 1250, -1800, 652] },
+    "greenfield-1": { "area": "greenfield", "dir": "r/greenfield-1/",  "box": [1250, 3000, -1800, 1500] },
+    "greenfield-2": { "area": "greenfield", "dir": "r/greenfield-2/",  "box": [-200, 2200, -3400, -1800] },
+    "dobcross-1":   { "area": "dobcross",   "dir": "r/dobcross-1/",    "box": [-3200, -1440, -1400, 1500] },
+    "dobcross-2":   { "area": "dobcross",   "dir": "r/dobcross-2/",    "box": [-1440, 300, 652, 1500] },
+    "delph-1":      { "area": "delph",      "dir": "r/delph-1/",       "box": [-3600, -300, 1500, 4900] },
+    "west-1":       { "area": "west",       "dir": "r/west-1/",        "box": [300, 1250, 652, 1500] },
+    "west-2":       { "area": "west",       "dir": "r/west-2/",        "box": [-300, 4000, 1500, 4000] }
+  }
+}
