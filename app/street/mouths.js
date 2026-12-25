@@ -7,10 +7,14 @@ import { Build } from './build.js';
 
 const SIZE = 4, BOX = [-340, -12, 598, 206], STEPS = 7; // the cut-out map: four dots to the metre
 
-export function makeMouths({ list, yc, gz, kerbs, crown, ground, marks = () => [.22, .42], box, islands = [], ease: reach = 0 }) {
+export function makeMouths({ list, yc, gz, kerbs, crown, ground, marks = () => [.22, .42], box, islands = [], ease: reach = 0, wall }) {
   const [X0, Z0, W, D] = box || BOX, all = list.map(([far, x, dx, dz, l, r, yellow, fade, last]) => { const fit = last && typeof last === 'object' ? last : {}, quiet = last === 1 || last === true; // the ninth thing is either how the old kerbs fit, or 1 for a quiet yard or drive
    
-    const k = kerbs(x), at = far ? k[1] : k[0], back = far ? k[3] : k[2], deep = Math.abs(back - at), m = (yc(x + .5) - yc(x - .5)), s = dx / (dz - m * dx) * (far ? 1 : -1), Rs = fit.r || Array(2).fill(Math.min(deep - .2, r - l > 4.2 ? 2.4 : 1.1)), R = Math.max(...Rs); // fit.r: a tighter corner where a wall is close
+    const k = kerbs(x), at = far ? k[1] : k[0], back = far ? k[3] : k[2], deep = Math.abs(back - at), m = (yc(x + .5) - yc(x - .5)), s = dx / (dz - m * dx) * (far ? 1 : -1);
+    // the map draws side roads at a standard width: where a wall stands inside that, the opening's edge comes in to clear it (rule 5)
+    if (wall) { const edge = [l, r], cut = [0, 0]; for (const i of [0, 1]) for (let t = .8; t < deep + 1.3; t += .15) { const u = x + s * (t - deep) + edge[i], z = yc(u) + kerbs(u)[far ? 1 : 0] + (far ? t : -t); for (let o = 0; o <= 1.8; o += .05) if (!wall(u + (i ? -o : o), z) && !wall(u + (i ? -o - .15 : o + .15), z)) { if (o) cut[i] = Math.max(cut[i], o + .1); break; } }
+      const most = Math.max(0, r - l - 1.6), all = cut[0] + cut[1], f = all > most ? most / all : 1; l += cut[0] * f; r -= cut[1] * f; }
+    const Rs = fit.r || Array(2).fill(Math.min(deep - .2, r - l > 4.2 ? 2.4 : 1.1)), R = Math.max(...Rs); // fit.r: a tighter corner where a wall is close
     const lean = Math.abs(dx / (dz - (yc(x + .5) - yc(x - .5)) * dx)), ease = lean > 1.5 ? 0 : Math.min(reach, 60 / (r - l)); // a wide one, with several roads in it, is eased over less, as they part. One that comes in almost along the street is left alone
     // t is how far in from the main road's kerb line; the sides open out to meet it
     const flare = (t, i) => (t >= Rs[i] ? 0 : Rs[i] - Math.sqrt(Math.max(0, Rs[i] ** 2 - (Rs[i] - Math.max(0, t)) ** 2))), mid = (t) => x + s * (t - deep), ez = (t) => { const f = Math.min(1, Math.max(0, (t - R) / Math.max(.3, deep - R))); return f * f * (3 - 2 * f); }, sh = (i) => (fit.k && fit.k[i] ? fit.k[i][1] : 0), q = { far, x, at, deep, R, Rs, yellow, fade, quiet, more: Math.max(0, r - l - 8), fit, ez, left: (t) => mid(t) + l - flare(t, 0) + sh(0) * ez(t), right: (t) => mid(t) + r + flare(t, 1) + sh(1) * ez(t), z: (u, t) => yc(u) + kerbs(u)[far ? 1 : 0] + (far ? t : -t), t: (u, v) => (v - yc(u) - kerbs(u)[far ? 1 : 0]) * (far ? 1 : -1) };

@@ -18,7 +18,7 @@ export async function makePlaces({ dir, scene, me, U, AR, ride, touch, canvas, m
       const p = v.at || [v.x, v.z]; Object.assign(me, { x: p[0], z: p[1], vx: 0, vz: 0, pitch: .03 }); if (v.at) me.yaw = p[2]; for (let i = 0; i < 1200 && !AR.at(me.x, me.z); i++) { if (AR.pieces.some((q) => q.id === v.tile && q.state === 'none')) return false; await wait(50); }
       if (!AR.at(me.x, me.z)) return false; if (centres) { CV = await centres(); if (CV) { CV.frame(); await CV.settled(v.id); } }
       if (!v.at) { const s = AR.nearestRoad(p[0], p[1]); if (s) { me.x = s[0]; me.z = s[1]; const q = along(me.x, me.z); if (q !== null) me.yaw = q; } }
-      me.y = AR.surf(me.x, me.z); if (at && life) life.visit(at); moved(); for (let i = 0; i < 300 && AR.waiting() < 60; i++) await wait(50); inside = v.id; hello(v.n); return true;
+      me.y = AR.surf(me.x, me.z); if (at && life) life.visit(at); moved(); for (let i = 0; i < 300 && AR.waiting() < 60; i++) await wait(50); { const g = (window.STREET || {}).gate; if (g) await Promise.race([g.idle(), rest(8000)]); } inside = v.id; hello(v.n); return true;
     } finally { AR.hurry(false); cover(false); going = false; } }
   // along the road, whichever way is the clearer view
   const along = (x, z) => { let b = null; for (let a = 0; a < 6.283; a += .131) { let n = 0; while (n < 60 && AR.car(x - Math.sin(a) * n, z - Math.cos(a) * n) > .9) n += 2; if (!b || n > b[0]) b = [n, a]; } return b && b[0] > 6 ? b[1] : null; };
