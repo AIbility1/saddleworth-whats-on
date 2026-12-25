@@ -28,6 +28,6 @@
   for (let i = 0; i < J.trees.length; i += 3) if (A.car(J.trees[i], J.trees[i + 1]) > .3) add('9 something in the road', 'tree', J.trees[i], J.trees[i + 1]);
   if (S.grass && S.grass.tall) for (const r of J.roads) for (let i = 0; i < r.p.length; i += 2) for (let n = 0; n < 6; n++) { const u = r.p[i] + (n - 2.5) * 1.3, v = r.p[i + 1] + ((n * 7) % 5 - 2) * 1.1; if (!inside(u, v)) continue; const h = S.grass.tall(u, v), t = h > .1 && top(u, v, S.surf(u, v)); if (t && t[0] > S.surf(u, v) - .04) add('13 growing through', t[1], u, v, h); }
   const flights = S.stepsWanted || (small && (await get('steps.json') || []).map((s) => s[0])); // Uppermill's list is not tested here yet
-  if (flights) for (const f of flights) if (!S.steps.runs.some((q) => Math.hypot(q.p[0][0] - f[0], q.p[0][1] - f[1]) < .1)) add('10 steps not built', 'flight', f[0], f[1]);
+  if (flights) for (const f of flights) if (!S.steps || !S.steps.runs.some((q) => Math.hypot(q.p[0][0] - f[0], q.p[0][1] - f[1]) < .1)) add('10 steps not built', 'flight', f[0], f[1]);
   return JSON.stringify({ metres: Math.round(metres), roads: roads.length, out });
 })()
