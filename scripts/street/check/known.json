@@ -52,5 +52,9 @@
   {"village":"delph","rule":"8","x":4,"z":70,"r":6,"why":"The buildings on the map leave less than a car and a half of room here."},
   {"village":"delph","rule":"8","x":-71,"z":-24,"r":6,"why":"The buildings on the map leave less than a car and a half of room here."},
   {"village":"delph","rule":"9","x":-71,"z":-24,"r":6,"why":"The buildings on the map leave less than a car and a half of room here."},
-  {"village":"delph","rule":"10","x":-126,"z":84,"r":6,"why":"The survey shows no rise worth a step here, so the ground is left as a slope."}
+  {"village":"delph","rule":"10","x":-126,"z":84,"r":6,"why":"The survey shows no rise worth a step here, so the ground is left as a slope."},
+  {"rule":7,"x":3504,"z":3258,"why":"Buckley Street: the map ends the road here, at open ground with no wall or fence recorded."},
+  {"rule":9,"x":3394,"z":3430,"why":"Brook Lane: the map takes this mud track straight through the River Medlock, with no bridge recorded. Somebody should look."},
+  {"rule":9,"x":2698,"z":2362,"why":"The retaining wall round the yard behind Springhead Congregational Church, touching the very corner of the yard."},
+  {"rule":10,"x":2675,"z":1837,"why":"The map counts 3 wooden steps on this footpath; the 1 m survey sees level ground. Somebody should look."}
 ]
