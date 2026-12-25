@@ -120,7 +120,7 @@
   "8961113415": { "amenity": null, "man_made": null, "emergency": null, "src": "the red kiosk on Dobcross New Road is drawn by hand" }
  },
  "add": [
-  { "tags": { "building": "industrial" }, "p": [ [ -2170.1, 531.2 ], [ -2166.6, 535.1 ], [ -2162.7, 531.6 ], [ -2166.2, 527.7 ] ], "closed": 1, "hand": 1, "e": 15.5, "id": "dobcross_warth_tower", "src": "the tank tower of Warth Mill, which the survey took for a tree; drawn with the mill" },
+  { "tags": { "building": "industrial" }, "p": [ [ -2169.5, 531.2 ], [ -2166.6, 534.5 ], [ -2163.3, 531.6 ], [ -2166.2, 528.3 ] ], "closed": 1, "e": 13, "r": 13, "id": "dobcross_warth_tower", "src": "the tank tower of Warth Mill, which the survey took for a tree; drawn with the mill" },
   { "tags": { "landuse": "retail" }, "p": [ [ -852.2, 567.2 ], [ -866.4, 568.2 ], [ -866.9, 556.4 ], [ -851.6, 557 ] ], "closed": 1, "src": "street photographs: tarmac in front of the Navigation, cars parked on it" },
   { "tags": { "landuse": "retail" }, "p": [ [ -2561.3, 285.5 ], [ -2562.1, 296.5 ], [ -2553, 297 ], [ -2552, 285 ] ], "closed": 1, "src": "open photograph: tarmac in front of the Diggle Hotel" },
   { "tags": { "highway": "residential", "lane_markings": "yes", "lanes": "2", "lit": "yes", "maxspeed": "20 mph", "name": "Platt Lane", "surface": "asphalt", "sidewalk": "no" }, "p": [ [ -545.83, 906.58 ], [ -552.14, 929.74 ] ], "src": "OpenStreetMap, cut in two here so that the pavement starts beyond the Square, as photographs show" },
