@@ -39,7 +39,7 @@ export function far({OUT,X0,X1,ZA,ZB,Hat,Z0,log}){const E0=393000,N0=400500,E1=4
  log('far hills',W,H,'outside the survey',miss,'heights',gz.length,'picture',png(OUT+'/far.png',TW,TH,[wd,bu,wa]));return{xs,zs,x0:r1(x0),z0:r1(z0),s,w:TW,h:TH}}
 
 // lines a bicycle may use: roads apart, those the map or their designation open to it
-export const rideable=ROADS=>{const o=[];for(const r of ROADS){const g=WY.get(r.id)?.tags||{};if(r.car)continue;const ok=/^(no|dismount)$/.test(g.bicycle||'')?0:/^(yes|designated|permissive)$/.test(g.bicycle||'')||/bridleway|byway/.test(g.designation||'')||/cycleway|bridleway/.test(r.k)||(r.k==='track'&&g.designation!=='public_footpath')||r.k==='service'||r.k==='living_street';if(ok)o.push([r.hw,r.p])}return o};
+export const rideable=ROADS=>{const o=[];for(const r of ROADS){const g=WY.get(r.id)?.tags||{};if(r.car)continue;const ok=/^(no|dismount)$/.test(g.bicycle||'')?0:/^(yes|designated|permissive)$/.test(g.bicycle||'')||/bridleway|byway/.test(g.designation||'')||/cycleway|bridleway/.test(r.k)||(r.k==='track'&&g.designation!=='public_footpath')||r.k==='service'||r.k==='living_street'||g.towpath==='yes';if(ok)o.push([r.hw,r.p])}return o};
 export {hash,soft};
 // gritstone: the Pots and Pans stone as the survey sees it (about 4 m each way and near 4 m high, with lower stones to its south), the Sugar Loaf, and loose boulders under the mapped edges
 export function rocks({inBox,Hat}){const o=[[-125.8,-1435.2,4.6,3.7,3.6,.5],[-128.6,-1432.4,2.6,2.5,2.4,1.1],[-130.2,-1430.4,2.4,2.0,1.8,.2],[-126.4,-1424.4,4.4,1.1,1.6,.1],[-749.6,-1642.6,2.4,1.9,2.1,.7],[-747.2,-1640.2,1.2,.7,1.0,2]];
