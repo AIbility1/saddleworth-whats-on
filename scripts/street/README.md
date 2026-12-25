@@ -105,6 +105,14 @@ What is real and what is a guess:
 
 Viewer files: `around.js` (ground, roads, houses), `country.js` (far hills, moor plants, memorial, rocks, stiles and gates), `routes.js` (the Routes button, the way on, finger posts and markers), `clutter.js` (street furniture), `wild.js` (stones, ivy, smoke, birds, ducks), `grass.js` (grass and leaves), `extras.js` (boat, flag, bus stops), `sound.js` (all sound is made in the browser; there are no recordings).
 
+### One world from several tiles (`world.js`, `centres.js`, `places.js`, `gate.js`)
+
+- `world.js` holds the tiles in `data/r/tiles.json`. A tile is fetched at 800 m (420 m on a phone) and let go at 1,500 m (850 m). Each tile is drawn by its own `makeAround`, and everything that asks about the ground (`land`, `surf`, `room`, `car`) goes through the world, so nothing needs to know which tile it is in. A tile that cannot be fetched is tried again, and the rest stays as it is.
+- An area's landmarks are `r/<area>.js`, exporting `landmarks(kit)` as `landmarks.js` does. They are matched by the building's number in the map.
+- `centres.js` stands the hand-built centres of Lees and Delph in the country at the place given by `data/r/centres.json`. The country gives the ground and the roads; the centre gives buildings, shop fronts, lamps, wide pavements and yellow lines. After either of the two changes shape, run `node scripts/street/centres.mjs` (four minutes). `?v=lees&alone` still opens a centre as its own page, which is what its walk test needs.
+- `places.js` is the Go to list, the name as you arrive, and the road signs. The villages are typed in at `data/r/villages.json`; where each sign stands is worked out from the map. **After any tile is built again run `node scripts/street/signs.mjs`** (ten seconds).
+- `gate.js` keeps anything new hidden until the graphics card is ready for it. Put new things in the scene, or in a group that is in it, and the rest is done for you. In a test, `STREET.gate.all()` shows everything at once.
+
 ### What moves (`folk.js`, `people.js`, `cars.js`, `traffic.js`, `beasts.js`, `nearby.js`)
 
 `life.js` starts them all. `folk.js` draws the people and works out how a leg moves so the standing foot stays put; `people.js` decides who is out, where they go and what they do; `cars.js` draws vehicles; `traffic.js` drives them, parks them and runs the buses and trains; `beasts.js` is dogs, sheep, the cat and prams; `nearby.js` makes the sounds that come from a place. Lees and Delph get the people only.
