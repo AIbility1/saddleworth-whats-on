@@ -10,7 +10,7 @@ const UPPERMILL = {
   mine: (ev, venues) => (ev.business ? (venues.get(ev.business) || {}).village === 'Uppermill' : /uppermill/i.test((ev.venue || {}).village + (ev.venue || {}).name)),
 };
 const LEES = {
-  id: 'lees', dir: 'data/lees/', name: 'Lees', title: 'Lees High Street', lat: 53.5386, lon: -2.0722, wx: [53.54, -2.07], x: [-300, 300],
+  id: 'lees', dir: 'data/lees/', name: 'Lees', title: 'Lees High Street', signals: true, lat: 53.5386, lon: -2.0722, wx: [53.54, -2.07], x: [-300, 300],
   start: { x: -8, z: 8, yaw: -1.78, pitch: .08 }, side: () => false, pub: 'red-lion', dash: null, square: null, top: { 'bozo-yard': 3.1, 'alora-coffee': 3.1, 'village-pantry': 3.1, 'milan-bar': 3.7, 'red-lion': 3.9 }, spots: () => null,
   // the listings file most of these places under Springhead, so go by the places in the model
   mine: (ev, venues, places) => (ev.business ? ev.business in places : (ev.venue || {}).village === 'Lees'),

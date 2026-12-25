@@ -65,9 +65,9 @@ for name,base,rx,rz,cz in KIND:
                 p=b0+j*(sides+1)+a;q=p+sides+1;idx+=[p,p+1,q+1,p,q+1,q]
         if r0>.0032: cut=len(idx)
     # sprays of twigs on the outer branches: bare in winter, in leaf in summer
-    cen=np.array([0,0,cz-.10]);CP,CN,CU,CI,CC=[],[],[],[],[];cand=[i for i in range(n) if R[i]<.0030 and V[i][2]>base];rng.shuffle(cand);tips=[i for i in cand if not kids[i]];rest=[i for i in cand if kids[i]];take=(tips+rest)[:760 if name!='young' else 420];rng.shuffle(take)
+    cen=np.array([0,0,cz-.10]);CP,CN,CU,CI,CC=[],[],[],[],[];cand=[i for i in range(n) if R[i]<.0030 and V[i][2]>base];rng.shuffle(cand);tips=[i for i in cand if not kids[i]];rest=[i for i in cand if kids[i]];take=(tips+rest)[:1700 if name!='young' else 800];rng.shuffle(take)
     for i in take:
-        d=S[i]-S[par[i]];d/=np.linalg.norm(d)+1e-9;o=S[i]-cen;o/=np.linalg.norm(o)+1e-9;d=d*.8+o*.5+np.array([0,0,.12])+rng.normal(0,.22,3);d/=np.linalg.norm(d);s=np.cross(d,rng.normal(size=3));s/=np.linalg.norm(s);L=rng.uniform(.085,.135);a0=S[i]-d*L*.10;f=np.cross(s,d)*L*.12
+        d=S[i]-S[par[i]];d/=np.linalg.norm(d)+1e-9;o=S[i]-cen;o/=np.linalg.norm(o)+1e-9;d=d*.8+o*.5+np.array([0,0,.12])+rng.normal(0,.22,3);d/=np.linalg.norm(d);s=np.cross(d,rng.normal(size=3));s/=np.linalg.norm(s);L=rng.uniform(.058,.100);a0=S[i]-d*L*.10;f=np.cross(s,d)*L*.12
         dep=np.linalg.norm((S[i]-[0,0,cz])/[rx,rx,rz]);shade=np.clip(.42+.6*dep**1.6,.4,1);b=len(CP)
         for x,y in((-.5,0),(.5,0),(.5,1),(-.5,1)): CP.append(a0+s*x*L+d*y*L+f*(4*(y-.5)**2-1)*.5);nn=o*.85+np.array([0,0,.35])+s*x*.5;CN.append(nn/np.linalg.norm(nn));CU.append((x+.5,y));CC.append(shade*(.9+.1*y))
         CI+=[b,b+1,b+2,b,b+2,b+3]

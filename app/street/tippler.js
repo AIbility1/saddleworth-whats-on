@@ -43,7 +43,7 @@ export function makeTippler({ scene, at, U, surf }) {
   const cork = lathe([[0, 0], [.011, 0], [.0115, .04], [0, .041]], 1, 1, 12, 8), corkM = m(0xb58a5a, .95); for (let i = 0; i < 9; i++) { const x = Math.sin(i * 2.4) * (.4 + i * .06), z = .4 + Math.cos(i * 2.4) * (.3 + i * .05), c = put(cork, corkM, x, ground(x, z) + .012, z); c.rotation.set(Math.PI / 2, i * 1.7, 0, 'YXZ'); }
   const cane = put(tube([[-.95, .02, .0, .011], [-.75, .022, .55, .011], [-.55, .024, 1.1, .011]], 10, 12), wood); cane.position.y = ground(-.75, .55) + .004; put(ball(.022), brass, -.95, ground(-.95, 0) + .025, -.005);
   G.position.set(at.x, base, at.z); G.rotation.y = at.yaw; G.traverse((o) => o.layers.enable(1)); scene.add(G);
-  return { g: G, frame: (t, x, z) => { const d = Math.hypot(x - at.x, z - at.z); G.visible = d < 90; if (!G.visible) return; for (const k of all) k.emissiveIntensity = .012 + .06 * U.uLamp.value;
+  return { g: G, frame: (t, x, z) => { const d = Math.hypot(x - at.x, z - at.z); G.visible = d < 90; if (!G.visible) return; for (const k of all) k.emissiveIntensity = .012 + .24 * U.uLamp.value;
     const hic = Math.pow(Math.max(0, Math.sin(t * .83)), 60), look = .5 + .5 * Math.sin(t * .31), up = Math.max(0, Math.sin(t * .31 + .4)); body.rotation.set(-.10 + Math.sin(t * .73) * .055 - hic * .05, Math.sin(t * .4) * .05, Math.sin(t * .57) * .085); body.position.y = .1 + hic * .018;
     head.rotation.set(-.05 - up * .42 + Math.sin(t * 1.1) * .06 + hic * .16, Math.sin(t * .37) * .28 * (1 - up), .14 + Math.sin(t * .57 + .9) * .15); arm.rotation.set(-.35 - up * .72 + Math.sin(t * .9) * .05, -.12 - .2 * up, .05); fore.rotation.set(-.1 - up * .35, 0, .1 + up * .18); held.rotation.z = .12 + up * .1 * Math.sin(t * 9); void look; } };
 }
