@@ -15,7 +15,7 @@ const NEAR = 520, GONE = 900;
 
 export async function makeCentres({ dir, scene, AR, me, paint, xmas, noCast, unpack, touch, life, village, changed }) {
   const list = Object.entries(await fetch(dir + 'r/centres.json').then((r) => (r.ok ? r.json() : {})).catch(() => ({}))).map(([id, c]) => ({ id, ...c, cos: Math.cos(c.turn), sin: Math.sin(c.turn), state: null }));
-  let slice = performance.now(); const rest = () => (performance.now() - slice < (touch ? 5 : 8) ? null : new Promise((ok) => setTimeout(() => { slice = performance.now(); ok(); }, 10)));
+  let slice = performance.now(); const rest = () => (AR.rush || performance.now() - slice < (touch ? 5 : 8) ? null : new Promise((ok) => setTimeout(() => { slice = performance.now(); ok(); }, 10)));
 
   async function bring(c, t) { c.state = 'coming'; const at = dir + c.id + '/', G = new T.Group(); try {
     const [D, places, raw] = await Promise.all([fetch(at + 'street.json').then((r) => r.json()), fetch(at + 'places.json').then((r) => r.json()), fetch(at + 'street.gz').then((r) => { if (!r.ok) throw new Error(r.url + ' ' + r.status); return r.arrayBuffer(); }).then(unpack)]);
