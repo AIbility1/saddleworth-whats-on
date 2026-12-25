@@ -48,7 +48,7 @@ const starts=[...segs.keys()].sort((a,b)=>segs.get(a).length-segs.get(b).length)
  w=w.map((v,i)=>at(OPEN,...p[i])>-.1?0:v);
  let dr=p.map(([x,z],i)=>{const [nx,nz]=nrm[i];for(const d of [1,1.8,2.6]){const u=x+nx*d,v=z+nz*d;if(at(MASK.gravel,u,v)>0||at(MASK.earth,u,v)>.2)return 1;const tt=at(MASK.tar,u,v);if(tt>.1&&Tb(u,v)<-.3)return 1}return 0});
  // a kerb is let down for the width of a drive. Where a path or a yard runs on beside the pavement the kerb stays up
- for(let i=0;i<dr.length;){if(!dr[i]){i++;continue}let j=i,l=0;while(j+1<dr.length&&dr[j+1]){l+=Math.hypot(p[j+1][0]-p[j][0],p[j+1][1]-p[j][1]);j++}if(l>9)for(let k=i;k<=j;k++)dr[k]=0;i=j+1}
+ for(let i=0;i<dr.length;){if(!dr[i]){i++;continue}let j=i,l=0;while(j+1<dr.length&&(dr[j+1]||dr[j+2]||dr[j+3])){/* drives side by side count as one */l+=Math.hypot(p[j+1][0]-p[j][0],p[j+1][1]-p[j][1]);j++}if(l>9)for(let k=i;k<=j;k++)dr[k]=0;i=j+1}
  dr=dr.map((v,i)=>{let s=0;for(let k=-1;k<=1;k++)s+=dr[i+k]??v;return s/3});
  // keep only the points that matter: straight kerbs need few
  let run=[];const flush=()=>{for(const q of cut(run))lay(q);run=[]},lay=run=>{if(run.length>1&&(len(run)>1.8||run.length===p.length)){const keep=[run[0]];let last=0;for(let i=1;i<run.length-1;i++){const a=run[last],b=run[i+1];let dev=0;for(let k=last+1;k<=i;k++)dev=Math.max(dev,segD(a,b,run[k][0],run[k][1]));if(dev>.035||i-last>=8||Math.abs(run[i][2]-a[2])>.12||Math.abs(run[i][3]-a[3])>.2||Math.abs(run[i+1][3]-run[i][3])>.2){keep.push(run[i]);last=i}}keep.push(run.at(-1));KERB.push(keep)}};
