@@ -6,7 +6,7 @@ import * as T from './lib/three.street.js';
 // part of the curve runs on brightness alone, so strong light stays its own colour instead of turning orange
 const CURVE = `
 vec3 filmCurve(vec3 x){vec3 toe=.21*pow(max(x,vec3(0.))/.21,vec3(1.36));vec3 sh=1.-.476*exp(-(x-.524)/.476);return mix(mix(toe,x,smoothstep(.0,.21,x)),sh,step(.524,x));}
-vec3 film(vec3 c){c*=1.22;float l=max(1e-5,dot(c,vec3(.25,.62,.13)));vec3 a=filmCurve(c),b=c*(filmCurve(vec3(l)).r/l);vec3 o=mix(a,min(b,vec3(1.)),.35);float g=dot(o,vec3(.25,.62,.13));return clamp(mix(vec3(g),o,.93),0.,1.);}
+vec3 film(vec3 c){c*=1.22;float l=max(1e-5,dot(c,vec3(.25,.62,.13)));vec3 a=filmCurve(c),b=c*(filmCurve(vec3(l)).r/l);vec3 o=mix(a,min(b,vec3(1.)),.35);float g=dot(o,vec3(.25,.62,.13));return clamp(mix(vec3(g),o,.98),0.,1.);}
 `;
 // leaves, drawn by the graphics card on whatever flat piece carries them: how much is covered, how bright, and which way each one is turned
 export const LEAVES = `
@@ -28,12 +28,12 @@ export function setCurve(rd) {
 }
 // under cloud a camera opens up: the sky goes nearly white and the street comes out as light as the eye sees it. Says how much, from the sun
 let base = 1, set = 0;
-export function expose(rd, sun, deg) { if (rd.toneMappingExposure !== set) base = rd.toneMappingExposure; const day = Math.min(1, Math.max(0, (deg + 4) / 8)), dull = 1 - Math.min(1, sun / 3.2); set = rd.toneMappingExposure = base * (1 + .42 * day * dull); }
+export function expose(rd, sun, deg) { if (rd.toneMappingExposure !== set) base = rd.toneMappingExposure; const day = Math.min(1, Math.max(0, (deg + 4) / 8)), dull = 1 - Math.min(1, sun / 3.2); set = rd.toneMappingExposure = base * (1 + .18 * day * dull); }
 
 export function makePost({ rd, scene, cam }) {
   const half = (o = {}) => new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, depthBuffer: false, ...o }), depth = new T.DepthTexture(4, 4);
   const main = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, samples: 4, depthTexture: depth }), shade = half(), soft = half(), glow = half({ generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter });
-  const u = { tC: { value: main.texture }, tD: { value: depth }, tS: { value: shade.texture }, tA: { value: soft.texture }, tG: { value: glow.texture }, uP: { value: new T.Vector4() }, uPx: { value: new T.Vector2() }, uHx: { value: new T.Vector2() }, uGx: { value: new T.Vector2() }, uE: { value: 1 }, uT: { value: 0 }, uFog: { value: 0 } };
+  const u = { tC: { value: main.texture }, tD: { value: depth }, tS: { value: shade.texture }, tA: { value: soft.texture }, tG: { value: glow.texture }, uP: { value: new T.Vector4() }, uPx: { value: new T.Vector2() }, uHx: { value: new T.Vector2() }, uGx: { value: new T.Vector2() }, uE: { value: 1 }, uT: { value: 0 }, uFog: { value: 0 }, uSee: { value: 0 } };
   const eye = `uniform sampler2D tD;uniform vec4 uP;uniform vec2 uPx,uHx;varying vec2 v;
     float zAt(vec2 q){return -uP.w/(texture2D(tD,q).r*2.-1.+uP.z);}
     vec3 at(vec2 q){float z=zAt(q);return vec3((q*2.-1.)*-z/uP.xy,z);}`;
@@ -44,18 +44,18 @@ export function makePost({ rd, scene, cam }) {
       vec3 r=at(v+vec2(uPx.x,0.)),l=at(v-vec2(uPx.x,0.)),t=at(v+vec2(0.,uPx.y)),b=at(v-vec2(0.,uPx.y));
       vec3 dx=abs(r.z-p.z)<abs(p.z-l.z)?r-p:p-l,dy=abs(t.z-p.z)<abs(p.z-b.z)?t-p:p-b;vec3 n=normalize(cross(dx,dy));
       vec2 c=mod(floor(gl_FragCoord.xy),4.);float k=mod(c.x*5.+c.y*9.+floor(c.y*.5)*3.,16.)/16.;float a0=k*6.2832,s=0.,R=1.15;vec2 sc=uP.xy*.5/-p.z;
-      for(int i=0;i<${N};i++){float f=(float(i)+.35+.6*fract(k*7.3+.11))/${N}.,rr=R*pow(f,1.7)+.012*-p.z*.12,a=a0+float(i)*2.39996;vec2 q=v+vec2(cos(a),sin(a))*rr*sc;if(q.x<0.||q.y<0.||q.x>1.||q.y>1.)continue;
-        vec3 d=at(q)-p;float dd=dot(d,d),w=max(0.,1.-dd/(R*R*1.2));s+=w*max(0.,dot(d,n)/sqrt(dd+1e-5)-.09-.0016*-p.z);}
-      float o=clamp(1.-2.5*s/${N}.,0.,1.);gl_FragColor=vec4(mix(o,1.,smoothstep(45.,95.,-p.z)),p.z,0.,1.);}`);
+      for(int i=0;i<${N};i++){float f=(float(i)+.35+.6*fract(k*7.3+.11))/${N}.,rr=R*pow(f,2.1)+.012*-p.z*.12,a=a0+float(i)*2.39996;vec2 q=v+vec2(cos(a),sin(a))*rr*sc;if(q.x<0.||q.y<0.||q.x>1.||q.y>1.)continue;
+        vec3 d=at(q)-p;float dd=dot(d,d),w=max(0.,1.-dd/(R*R*1.2));s+=w*max(0.,dot(d,n)/sqrt(dd+1e-5)-.07-.003*-p.z);}
+      float o=max(.22,pow(clamp(1.-s/${N}.,0.,1.),4.2));gl_FragColor=vec4(mix(o,1.,smoothstep(45.,95.,-p.z)),p.z,0.,1.);}`);
   const smooth = pass(`${eye}uniform sampler2D tS;void main(){vec4 m=texture2D(tS,v);float s=0.,w=0.;for(int y=0;y<4;y++)for(int x=0;x<4;x++){vec4 q=texture2D(tS,v+(vec2(float(x),float(y))-1.5)*uHx);float k=max(.0005,1.-abs(q.g-m.g)/(.05-.012*m.g));s+=q.r*k;w+=k;}gl_FragColor=vec4(s/w,m.g,0.,1.);}`);
   const spill = pass(`uniform sampler2D tC;uniform vec2 uPx;varying vec2 v;void main(){vec3 s=vec3(0.);for(int y=0;y<2;y++)for(int x=0;x<2;x++)s+=min(texture2D(tC,v+(vec2(float(x),float(y))*2.-1.)*uPx).rgb,vec3(14.));gl_FragColor=vec4(s*.25,1.);}`);
-  const finish = pass(`${eye}uniform sampler2D tC,tA,tG;uniform vec2 uGx;uniform float uE,uT,uFog;${CURVE}
+  const finish = pass(`${eye}uniform sampler2D tC,tA,tG;uniform vec2 uGx;uniform float uE,uT,uFog,uSee;${CURVE}
     vec3 wide(float l,float o){vec2 e=uGx*o;return .25*(textureLod(tG,v+e*vec2(1.,.4),l).rgb+textureLod(tG,v+e*vec2(-.4,1.),l).rgb+textureLod(tG,v+e*vec2(-1.,-.4),l).rgb+textureLod(tG,v+e*vec2(.4,-1.),l).rgb);}
     void main(){vec3 c=texture2D(tC,v).rgb;float z=zAt(v),s=0.,w=0.;vec2 h=v/uHx-.5,b=floor(h),f=h-b;for(int y=0;y<2;y++)for(int x=0;x<2;x++){vec2 o=vec2(float(x),float(y));vec4 q=texture2D(tA,(b+o+.5)*uHx);vec2 g=mix(1.-f,f,o);float k=g.x*g.y*max(.002,1.-abs(q.g-z)/(.06-.02*z))+1e-5;s+=q.r*k;w+=k;}
       float ao=s/w,lum=dot(c,vec3(.25,.62,.13))*uE;ao=mix(ao,1.,.55*smoothstep(.25,.9,lum));ao=mix(1.,ao,exp(-uFog*uFog*z*z));c*=mix(vec3(ao),vec3(1.),.10*(1.-ao)*vec3(1.4,1.,.7));
       vec3 g=wide(1.,2.)*.40+wide(3.,9.)*.34+wide(4.6,26.)*.26;c=mix(c,g,.055);vec2 e=(v-.5)*vec2(1.,.8);c*=1.-.30*dot(e,e);
       c=film(c*uE);c=mix(c*12.92,1.055*pow(max(c,vec3(1e-6)),vec3(1./2.4))-.055,step(.0031308,c));
-      float r=fract(52.9829189*fract(dot(gl_FragCoord.xy+mod(uT,37.)*vec2(5.588,3.1),vec2(.06711056,.00583715))))+fract(sin(dot(gl_FragCoord.xy+uT,vec2(12.9898,78.233)))*43758.5453)-1.;gl_FragColor=vec4(c+r*.011*(1.-.5*c.g),1.);}`);
+      vec3 gp=fract(vec3(gl_FragCoord.xyx+uT*vec3(17.3,9.1,17.3))*.1031);gp+=dot(gp,gp.yzx+33.33);float r=fract((gp.x+gp.y)*gp.z)+fract((gp.y+gp.z)*gp.x)-1.;gl_FragColor=vec4(c+r*.011*(1.-.5*c.g),1.);if(uSee>.5)gl_FragColor=vec4(vec3(ao),1.);}`);
   let W = 0, H = 0, n = 0;
   const fit = () => { const w = rd.domElement.width, h = rd.domElement.height; if (w === W && h === H) return; W = w; H = h; main.setSize(w, h); const a = Math.ceil(w / 2), b = Math.ceil(h / 2), c = Math.ceil(w / 4), d = Math.ceil(h / 4); shade.setSize(a, b); soft.setSize(a, b); glow.setSize(c, d); u.uPx.value.set(1 / w, 1 / h); u.uHx.value.set(1 / a, 1 / b); u.uGx.value.set(1 / c, 1 / d); };
   return { target: main, u, draw: () => { fit(); const e = cam.projectionMatrix.elements; u.uP.value.set(e[0], e[5], e[10], e[14]); u.uE.value = rd.toneMappingExposure; u.uFog.value = scene.fog ? scene.fog.density : 0; u.uT.value = n = (n + 1) % 61; rd.setRenderTarget(main); rd.render(scene, cam); const auto = rd.shadowMap.needsUpdate; rd.shadowMap.needsUpdate = rd.info.autoReset = false; occlude(shade); smooth(soft); spill(glow); finish(null); rd.shadowMap.needsUpdate = auto; rd.info.autoReset = true; } };
