@@ -1,0 +1,877 @@
+{
+ "about": "Greenfield, Grasscroft, Lydgate and Dove Stone: what the map and the survey do not say. Sources by each entry; where it says guess, it is one. Photographs were looked at to learn from and none is on the page.",
+ "credits": [
+  "Station building, Greenfield railway station (geograph 4005235), El Pollock, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=33133251",
+  "The Royal George Public House - geograph.org.uk - 3560870, Anthony Parkes, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=118582332",
+  "Royal George public house - geograph.org.uk - 5970357, JThomas, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=142540997",
+  "The Railway Inn, Greenfield - geograph.org.uk - 5970370, JThomas, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=142541041",
+  "Greenfield railway station - geograph.org.uk - 8267428, habiloid, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=188584755",
+  "The Railway, Shaw Hall Bank Road (A669), Greenfield - geograph.org.uk - 8267431, habiloid, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=188584799",
+  "Platform 2 at Greenfield - geograph.org.uk - 8405602, DS Pugh, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=201868324",
+  "St Anne's Church, Lydgate, David Dixon, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=61329507",
+  "The Church of Saint Anne, Lydgate - geograph.org.uk - 2731216, David Dixon, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=112492127",
+  "The Clarence, Greenfield - geograph.org.uk - 2945018, Steven Haslington, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=113690052",
+  "The Clarence, Greenfield - geograph.org.uk - 5484787, Roger Cornfoot, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=138133362",
+  "The White Hart, Lydgate - geograph.org.uk - 5963392, JThomas, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=142489386",
+  "Tesco Store, Greenfield - geograph.org.uk - 2731551, David Dixon, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=112493059",
+  "Dovestone Reservoir spillway sluice - geograph.org.uk - 3116509, Tom Hindley, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=114598890",
+  "St Mary's Church - Greenfield - geograph.org.uk - 3760629, Anthony Parkes, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=122636345",
+  "Yeoman Hey Reservoir - geograph.org.uk - 3174376, John Topping, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=114923317",
+  "Yeoman Hey Reservoir - geograph.org.uk - 8145026, Peter McDermott, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=177029825",
+  "The Farrars Arms on Oldham Road near Greenfield - geograph.org.uk - 3049356, Raymond Knapman, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=114249480",
+  "The Kingfisher, Chew Valley Road (A669), Greenfield - geograph.org.uk - 8267438, habiloid, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=188584916",
+  "The TESCO store, Greenfield - geograph.org.uk - 2482553, Michael Fox, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=108737837",
+  "Footbridge, Greenfield railway station (geograph 4005221), El Pollock, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=33133297",
+  "Footbridge, Greenfield railway station (geograph 4005238), El Pollock, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=33133158",
+  "Christ Church with its Graveyard at Friezland - geograph.org.uk - 5790290, Peter Wood, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=141267842",
+  "Dovestones Reservoir and Chew Valley - geograph.org.uk - 2264915, David Dixon, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=107161109",
+  "Dovestones Reservoir - geograph.org.uk - 2264904, David Dixon, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=107161052",
+  "Dove Stone Reservoir in drought - geograph.org.uk - 7239623, Anthony Parkes, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=158197088",
+  "Bradbury Lane at its junction with Bank Lane, Dove Stone Reservoir - geograph.org.uk - 5789809, Peter Wood, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=141265125",
+  "New Barn, Dave.Dunford, CC BY-SA 4.0, https://commons.wikimedia.org/?curid=99227552",
+  "Car park entrance on Chew Valley Road - geograph.org.uk - 8405800, DS Pugh, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=201870655",
+  "View of the Pennines from Greenfield - geograph.org.uk - 2519138, Jeff Pearson, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=109266712",
+  "Milestone on Chew Valley Road, Greenfield (geograph 3807701), Alan Murray-Rust, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=116909429",
+  "A670 Mossley Road towards Mossley - geograph.org.uk - 7000925, Ian S, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=155500857",
+  "The Oldham Way footpath at Grasscroft - geograph.org.uk - 2606827, Michael Fox, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=109934794",
+  "Lower Arthurs - geograph.org.uk - 5448129, Peter McDermott, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=137850360",
+  "Frenches Marina, the Huddersfield Narrow Canal, Greenfield - geograph.org.uk - 8267451, habiloid, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=188585092",
+  "Royal George Mills - geograph.org.uk - 7442600, Kevin Waterhouse, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=161133560",
+  "Royal George Bridge, Greenfield, Christine Johnstone, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=61285595",
+  "Lock 18W Huddersfield Narrow Canal - geograph.org.uk - 6092097, Chris Morgan, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=143685647",
+  "Chew Road - geograph.org.uk - 3553230, John Slater, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=118401682",
+  "Water Company Boundary Marker near Dovestones - geograph.org.uk - 8217546, David Garside, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=182373770",
+  "Side Bank House - geograph.org.uk - 5324331, Peter McDermott, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=136445438",
+  "Cycle route update - geograph.org.uk - 7442579, Kevin Waterhouse, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=161133357",
+  "Huddersfield Narrow Canal - geograph.org.uk - 5449370, Peter McDermott, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=137858987",
+  "Well-I-Hole Road bridge, the Huddersfield Narrow Canal, Greenfield - geograph.org.uk - 8277767, habiloid, CC BY-SA 2.0, https://commons.wikimedia.org/?curid=190277017"
+ ],
+ "more": [
+  "Mapillary street photographs of Chew Valley Road, 2026, CC BY-SA 4.0",
+  "Listing texts: Historic England, and Listed buildings in Saddleworth (Wikipedia, CC BY-SA 4.0)",
+  "Names of pubs, shops and clubs: the site’s own venues list",
+  "Dove Stone dam: Wikipedia; levels from the Environment Agency survey (water 55.0, path 57.2, overflow shaft 24 m across and 9 m deep)"
+ ],
+ "buildings": {
+  "103422530": {
+   "s": "buff",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "316892528": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "324212565": {
+   "s": "buff",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "406080904": {
+   "n": "St Anne's Church",
+   "s": "dark",
+   "hand": 1,
+   "src": "listing text; Commons 61329507, 112492127; window tracery a guess"
+  },
+  "480013924": {
+   "n": "Christ Church, Friezland",
+   "s": "dark",
+   "hand": 1,
+   "src": "listing text; Commons 141267842; far side a guess"
+  },
+  "522868089": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "522868091": {
+   "n": "The Clarence",
+   "s": "dark",
+   "hand": 1,
+   "src": "Commons 113690052, 138133362"
+  },
+  "522868100": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "522868101": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "522868102": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "522868103": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "522868104": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "522868105": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "522868107": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "522868110": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "522868112": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "522868114": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "522868116": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "522868118": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "522868120": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "522868125": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "522868127": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "522868133": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "522868144": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "522948181": {
+   "n": "The Farrars Arms",
+   "s": "dark",
+   "hand": 1,
+   "src": "Commons 114249480; which house has the door a guess"
+  },
+  "552758975": {
+   "n": "White Hart",
+   "s": "dark",
+   "hand": 1,
+   "src": "listing text; Commons 142489386, 118582332"
+  },
+  "747617154": {
+   "s": "brick",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "879847273": {
+   "n": "St Mary's Church",
+   "s": "buff",
+   "hand": 1,
+   "src": "listing text; Commons 122636345; tower and far side a guess"
+  },
+  "938763122": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "938763123": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "945206015": {
+   "n": "Wharmton Tower",
+   "s": "dark",
+   "st": 3,
+   "src": "listed: https://historicengland.org.uk/listing/the-list/list-entry/1068153"
+  },
+  "948462441": {
+   "s": "buff",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "948462442": {
+   "s": "buff",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "948540727": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "948540728": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "948540729": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "948540730": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "948540731": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "948540732": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "948540733": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "948540734": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "948540735": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "948540737": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "948540738": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "948541051": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "949048580": {
+   "n": "Greenfield Station",
+   "s": "buff",
+   "hand": 1,
+   "src": "Commons 201868324, 33133251, 33133297; back wall a guess"
+  },
+  "951791899": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "951791900": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "951971791": {
+   "n": "Kinders Lodge",
+   "s": "dark",
+   "st": 3,
+   "src": "listed: https://historicengland.org.uk/listing/the-list/list-entry/1163522"
+  },
+  "952148498": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "952267861": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "952267862": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "952268153": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "952268154": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "952268155": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "952268156": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "966754109": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "966754110": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "966754111": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "966754112": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "966754113": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "966754114": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "966754115": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "966754116": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "966754117": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "966754118": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "966754119": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "966754120": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "966754121": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "966754122": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "966754279": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "966754280": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "966754281": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "967494917": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "967494918": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "967494919": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "967494920": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "967496425": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "967496426": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "967496427": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "967496428": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "967496429": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "967496430": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "967496431": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "967496432": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "967496931": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "967496932": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "967496933": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "967496934": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "967555261": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "967555262": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "967555263": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "967555264": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "967555265": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "967555266": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "967555267": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "967555268": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "967592984": {
+   "n": "Stoneby Cottage and Boarshurst Cottage",
+   "s": "dark",
+   "st": 3,
+   "src": "listed: https://historicengland.org.uk/listing/the-list/list-entry/undefined"
+  },
+  "983724337": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "983725343": {
+   "n": "Christ Church Vicarage, Friezeland",
+   "s": "dark",
+   "st": 2,
+   "src": "listed: https://historicengland.org.uk/listing/the-list/list-entry/1309579"
+  },
+  "983824835": {
+   "n": "Wharf Cottages",
+   "s": "dark",
+   "st": 3,
+   "src": "listed: https://historicengland.org.uk/listing/the-list/list-entry/undefined"
+  },
+  "987618197": {
+   "n": "Dysarts Arms",
+   "s": "dark",
+   "hand": 1,
+   "src": "the map and the survey; every window a guess"
+  },
+  "1005897103": {
+   "n": "Burnedge Bent Farmhouse",
+   "s": "dark",
+   "st": 2,
+   "src": "listed: https://historicengland.org.uk/listing/the-list/list-entry/1067463"
+  },
+  "1008091637": {
+   "n": "Clough House",
+   "s": "dark",
+   "st": 2,
+   "src": "listed: https://historicengland.org.uk/listing/the-list/list-entry/undefined"
+  },
+  "1009554494": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1009554495": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1009554496": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1009554497": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1009554498": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1015023428": {
+   "s": "brick",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1015023429": {
+   "s": "buff",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1015023430": {
+   "s": "buff",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1015023431": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1015027120": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1015027121": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1015027122": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1015027123": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1015027124": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1021920228": {
+   "n": "Royal George",
+   "s": "buff",
+   "hand": 1,
+   "src": "Commons 142540997 (2018)"
+  },
+  "1024586264": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1024586265": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1024586266": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1024586267": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1024586268": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1024586269": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1024586270": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1025151229": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1025151230": {
+   "n": "Foul Rake House",
+   "s": "dark",
+   "st": 2,
+   "src": "listed: https://historicengland.org.uk/listing/the-list/list-entry/undefined"
+  },
+  "1025151239": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1025151240": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1036026844": {
+   "s": "render",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1043417386": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1043417389": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1043419355": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1043419356": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1043419357": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1046097733": {
+   "n": "Cottage northeast of Ash Cottage",
+   "s": "dark",
+   "st": 2,
+   "src": "listed: https://historicengland.org.uk/listing/the-list/list-entry/undefined"
+  },
+  "1046097734": {
+   "n": "Ash Cottage",
+   "s": "dark",
+   "st": 2,
+   "src": "listed: https://historicengland.org.uk/listing/the-list/list-entry/undefined"
+  },
+  "1046099007": {
+   "s": "buff",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1046099009": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1046099010": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1046099011": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1106863227": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1116585710": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1116585711": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1116585712": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1178305714": {
+   "n": "Greenfield House",
+   "s": "dark",
+   "st": 2,
+   "src": "listed: https://historicengland.org.uk/listing/the-list/list-entry/1163032"
+  },
+  "1201007149": {
+   "n": "Fern Lee Farmhouse and cottages",
+   "s": "dark",
+   "st": 3,
+   "src": "listed: https://historicengland.org.uk/listing/the-list/list-entry/1068173"
+  },
+  "1218489676": {
+   "s": "dark",
+   "hand": 1,
+   "src": "street photographs (Mapillary, 2026), survey"
+  },
+  "1313338288": {
+   "n": "Hollins Cottage",
+   "s": "dark",
+   "st": 2,
+   "src": "listed: https://historicengland.org.uk/listing/the-list/list-entry/undefined"
+  },
+  "1381716019": {
+   "s": "buff",
+   "hand": 1,
+   "src": "the map and the survey; doors and windows a guess"
+  },
+  "1443218485": {
+   "n": "Dove Stone overflow",
+   "s": "buff",
+   "hand": 1,
+   "src": "the survey: a flat-topped block 6 m high at the edge of the overflow"
+  },
+  "1557302056": {
+   "n": "Hill Cottage",
+   "s": "dark",
+   "st": 2,
+   "src": "listed: https://historicengland.org.uk/listing/the-list/list-entry/undefined"
+  },
+  "1557302059": {
+   "n": "Wind Whistle Farmhouse and cottages",
+   "s": "dark",
+   "st": 2,
+   "src": "listed: https://historicengland.org.uk/listing/the-list/list-entry/undefined"
+  }
+ },
+ "zones": [],
+ "roads": {},
+ "tags": {},
+ "add": [
+  {
+   "tags": {
+    "barrier": "wall",
+    "wall": "stone",
+    "height": "1"
+   },
+   "p": [
+    [1156.7, -2613],
+    [1148.4, -2612.7],
+    [1140.5, -2610.8],
+    [1126, -2607.7],
+    [1121.6, -2606.5],
+    [970.7, -2568.8],
+    [954.2, -2563.9],
+    [938.6, -2557.7]
+   ],
+   "src": "the wave wall: Commons 158197088 and the survey"
+  }
+ ],
+ "skip": [],
+ "poles": {}
+}
