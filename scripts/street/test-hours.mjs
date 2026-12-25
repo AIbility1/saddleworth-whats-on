@@ -16,4 +16,7 @@ let bad = 0; for (const [h, d, t, md, want] of cases) { const got = status(h, d,
 const E = JSON.parse(fs.readFileSync(new URL('../../app/data/events.json', import.meta.url))), all = [...Object.entries(E.venueExtras), ...E.customVenues.map((v) => [v.id, v])]; let n = 0;
 const dated = /\d{1,2}\s+(Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\b/;
 for (const [id, v] of all) { const h = v.openingHours || v.hours; if (!h) continue; n++; const known = Object.keys(parseDated(h)).length; for (const p of h.replace(/\([^)]*\)/g, '').split(';')) if (dated.test(p) && !Object.keys(parseDated(p)).length) { bad++; console.log('NOT UNDERSTOOD', id, '|', p.trim()); } if (process.env.SHOW && known) console.log(id.padEnd(26), ['12-26', '12-28', '12-31', '01-01', '01-04'].map((md, i) => md + ' 2pm: ' + status(h, [6, 1, 4, 5, 1][i], 14, md).text).join(' | ')); }
+// dates come unpadded from the street, and every day of the year has to work
+if (status(H, 5, 14, '1-1').text !== 'Open from 1pm' || status(H, 1, 17, '1-4').text !== 'Closed, opens Thursday at noon') { bad++; console.log('WRONG for unpadded dates'); }
+for (let i = 0; i < 366; i++) { const d = new Date(Date.UTC(2028, 0, 1 + i)); for (const [, v] of all) for (const hr of [1, 14]) status(v.openingHours || v.hours, d.getUTCDay(), hr, `${d.getUTCMonth() + 1}-${d.getUTCDate()}`); }
 console.log(bad ? bad + ' wrong' : `ALL CLEAR, ${cases.length} examples and ${n} venues`); process.exit(bad ? 1 : 0);

@@ -37,6 +37,7 @@ export function parseDated(s) {
 
 // state: open | closed | unknown. A place that only lists an opening time is taken to be open until 11pm.
 export function status(hours, dow, hr, md) {
+  md = md && md.split('-').map((n) => n.padStart(2, '0')).join('-'); // the street says 1-1 for New Year's Day
   if (/temporarily closed/i.test(hours || '')) return { state: 'closed', text: 'Closed for now' };
   const w = parseHours(hours), X = parseDated(hours), none = !w && !(md && X[md]); if (none) return { state: 'unknown', text: 'Hours not listed' };
   if (md === '12-25') return /closed christmas/i.test(hours) || X[md] && !X[md].length ? { state: 'closed', text: 'Closed for Christmas Day' } : { state: 'unknown', text: 'Christmas Day hours not listed' };
