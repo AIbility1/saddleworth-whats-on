@@ -8,8 +8,9 @@ import { makeTippler } from './tippler.js';
 import { makeSignals } from './signals.js';
 import { makeWeather } from './weather.js';
 import { makeSky } from './sky.js';
+import { AIR } from './air.js';
 import { read, usual } from './climate.js';
-import { DAMP, WET, WETLAND, WHITE, RIPPLE, MIRROR } from './damp.js';
+import { DAMP, WET, WETLAND, WHITE, RIPPLE, MIRROR, SHEEN } from './damp.js';
 import { village } from './villages.js';
 import { makeAround } from './around.js';
 import { makeGrass } from './grass.js';
@@ -90,7 +91,7 @@ vec3 nFlat=normal;\n${mp.tex ? 'vec3 mapN=vec3((texture2DGradEXT(normalMap,vNorm
           if(tg>.5&&vA.g>.5){float on=tg<1.5?uPub:tg<2.5?uShop:tg<3.5?uShops:step(vA.b,uHomes)*(.55+.45*fract(tg*.37));if(tg<3.5&&vOp>-.5)on=vOp>.5?(tg<1.5?uOnP:uOnS):.025;
             ${name === 'inner' ? 'vec3 wc=(tg>2.5&&tg<3.5?vec3(.44,.29,.16):vec3(.60,.30,.11))*(.35+.75*vn(vW*1.3+tg));' : 'vec3 wc=diffuseColor.rgb*(tg>1.5&&tg<3.5?vec3(1.15,1.05,.9):vec3(1.3,.85,.45));'}
             reflectedLight.directDiffuse+=wc*on*(.35+ao);}
-          ${tar ? MIRROR : ''}`);
+          ${tar ? MIRROR : flag ? SHEEN : ''}`);
     }; 
     // paints that are drawn the same way share one program: a phone or PC then has about fifteen to prepare, not seventy
     const key = (cut ? 'cut-' : 'st-') + [stone, tar, flag, grd, name === 'flaky', name === 'inner', name === 'yard' || name === 'lane', name === 'grass' || name === 'hill', !!mp.tex, !!mp.noise].map(Number).join('') + (slate ? 'sl' : '') + (name === 'leafy' ? 'lf' : ''); m.customProgramCacheKey = () => key; return m; };
@@ -104,7 +105,7 @@ vec3 nFlat=normal;\n${mp.tex ? 'vec3 mapN=vec3((texture2DGradEXT(normalMap,vNorm
   for (const [n, h] of Object.entries(D.meshes)) { if (/^(tree|leaf)\d/.test(n)) continue; const p = D.mats[n]; let m;
     if (n === 'glass') { m = new T.MeshBasicMaterial({ color: 0 }); } // the real glass is fitted once there is somewhere to stand
     else if (['led', 'warm', 'shop', 'star'].includes(n)) m = glow[n] = new T.MeshBasicMaterial({ color: 0, side: T.DoubleSide });
-    else if (n === 'bulb') { m = new T.ShaderMaterial({ uniforms: U, side: T.DoubleSide, vertexShader: 'attribute vec4 aA;varying float r;void main(){r=aA.b;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'varying float r;uniform float uT,uXmas;void main(){float k=.55+.45*sin(uT*(1.+r*2.)+r*60.);gl_FragColor=vec4(vec3(1.,.66,.30)*(.12+uXmas*7.*k),1.);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' }); }
+    else if (n === 'bulb') { m = new T.ShaderMaterial({ uniforms: U, side: T.DoubleSide, vertexShader: 'attribute vec4 aA;varying float r;varying vec3 q;void main(){r=aA.b;q=(modelMatrix*vec4(position,1.)).xyz-cameraPosition;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: AIR + 'varying float r;varying vec3 q;uniform float uT,uXmas;void main(){float k=.55+.45*sin(uT*(1.+r*2.)+r*60.);gl_FragColor=vec4(vec3(1.,.66,.30)*(.12+uXmas*7.*k),1.);gl_FragColor.rgb=airOver(gl_FragColor.rgb,q);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' }); }
     else { m = new T.MeshStandardMaterial({ side: T.DoubleSide, roughness: n === 'slate' ? .82 : p.rough, metalness: p.metal }); if (p.tex) { m.map = TX[p.tex + '_c'].clone(); m.normalMap = TX[p.tex + '_n'].clone(); for (const t of [m.map, m.normalMap]) t.repeat.set(1 / sizeOf(p), 1 / sizeOf(p)); if (p.tint) m.color.setRGB(...p.tint); } else m.color.setRGB(...p.col); if (m.normalMap) m.normalScale.setScalar({ tar: 1.15, flag: 1.1, slate: 1.4 }[p.tex] || 1.1); skin(m, n); if (['line', 'yellow', 'lane'].includes(n)) { m.polygonOffset = true; m.polygonOffsetFactor = m.polygonOffsetUnits = -2; } }
     const o = M[n] = n === 'hill' ? new T.Mesh(geo(h), m) : split(geo(h), m); o.traverse((c) => { c.castShadow = !noCast.has(n); c.receiveShadow = !['hill', 'glass', 'bulb'].includes(n); }); if (['fir', 'bulb', 'star', 'xtrunk'].includes(n)) xmas.push(o); scene.add(o); }
   // trees: bare in winter, in leaf from spring, turning in October

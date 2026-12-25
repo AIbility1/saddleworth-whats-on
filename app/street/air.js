@@ -5,7 +5,7 @@ export const GRID = 16, CELL = 190; // cloud shade over the ground: 16 x 16 poin
 export const BLOCK = `layout(std140) uniform Air{vec4 aFog,aGlo,aSun,aGrid,aMist,aSh[${GRID * GRID}];};
 vec3 airCol(vec3 v){float m=max(dot(v,aSun.xyz),0.);return aFog.rgb+aGlo.rgb*(pow(m,6.)*.35+pow(m,40.)*.5);}
 float airMist(float up,float d){if(aMist.x<=0.)return 0.;float h=aMist.y,q=clamp(up/h,-8.,60.);return aMist.x*exp(-max(cameraPosition.y-aMist.z,-h)/h)*d*(abs(q)<.02?1.-.5*q:(1.-exp(-q))/q);}`;
-const USE = `${BLOCK}
+export const AIR = `${BLOCK}
 vec3 airOver(vec3 c,vec3 P){float d=max(length(P),1e-3);return mix(c,airCol(P/d),1.-exp(-aFog.w*d-airMist(P.y,d)));}
 float airSun(vec3 w){vec2 g=clamp((w.xz-aGrid.xy)*aGrid.z,0.,${GRID - 1}.-.001),i=floor(g),f=g-i;f=f*f*(3.-2.*f);vec4 s=aSh[int(i.y)*${GRID}+int(i.x)];return mix(mix(s.x,s.y,f.x),mix(s.z,s.w,f.x),f.y);}`;
 
@@ -17,7 +17,7 @@ export function makeAir(rd) {
   // three.js puts fog on after the picture has been turned into screen colours, so it never matched the sky behind. Do it before, in light
   const was = gl.shaderSource; gl.shaderSource = function (s, t) {
     if (t.includes('varying float vFogDepth;')) { if (t.includes('vFogDepth = - mvPosition.z;')) t = t.replace('varying float vFogDepth;', 'varying float vFogDepth;varying vec3 vAirP;').replace('vFogDepth = - mvPosition.z;', 'vFogDepth=-mvPosition.z;vAirP=(vec4(mvPosition.xyz,0.)*viewMatrix).xyz;');
-      else t = t.replace('varying float vFogDepth;', () => `varying float vFogDepth;varying vec3 vAirP;\n${USE}`).replace(/#if defined\( TONE_MAPPING \)\s*gl_FragColor/, (m) => '#ifdef USE_FOG\ngl_FragColor.rgb=airOver(gl_FragColor.rgb,vAirP);\n#endif\n' + m).replace('gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, fogFactor );', '')
+      else t = t.replace('varying float vFogDepth;', () => `varying float vFogDepth;varying vec3 vAirP;\n${AIR}`).replace(/#if defined\( TONE_MAPPING \)\s*gl_FragColor/, (m) => '#ifdef USE_FOG\ngl_FragColor.rgb=airOver(gl_FragColor.rgb,vAirP);\n#endif\n' + m).replace('gl_FragColor.rgb = mix( gl_FragColor.rgb, fogColor, fogFactor );', '')
         .replace(/getDirectionalLightInfo\( directionalLight, directLight \);/g, (m) => m + 'directLight.color*=airSun(cameraPosition-(vec4(vViewPosition,0.)*viewMatrix).xyz);'); }
     return was.call(gl, s, t); };
   send(); return { d, shade, send }; }
