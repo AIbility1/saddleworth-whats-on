@@ -11,12 +11,14 @@ export function makeGate({ rd, scene, cam, targets }) {
   const show = (h) => { if (shut.delete(h)) h.m.layers.mask = h.k; };
   const hold = (o) => o.traverse((m) => { if (!(m.isMesh || m.isPoints || m.isLine || m.isSprite) || !m.layers.mask) return; const n = kind(m), q = kinds.get(n); if (q && q.done) return; const h = { m, k: m.layers.mask }; m.layers.mask = 0; shut.add(h); if (q) q.L.push(h); else { const e = { m, L: [h], done: false }; kinds.set(n, e); todo.push(e); } });
   const bytes = (m) => { let n = 2e4; const g = m.geometry; if (g) { for (const a of Object.values(g.attributes)) n += (a.array || a.data.array).byteLength; if (g.index) n += g.index.array.byteLength; } return n + (m.instanceMatrix ? m.instanceMatrix.array.byteLength : 0); };
+  const made = async (L) => { while (!L.every((p) => p.isReady())) await new Promise((ok) => setTimeout(ok, 40)); };
   return {
     frame() { // before each picture
       if (fresh.length) { for (const o of fresh) hold(o); fresh = []; }
       for (const t0 = performance.now(); todo.length && busy < 6 && performance.now() - t0 < 6;) { const E = todo.splice(0, 1), was = rd.getRenderTarget(), few = { traverse: (f) => E.forEach((e) => f(e.m)), traverseVisible() {} }; busy++; // the lights are the scene's own
-        const all = targets.map((t) => { rd.setRenderTarget(t); return rd.compileAsync(few, cam, scene); }); rd.setRenderTarget(was);
-        Promise.race([Promise.all(all), new Promise((ok) => setTimeout(ok, 45000))]).catch((e) => console.error('gate', e)).then(() => { busy--; for (const e of E) { e.done = true; ready.push(...e.L); e.L = []; e.m = null; } }); }
+        for (const t of targets) { rd.setRenderTarget(t); rd.compile(few, cam, scene); } rd.setRenderTarget(was);
+        const all = made([...rd.info.programs]); // three's own waiting looks only at the last program of a material, and there is one for each target
+        Promise.race([all, new Promise((ok) => setTimeout(ok, 45000))]).catch((e) => console.error('gate', e)).then(() => { busy--; for (const e of E) { e.done = true; ready.push(...e.L); e.L = []; e.m = null; } }); }
       for (let room = 3e6; ready.length && room > 0;) { const h = ready.shift(); room -= bytes(h.m); show(h); } // about 3 MB at once
       if (!busy && !todo.length && !ready.length && calls.length) { for (const f of calls) f(); calls = []; } },
     all() { fresh = []; todo = []; ready = []; for (const h of [...shut]) show(h); for (const e of kinds.values()) { e.done = true; e.L = []; } }, // for the tests and for jumps: everything, now
