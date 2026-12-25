@@ -1,0 +1,12 @@
+{ "about": "Every piece of country beyond home: its folder here, the area whose landmarks it uses (../../r/<area>.js) and its box in metres, x0 x1 z0 z1. A piece whose files are not here is passed over. One line each.",
+  "tiles": [
+    { "id": "greenfield-1", "area": "greenfield", "box": [1250, 3000, -1800, 1500] },
+    { "id": "greenfield-2", "area": "greenfield", "box": [-200, 2200, -3400, -1800] },
+    { "id": "dobcross-1", "area": "dobcross", "box": [-3200, -1440, -1400, 1500] },
+    { "id": "dobcross-2", "area": "dobcross", "box": [-1440, 300, 652, 1500] },
+    { "id": "delph-1", "area": "delph", "box": [-3600, -300, 1500, 4900] },
+    { "id": "west-1", "area": "west", "box": [300, 1250, 652, 1500] },
+    { "id": "west-2", "area": "west", "box": [-300, 2200, 1500, 4000] },
+    { "id": "west-3", "area": "west", "box": [2200, 4000, 1500, 2800] },
+    { "id": "west-4", "area": "west", "box": [2200, 4000, 2800, 4000] }
+  ] }

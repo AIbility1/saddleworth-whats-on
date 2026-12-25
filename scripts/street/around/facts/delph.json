@@ -61,7 +61,7 @@
  "add": [
   {"tags":{"building":"pub","name":"Old Bell Inn"},"p":[[-1094.2,1701.1],[-1091,1702.8],[-1090.3,1701.5],[-1077.7,1708.3],[-1081.9,1716.2],[-1097.7,1707.8]],"closed":1,"id":"delph_oldbell","hand":1,"n":"Old Bell Inn","st":3,"s":"dark","src":"https://historicengland.org.uk/listing/the-list/list-entry/1067435 ; outline from the survey"},
   {"tags":{"building":"house","name":"Bell House"},"p":[[-1077.9,1709.7],[-1063.2,1722.9],[-1072.3,1733.1],[-1087,1719.8]],"closed":1,"id":"delph_bellhouse","hand":1,"n":"Bell House","st":3,"s":"dark","src":"https://historicengland.org.uk/listing/the-list/list-entry/1356720 ; outline from the survey"},
-  {"tags":{"building":"pub","name":"Printers Arms"},"p":[[-2725.6,4469.6],[-2717.8,4471.3],[-2717.5,4470.1],[-2699.9,4473.9],[-2702.4,4485.6],[-2720,4481.8],[-2719.2,4477.9],[-2727,4476.3]],"closed":1,"id":"delph_printers","hand":1,"n":"Printers Arms","st":3,"s":"render","src":"https://commons.wikimedia.org/?curid=103021374 ; outline from the survey"},
+  {"tags":{"building":"pub","name":"Printers Arms"},"p":[[-2723.7,4470],[-2717.8,4471.3],[-2717.5,4470.1],[-2699.9,4473.9],[-2702.4,4485.6],[-2720,4481.8],[-2719.9,4481.3],[-2725.8,4480]],"closed":1,"id":"delph_printers","hand":1,"n":"Printers Arms","st":3,"s":"render","src":"https://commons.wikimedia.org/?curid=103021374 ; outline from the survey"},
   {"tags":{"building":"chapel","name":"Heights Chapel"},"p":[[-2099.4,3028.2],[-2105.9,3013.6],[-2109.8,3015.3],[-2112.1,3010.3],[-2100.4,3005.1],[-2099.2,3007.8],[-2096.2,3006.5],[-2088.7,3023.4]],"closed":1,"id":"delph_heights","hand":1,"n":"Heights Chapel","s":"dark","src":"https://historicengland.org.uk/listing/the-list/list-entry/1356677 ; https://commons.wikimedia.org/?curid=148755448 ; outline from the survey, 2 m off the map"},
   {"tags":{"building":"house"},"p":[[-2322.2,1891.8],[-2319.8,1903.3],[-2340.5,1907.7],[-2342.9,1896.2]],"closed":1,"src":"https://historicengland.org.uk/listing/the-list/list-entry/1163338 ; outline from the survey","s":"dark","st":3},
   {"tags":{"building":"house"},"p":[[-1283.7,2893.1],[-1279.9,2904.9],[-1288.7,2907.7],[-1292.5,2895.9]],"closed":1,"src":"https://historicengland.org.uk/listing/the-list/list-entry/1067449 ; outline from the survey","s":"dark","st":3},
@@ -79,6 +79,7 @@
  ],
  "roads": {
   "4818962": {"side":1,"src":"guess: unlit road between villages, pavement on one side"},
+  "36073710": {"w":3.7,"src":"OpenStreetMap: width 12ft, one lane"},
   "134434674": {"side":1,"src":"guess: unlit road between villages, pavement on one side"},
   "207098756": {"side":0,"src":"guess: moor road, verge only"},
   "207112416": {"side":0,"src":"guess: moor road, verge only"},
@@ -86,6 +87,8 @@
   "375415307": {"side":1,"src":"guess: unlit road between villages, pavement on one side"},
   "375415311": {"side":0,"src":"guess: moor road, verge only"},
   "1232981018": {"side":1,"src":"guess: unlit road between villages, pavement on one side"},
+  "1351651014": {"w":3.7,"src":"OpenStreetMap: width 12ft, one lane"},
+  "1351651015": {"w":3.7,"src":"OpenStreetMap: width 12ft, one lane"},
   "1433725296": {"side":0,"src":"guess: moor road, verge only"},
   "1548147693": {"side":1,"src":"guess: unlit road between villages, pavement on one side"}
  },

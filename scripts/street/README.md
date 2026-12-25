@@ -41,6 +41,18 @@ Weather, for anyone changing the street:
 - Christmas lights on the Hare and Hounds' eaves.
 - The Conservative Club: the front, its one door and the flagpole are from a 2026 street photo. The lawn's slope and the garden tables are a guess.
 
+## Side roads in Lees and Delph (`village-roads.mjs`)
+
+`node scripts/street/village-roads.mjs lees <work folder>` reads the map and survey file that `village-vdata.mjs` made and the ground plan the model was painted from, and writes `app/street/data/<village>/roads.json` and `steps.json`. It first checks that the map lines up with the model along the main street (0.11 m out at most in Lees, 0.28 m in Delph) and stops if it does not. Every opening is measured on the ground plan, so nothing is typed in by hand. Run it again whenever a village is rebuilt.
+
+`app/street/openings.js` uses the result when a village has `openings: true` in `villages.js`: it curves the kerbs round each opening, joins the pavements and yellow lines, lays each side road to one even slope as it meets the main street, kerbs the short side pavements that were only painted, takes away paving that ran across a road, and keeps grass out of the flags. Uppermill does not use it.
+
+To check a village: `node scripts/street/check/world.mjs "http://localhost:8130/street/index.html?still&v=lees"`. Reasons in `check/known.json` carry a `village`; one without it is for Uppermill.
+
+Roads, steps and crossings: © OpenStreetMap contributors, ODbL. Heights: Environment Agency LIDAR, Open Government Licence v3.
+
+Guesses: that every named side road has give way lines and that yellow lines turn the corner with the kerb wherever the main street has them; the corner radius (2.4 m, less where the pavement is narrow); that a yard or drive has neither. The junction at Athens Way in Lees is drawn without give way lines because its layout is not known.
+
 ## Getting in and out
 
 `app/js/app.js` reads `street/data/places.json`. If it is there, the main map shows "Walk Uppermill in 3D" and each listed place gets a "See it in 3D" link (`street/index.html?at=<place id>`, handled by `life.visit`). Without the file neither appears, so the map can be published without the street.
@@ -94,6 +106,14 @@ What is real and what is a guess:
 - **Placed by rule:** telephone poles and their wires, green cabinets, wheelie bins, the two speed-reading signs, loose stones, ivy, weeds, moss, chimney smoke, house doors, windows and which rooms are lit.
 
 Viewer files: `around.js` (ground, roads, houses), `country.js` (far hills, moor plants, memorial, rocks, stiles and gates), `routes.js` (the Routes button, the way on, finger posts and markers), `clutter.js` (street furniture), `wild.js` (stones, ivy, smoke, birds, ducks), `grass.js` (grass and leaves), `extras.js` (boat, flag, bus stops), `sound.js` (all sound is made in the browser; there are no recordings).
+
+### One world from several tiles (`world.js`, `centres.js`, `places.js`, `gate.js`)
+
+- `world.js` holds the tiles in `data/r/tiles.json`. A tile is fetched at 800 m (420 m on a phone) and let go at 1,500 m (850 m). Each tile is drawn by its own `makeAround`, and everything that asks about the ground (`land`, `surf`, `room`, `car`) goes through the world, so nothing needs to know which tile it is in. A tile that cannot be fetched is tried again, and the rest stays as it is.
+- An area's landmarks are `r/<area>.js`, exporting `landmarks(kit)` as `landmarks.js` does. They are matched by the building's number in the map.
+- `centres.js` stands the hand-built centres of Lees and Delph in the country at the place given by `data/r/centres.json`. The country gives the ground and the roads; the centre gives buildings, shop fronts, lamps, wide pavements and yellow lines. After either of the two changes shape, run `node scripts/street/centres.mjs` (four minutes). `?v=lees&alone` still opens a centre as its own page, which is what its walk test needs.
+- `places.js` is the Go to list, the name as you arrive, and the road signs. The villages are typed in at `data/r/villages.json`; where each sign stands is worked out from the map. **After any tile is built again run `node scripts/street/signs.mjs`** (ten seconds).
+- `gate.js` keeps anything new hidden until the graphics card is ready for it. Put new things in the scene, or in a group that is in it, and the rest is done for you. In a test, `STREET.gate.all()` shows everything at once.
 
 ### What moves (`folk.js`, `people.js`, `cars.js`, `traffic.js`, `beasts.js`, `nearby.js`)
 
