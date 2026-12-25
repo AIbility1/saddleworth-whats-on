@@ -24,7 +24,7 @@ function makeNear({ rd, touch, list }) {
 
 export async function makeWorld({ dir, rd, scene, cam, me, U, M, skin, trees, noise, core, touch }) {
   const NEAR = touch ? 420 : 800, GONE = touch ? 850 : 1500, here = [], decks = new Map(), blocks = new Map(), ears_ = new Set(), empty = { b: [], lines: [], trees: [], lamps: [], roads: [], pitch: [], canal: [], stops: [], bits: [], gates: [], rocks: [], kerbs: [], decks: [], rails: [], cover: { s: 4, w: 1, h: 1, x0: 0, z0: 0 } };
-  const world = { idx: new Map(), decks, heath: { value: 0 }, kit: null, boxes: { value: Array.from({ length: 8 }, () => new T.Vector4(1e9, 1e9, 1e9, 1e9)) } };
+  const world = { idx: new Map(), decks, heath: { value: 0 }, kit: null, boxes: { value: Array.from({ length: 10 }, () => new T.Vector4(1e9, 1e9, 1e9, 1e9)) } };
   // ---------- which piece is it?
   let last = null; const holds = (t, x, z) => x >= t.box[0] && x <= t.box[1] && z >= t.box[2] && z <= t.box[3];
   const at = world.at = (x, z) => { if (last && holds(last, x, z)) return last; for (const t of here) if (holds(t, x, z)) return (last = t); return null; };
