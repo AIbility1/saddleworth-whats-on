@@ -36,6 +36,7 @@
   .side summary { display: flex; justify-content: space-between; align-items: center; min-height: 46px; border-top: 1px solid #ece4d8; font-weight: 600; cursor: pointer; list-style: none; } .side summary::-webkit-details-marker { display: none; } .side summary span { color: var(--soft); font-weight: 400; } .dish { display: flex; justify-content: space-between; gap: 14px; padding: 6px 0; } .dish b { text-align: right; font-weight: 600; } .dish small { display: block; color: var(--soft); }
   body.carded #run, body.carded #ride, body.carded #rides, body.carded #speed, body.carded #tips, body.carded #when { visibility: hidden; }
   @media (max-width: 620px) { .side { left: 0; right: 0; top: auto; bottom: 0; width: auto; max-height: 72vh; border-radius: 18px 18px 0 0; padding-bottom: calc(18px + env(safe-area-inset-bottom)); } body.carded #stick, body.carded #signs { visibility: hidden; } }
+  /* a name sign says all of when it opens, on two lines if need be */ .sign span { white-space: normal; text-wrap: balance; }
 </style>
 </head>
 <body>
