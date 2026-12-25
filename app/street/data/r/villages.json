@@ -4,7 +4,7 @@
     { "id": "dobcross", "n": "Dobcross", "x": -769, "z": 984, "r": 260, "tile": "dobcross-2" },
     { "id": "diggle", "n": "Diggle", "x": -2539, "z": 313, "r": 420, "tile": "dobcross-1" },
     { "id": "greenfield", "n": "Greenfield", "x": 1145, "z": -87, "r": 330, "tile": "home" },
-    { "id": "dovestone", "n": "Dovestone", "x": 652, "z": -2693, "r": 380, "tile": "greenfield-2" },
+    { "id": "dovestone", "n": "Dovestone", "x": 652, "z": -2693, "r": 380, "tile": "greenfield-2", "at": [919.6, -2463.5, 0.86] },
     { "id": "grasscroft", "n": "Grasscroft", "x": 1837, "z": 994, "r": 280, "tile": "greenfield-1" },
     { "id": "lydgate", "n": "Lydgate", "x": 2526, "z": 1274, "r": 260, "tile": "greenfield-1" },
     { "id": "grotton", "n": "Grotton", "x": 2793, "z": 2040, "r": 280, "tile": "west-3" },
