@@ -16,7 +16,7 @@ def out(col,h,m,name):   # col linear, h in metres
     for a,f,q in((np.clip(c,0,1)**(1/2.2),'_c',86),(half(n),'_n',74)):
         b=oi.ImageBuf(oi.ImageSpec(N//2,N//2,3,'uint8'));b.specmod().attribute('Compression','jpeg:%d'%q);b.specmod().attribute('jpeg:subsampling','4:4:4' if f=='_n' else '4:2:0');b.set_pixels(oi.ROI(),a.astype(np.float32));b.write(OUT+'/'+name+f+'.jpg')
     print(name,'relief %.0f mm'%((hi-lo)*1000))
-def wall(name,m,hs,ls,gap,pal,wob,rough,out_,edge,tone=.2,stagger=False,soot=.4,mortar=(.20,.18,.15),chip=.4):
+def wall(name,m,hs,ls,gap,pal,wob,rough,out_,edge,tone=.2,stagger=False,soot=.4,mortar=(.20,.18,.15),chip=.4,ink=.26,point=0.):
     px=N/m;Y,X=np.mgrid[0:N,0:N].astype(np.float32);wx=(fbm(1.5,3,90)*wob+fbm(1.0,60,400)*wob*.22)*px;wy=(fbm(1.5,3,90)*wob*.8+fbm(1.0,60,400)*wob*.22)*px;Y=(Y+wy)%N;X=(X+wx)%N
     e=[0.]
     while e[-1]<m-hs[0]*.6: e.append(e[-1]+rng.uniform(*hs))
@@ -30,21 +30,21 @@ def wall(name,m,hs,ls,gap,pal,wob,rough,out_,edge,tone=.2,stagger=False,soot=.4,
     t=sm(0,edge,d);u=lambda lo,hi:rng.uniform(lo,hi,base+1)[sid].astype(np.float32)
     # each face stands out by its own amount, leans its own way, and is rough where it was split
     face=out_*(u(.55,1.15)+cx*u(-.35,.35)+cy*u(-.45,.45))+rough*(.75*mid+.32*fine)*u(.5,1.4)-rough*1.6*sm(1.1,2.3,pit)
-    bed=rough*.35*fbm(.6,120,1000)+rough*.25*mid;h=bed*(1-t)+face*t
+    bed=rough*.35*fbm(.6,120,1000)+rough*.25*mid+out_*point*np.clip(.5+.55*fbm(1.5,2,30),0,1);h=bed*(1-t)+face*t
     ring=np.sin(cy*u(14,34)+mid*.9+cx*u(-4,4))*u(0,1)   # the beds in the stone
     pal=np.array(pal,np.float32);k=rng.integers(0,len(pal),base+1);col=pal[k][sid]*(u(1-tone*1.3,1+tone*1.3))[...,None];col=col*(1+.10*fine+.12*mid+.05*ring)[...,None];col*=np.stack([1+.025*u(-1,1),np.ones_like(X),1-.045*u(-1,1)],-1)
     cav=np.clip((h-blur(h,px*.012))/(rough*1.6+1e-6),-1.6,1.6);col*=(1+.17*cav)[...,None]          # dirt sits in the hollows
     rim=np.exp(-((d-edge*.8)/(edge*.6))**2)*sm(.0,1.4,mid+chip);col*=(1+.20*rim)[...,None]             # worn, paler edges
     s=(np.clip(.42+.30*big+.14*mid,0,1)*soot)[...,None];col=col*(1-s)+np.array([.060,.054,.047])*s
-    mc=np.array(mortar)*(1+.16*fbm(.6,150,1000)+.10*mid)[...,None]*(1-.45*sm(.004,-.001,-d)[...,None]);col=col*t[...,None]+mc*(1-t[...,None])
-    occ=1-.62*np.exp(-np.maximum(d,0)/(edge*.55))*sm(-gap,gap*.3,d)-.18*(1-t);col*=np.clip(occ,.25,1)[...,None]      # shadow where face meets joint
+    mw=fbm(1.6,1,14);mc=np.array(mortar)*(1+.13*fbm(.6,150,1000)+.10*mid+.22*mw)[...,None]*(1-(.28 if point else .45)*sm(.004,-.001,-d)[...,None]);col=col*t[...,None]+mc*(1-t[...,None])
+    under=np.clip(.55+1.5*cy,0,1);occ=1-ink*(1+.9*under)*np.exp(-np.maximum(d,0)/(edge*.55))*sm(-gap,gap*.3,d)*np.clip(.75+.5*mid,.2,1.5)-(.05 if point else .18)*(1-t);col*=np.clip(occ,.25,1)[...,None]      # shadow where face meets joint
     out(col,h,m,name)
 grit=[[.21,.155,.10],[.17,.125,.085],[.25,.19,.125],[.13,.105,.08],[.19,.145,.105],[.30,.225,.145]]
-if W=='dark': wall('dark',3.4,(.085,.16),(.16,.52),.006,grit,.006,.0032,.020,.020,soot=.45)
-if W=='buff': wall('buff',3.6,(.12,.2),(.2,.58),.005,[[.36,.28,.185],[.31,.24,.16],[.40,.32,.22],[.27,.21,.15],[.33,.27,.2]],.005,.0028,.016,.017,soot=.28)
+if W=='dark': wall('dark',3.4,(.085,.16),(.16,.52),.006,grit,.006,.0032,.020,.020,soot=.42,tone=.26,mortar=(.165,.146,.118),point=.45,ink=.40)
+if W=='buff': wall('buff',3.6,(.12,.2),(.2,.58),.005,[[.36,.28,.185],[.31,.24,.16],[.40,.32,.22],[.27,.21,.15],[.33,.27,.2]],.005,.0028,.016,.017,soot=.26,tone=.22,mortar=(.285,.245,.185),point=.42,ink=.40)
 if W=='brick': wall('brick',2.25,(.075,.075),(.225,.225),.005,[[.30,.095,.05],[.26,.08,.045],[.35,.12,.065],[.20,.065,.045],[.29,.105,.06]],.0013,.0009,.0085,.0055,tone=.16,stagger=True,soot=.18,chip=.1)
-if W=='ashlar': wall('ashlar',4.2,(.33,.39),(.55,.95),.0025,[[.36,.30,.23],[.33,.275,.21],[.39,.33,.26],[.30,.25,.195]],.0008,.0011,.004,.009,tone=.12,soot=.28)
-if W=='flag': wall('flag',5,(.5,.7),(.55,.95),.004,[[.22,.20,.17],[.19,.175,.155],[.25,.22,.185]],.0012,.0011,.005,.010,tone=.13,soot=.3,mortar=(.09,.085,.07))
+if W=='ashlar': wall('ashlar',4.2,(.33,.39),(.55,.95),.0025,[[.36,.30,.23],[.33,.275,.21],[.39,.33,.26],[.30,.25,.195]],.0008,.0011,.004,.009,tone=.12,soot=.28,mortar=(.24,.205,.16),point=.4,ink=.3)
+if W=='flag': wall('flag',5,(.5,.7),(.55,.95),.004,[[.22,.20,.17],[.19,.175,.155],[.25,.22,.185]],.0012,.0011,.005,.010,tone=.13,soot=.3,mortar=(.085,.080,.068),ink=.30)
 if W=='tar':   # stone chippings, 6 to 14 mm, rolled into black binder
     m=1.6;px=N/m;Y,X=np.mgrid[0:N,0:N].astype(np.float32);h=np.zeros((N,N),np.float32);col=np.ones((N,N,3),np.float32)*np.array([.020,.020,.021]);w1=fbm(.8,60,700)*1.5;w2=fbm(.8,60,700)*1.5;X2,Y2=X+w1,Y+w2
     for size,cover,top in((.0062,.55,.0016),(.0105,.72,.0032)):

@@ -9,7 +9,8 @@ Working copies of the scripts that build `app/street/data`. To run them, put the
    - `area.py`: the ground away from the High Street, side streets and kerbs, the park, the stepping stones, walls and hedges, the Methodist church and Greene's.
 4. `web.py` (run in Blender) traces soft shading and lamplight, works out where you can walk, and writes `web/street.gz`, `web/street.json`, `web/ground1.png` and `web/ground2.png`. `DRAFT=1` gives a faster build with rough shading.
 5. `web_places.py` is `web.py` cut short: it only writes `web/edges.json`. `node places.mjs web/edges.json ../../app/street/data/places.json` then turns that into the front door of each business. Add a new business to the list in `places.mjs`.
-6. `three-entry.js` lists the parts of three.js bundled into `app/street/lib` with esbuild.
+6. `surfaces.py` makes the stone, brick, paving and tarmac now in use (colour, slope and height); it replaces step 2 for those.
+7. `three-entry.js` lists the parts of three.js bundled into `app/street/lib` with esbuild.
 
 Read the build output before using it. `IN ROAD nothing` means no post, wall or bollard stands in the carriageway. Each `REACH` line gives how far (metres) the nearest walkable spot is from a place; `NO` means it cannot be reached.
 
@@ -20,6 +21,7 @@ Not modelled by hand: anything outside the centre. The country round it is built
 
 - `street.js`: the scene, walking, date, time and light.
 - `life.js`: open and closed signs, menus, chalkboards, people and events. It reads the site's own `venues.json`, `events.json` and `food.json`, so a listing change shows up here without a rebuild. Its menu order and hours rules copy `app/js/app.js`: change both together. One-day events, like the Santa Dash, only show on their own date.
+- `look.js`: how light becomes a picture. The camera curve is used on every screen. Computers also get soft shade in corners and under things, a slight glow and faint grain. Add `?fine=1` or `?fine=0` to the address to force those on or off. It also draws the leaves on hedges and baskets.
 - `weather.js`: the real forecast from Open-Meteo, two days back and a week ahead. Other dates get a usual sky.
 
 ## Guesses
