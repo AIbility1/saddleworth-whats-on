@@ -5,7 +5,7 @@ import fs from 'node:fs'; import zlib from 'node:zlib'; import path from 'node:p
 const HERE = path.dirname(fileURLToPath(import.meta.url)), DATA = path.join(HERE, '../../app/street/data'), R = process.argv[2] ? path.resolve(process.argv[2]) : path.join(DATA, 'r'), read = (f) => JSON.parse(fs.readFileSync(f, 'utf8')), OUT = path.join(DATA, 'r/centres.json');
 const gz = (f) => { const b = fs.readFileSync(f); return b[0] === 31 ? zlib.gunzipSync(b) : b; }, med = (L) => L.sort((a, b) => a - b)[L.length >> 1], twos = (p) => { const o = []; for (let i = 0; i < p.length; i += 2) o.push([p[i], p[i + 1]]); return o; };
 // what a centre has only as a plain block and an area's own module (app/street/r) draws properly: middle, which way it lies, half its length and breadth, in metres in the scene
-const CUT = { lees: [[3361.9, 3134.1, .4374, .8993, 21.4, 11.4]] }; // St Thomas, Leesfield
+const CUT = { lees: [[3361.9, 3134.1, .4374, .8993, 21.4, 11.4]], delph: [[-1317, 2193.55, -.864, .503, 11.5, 1.05], [-1320.5, 2189, -.864, .503, 10.5, 1.05]] }; // St Thomas, Leesfield; the bridge walls at Delph, which stood in the middle of the country's wider pavement
 const out = {};
 for (const [id, tile] of [['lees', 'west-4'], ['delph', 'delph-1']]) {
   const dir = path.join(R.replace(/\{\}/, tile), R.includes('{}') ? '' : tile); if (!fs.existsSync(path.join(dir, 'around.json'))) { console.log(id, 'waits for', dir); continue; }
