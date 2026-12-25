@@ -204,10 +204,22 @@ export function landmarks(kit) {
   // ---------- shop and pub fronts on ordinary houses: the names are from the site's own listings and the map, the colours a guess
   for (const s of SHOPS) stand(s.o[0] + s.t_[0] * s.w / 2, s.o[1] + s.t_[1] * s.w / 2, 1, (b, G) => {
     const get = G0(G), F = plane(s.o, s.t_, s.n), g = Math.max(land(s.o[0] + s.n[0], s.o[1] + s.n[1]), land(s.o[0] + s.t_[0] * s.w + s.n[0], s.o[1] + s.t_[1] * s.w + s.n[1])), w = s.w;
-    if (s.kind === 'pub') { sign(G, F, s.k, w * .22, w * .78, g + 2.75, g + 3.25, .12); return; }
+    if (s.kind === 'pub') { const m = Math.min(w * .28, 2.9); sign(G, F, s.k, w / 2 - m, w / 2 + m, g + 2.75, g + 3.3, .12); return; }
     const y0 = g + .45, y1 = g + 2.45, dw = .95, right = hash(s.o[0], s.o[1]) > .5, da = right ? w - .35 - dw : .35, wa = right ? .35 : .5 + dw, wb = right ? w - .5 - dw : w - .35, lit = s.shut ? 0 : 150, K = get('black');
     rect(get('west_sign'), F, .12, w - .12, g - .15, y1, .05, signUV(s.k, 1, [0, .02])); rect(get('pane'), F, wa, wb, y0, y1 - .08, .08, [[4, 2], [5, 2], [5, 3], [4, 3]], { tag: 1, lit, ao: [.8, .8, .6, .6] }); rect(get('pane'), F, da, da + dw, land(...(({ 0: x, 2: z }) => [x, z])(F.P(da + dw / 2, 0, .3))) + .1, y1 - .1, .08, [[2, 2], [3, 2], [3, 3], [2, 3]], { tag: 1, lit, ao: [.8, .8, .6, .6] });
     block(K, F, wa - .05, wb + .05, y0 - .08, y0, .05, .14); for (const u of [.12, w - .24]) block(get('lintel'), F, u, u + .12, g - .1, y1, .04, .12); sign(G, F, s.k, .12, w - .12, y1 + .04, y1 + .56, .16); block(K, F, .06, w - .06, y1 + .58, y1 + .66, 0, .24);
   });
+  // ---------- open canopies on posts, which the map has as "roof": plans from the map, heights and posts a guess. The last is over the bakery's row
+  for (const [h, ...p] of [
+    [4.4, [3042.9, 3168.4], [3033.7, 3167.4], [3033.2, 3172.3], [3023.3, 3171.5], [3024.4, 3157.4], [3034.6, 3158.2], [3034.3, 3161.2], [3043.5, 3161.8]],
+    [2.6, [2996.9, 2800.3], [3001.2, 2798.7], [2999.1, 2794.1], [2994.8, 2795.9], [2994.8, 2796.3], [2995.4, 2800.9]],
+    [2.6, [135.5, 1691.5], [139.4, 1694], [137.8, 1696.6], [133.9, 1694.1]],
+    [2.6, [29.4, 1604.6], [33.4, 1606.4], [34.5, 1604.2], [30.6, 1602.3]],
+    [2.6, [24.2, 1605.8], [27.9, 1607.6], [29.4, 1604.6], [25.9, 1602.8]],
+    [3.35, [2107.1, 3905.3], [2110.7, 3912.5], [2114, 3919.1], [2117.3, 3925.9], [2118.9, 3925.2], [2108.8, 3904.6]]]) { const c = [0, 1].map((k) => p.reduce((s, q) => s + q[k], 0) / p.length); stand(c[0], c[1], 1, (b, G) => {
+    const get = G0(G), g = Math.max(...p.map((q) => land(...q))), y = g + h, flat = (n, t) => ({ P: (u, v, d) => [u, y + d, v], n: [0, n, 0], turn: t }); poly(get('dark'), flat(1, -1), p, .22); poly(get('white'), flat(-1, 1), p, 0);
+    const side = p.reduce((s, q, i) => { const r = p[(i + 1) % p.length]; return s + q[0] * r[1] - r[0] * q[1]; }, 0) > 0 ? 1 : -1;
+    p.forEach((q, i) => { const r = p[(i + 1) % p.length], o = p[(i + p.length - 1) % p.length], L = Math.hypot(r[0] - q[0], r[1] - q[1]), t = [(r[0] - q[0]) / L, (r[1] - q[1]) / L], n = [t[1] * side, -t[0] * side]; get('white').quad([q[0], y, q[1]], [r[0], y, r[1]], [r[0], y + .24, r[1]], [q[0], y + .24, q[1]], [n[0], 0, n[1]], [[0, 0], [L, 0], [L, .24], [0, .24]]);
+      if (L < 2 || (h === 3.35 && L < 20)) return; const m = Math.max(1, Math.round(L / 4.8)); for (let j = 0; j <= m; j++) { const u = Math.min(L - .25, Math.max(.25, L * j / m)), x = q[0] + t[0] * u - n[0] * .2, z = q[1] + t[1] * u - n[1] * .2; if (j === m && h !== 3.35) continue; get('black').bar([x, land(x, z) - .1, z], [x, y, z], .05); solid(x, z, .12, .12, 0); } }); }); }
   return list.concat(free);
 }

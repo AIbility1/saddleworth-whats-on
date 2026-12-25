@@ -66,10 +66,38 @@
    "s": "dark",
    "src": "part of Austerlands Mill"
   },
+  "1147478148": {
+   "gone": 1,
+   "src": "building=roof on the map: an open canopy, drawn by app/street/r/west.js"
+  },
+  "1147478152": {
+   "gone": 1,
+   "src": "building=roof on the map: an open canopy, drawn by app/street/r/west.js"
+  },
   "1162030567": {
    "s": "dark",
    "n": "The Front House",
    "src": "map; stone a guess"
+  },
+  "1162998322": {
+   "gone": 1,
+   "src": "building=roof on the map: an open canopy, drawn by app/street/r/west.js"
+  },
+  "1163871109": {
+   "gone": 1,
+   "src": "building=roof on the map: an open canopy, drawn by app/street/r/west.js"
+  },
+  "1165355482": {
+   "gone": 1,
+   "src": "building=roof on the map: an open canopy, drawn by app/street/r/west.js"
+  },
+  "1175558624": {
+   "gone": 1,
+   "src": "building=roof on the map: an open canopy, drawn by app/street/r/west.js"
+  },
+  "1175558625": {
+   "gone": 1,
+   "src": "building=roof on the map: an open canopy, drawn by app/street/r/west.js"
   },
   "1193733902": {
    "s": "dark",
@@ -107,6 +135,10 @@
   "1372356374": {
    "s": "brick",
    "src": "dark red-brown brick: Geograph 1548723, 936352"
+  },
+  "1372356379": {
+   "gone": 1,
+   "src": "building=roof on the map: an open canopy, drawn by app/street/r/west.js"
   },
   "1484336013": {
    "gone": 1,
@@ -160,6 +192,21 @@
    ],
    "closed": 1,
    "src": "the flagged square of the Austerlands war memorial, Geograph 5963725; this only keeps the grass off, west.js draws the flags"
+  },
+  {
+   "tags": {
+    "highway": "residential",
+    "name": "Saint John's Court",
+    "maxspeed": "20 mph"
+   },
+   "p": [
+    [2563.2, 3186.8],
+    [2560.3, 3191],
+    [2559.6, 3194],
+    [2561.2, 3198.4],
+    [2577, 3215.9]
+   ],
+   "src": "the map runs its last 30 m through the building that Ordnance Survey shows there, so it stops at the door; which of the two is out is a guess"
   }
  ],
  "roads": {
@@ -167,11 +214,16 @@
    "w": 3.4,
    "side": 0,
    "src": "guess: houses stand close on both sides on the Ordnance Survey map"
+  },
+  "63572945": {
+   "skip": 1,
+   "src": "the map runs its last 30 m through the building that Ordnance Survey shows there, so it stops at the door; which of the two is out is a guess"
   }
  },
- "skip": [
-  "787009112",
-  "787009114"
- ],
- "skipWhy": "the last two points of Saint John's Court lie inside the building there on the Ordnance Survey map, so the road ends short of it"
+ "tags": {
+  "479213045": {
+   "building": "pub",
+   "src": "The Roebuck Inn stands here on the map and in the site's listings"
+  }
+ }
 }
