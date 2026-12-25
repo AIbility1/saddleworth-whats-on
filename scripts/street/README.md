@@ -41,7 +41,8 @@ Run these from an empty working folder outside the repo; the downloads are about
 2. `node <repo>/scripts/street/around/more.mjs`: 1 m ground and surface heights from the Environment Agency (`l-*.tif`). Needs the first village's `wide.json`, which is in this folder.
 3. `node <repo>/scripts/street/around/around2.mjs . out`: about a minute. Writes `around.gz`, `around.json` and `around1-3.png`.
 4. `node <repo>/scripts/street/around/clutter.mjs out`: bins, poles, wires, street names and speed limits. Writes `clutter.json`.
-5. Copy those six files into `app/street/data/`.
+5. `node <repo>/scripts/street/around/alive.mjs out`: parking bays, the network people walk on, picnic tables, and fields for sheep. Writes `alive.json`.
+6. Copy those seven files into `app/street/data/`.
 
 What is real and what is a guess:
 
@@ -50,4 +51,12 @@ What is real and what is a guess:
 
 Viewer files: `around.js` (ground, roads, houses), `clutter.js` (street furniture), `wild.js` (stones, ivy, smoke, birds, ducks), `grass.js` (grass and leaves), `extras.js` (boat, flag, bus stops), `sound.js` (all sound is made in the browser; there are no recordings).
 
-Credit: © OpenStreetMap contributors (ODbL); Environment Agency lidar (Open Government Licence v3.0).
+### What moves (`folk.js`, `people.js`, `cars.js`, `traffic.js`, `beasts.js`, `nearby.js`)
+
+`life.js` starts them all. `folk.js` draws the people and works out how a leg moves so the standing foot stays put; `people.js` decides who is out, where they go and what they do; `cars.js` draws vehicles; `traffic.js` drives them, parks them and runs the buses and trains; `beasts.js` is dogs, sheep, the cat and prams; `nearby.js` makes the sounds that come from a place. Lees and Delph get the people only.
+
+- **Published figures:** traffic is the Department for Transport's count point 7435, A670 Uppermill (15,335 motor vehicles a day in 2025: <https://roadtraffic.dft.gov.uk/manualcountpoints/7435>). Bus times are TfGM's for the 84, 184 and 350, December 2026 (<https://bustimes.org/services/84-manchester-uppermill>, <https://bustimes.org/services/184-manchester-huddersfield>, <https://bustimes.org/services/350-moorside-road-ashton-under-lyne-interchange>). Train times are TransPennine Express, winter 2026/27, for Greenfield and Huddersfield (<https://live-departures.info/rail/timetable/Greenfield/Huddersfield/>). All are typed into the top of `traffic.js`: check them when the timetables change.
+- **From the map:** car parks, paths, crossings, bus stops, the railway.
+- **Guesses:** how traffic spreads over the day, which days each bus runs (the pages did not say, so every day but Christmas Day), how many people are about at each hour, who they are, which bays are full, cars outside houses, which fields have sheep, minutes between the station and the viaduct. Non-stop expresses are not shown, because no times were found for them.
+
+Credit: © OpenStreetMap contributors (ODbL); Department for Transport road traffic statistics and TfGM timetables (Open Government Licence v3.0); Environment Agency lidar (Open Government Licence v3.0).
