@@ -28,7 +28,7 @@ const ring = (R, r, n = 40, m = 10, sq = 1) => sheet(n, m, (u, v) => { const a =
 function paint(U) {
   const all = [], m = (c, rough, metal = 0, o = {}) => { const k = new T.MeshStandardMaterial({ color: c, roughness: rough, metalness: metal, side: T.DoubleSide, ...o }); if (!o.emissive) { k.emissive = new T.Color(c); all.push(k); } return k; };
   // the street lamps are baked into the street, so what you ride picks up a little of their light here
-  return { m, light: () => { for (const k of all) k.emissiveIntensity = .015 + .16 * U.uLamp.value; } };
+  return { m, light: (k = 1) => { for (const q of all) q.emissiveIntensity = .015 + .16 * k * U.uLamp.value; } };
 }
 const add = (g, geo, mat, x = 0, y = 0, z = 0) => { const o = new T.Mesh(geo, mat); o.position.set(x, y, z); o.frustumCulled = false; g.add(o); return o; };
 
@@ -82,23 +82,26 @@ function scooter(m) {
   return { g, front, wheels: [[w, .125]], pivot: V(0, 0, z), max: .45, show };
 }
 function car(m) {
-  const g = new T.Group(), body = m(0x0d2a47, .3, .2), trim = m(0x0b0c0e, .88), soft = m(0x08090a, .9), chrome = m(0xb7bcc1, .3, .8), felt = m(0x3b3a38, .95);
+  const g = new T.Group(), body = m(0x123a66, .34), trim = m(0x0b0c0e, .88), soft = m(0x08090a, .9), chrome = m(0xb7bcc1, .3, .8), felt = m(0x3b3a38, .95);
+  body.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <aomap_fragment>', 'reflectedLight.indirectSpecular*=.34;'); }; body.customProgramCacheKey = () => 'body';
   // bonnet: crowned, with a crease down each side
   add(g, sheet(22, 36, (u, v) => { const x = (v - .5) * 2, nose = Math.pow(u, 3), w = .80 - .07 * u * u; return V(x * w, .985 - .075 * u - .13 * nose - .07 * Math.pow(Math.abs(x), 3.2) + .016 * Math.exp(-Math.pow((Math.abs(x) - .62) / .07, 2)) * (1 - nose), -1.2 - u * (1.02 - .10 * x * x)); }), body);
-  add(g, sheet(4, 24, (u, v) => { const x = (v - .5) * 1.5; return V(x, .985 - u * .012 - .05 * Math.pow(Math.abs(x / .8), 3), -1.12 - u * .09); }), soft);
+  add(g, sheet(4, 24, (u, v) => { const x = (v - .5) * 1.5; return V(x * 1.08, .90 + .083 * Math.min(1, u * 1.6) - .05 * Math.pow(Math.abs(x / .8), 3), -1.06 - u * .2); }), soft);
   // dashboard, a cowl over the dials, and the screen in the middle
   add(g, sheet(22, 40, (u, v) => { const x = (v - .5) * 1.56, a = u * 1.7, c = .035 * Math.exp(-Math.pow((x - .36) / .2, 2) * 1.2); return V(x, (u < .5 ? lerp(.56, .86, Math.sin(u * Math.PI)) : .86 + .07 * (u - .5) * 2) + c * Math.sin(Math.min(1, u * 1.6) * Math.PI), (u < .5 ? -.62 - .16 * (1 - Math.cos(u * Math.PI)) : -.78 - (u - .5) * .76)); }), trim);
   const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128; const cx = cv.getContext('2d'), tx = new T.CanvasTexture(cv); tx.colorSpace = T.SRGBColorSpace;
   for (const x of [-.62, -.12, .04, .68]) for (let i = 0; i < 4; i++) add(g, bar([[x - .055, .775 + i * .014, -.672 - i * .012], [x + .055, .775 + i * .014, -.672 - i * .012]], .0042, 6, 2), chrome);
   add(g, bar([[-.76, .742, -.647], [0, .742, -.65], [.76, .742, -.647]], .0075, 8), chrome); add(g, sheet(8, 20, (u, v) => { const a = v * Math.PI * 2, sq = (q) => Math.sign(q) * Math.pow(Math.abs(q), .3); return V(-.04 + sq(Math.cos(a)) * .125 * Math.min(1, u * 5), .885 + sq(Math.sin(a)) * .062 * Math.min(1, u * 5), -.735 + .012 * u); }), m(0x0c1016, .18));
-  const dial = add(g, new T.PlaneGeometry(.23, .115), new T.MeshBasicMaterial({ map: tx, toneMapped: false }), .36, .885, -.70); dial.rotation.x = -.42;
+  const dial = add(g, new T.PlaneGeometry(.23, .115), new T.MeshBasicMaterial({ map: tx, toneMapped: false }), .36, .965, -.80); dial.rotation.x = -.3;
+  add(g, sheet(10, 24, (u, v) => { const x = (v - .5) * .34, h = .085 * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(x / .17), 3)), .5); return V(.36 + x, .895 + h * Math.sin(Math.min(1, u * 1.2) * Math.PI / 2) + .045, -.92 + u * .15); }), soft);
+  for (const s of [-1, 1]) add(g, sheet(6, 20, (u, v) => { const a = v * Math.PI * 2; return V(s * .925 + Math.cos(a) * .078 * u, 1.0 + Math.sin(a) * .046 * u, -.766); }), m(0x8c969d, .06, 1));
   // pillars, roof edge, door tops, mirror
   for (const s of [-1, 1]) { add(g, bar([[s * .80, .93, -1.16], [s * .75, 1.26, -.80], [s * .67, 1.53, -.40], [s * .64, 1.57, .1]], .024, 10), felt); add(g, bar([[s * .77, .93, -1.0], [s * .79, .93, -.4], [s * .79, .92, .4]], .045, 10), trim); add(g, sheet(12, 14, (u, v) => { const a = u * Math.PI, b = v * Math.PI * 2; return V(s * .93 + Math.sin(a) * Math.cos(b) * .1, 1.0 + Math.sin(a) * Math.sin(b) * .062, -.82 + Math.cos(a) * .05); }), body); add(g, bar([[s * .78, .96, -.8], [s * .86, .98, -.81]], .017, 8), soft); }
   add(g, bar([[-.67, 1.53, -.40], [0, 1.56, -.46], [.67, 1.53, -.40]], .024, 10), felt);
   add(g, sheet(12, 20, (u, v) => { const a = u * Math.PI, b = v * Math.PI * 2, sq = (q) => Math.sign(q) * Math.pow(Math.abs(q), .6); return V(sq(Math.cos(b)) * Math.sin(a) * .105, 1.485 + sq(Math.sin(b)) * Math.sin(a) * .028, -.55 - Math.cos(a) * .018); }), soft); add(g, bar([[0, 1.5, -.55], [0, 1.55, -.48]], .008, 8), soft);
   for (const s of [-1, 1]) add(g, bar([[s * .3 - .1, .985, -1.17], [s * .3 + .12, .99, -1.13], [s * .3 + .34, .992, -1.1]], .006, 6), soft); // wipers at rest
   // steering wheel, right-hand drive, with your hands on it
-  const col = new T.Group(), sw = new T.Group(); col.position.set(.36, .84, -.52); col.rotation.x = .42; const rim = add(sw, ring(.182, .0155, 48, 12), soft); rim.rotation.y = Math.PI / 2;
+  const col = new T.Group(), sw = new T.Group(); col.position.set(.36, .925, -.62); col.rotation.x = .38; const rim = add(sw, ring(.182, .0155, 48, 12), soft); rim.rotation.y = Math.PI / 2;
   add(sw, sheet(10, 24, (u, v) => { const a = v * Math.PI * 2, r = .062 * Math.sin(Math.min(1, u * 1.2) * Math.PI / 2); return V(Math.cos(a) * r * 1.15, Math.sin(a) * r, .012 * (1 - u) - .012); }), trim); for (const a of [0, Math.PI, -Math.PI / 2]) add(sw, bar([[Math.cos(a) * .05, Math.sin(a) * .05, -.004], [Math.cos(a) * .174, Math.sin(a) * .174, 0]], (w) => .013 - .003 * w, 8), chrome);
   const glove = m(0x9c6b4f, .8), sleeve = m(0x16273a, .95); for (const s of [-1, 1]) { const a = s > 0 ? .5 : Math.PI - .5, c = Math.cos(a) * .182, q = Math.sin(a) * .182; add(sw, bar([[c + s * .012, q - .05, .012], [c + s * .016, q, .02], [c - s * .004, q + .045, .012]], (w) => .022 + .008 * Math.sin(w * Math.PI), 10), glove); for (let i = 0; i < 4; i++) { const f = -.034 + i * .022; add(sw, bar([[c + s * .012, q + f, .024], [c + s * .022, q + f, -.008], [c - s * .008, q + f, -.022]], .0095, 7, 4), glove); } add(sw, bar([[c + s * .02, q - .04, .03], [c + s * .05, q - .12, .12], [c + s * .03, q - .26, .34]], (w) => .026 + .018 * w, 10), sleeve); }
   col.add(sw); g.add(col);
@@ -135,7 +138,7 @@ export function makeRides({ scene, cam, me, U, room, surf, yc, kerbs, onStreet, 
   // glide along an edge instead of stopping dead at it
   function ease(F, r, x, z) { for (let n = 0; n < 4; n++) { const c = F(x, z); if (c >= r) return [x, z]; const e = .4, gx = F(x + e, z) - F(x - e, z), gz = F(x, z + e) - F(x, z - e), l = Math.hypot(gx, gz); if (l < .02) break; x += gx / l * (r - c + .01); z += gz / l * (r - c + .01); } return F(x, z) >= r - .07 ? [x, z] : null; }
 
-  function set(k) {
+  function set(k) { U.uHeadK.value = 0;
     if (!RIDES[k] || k === kind) return kind; if (model) model.g.visible = false; kind = k; now = RIDES[k]; v = steer = lean = look = 0; me.vx = me.vz = 0; me.clear = now.clear || .75; model = null;
     if (k !== 'walk') { model = made[k] ||= BUILD[k](P.m); if (!model.g.parent) scene.add(model.g); model.g.visible = true; me.pitch = k === 'car' ? -.03 : -.1; }
     if (k === 'car') { if (!DF) roads(); const [ci, cj] = cell(me.x, me.z); if (road(me.x, me.z) < 1.2 || cross[Math.round(cj) * NX + Math.round(ci)]) { const p = nearest(me.x, me.z); if (p) [me.x, me.z] = p; else { onChange(kind = 'walk', now = RIDES.walk); model.g.visible = false; model = null; me.clear = .75; return kind; } }
@@ -157,7 +160,9 @@ export function makeRides({ scene, cam, me, U, room, surf, yc, kerbs, onStreet, 
     me.bob += went * 1.1; const jig = isCar ? 0 : Math.sin(me.bob * 5.1) * .0025 * Math.min(1, av / 4);
     model.g.position.set(x, me.y + jig, z); model.g.rotation.set(slope, me.yaw, clamp(lean, -.3, .3), 'YXZ'); if (model.front) { model.front.position.copy(model.pivot).multiplyScalar(1); model.front.rotation.y = -steer * model.max * (1 - .72 * av / R.top); const q = -model.front.rotation.y, pz = model.pivot.z; model.front.position.set(Math.sin(q) * pz, 0, pz - Math.cos(q) * pz); } if (model.turnWheel) model.turnWheel.rotation.z = -steer * 1.5; for (const [o, rr] of model.wheels) o.rotation.x -= v * dt / rr;
     cam.position.set(x + c * R.side, me.y + R.eye + jig, z - s * R.side); cam.rotation.set(clamp(me.pitch + slope * .85, -1.2, 1.2), me.yaw + look, clamp(lean, -.3, .3) * .45, 'YXZ');
-    P.light(); const mph = Math.round(av * 2.237); if (model.show) model.show(mph); if ($('mph').textContent !== String(mph)) $('mph').textContent = mph;
+    // lamps come on with the street lights
+    U.uHeadK.value = Math.min(1, U.uLamp.value / 2) * { car: 24, scooter: 9, bike: 6 }[kind]; U.uHead.value.set(me.x - s * 1.1, me.y + .72, me.z - c * 1.1); U.uHeadD.value.set(-s, -.075, -c).normalize();
+    P.light(kind === 'car' ? .18 : 1); const mph = Math.round(av * 2.237); if (model.show) model.show(mph); if ($('mph').textContent !== String(mph)) $('mph').textContent = mph;
   }
   return { set, step, hide: () => { const m = model; if (m) m.g.visible = false; return () => { if (m && m === model) m.g.visible = true; }; }, get kind() { return kind; }, get riding() { return kind !== 'walk'; }, get speed() { return v; }, turnHead: (d) => { look = clamp(look + d, -2.6, 2.6); }, hold: (on) => { held = on; }, roadAt: (x, z) => { if (!DF) roads(); return road(x, z); }, map: () => { if (!DF) roads(); return DF; } };
 }
