@@ -151,8 +151,11 @@ export function makeRides({ scene, cam, me, U, room, surf, yc, kerbs, onStreet, 
       const lx = -Math.cos(best), lz = Math.sin(best), to = (g) => { let d = 0; while (d < 12 && road(me.x + lx * g * d, me.z + lz * g * d) >= 1) d += .25; return d; }, L = to(1), W = L + to(-1); if (W > 3 && W < 12) { for (const share of [.2, .3, .4, .5]) { const m = L - W * share, x = me.x + lx * m, z = me.z + lz * m; if (clearRun(x, z, best, road, 1.3) >= Math.min(20, clearRun(me.x, me.z, best, road, 1))) { me.x = x; me.z = z; break; } } } }
     me.y = surf(me.x, me.z); onChange(kind, now); return kind;
   }
+  // on a footpath or open ground a cyclist gets off and pushes
+  const pushing = () => { const o = beyond && beyond(); return kind !== 'car' && !!o && !!o.rideable && !o.rideable(me.x, me.z); };
   function step(dt, f, r) {
-    const R = now, isCar = kind === 'car'; const want = f > 0 ? f * R.top : f < 0 ? (v > .3 ? 0 : f * R.back) : 0, rate = f < 0 && v > .3 ? 9 : f ? R.acc * (1.25 - .7 * Math.abs(v) / R.top) : 1.6; v += clamp(want - v, -rate * dt, rate * dt); if (!f && Math.abs(v) < .05) v = 0;
+    const push = pushing(); step.p = push;
+    const R = push ? { ...now, top: 1.5, back: Math.min(1, now.back) } : now, isCar = kind === 'car'; const want = f > 0 ? f * R.top : f < 0 ? (v > .3 ? 0 : f * R.back) : 0, rate = f < 0 && v > .3 ? 9 : f ? R.acc * (1.25 - .7 * Math.abs(v) / R.top) : 1.6; v += clamp(want - v, -rate * dt, rate * dt); if (!f && Math.abs(v) < .05) v = 0;
     steer = lerp(steer, r, 1 - Math.exp(-(isCar ? 5 : 7) * dt)); const av = Math.abs(v); let w = av < .7 && (!f || shut) ? .9 * Math.min(1, 1 - av) : Math.min(R.turn, R.grip / Math.max(av, .1), av * (isCar ? .2 : .75) + (av > .1 ? .25 : 0)); me.yaw -= steer * w * dt * (v < -.1 ? -1 : 1);
     const F = isCar ? road : room, s = Math.sin(me.yaw), c = Math.cos(me.yaw), dx = -s * v * dt, dz = -c * v * dt; let x = me.x, z = me.z; const n = Math.max(1, Math.ceil(Math.hypot(dx, dz) / .12)); let stop = false;
     for (let i = 0; i < n; i++) { const g = v >= 0 ? 1 : -1, nose = isCar ? 1.7 : .75; const nx = x + dx / n, nz = z + dz / n, tip = room(nx - s * nose * g, nz - c * nose * g), q = (v && tip < (isCar ? .5 : .2) && tip <= room(x - s * nose * g, z - c * nose * g) + .001) ? null : ease(F, R.rad, nx, nz) || (F(nx, nz) > F(x, z) + .0005 ? [nx, nz] : null); /* the front stops at a wall, but may always back out of one */ if (!q) { stop = true; break; } [x, z] = q; }
@@ -167,5 +170,5 @@ export function makeRides({ scene, cam, me, U, room, surf, yc, kerbs, onStreet, 
     U.uHeadK.value = Math.min(1, U.uLamp.value / 2) * { car: 24, scooter: 9, bike: 6 }[kind]; U.uHead.value.set(me.x - s * 1.1, me.y + .72, me.z - c * 1.1); U.uHeadD.value.set(-s, -.075, -c).normalize();
     P.light(kind === 'car' ? .18 : 1); const mph = Math.round(av * 2.237); if (model.show) model.show(mph); if ($('mph').textContent !== String(mph)) $('mph').textContent = mph;
   }
-  return { set, step, hide: () => { const m = model; if (m) m.g.visible = false; return () => { if (m && m === model) m.g.visible = true; }; }, get kind() { return kind; }, get riding() { return kind !== 'walk'; }, get speed() { return v; }, turnHead: (d) => { look = clamp(look + d, -2.6, 2.6); }, hold: (on) => { held = on; }, roadAt: (x, z) => { if (!DF) roads(); return road(x, z); }, map: () => { if (!DF) roads(); return DF; } };
+  return { set, step, hide: () => { const m = model; if (m) m.g.visible = false; return () => { if (m && m === model) m.g.visible = true; }; }, get kind() { return kind; }, get pushing() { return kind !== 'walk' && !!step.p; }, get riding() { return kind !== 'walk'; }, get speed() { return v; }, turnHead: (d) => { look = clamp(look + d, -2.6, 2.6); }, hold: (on) => { held = on; }, roadAt: (x, z) => { if (!DF) roads(); return road(x, z); }, map: () => { if (!DF) roads(); return DF; } };
 }

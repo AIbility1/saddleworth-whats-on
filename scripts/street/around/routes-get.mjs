@@ -1,0 +1,3 @@
+// Walking, riding and horse routes that pass near Uppermill, from OpenStreetMap: routes-osm.json
+import fs from 'node:fs';const B='53.515,-2.075,53.605,-1.935',Q=`[out:json][timeout:80];relation[type=route][route~"hiking|foot|bicycle|mtb|horse"](${B});out body geom(${B});`;
+for(let n=0;n<5;n++){const r=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',body:'data='+encodeURIComponent(Q),headers:{'User-Agent':'saddleworth-street-model/1.0','Content-Type':'application/x-www-form-urlencoded'},signal:AbortSignal.timeout(90000)});const x=await r.text();console.log(r.status,x.length);if(r.ok){fs.writeFileSync('routes-osm.json',x);break}await new Promise(k=>setTimeout(k,9000))}

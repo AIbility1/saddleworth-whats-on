@@ -50,17 +50,22 @@ Run these from an empty working folder outside the repo; the downloads are about
 
 1. `node <repo>/scripts/street/around/get.mjs`: roads, paths, walls, buildings and street furniture from OpenStreetMap (`up-*.json`).
 2. `node <repo>/scripts/street/around/more.mjs`: 1 m ground and surface heights from the Environment Agency (`l-*.tif`). Needs the first village's `wide.json`, which is in this folder.
-3. `node <repo>/scripts/street/around/around2.mjs . out`: about a minute. Writes `around.gz`, `around.json` and `around1-3.png`.
-4. `node <repo>/scripts/street/around/clutter.mjs out`: bins, poles, wires, street names and speed limits. Writes `clutter.json`.
-5. `node <repo>/scripts/street/around/alive.mjs out`: parking bays, the network people walk on, picnic tables, and fields for sheep. Writes `alive.json`.
-6. Copy those seven files into `app/street/data/`.
+3. `node <repo>/scripts/street/around/up.mjs`: the hill side, up to Pots and Pans and Dick Hill (`up-g.json` to `up-j.json` and more `l-*.tif`). One download at a time: the height service turns you away if you hurry it.
+   Then `node <repo>/scripts/street/around/routes-get.mjs`: the named walking and riding routes (`routes-osm.json`). For the far hills, also copy in from `data-raw`: `tour/dtm10-*.tif`, `overpass-basemap.json` as `far-map.json` and `overpass-buildings.json` as `far-buildings.json`.
+4. `node <repo>/scripts/street/around/around2.mjs . out`: about a minute and a half. Writes `around.gz`, `around.json`, `around1-3.png`, `cover.png` (heather, moor grass, bracken, field colours), `far.gz` and `far.png` (the hills to the skyline) and `routes.json`. Every route line in the output should say `inside true`.
+5. `node <repo>/scripts/street/around/clutter.mjs out`: bins, poles, wires, street names and speed limits. Writes `clutter.json`.
+6. `node <repo>/scripts/street/around/alive.mjs out`: parking bays, the network people walk on, picnic tables, and fields for sheep. Writes `alive.json`.
+7. Copy those files into `app/street/data/` (not `top.png`, which is only a picture to check by).
 
 What is real and what is a guess:
 
-- **From the map:** roads, paths, canal, locks, railway, walls, fences, hedges, buildings and their heights, trees, bus stops, litter and grit bins, electricity poles, speed limits, street names.
+- **From the map:** roads, paths, canal, locks, railway, walls, fences, hedges, buildings and their heights, trees, bus stops, litter and grit bins, electricity poles, speed limits, street names, stiles and gates, rock edges, the line of every named route and who may use it.
+- **From the survey:** the hills, the war memorial's place and the shape of the Pots and Pans stone.
+- **Worked out by rule:** where heather, bracken and moor grass grow (height, slope and size of field), each field's shade of green, loose boulders, the far fields' walls, where finger posts and markers stand.
+- **A guess:** the memorial's height in the model (8.9 m) and the detail of its base, the kind of each stile and gate, the posts' wording.
 - **Placed by rule:** telephone poles and their wires, green cabinets, wheelie bins, the two speed-reading signs, loose stones, ivy, weeds, moss, chimney smoke, house doors, windows and which rooms are lit.
 
-Viewer files: `around.js` (ground, roads, houses), `clutter.js` (street furniture), `wild.js` (stones, ivy, smoke, birds, ducks), `grass.js` (grass and leaves), `extras.js` (boat, flag, bus stops), `sound.js` (all sound is made in the browser; there are no recordings).
+Viewer files: `around.js` (ground, roads, houses), `country.js` (far hills, moor plants, memorial, rocks, stiles and gates), `routes.js` (the Routes button, the way on, finger posts and markers), `clutter.js` (street furniture), `wild.js` (stones, ivy, smoke, birds, ducks), `grass.js` (grass and leaves), `extras.js` (boat, flag, bus stops), `sound.js` (all sound is made in the browser; there are no recordings).
 
 ### What moves (`folk.js`, `people.js`, `cars.js`, `traffic.js`, `beasts.js`, `nearby.js`)
 

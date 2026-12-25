@@ -13,7 +13,7 @@ const EW=EX.x1-EX.x0,EH=EX.y1-EX.y0,RAS={dtm:new Float32Array(EW*EH),dsm:new Flo
 for(const f of fs.readdirSync('.')){const m=f.match(/^l-(dtm|dsm)_(-?\d+)_(-?\d+)_(-?\d+)_(-?\d+)\.tif$/);if(!m)continue;const [a,b,c,d]=m.slice(2).map(Number);const t=tiff(fs.readFileSync(f)),R=RAS[m[1]];for(let y=0;y<d-c;y++)for(let x=0;x<b-a;x++){const X=a+x-EX.x0,Y=EX.y1-(d-y);if(X>=0&&X<EW&&Y>=0&&Y<EH)R[Y*EW+X]=t.out[y*t.W+x]}}
 for(const k in RAS)for(let i=0;i<EW*EH;i+=97)if(RAS[k][i]<20)miss++;log('survey',EW,EH,'samples missing',miss);
 const cell=(R,X,Y)=>R[clamp(Math.floor(EX.y1-Y),0,EH-1)*EW+clamp(Math.floor(X-EX.x0),0,EW-1)],bil=(R,X,Y)=>{const u=X-.5,v=Y-.5,i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j;return(cell(R,i+.5,j+.5)*(1-a)+cell(R,i+1.5,j+.5)*a)*(1-b)+(cell(R,i+.5,j+1.5)*(1-a)+cell(R,i+1.5,j+1.5)*a)*b};
-const dtm=(x,z)=>bil(RAS.dtm,...toXY(x,z))-Z0,dsm=(x,z)=>cell(RAS.dsm,...toXY(x,z))-Z0;
+const dtm=(x,z)=>bil(RAS.dtm,...toXY(x,z))-Z0,dsm=(x,z)=>{const v=cell(RAS.dsm,...toXY(x,z));return(v<20?cell(RAS.dtm,...toXY(x,z)):v)-Z0};
 // ---- grids: G heights every 2 m, F masks every 1 m
 const S=2,X0=BOX.x0,X1=BOX.x1,ZA=BOX.z0,ZB=BOX.z1,GX=(X1-X0)/S+1,GZ=(ZB-ZA)/S+1,H=new Float32Array(GX*GZ),FX=X1-X0+1,FZ=ZB-ZA+1;for(let j=0;j<GZ;j++)for(let i=0;i<GX;i++)H[j*GX+i]=dtm(X0+i*S,ZA+j*S);
 const CR={x0:WK.x0,x1:WK.x0+(WK.nx-1)*WK.s,z0:WK.z0,z1:WK.z0+(WK.ny-1)*WK.s},inCore=(x,z,e=0)=>x>CR.x0+e&&x<CR.x1-e&&z>CR.z0+e&&z<CR.z1-e;
@@ -24,7 +24,7 @@ const inBox=(p,m=0)=>p.some(q=>q[0]>X0-m&&q[0]<X1+m&&q[1]>ZA-m&&q[1]<ZB+m);
 // ---- roads and paths
 const WID={primary:6.6,secondary:6.4,tertiary:5.6,unclassified:4.3,residential:5.2,living_street:4.6,service:3.2,track:2.7,cycleway:2.3,footway:1.5,path:1.1,bridleway:1.6,steps:1.5,pedestrian:3},ROADS=[],DECKS=[];
 for(const w of WY.values()){const g=w.tags||{};let k=g.highway;if(!WID[k]||g.area==='yes'||/sidewalk|crossing/.test(g.footway||''))continue;const p=pts(w);if(p.length<2||!inBox(p,10))continue;if(g.tunnel&&g.tunnel!=='building_passage')continue;
- let hw=(parseFloat(g.width)||(k==='service'&&g.service==='driveway'?2.6:WID[k]))/2;const sf=g.surface||'',soft=/dirt|grass|ground|mud|earth|unhewn/.test(sf)||(!sf&&k==='path'),grav=/compacted|gravel|unpaved|pebble|sand/.test(sf)||(!sf&&k==='track')||(!sf&&k==='bridleway');
+ let hw=(parseFloat(g.width)||(k==='service'&&g.service==='driveway'?2.6:WID[k]))/2;const sf=g.surface||'',soft=/dirt|grass|ground|mud|earth|unhewn/.test(sf)||(!sf&&(k==='path'||(k==='footway'&&g.lit!=='yes'&&(/footpath/.test(g.designation||'')||p.some(q=>q[1]<-1000))))),grav=/compacted|gravel|unpaved|pebble|sand/.test(sf)||(!sf&&k==='track')||(!sf&&k==='bridleway');
  const cls=/sett|cobble/.test(sf)?'sett':soft?'earth':grav?'gravel':/paving|flag|stone/.test(sf)||k==='steps'?'flag':'tar';const sw=g.sidewalk||g['sidewalk:both'];const side=/primary|secondary|tertiary|residential|unclassified/.test(k)&&(sw?/both|yes|left|right/.test(sw)&&sw!=='no':k==='residential'||k==='primary');
  ROADS.push({id:w.id,k,n:g.name,p,hw,cls,side:(()=>{const L=g['sidewalk:left'],Q=g['sidewalk:right'];if(L||Q)return(/yes|separate/.test(L||'')?1:0)+(/yes|separate/.test(Q||'')?2:0);if(sw==='no'||sw==='none')return 0;if(sw==='left')return 1;if(sw==='right')return 2;if(sw==='separate')return 3;return side?3:0})(),sv:g.service||'',br:g.bridge?1:0,car:/primary|secondary|tertiary|unclassified|residential/.test(k)||(k==='service'&&g.access!=='private'&&g.service!=='driveway')?1:0,lit:g.lit==='yes',mat:sf})}
 // where the modelled High Street stops, the road carries on at the same width and in the same line, and eases to the map's over 36 m
@@ -40,6 +40,8 @@ for(const r of ROADS){r.q=resamp(r.p,2);let h=r.q.map(q=>dtm(q[0],q[1]));if(r.br
 for(const b of ROADS.filter(r=>r.br))for(const e of [0,b.q.length-1])for(const r of ROADS)if(!r.br&&r!==b)for(const f of [0,r.q.length-1])if(Math.hypot(r.q[f][0]-b.q[e][0],r.q[f][1]-b.q[e][1])<.6){const d=b.h[e]-r.h[f];for(let i=0;i<r.h.length;i++){const s=Math.abs(i-f)*2;if(s<14)r.h[i]+=d*(1-s/14)}}
 for(const r of ROADS)if(!r.br&&r.hw>.9)press(r.q,r.h,r.hw+(r.side?1.7:0),r.hw>1.6?3.2:1.6,r.hw);
 for(let i=0;i<H.length;i++)if(wM[i]>0)H[i]=lerp(H[i],wH[i]/wS[i],wM[i]);
+// away from roads and paths, the survey's own shimmer of a few centimetres is ironed out; anything bigger stays
+{const Q=H.slice();for(let j=1;j<GZ-1;j++)for(let i=1;i<GX-1;i++){const c=j*GX+i;if(wM[c]>0)continue;const m=(4*Q[c]+2*(Q[c-1]+Q[c+1]+Q[c-GX]+Q[c+GX])+Q[c-GX-1]+Q[c-GX+1]+Q[c+GX-1]+Q[c+GX+1])/16;H[c]+=clamp(m-Q[c],-.09,.09)}}
 // meet the modelled village: its own ground at the edge, eased out over 14 m; the street's own band sits just below its paving
 for(let j=0;j<GZ;j++)for(let i=0;i<GX;i++){const x=X0+i*S,z=ZA+j*S,c=j*GX+i;if(inCore(x,z)){H[c]=coreH(x,z);continue}const nx=clamp(x,CR.x0,CR.x1),nz=clamp(z,CR.z0,CR.z1),d=Math.hypot(x-nx,z-nz);if(d<14){const e=coreH(nx,nz)-dtm(nx,nz);if(Math.abs(e)<2.5)H[c]+=e*(1-d/14)}if(x>=P0&&x<=256&&!inCore(x,z)){const o=z-yc(x),q=o<-1?-1-o:o>14.6?o-14.6:0;if(q<6)H[c]=lerp(gz(x)-(q?0:.12),H[c],q/6)}}
 // ---- masks: distance inside each kind of ground, every metre
@@ -59,7 +61,7 @@ for(const r of RAILS)if(!r.br)band(MASK.gravel,r.p,2.6);
 const closed=w=>w.nodes[0]===w.nodes.at(-1),CANAL=[];
 for(const w of WY.values()){const g=w.tags||{},p=pts(w);if(p.length<2||!inBox(p,8))continue;if(closed(w)&&p.length>3){const P=p.slice(0,-1);
  if(g.natural==='water'){if(g.water==='canal')CANAL.push({id:w.id,P,lock:g.lock?1:0});else poly(MASK.river,P,3)}
- else if(g.natural==='wood'||g.landuse==='forest'||g.natural==='scrub')poly(MASK.wood,P,3);
+ else if(g.natural==='wood'||g.landuse==='forest')poly(MASK.wood,P,6);
  else if(/meadow|farmland/.test(g.landuse)||g.natural==='heath'||g.natural==='grassland')poly(MASK.field,P,3);
  else if(g.amenity==='parking'||/farmyard|commercial|retail/.test(g.landuse)){if(!/underground|multi/.test(g.parking||''))poly(MASK.yard,P,3)}}
  else if(g.waterway==='stream'&&!g.tunnel)band(MASK.river,p,.55);else if(g.waterway==='river'&&!g.tunnel&&!inCore(...p[p.length>>1]))band(MASK.river,p,2.2)}
@@ -67,6 +69,8 @@ for(const w of WY.values()){const g=w.tags||{},p=pts(w);if(p.length<2||!inBox(p,
 // one outline may run through a lock from one level to the next: cut it there
 const clipP=(P,nx,ny,c)=>{const o=[];for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length],da=a[0]*nx+a[1]*ny-c,db=b[0]*nx+b[1]*ny-c;if(da>=0)o.push(a);if((da>0&&db<0)||(da<0&&db>0)){const t=da/(da-db);o.push([a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t])}}return o};
 for(const w of WY.values()){const g=w.tags||{};if(g.lock!=='yes'||g.waterway!=='canal')continue;const p=pts(w),a=p[0],b=p.at(-1),m=[(a[0]+b[0])/2,(a[1]+b[1])/2],i=CANAL.findIndex(c=>inside(c.P,...m));if(i<0)continue;const l=Math.hypot(b[0]-a[0],b[1]-a[1]),nx=(b[0]-a[0])/l,nz=(b[1]-a[1])/l,c=CANAL[i];CANAL.splice(i,1,{...c,P:clipP(c.P,nx,nz,b[0]*nx+b[1]*nz)},{...c,id:c.id+'b',P:clipP(c.P,-nx,-nz,-(a[0]*nx+a[1]*nz))})}
+// a length of canal bends gently: small kinks left by whoever traced it are drawn out (at most .8 m), or the stone edge zigzags
+const unkink=P=>{const o=P.map(p=>[...p]);for(let t=0;t<14;t++)for(let i=0;i<P.length;i++){const a=P[(i+P.length-1)%P.length],p=P[i],b=P[(i+1)%P.length];if(inBox([p])&&p[0]>CR.x0-15&&p[0]<CR.x1+15&&p[1]>CR.z0-15&&p[1]<CR.z1+15)continue;const ux=p[0]-a[0],uz=p[1]-a[1],vx=b[0]-p[0],vz=b[1]-p[1],l=Math.hypot(ux,uz),m=Math.hypot(vx,vz);if(l<.05||m<.05||l>25||m>25||(ux*vx+uz*vz)/(l*m)<.75)continue;const k=l/(l+m);let x=p[0]+(a[0]+(b[0]-a[0])*k-p[0])*.5,z=p[1]+(a[1]+(b[1]-a[1])*k-p[1])*.5;const d=Math.hypot(x-o[i][0],z-o[i][1]);if(d>.8){x=o[i][0]+(x-o[i][0])*.8/d;z=o[i][1]+(z-o[i][1])*.8/d}P[i]=[x,z]}return P};for(const c of CANAL)if(!c.lock)c.P=unkink(c.P.map(p=>[...p]));
 for(const c of CANAL){const z=[];let ax=1e9,bx=-1e9,az=1e9,bz=-1e9;for(const p of c.P){ax=Math.min(ax,p[0]);bx=Math.max(bx,p[0]);az=Math.min(az,p[1]);bz=Math.max(bz,p[1])}for(let x=ax;x<bx;x++)for(let y=az;y<bz;y++)if(x>X0&&x<X1&&y>ZA&&y<ZB&&inside(c.P,x,y)&&edgeD(c.P,x,y)>.8)z.push(dtm(x,y));z.sort((a,b)=>a-b);c.n=z.length;c.y=z.length?z[Math.floor(z.length*.3)]:null;c.sp=z.length?[z[Math.floor(z.length*.05)],z[Math.floor(z.length*.95)]]:0;if(c.y!==null)poly(MASK.canal,c.P,3)}
 // lock chambers: the map gives their line, 7 ft wide; drawn empty, at the lower level, with a pair of gates at each end
 const LOCKS=[];{const near=(p,not)=>{let best=null;for(const c of CANAL)if(c.y!==null&&c.n>60&&!c.ch&&!(not&&not.c===c)){const d=inside(c.P,...p)?0:edgeD(c.P,...p);if(!best||d<best.d)best={d,y:c.y,c}}return best};
