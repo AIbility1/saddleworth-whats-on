@@ -5,7 +5,7 @@
 const UPPERMILL = {
   id: 'uppermill', dir: 'data/', name: 'Uppermill', title: 'Uppermill High Street', lat: 53.548, lon: -2.006, wx: [53.55, -2.005], x: [-330, 250],
   start: { x: 25, z: 9.3, yaw: 1.02, pitch: .06 }, side: (x, o) => x > 18.6 && x < 26.8 && o < 4.7, pub: 'hare-and-hounds', dash: -8,
-  square: { x: -127, z: 44, yaw: Math.atan2(5, -14) }, top: { commie: 5.1, 'waggon-inn': 5.3, tyromancer: 4.9 },
+  noCar: [[-147, -114, 34, 53]], square: { x: -127, z: 44, yaw: Math.atan2(5, -14) }, top: { commie: 5.1, 'waggon-inn': 5.3, tyromancer: 4.9 },
   spots: (o, yc) => (o.p.id === 'caffe-grande-abaco' ? { x: -57, z: yc(-57) + 12.9, yaw: o.p.yaw } : o.act === 'market' && o.p.id === 'saddleworth-museum' ? { x: 203, z: 25, yaw: Math.PI } : null),
   mine: (ev, venues) => (ev.business ? (venues.get(ev.business) || {}).village === 'Uppermill' : /uppermill/i.test((ev.venue || {}).village + (ev.venue || {}).name)),
 };
