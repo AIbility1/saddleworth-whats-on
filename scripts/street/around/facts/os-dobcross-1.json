@@ -1,4 +1,4 @@
-{"about":"Houses the map lacks, written by houses.mjs. Contains Ordnance Survey data (c) Crown copyright and database right 2026.","src":"OS OpenMap Local; where a terrace is cut into houses is a guess","add":[
+{"about":"Houses the map lacks, written by houses.mjs. Contains Ordnance Survey data (c) Crown copyright and database right 2026.","src":"OS OpenMap Local; where a terrace is cut into houses is a guess; a few blocks were moved clear of the road by hand, by up to 4 m","add":[
 {"tags":{"building":"detached"},"p":[[-3200.3,1273.6],[-3199.1,1268.9],[-3190.7,1271.1],[-3192,1275.8]],"closed":1},
 {"tags":{"building":"detached"},"p":[[-3191.2,-322.2],[-3194.7,-320.7],[-3200.2,-333.8],[-3196.8,-335.3]],"closed":1},
 {"tags":{"building":"detached"},"p":[[-3173.4,-230.5],[-3174.2,-236.3],[-3168.3,-237.2],[-3167.5,-231.4]],"closed":1},
@@ -42,9 +42,9 @@
 {"tags":{"building":"terrace"},"p":[[-2632.5,840.7],[-2627.5,838.8],[-2624.4,847.1],[-2629.3,849]],"closed":1},
 {"tags":{"building":"semidetached_house"},"p":[[-2630,161.2],[-2622.4,157.5],[-2618.3,166],[-2625.9,169.7]],"closed":1},
 {"tags":{"building":"terrace"},"p":[[-2627.5,838.8],[-2622.6,836.9],[-2619.4,845.2],[-2624.4,847.1]],"closed":1},
-{"tags":{"building":"terrace"},"p":[[-2622.6,836.9],[-2617.6,835.1],[-2614.5,843.3],[-2619.4,845.2]],"closed":1},
-{"tags":{"building":"terrace"},"p":[[-2617.6,835.1],[-2612.7,833.2],[-2609.5,841.4],[-2614.5,843.3]],"closed":1},
-{"tags":{"building":"terrace"},"p":[[-2612.7,833.2],[-2607.8,831.3],[-2604.6,839.5],[-2609.5,841.4]],"closed":1},
+{"tags":{"building":"terrace"},"p":[[-2626.1,838.3],[-2621.1,836.5],[-2618,844.7],[-2622.9,846.6]],"closed":1},
+{"tags":{"building":"terrace"},"p":[[-2621.1,836.5],[-2616.2,834.6],[-2613,842.8],[-2618,844.7]],"closed":1},
+{"tags":{"building":"terrace"},"p":[[-2616.2,834.6],[-2611.3,832.7],[-2608.1,840.9],[-2613,842.8]],"closed":1},
 {"tags":{"building":"terrace"},"p":[[-2601.7,171.5],[-2597.7,175.1],[-2603,181],[-2607.1,177.5]],"closed":1},
 {"tags":{"building":"semidetached_house"},"p":[[-2601.5,535.6],[-2597,531.1],[-2593,535.2],[-2597.5,539.7]],"closed":1},
 {"tags":{"building":"semidetached_house"},"p":[[-2593,535.2],[-2589,539.3],[-2593.5,543.7],[-2597.5,539.7]],"closed":1},
