@@ -3,8 +3,10 @@
 // start: where you begin · x: how far the model runs along the street · pub: whose hours light the pub lamps
 // square, spots: where acts stand when it is not simply outside the door · mine: which events belong to it · top: how high a name sign floats
 const UPPERMILL = {
-  id: 'uppermill', dir: 'data/', name: 'Uppermill', title: 'Uppermill High Street', lat: 53.548, lon: -2.006, wx: [53.55, -2.005], x: [-330, 250],
-  start: { x: 25, z: 9.3, yaw: 1.02, pitch: .06 }, side: (x, o) => x > 18.6 && x < 26.8 && o < 4.7, pub: 'hare-and-hounds', dash: -8,
+  id: 'uppermill', around: true, cut: [{ of: ['flag', 'kerb', 'yellow'], at: (x, z, out, edge) => x > -122.5 && out > edge + .1 && z < 43 && x < -114.0 + (z - 32.7) * .47 }], dir: 'data/', name: 'Uppermill', title: 'Uppermill High Street', lat: 53.548, lon: -2.006, wx: [53.55, -2.005], x: [-330, 250],
+  start: { x: 25, z: 9.3, yaw: 1.02, pitch: .06 }, side: (x, o) => x > 18.6 && x < 26.8 && o < 4.7, pub: 'hare-and-hounds',
+  // side roads that run into the High Street, measured from the map and the ground plan (see mouths.js)
+  mouths: [[0, 42.5, .51, -.86, -2.25, 2.75, 1], [1, -115.1, -.52, -.85, -2, 3.25, 1], [1, -153, .54, .84, -1.75, 2.75, 1], [1, 115, .05, 1, -2.75, 2.75, 1], [0, 198.3, .01, 1, -2.75, 2.75, 1], [0, 24.4, .02, -1, -2.75, 2.75, 1], [1, 132.2, .1, .99, -1.75, 2.25, 0], [0, 115.1, .05, -1, -2.75, 2.75, 1], [0, -104.4, -.51, -.86, -2.75, 2.25, 1], [1, -277.2, -.34, -.94, -2.75, 2.75, 0], [0, -130.7, .59, .81, -2.75, 1.75, 1], [0, -301.2, .65, .76, -2.5, 2, 0], [0, -78.6, -.55, -.84, -3.25, 2.25, 1], [1, -47.2, -.23, -.97, -1.6, 1.6, 0], [0, -171.7, .6, .8, -2.75, 1.75, 1], [0, -21.2, -.57, -.82, -3.25, 2.5, 1], [1, -75.1, .13, .99, -1.75, 2.25, 0]], dash: -8,
   noCar: [[-147, -114, 34, 53]], tippler: { x: 28.5, z: 42.5, yaw: .6 }, square: { x: -127, z: 44, yaw: Math.atan2(5, -14) }, top: { commie: 5.1, 'waggon-inn': 5.3, tyromancer: 4.9 },
   spots: (o, yc) => (o.p.id === 'caffe-grande-abaco' ? { x: -57, z: yc(-57) + 12.9, yaw: o.p.yaw } : o.act === 'market' && o.p.id === 'saddleworth-museum' ? { x: 203, z: 25, yaw: Math.PI } : null),
   mine: (ev, venues) => (ev.business ? (venues.get(ev.business) || {}).village === 'Uppermill' : /uppermill/i.test((ev.venue || {}).village + (ev.venue || {}).name)),

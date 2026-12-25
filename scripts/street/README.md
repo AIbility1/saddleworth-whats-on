@@ -14,7 +14,7 @@ Working copies of the scripts that build `app/street/data`. To run them, put the
 Read the build output before using it. `IN ROAD nothing` means no post, wall or bollard stands in the carriageway. Each `REACH` line gives how far (metres) the nearest walkable spot is from a place; `NO` means it cannot be reached.
 
 Photographs (Mapillary, CC BY-SA) are reference only. None is used in the model.
-Not modelled: the Civic Hall, the cricket club and anything further out.
+Not modelled by hand: anything outside the centre. The country round it is built from map data (see below).
 
 ## What the viewer does (app/street)
 
@@ -32,3 +32,22 @@ Not modelled: the Civic Hall, the cricket club and anything further out.
 ## Getting in and out
 
 `app/js/app.js` reads `street/data/places.json`. If it is there, the main map shows "Walk Uppermill in 3D" and each listed place gets a "See it in 3D" link (`street/index.html?at=<place id>`, handled by `life.visit`). Without the file neither appears, so the map can be published without the street.
+
+## The country round Uppermill (`scripts/street/around/`)
+
+Run these from an empty working folder outside the repo; the downloads are about 200 MB and are not kept here.
+
+1. `node <repo>/scripts/street/around/get.mjs`: roads, paths, walls, buildings and street furniture from OpenStreetMap (`up-*.json`).
+2. `node <repo>/scripts/street/around/more.mjs`: 1 m ground and surface heights from the Environment Agency (`l-*.tif`). Needs the first village's `wide.json`, which is in this folder.
+3. `node <repo>/scripts/street/around/around2.mjs . out`: about a minute. Writes `around.gz`, `around.json` and `around1-3.png`.
+4. `node <repo>/scripts/street/around/clutter.mjs out`: bins, poles, wires, street names and speed limits. Writes `clutter.json`.
+5. Copy those six files into `app/street/data/`.
+
+What is real and what is a guess:
+
+- **From the map:** roads, paths, canal, locks, railway, walls, fences, hedges, buildings and their heights, trees, bus stops, litter and grit bins, electricity poles, speed limits, street names.
+- **Placed by rule:** telephone poles and their wires, green cabinets, wheelie bins, the two speed-reading signs, loose stones, ivy, weeds, moss, chimney smoke, house doors, windows and which rooms are lit.
+
+Viewer files: `around.js` (ground, roads, houses), `clutter.js` (street furniture), `wild.js` (stones, ivy, smoke, birds, ducks), `grass.js` (grass and leaves), `extras.js` (boat, flag, bus stops), `sound.js` (all sound is made in the browser; there are no recordings).
+
+Credit: © OpenStreetMap contributors (ODbL); Environment Agency lidar (Open Government Licence v3.0).

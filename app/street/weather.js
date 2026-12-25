@@ -25,5 +25,7 @@ export function makeWeather({ where, scene, cam, axis, onNews }) {
   m.frustumCulled = false; m.renderOrder = 5; m.visible = false; scene.add(m);
   function show(w, light) { m.visible = !!w && w.fall > 0; if (!m.visible) return; g.setDrawRange(0, Math.floor(N * w.fall) * 6); U.snow.value = w.snowing ? 1 : 0; const a = (w.dir + 180) * Math.PI / 180, k = w.wind / 3.6 * (w.snowing ? .35 : .3), e = Math.sin(a) * k, n = Math.cos(a) * k, [dv, nv] = axis; U.wind.value.set(e * dv[0] + n * dv[1], 0, e * nv[0] + n * nv[1]); U.lit.value.setRGB(...light); }
   load(); setInterval(load, 15 * 6e4);
-  return { at, show, frame: (t) => { U.t.value = t % 3600; U.eye.value.copy(cam.position); }, force: (code, o = {}) => { forced = code === null ? null : { code, cloud: code > 2 ? 100 : code * 30, rain: 0, snow: 0, vis: 20000, wind: 18, dir: 236, temp: 5, wet: 0, lying: 0, fall: 0, name: NAME(code, code > 2 ? 100 : code * 30), ...o }; onNews(); }, get loaded() { return !!H; } };
+  // which way the air is moving here, and how hard: a still day still stirs the leaves a little
+  const breeze = (w) => { const s = w ? w.wind : 14, a = ((w ? w.dir : 236) + 180) * Math.PI / 180, e = Math.sin(a), n = Math.cos(a), [dv, nv] = axis; return [e * dv[0] + n * dv[1], e * nv[0] + n * nv[1], Math.min(1.7, .28 + s / 30)]; };
+  return { breeze, at, show, frame: (t) => { U.t.value = t % 3600; U.eye.value.copy(cam.position); }, force: (code, o = {}) => { forced = code === null ? null : { code, cloud: code > 2 ? 100 : code * 30, rain: 0, snow: 0, vis: 20000, wind: 18, dir: 236, temp: 5, wet: 0, lying: 0, fall: 0, name: NAME(code, code > 2 ? 100 : code * 30), ...o }; onNews(); }, get loaded() { return !!H; } };
 }
