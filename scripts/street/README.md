@@ -22,7 +22,16 @@ Not modelled by hand: anything outside the centre. The country round it is built
 - `street.js`: the scene, walking, date, time and light.
 - `life.js`: open and closed signs, menus, chalkboards, people and events. It reads the site's own `venues.json`, `events.json` and `food.json`, so a listing change shows up here without a rebuild. Its menu order and hours rules copy `app/js/app.js`: change both together. One-day events, like the Santa Dash, only show on their own date.
 - `look.js`: how light becomes a picture. The camera curve is used on every screen. Computers also get soft shade in corners and under things, a slight glow and faint grain. Add `?fine=1` or `?fine=0` to the address to force those on or off. It also draws the leaves on hedges and baskets.
-- `weather.js`: the real forecast from Open-Meteo, two days back and a week ahead. Other dates get a usual sky.
+- `weather.js`: fetches the weather from Open-Meteo and draws rain and snow: three days back and a week ahead from the forecast, and earlier days from their record of past forecasts, asked for only when somebody picks one. Other dates, or no internet, get an ordinary sky for the time of year and no weather label.
+- `climate.js`: the sums. Sun and moon positions, how much sunlight the record says got through, how wet the ground still is, frost, lying snow, mist, and the words on the label. No drawing, so `node scripts/street/test-climate.mjs` can check it against real days.
+- `sky.js`: sky colours, three heights of cloud, the moon, sunlight and moonlight, exposure through the day. `stars.js`: the bright stars in their real places. `air.js`: haze, fog, mist and passing cloud shadows, shared by everything drawn. `damp.js`: what wet, frost and snow do to the ground.
+
+Weather, for anyone changing the street:
+
+- `STREET.U` has `uWet` (damp), `uPool` (standing water), `uRain` (falling now), `uFrost`, `uSnow`, `uTyres` (snow left on the road), and `uWind.w` (gust, 0 to 1). `STREET.wx.force(code, { cloud, wind, rain, frost, lying, ... })` sets any weather; `force(null)` goes back to the record.
+- `air.js` rewrites three.js's own fog and sunlight lines as the programs are prepared. If three.js is updated, look at fog and cloud shadows first.
+- From the record: cloud at three heights, sunshine and daylight, rain, showers, snowfall and depth, visibility, wind and gusts, temperature, dew point, ground temperature, drying power. Worked out by us from those: puddles, how fast roads dry, frost, snow left on the road, valley mist, when a shower passes inside the hour, and where each cloud is.
+- Open-Meteo is free without a key for sites with no adverts or subscriptions, under 10,000 calls a day, and asks for a link beside the weather. It is in the clock panel and in "About this street". Adverts or paid membership on the site would need their paid plan.
 
 ## Guesses
 

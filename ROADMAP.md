@@ -18,6 +18,5 @@ What is planned for Saddleworth Live, in order. A thing moves up when it is star
 
 ## Small things to fix
 
-- Street lamps reflect as white squares on a wet road at night.
 - Veloce's awning hides part of its name.
 - The address without www does not work for the 3D pages.
