@@ -1,7 +1,7 @@
 // 1 m ground and roof heights for the box round Uppermill, in tiles
 import fs from 'node:fs';const O=[399636,405802];// checked against wide.json below
 const w=JSON.parse(fs.readFileSync(new URL('../wide.json',import.meta.url)));O[0]=w.origin[0];O[1]=w.origin[1];
-export const BOX={x0:-1320,x1:1250,z0:-760,z1:652};export const toXY=(x,z)=>{const y=-z;return [-.5167*x+.8562*y-17.71,-.8562*x-.5167*y-88.08]};
+export const BOX={x0:-1440,x1:1250,z0:-1800,z1:652};export const toXY=(x,z)=>{const y=-z;return [-.5167*x+.8562*y-17.71,-.8562*x-.5167*y-88.08]};
 const c=[[BOX.x0,BOX.z0],[BOX.x1,BOX.z0],[BOX.x0,BOX.z1],[BOX.x1,BOX.z1]].map(q=>toXY(...q));const X=c.map(q=>q[0]),Y=c.map(q=>q[1]);export const EX={x0:Math.floor(Math.min(...X))-20,x1:Math.ceil(Math.max(...X))+20,y0:Math.floor(Math.min(...Y))-20,y1:Math.ceil(Math.max(...Y))+20,O};
 if(process.argv[1].endsWith('lidar.mjs')){console.log('origin',O,'extent',EX);
 const S={dtm:['lidar-composite-digital-terrain-model-dtm-1m','13787b9a-26a4-4775-8523-806d13af58fc__Lidar_Composite_Elevation_DTM_1m'],dsm:['lidar-composite-digital-surface-model-first-return-dsm-1m','df4e3ec3-315e-48aa-aaaf-b5ae74d7b2bb__Lidar_Composite_Elevation_FZ_DSM_1m']};

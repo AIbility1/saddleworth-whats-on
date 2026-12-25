@@ -9,7 +9,8 @@ These hold everywhere: every village, road and path, now and as the map grows. M
 ## Roads
 3. **A road is never crossed by a pavement, kerb, wall or step. (checked)** Where one road meets another, the tarmac or setts carry straight on. The pavement and its kerb stop and turn the corner (`mouths.js`).
 4. **Roads meet at the same level. (checked)** No lip, hump or dip along the middle of any road.
-5. **Kerbs and yellow lines join up.** Round a corner they run on without a gap or a sideways jump.
+5. **Kerbs and yellow lines join up.** Round a corner they run on without a gap or a sideways jump, and paint is never broken by the ground showing through (`check/fit-mouths.js` measures what to join to).
+   **An opening stays clear of the walls on either side. (checked)** A building, planter or bench never stands in the road, and a kerb never runs into a wall.
 6. **A carriageway lies a kerb's drop below the pavement beside it, about 13 cm, with a kerb you can see. (checked)** Setts and cobbles used as a road count as carriageway (`levels.js`).
 7. **A road goes only as far as it really goes, and ends in something. (checked)** Another road, steps, a wall, a gate, a building or a turning place. It never fades out into grass.
 8. **Everything a car may use, a car fits through. (checked)** Loops can be driven all the way round.
