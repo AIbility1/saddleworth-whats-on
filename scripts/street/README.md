@@ -71,3 +71,19 @@ Viewer files: `around.js` (ground, roads, houses), `clutter.js` (street furnitur
 - **Guesses:** how traffic spreads over the day, which days each bus runs (the pages did not say, so every day but Christmas Day), how many people are about at each hour, who they are, which bays are full, cars outside houses, which fields have sheep, minutes between the station and the viaduct. Non-stop expresses are not shown, because no times were found for them.
 
 Credit: © OpenStreetMap contributors (ODbL); Department for Transport road traffic statistics and TfGM timetables (Open Government Licence v3.0); Environment Agency lidar (Open Government Licence v3.0).
+
+## The landmark buildings (`app/street/landmarks.js`)
+
+Built one at a time from facts, in place of the general rule for houses. Heights are from the 1 m aerial survey, plans from OpenStreetMap. Photographs were learnt from and none is used on the page.
+
+- **St Chad's:** rebuilt 1831 to 1833, tower 1846 to 1847, four stages, clock faces, corner pinnacles (listing 1162501). The survey puts the tower's parapet 22.8 m above the ground. Window and buttress positions on the south side are measured from Geograph photographs. Guesses: the north side, the east window, the foot of the tower.
+- **The Church Inn:** two blocks, gable sign, ivy and chimneys from Geograph photographs, heights from the survey. Guesses: the back, and the ground-floor windows on the road side.
+- **The hearse house, 1824** (by the church): two bays with pointed arches, coped gables, from its listing. Which way it faces is a guess.
+- **St Chad's House, the library:** 1798, front by G. Shaw in the middle of the 1800s (listing 1356384 and a Geograph photograph). Guesses: the wing hidden by the cedar, the ends and the back.
+- **The war memorial, 1921:** an angel with her right arm raised and a flower held to her, on a round shaft, a square pedestal and two steps (listing 1467726). Its height is a guess.
+- **The Civic Hall and the west side of Court Street:** from Mapillary photographs of March 2023 and November 2026. Guess: the hall's long sides.
+- **Weavers' windows** (rows of narrow lights with stone between): on the listed houses, and as a guess on about two in five of the older stone houses away from the village centre.
+
+Sources: British Listed Buildings and Historic England list entries 1162501, 1067427, 1356384, 1163181, 1356716, 1467726; the listed-building points at planning.data.gov.uk (Open Government Licence v3.0); Wikipedia, "Listed buildings in Saddleworth"; Geograph photographs 3421140, 2670482, 2433032, 2669873, 483904, 5789799, 2379231, 3541445, 2366848, 8268119, 3841029, 948649, 268972, 5970427, 2670539, 2670537 and 6275726 (CC BY-SA 2.0), for reference only.
+
+`tidy.js` takes up pavement, kerbs and yellow lines that the model left lying across a side road. It goes by the ground plan, so a stray one is mended by painting that spot as road in `ground1.png`.
