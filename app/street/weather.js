@@ -1,31 +1,40 @@
-// The real weather over the village, from the same forecast the main site uses (Open-Meteo): two days back, a week ahead.
+// The real weather over the village, from the same forecast the main site uses (Open-Meteo, CC BY 4.0): three days back, a week ahead, and any earlier day from their record of past forecasts.
+// climate.js turns it into wet roads, frost and sunshine; this file fetches it and draws the rain and snow.
 import * as T from './lib/three.street.js';
-const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), F = 'weather_code,cloud_cover,precipitation,snowfall,visibility,wind_speed_10m,wind_direction_10m,temperature_2m';
-const urlFor = ([la, lo]) => `https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=${F}&hourly=${F},snow_depth&past_days=2&forecast_days=7&timeformat=unixtime&timezone=GMT`;
-const NAME = (c, cloud) => (c >= 95 ? 'Thunder' : c >= 85 || (c >= 71 && c <= 77) ? 'Snow' : [65, 67, 82].includes(c) ? 'Heavy rain' : c >= 80 || c >= 61 ? 'Rain' : c >= 51 ? 'Drizzle' : c === 45 || c === 48 ? 'Fog' : cloud > 85 ? 'Overcast' : cloud > 45 ? 'Cloudy' : cloud > 15 ? 'Some cloud' : 'Clear');
+import { FIELDS, SLOW, makeRecord, blendNow, read, usual, nameOf } from './climate.js';
+const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t, DAY = 864e5, iso = (ms) => new Date(ms).toISOString().slice(0, 10);
+const ASK = ([la, lo]) => `latitude=${la}&longitude=${lo}&hourly=${[...FIELDS, ...SLOW]}&timeformat=unixtime&timezone=GMT`;
+const RAIN = { 51: .2, 53: .5, 55: 1, 61: 1, 63: 2.5, 65: 6, 80: 1.5, 81: 3, 82: 7, 95: 5 }, SNOW = { 71: .4, 73: 1, 75: 2, 77: .3, 85: .8, 86: 2 };
 
-export function makeWeather({ where, scene, cam, axis, onNews }) {
-  let H = null, now = null, forced = null;
-  const row = (o, i) => { const g = (k) => (i === undefined ? o[k] : o[k][i]); return { code: g('weather_code'), cloud: g('cloud_cover') ?? 50, rain: g('precipitation') || 0, snow: g('snowfall') || 0, vis: g('visibility'), wind: g('wind_speed_10m') || 0, dir: g('wind_direction_10m') || 0, temp: g('temperature_2m') }; };
-  const load = () => fetch(urlFor(where)).then((r) => (r.ok ? r.json() : Promise.reject(r.status))).then((j) => { H = j.hourly; now = { t: j.current.time * 1000, ...row(j.current) }; onNews(); }).catch(() => { /* no forecast: the street keeps its usual sky */ });
-  // null when the moment is outside the forecast
-  function at(ms) {
-    if (forced) return forced; if (!H) return null; const i = Math.round((ms / 1000 - H.time[0]) / 3600); if (i < 0 || i >= H.time.length || H.weather_code[i] === null) return null;
-    const w = now && Math.abs(ms - now.t) < 30 * 6e4 ? { ...now } : row(H, i); let wet = 0; for (let k = 0; k < 9 && i - k >= 0; k++) wet += (H.precipitation[i - k] || 0) * Math.pow(.72, k); // rain of the last few hours dries slowly
-    w.wet = clamp(.06 + wet * 1.3, 0, 1); w.lying = clamp((H.snow_depth[i] || 0) / .03, 0, 1); const c = w.code; w.snowing = (c >= 71 && c <= 77) || c === 85 || c === 86; w.raining = !w.snowing && c >= 51; w.fall = w.snowing ? clamp(.35 + w.snow * .5, 0, 1) : w.raining ? clamp(.18 + w.rain * .22, 0, 1) : 0; if (w.raining) w.wet = Math.max(w.wet, .8); w.name = NAME(c, w.cloud); return w; }
+export function makeWeather({ where, lat, lon, scene, cam, axis, U, onNews }) {
+  let R = null, now = null, forced = null, timer = 0, asked = 0; const past = new Map(), get = (u) => fetch(u).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+  const load = () => get(`https://api.open-meteo.com/v1/forecast?${ASK(where)}&current=${FIELDS}&past_days=3&forecast_days=7`).then((j) => { R = makeRecord(j.hourly, { lat, lon }); const c = j.current || {}, k = 3600 / (c.interval || 3600); now = c.weather_code === undefined || c.weather_code === null ? null : { t: c.time * 1000, code: c.weather_code, cloud: c.cloud_cover, low: c.cloud_cover_low, mid: c.cloud_cover_mid, high: c.cloud_cover_high, rain: (c.precipitation || 0) * k, showers: (c.showers || 0) * k, snow: (c.snowfall || 0) * k, vis: c.visibility, wind: c.wind_speed_10m, gust: c.wind_gusts_10m, temp: c.temperature_2m, rh: c.relative_humidity_2m, dew: c.dew_point_2m, sfc: c.surface_temperature }; onNews(); }).catch(() => { /* no forecast: the street keeps its usual sky */ });
+  // an earlier day this year: ask once the slider has come to rest, and remember the answer
+  const recall = (ms) => { const day = Math.floor(ms / DAY); if (past.has(day)) return past.get(day); if (ms > Date.now() - 2 * DAY || ms < Date.UTC(2022, 0, 5) || asked > 40) return null; clearTimeout(timer); timer = setTimeout(() => { asked++; past.set(day, null); get(`https://historical-forecast-api.open-meteo.com/v1/forecast?${ASK(where)}&start_date=${iso((day - 3) * DAY)}&end_date=${iso((day + 1) * DAY)}`).then((j) => { past.set(day, makeRecord(j.hourly, { lat, lon })); onNews(); }).catch(() => { /* the usual sky */ }); }, 450); return null; };
+  // null when nothing is known about the moment
+  function at(ms) { if (forced) return forced; const w = R && R.at(ms); if (w) return read(now ? blendNow(w, now, ms) : w, ms); const r = recall(ms), v = r && r.at(ms); return v ? read(v, ms) : null; }
+  const sky = (ms, win) => at(ms) || read(usual(ms, win), ms);
 
   // rain and snow: one cloud of streaks that travels with the camera
   const N = 2600, P = new Float32Array(N * 12), C = new Float32Array(N * 8), I = new Uint32Array(N * 6); for (let i = 0; i < N; i++) { const p = [Math.random(), Math.random(), Math.random()]; for (let k = 0; k < 4; k++) { P.set(p, i * 12 + k * 3); C.set([k & 1 ? 1 : -1, k > 1 ? 1 : 0], i * 8 + k * 2); } I.set([0, 1, 2, 1, 3, 2].map((v) => v + i * 4), i * 6); }
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('uv', new T.BufferAttribute(C, 2)); g.setIndex(new T.BufferAttribute(I, 1));
-  const U = { t: { value: 0 }, eye: { value: new T.Vector3() }, wind: { value: new T.Vector3() }, snow: { value: 0 }, lit: { value: new T.Color(1, 1, 1) } };
-  const m = new T.Mesh(g, new T.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, side: T.DoubleSide,
-    vertexShader: `uniform float t,snow;uniform vec3 eye,wind;varying float a;varying vec2 c;void main(){vec3 B=vec3(26.,13.,26.);float sp=mix(8.5+position.x*2.,1.1+position.y*.5,snow);vec3 v=vec3(wind.x,-sp,wind.z);vec3 w=position*B+v*t;w.xz+=snow*.35*vec2(sin(t*1.3+position.x*40.),cos(t*1.1+position.z*40.));vec3 p=mod(w-eye,B)-B*.5+eye;p.y+=1.5;
-      vec3 d=normalize(v),e=normalize(cameraPosition-p),s=normalize(cross(d,e));c=uv;float L=mix(.42,.03,snow),W=mix(.006,.02,snow);p+=s*uv.x*W+(snow>.5?normalize(cross(e,s)):d)*(uv.y-.5)*L;float r=length(p-cameraPosition);a=smoothstep(.5,1.4,r)*smoothstep(13.,7.,r);gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
+  const V = { t: { value: 0 }, eye: { value: new T.Vector3() }, vel: { value: new T.Vector3(0, -8, 0) }, gone: { value: new T.Vector3() }, snow: { value: 0 }, size: { value: 1 }, lit: { value: new T.Color(1, 1, 1) } };
+  const m = new T.Mesh(g, new T.ShaderMaterial({ uniforms: V, transparent: true, depthWrite: false, side: T.DoubleSide,
+    vertexShader: `uniform float t,snow,size;uniform vec3 eye,vel,gone;varying float a;varying vec2 c;void main(){vec3 B=vec3(26.,13.,26.);float sp=1.+.25*position.x;vec3 v=vec3(vel.x,vel.y*sp,vel.z);vec3 w=position*B+vec3(gone.x,gone.y*sp,gone.z);w.xz+=snow*.35*vec2(sin(t*1.3+position.x*40.),cos(t*1.1+position.z*40.));vec3 p=mod(w-eye,B)-B*.5+eye;p.y+=1.5;
+      vec3 d=normalize(v),e=normalize(cameraPosition-p),s=normalize(cross(d,e));c=uv;float L=mix(.10+.36*size,.03,snow),W=mix(.0035+.003*size,.012+.011*position.z,snow);p+=s*uv.x*W+(snow>.5?normalize(cross(e,s)):d)*(uv.y-.5)*L;float r=length(p-cameraPosition);a=smoothstep(.5,1.4,r)*smoothstep(13.,7.,r);gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
     fragmentShader: 'uniform vec3 lit;uniform float snow;varying float a;varying vec2 c;void main(){float k=snow>.5?.85*smoothstep(1.,.3,length(vec2(c.x,c.y*2.-1.))):.30*(1.-abs(c.x))*smoothstep(0.,.3,c.y)*1.7;gl_FragColor=vec4(lit,k*a);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' }));
   m.frustumCulled = false; m.renderOrder = 5; m.visible = false; scene.add(m);
-  function show(w, light) { m.visible = !!w && w.fall > 0; if (!m.visible) return; g.setDrawRange(0, Math.floor(N * w.fall) * 6); U.snow.value = w.snowing ? 1 : 0; const a = (w.dir + 180) * Math.PI / 180, k = w.wind / 3.6 * (w.snowing ? .35 : .3), e = Math.sin(a) * k, n = Math.cos(a) * k, [dv, nv] = axis; U.wind.value.set(e * dv[0] + n * dv[1], 0, e * nv[0] + n * nv[1]); U.lit.value.setRGB(...light); }
+  let want = 0, amount = 0, W = null, last = 0, blow = 0; const heading = (dir) => { const a = (dir + 180) * Math.PI / 180, e = Math.sin(a), n = Math.cos(a), [dv, nv] = axis; return [e * dv[0] + n * dv[1], e * nv[0] + n * nv[1]]; };
+  const drops = () => { m.visible = amount > .01; g.setDrawRange(0, Math.floor(N * amount) * 6); U.uRain.value = W && !W.snowing ? amount : 0; };
+  // jump: straight there, for a new time or the first picture; otherwise a shower builds up and dies away
+  function show(w, light, jump) { W = w; want = w ? w.fall : 0; if (jump) { amount = want; } if (w && w.fall > 0) { V.snow.value = w.snowing ? 1 : 0; V.size.value = clamp(.15 + Math.sqrt(w.rain) * .42, .15, 1.2); } V.lit.value.setRGB(...light); push(0); drops(); }
+  // the wind in the falling rain, gusts and all
+  function push(dt) { if (!W) return; const k = (W.wind + (Math.max(W.gust || 0, W.wind) - W.wind) * blow) / 3.6 * (W.snowing ? .45 : .34), [x, z] = heading(W.dir), v = V.vel.value.set(x * k, W.snowing ? -1.3 : -(3.2 + 5.2 * Math.min(1, V.size.value)), z * k), o = V.gone.value; o.addScaledVector(v, dt); if (o.length() > 3e4) o.set(0, 0, 0); }
+  // gusts: mostly quiet, now and then a push. 0 to 1, the same number for the rain, the trees and anyone who asks
+  const lull = (t) => clamp(.5 + .42 * Math.sin(t * .23) * Math.sin(t * .071 + 2) + .3 * Math.sin(t * .61 + 1) * Math.sin(t * .17) + .16 * Math.sin(t * 1.9), 0, 1) ** 2;
   load(); setInterval(load, 15 * 6e4);
   // which way the air is moving here, and how hard: a still day still stirs the leaves a little
-  const breeze = (w) => { const s = w ? w.wind : 14, a = ((w ? w.dir : 236) + 180) * Math.PI / 180, e = Math.sin(a), n = Math.cos(a), [dv, nv] = axis; return [e * dv[0] + n * dv[1], e * nv[0] + n * nv[1], Math.min(1.7, .28 + s / 30)]; };
-  return { breeze, at, show, frame: (t) => { U.t.value = t % 3600; U.eye.value.copy(cam.position); }, force: (code, o = {}) => { forced = code === null ? null : { code, cloud: code > 2 ? 100 : code * 30, rain: 0, snow: 0, vis: 20000, wind: 18, dir: 236, temp: 5, wet: 0, lying: 0, fall: 0, name: NAME(code, code > 2 ? 100 : code * 30), ...o }; onNews(); }, get loaded() { return !!H; } };
+  const breeze = (w) => { const s = w ? w.wind : 14; return [...heading(w ? w.dir : 236), Math.min(1.7, .28 + s / 30)]; };
+  return { breeze, at, sky, show, get gust() { return blow; }, frame: (t) => { const dt = clamp(t - last, 0, .1); last = t; V.t.value = t % 3600; V.eye.value.copy(cam.position); blow = lull(t % 3600); U.uWind.value.w = W ? blow * clamp((W.gust - W.wind) / 40, 0, 1) : 0; push(dt); if (amount !== want) { amount = Math.abs(want - amount) < .004 ? want : lerp(amount, want, 1 - Math.exp(-dt / 6)); drops(); } },
+    force: (code, o = {}) => { if (code === null) forced = null; else { const cloud = o.cloud ?? (code > 2 ? 100 : code * 30), r = o.rain ?? RAIN[code] ?? 0, w = read({ code, cloud, low: o.low ?? (code > 2 ? cloud : cloud * .8), mid: o.mid ?? cloud * .5, high: o.high ?? 20, rain: r, showers: 0, snow: o.snow ?? SNOW[code] ?? 0, vis: 20000, wind: 18, gust: 30, dir: 236, temp: 5, rh: 80, dew: 2, sfc: 5, depth: o.lying ? o.lying * .03 : 0, kb: null, kt: null, film: r ? .4 : (o.wet || 0) * .32, pud: r ? 2 : o.wet > .5 ? 1.2 : 0, frost: o.frost || 0, road: o.lying || 0, ...o }, 27e4); forced = { ...w, ...o }; if (!o.name) forced.name = nameOf(forced); } onNews(); }, get loaded() { return !!R; } };
 }
