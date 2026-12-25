@@ -54,5 +54,6 @@
   { "rule": 10, "x": 339, "z": -799, "why": "the map counts 4 steps here; the 1 m survey sees level ground. Somebody should look." },
   { "rule": 10, "x": 1067, "z": -297, "why": "the map counts 3 steps here; the 1 m survey sees level ground. Somebody should look." },
   { "rule": "10", "x": -1739, "z": 393, "r": 12, "why": "The stair up to the footbridge over the railway at the old loom works. The map draws it as part of the bridge, so it climbs with the bridge and not with the ground." },
-  { "rule": "9", "x": -2369, "z": 529, "r": 4, "why": "A lamp the map puts where a kerb meets the mouth of a car park." }
+  { "rule": "9", "x": -2369, "z": 529, "r": 4, "why": "A lamp the map puts where a kerb meets the mouth of a car park." },
+  { "rule": "6", "x": -1568, "z": 739, "r": 6, "why": "A narrow lane runs level beside the pavement of Standedge Road here. The kerb is on the road side." }
 ]

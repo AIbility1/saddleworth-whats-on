@@ -77,7 +77,7 @@
   "1004294659": { "st": 2, "s": "dark", "src": "listed building: Lower Cottage, entry 1068147; listed building: Hillcot, entry 1068187" },
   "1004294661": { "st": 2, "s": "dark", "src": "listed building: Hillside Cottage, entry 1163751" },
   "1007282026": { "st": 2, "s": "dark", "src": "listed building: Back o'th'Lee, entry 1162858" },
-  "1036109896": { "n": "Saddleworth School", "src": "OpenStreetMap" },
+  "1036109896": { "hand": 1, "n": "Saddleworth School", "src": "plan, height and three floors from the map, the survey and the newspapers; walls and windows a guess: no open photograph found" },
   "1036513543": { "st": 2, "s": "dark", "src": "listed building: Tameside, entry 1356725" },
   "1036513544": { "st": 2, "s": "dark", "src": "listed building: 6 Delph New Road, entry 1067448" },
   "1039286529": { "hand": 1, "n": "Dobcross Village Store", "src": "street photographs 2023-2026 (Mapillary, CC BY-SA, looked at only)" },
