@@ -16,6 +16,8 @@ paint([-152, 28, -114, 58], (x, z, o) => o > 13.5 && o < 17.5 && x < -115.1 + .6
 // that road, and the one beside the Commie, are tarmac from side to side
 paint([-122, 26, -98, 44], (x, z, o) => { const m = -115.1 + .61 * (z - 30.3); return o > 13.2 && x > m - 2.6 && x < m + 3.1; }, TAR);
 paint([-156, 48, -140, 66], (x, z, o) => { const m = -153 + .643 * (z - 52.4); return o > 13.2 && x > m - 1.6 && x < m + 2.8; }, TAR);
+// the corner of the wide pavement by Buckley's is paved right to its kerb
+paint([-122, 27, -112, 38], (x, z, o) => o > 12 && o < 17.5 && x < -117 + .448 * (o - 13.6), [[0, 255, 0], [0, 0, 0]]);
 // no stray flags at the foot of the steps at the end of Chapel Street, no tarmac in the pavement of Court Street
 paint([-157, -6, -145, 2], (x, z) => Math.abs(x + 130.7 - .728 * (z - 25)) < 2.3, TAR);
 paint([-81, 86, -74.5, 91.6], (x, z) => x > -80 + (z - 86) * .9, TAR); // the fork of Hopkinson Close
