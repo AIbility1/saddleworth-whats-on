@@ -9,7 +9,7 @@ export function landmarks(kit) {
   const { T, board, plane, poly, rect, block, head, wallOf, tracery, plank, uvs, gabled, fill, M, MAT, FAR, land, skin, solid } = kit, list = [], g0 = (G) => (n) => (G[n] ||= new kit.Build());
 
   // ---------- paint: cream render, and one sheet of signs with clear ground so that cut letters stand on the wall
-  const cream = M.render.material.clone(); cream.color.set('#e2dccf'); skin(cream, 'render'); cream.customProgramCacheKey = () => 'delph-cream'; MAT.delph_cream = cream; FAR.delph_cream = [.58, .52, .4];
+  const cream = M.render.material.clone(); cream.color.set('#ded4bd'); skin(cream, 'render'); cream.customProgramCacheKey = () => 'delph-cream'; MAT.delph_cream = cream; FAR.delph_cream = [.58, .52, .4];
   const lime = M.render.material.clone(); lime.color.set('#f1f0ea'); skin(lime, 'render'); lime.customProgramCacheKey = () => 'delph-lime'; MAT.delph_lime = lime; FAR.delph_lime = [.7, .69, .65];
   const S = {}, tex = board(1024, 1024, (g) => { g.clearRect(0, 0, 1024, 1024); let y = 0, x = 0, rowH = 0; const slot = (k, w, h) => { if (x + w > 1024) { x = 0; y += rowH + 4; rowH = 0; } S[k] = [x + 2, y + 2, w - 4, h - 4]; const q = [x, y, w, h]; x += w + 4; rowH = Math.max(rowH, h); return q; };
     const text = (t, cx, cy, size, w, ink, font = 'Georgia, serif', weight = 'bold') => { g.fillStyle = ink; g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = weight + ' ' + size + 'px ' + font; g.fillText(t, cx, cy, w); };

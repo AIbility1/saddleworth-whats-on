@@ -76,5 +76,17 @@
   {"tags":{"building":"house"},"p":[[-1987.6,4500.4],[-1987.1,4508.2],[-2004.3,4509.4],[-2004.8,4501.6]],"closed":1,"src":"https://commons.wikimedia.org/?curid=127182717 ; outline from the survey","s":"buff","n":"Golden Fleece (closed)"},
   {"tags":{"building":"house"},"p":[[-1894.9,4503.3],[-1880,4518.8],[-1887.3,4525.9],[-1902.3,4510.4]],"closed":1,"src":"https://historicengland.org.uk/listing/the-list/list-entry/1356378 ; outline from the survey","s":"dark","st":2},
   {"tags":{"building":"house"},"p":[[-895.2,1836.2],[-885.2,1840.8],[-888.4,1847.7],[-898.4,1843.1]],"closed":1,"s":"dark","st":3,"e":6.6,"r":8.4,"src":"https://historicengland.org.uk/listing/the-list/list-entry/1068149 (8 and 10 Oldham Road); outline from the survey"}
- ]
+ ],
+ "roads": {
+  "4818962": {"side":1,"src":"guess: unlit road between villages, pavement on one side"},
+  "134434674": {"side":1,"src":"guess: unlit road between villages, pavement on one side"},
+  "207098756": {"side":0,"src":"guess: moor road, verge only"},
+  "207112416": {"side":0,"src":"guess: moor road, verge only"},
+  "375415306": {"side":1,"src":"guess: unlit road between villages, pavement on one side"},
+  "375415307": {"side":1,"src":"guess: unlit road between villages, pavement on one side"},
+  "375415311": {"side":0,"src":"guess: moor road, verge only"},
+  "1232981018": {"side":1,"src":"guess: unlit road between villages, pavement on one side"},
+  "1433725296": {"side":0,"src":"guess: moor road, verge only"},
+  "1548147693": {"side":1,"src":"guess: unlit road between villages, pavement on one side"}
+ }
 }
