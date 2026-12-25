@@ -124,7 +124,7 @@ peak.sort((a, b) => b[0] - a[0]); for (const [h, x, y] of peak) { const d = sdAl
 console.log('trees', trees.length);
 
 // --- ground: 5 m squares over the survey area, then the wide map grid for the hills
-const wide = JSON.parse(fs.readFileSync((process.env.STREET_WORK || '.') + '/osm/a.json')).elements, wb = read('data-raw/overpass-basemap.json').elements; fs.writeFileSync('C:/Users/ryanc/AppData/Local/Temp/claude/s/597028880917/scratchpad/mly/dtm.bin', Buffer.from(dtm.out.buffer)); fs.writeFileSync('C:/Users/ryanc/AppData/Local/Temp/claude/s/597028880917/scratchpad/mly/dsm.bin', Buffer.from(dsm.out.buffer));
+const wide = JSON.parse(fs.readFileSync((process.env.STREET_WORK || '.') + '/osm/a.json')).elements, wb = read('data-raw/overpass-basemap.json').elements; fs.writeFileSync((process.env.STREET_WORK || '.') + '/mly/dtm.bin', Buffer.from(dtm.out.buffer)); fs.writeFileSync((process.env.STREET_WORK || '.') + '/mly/dsm.bin', Buffer.from(dsm.out.buffer));
 const L_ = (e) => e.geometry.map((p) => shift(loc(p.lat, p.lon)).map(r2)), hit = (P) => P.some((p) => Math.abs(p[0]) < HALF && Math.abs(p[1]) < HALF);
 const ways = wide.filter((e) => e.tags?.highway && e.geometry && e.tags.name !== 'High Street').map((e) => ({ id: e.id, k: e.tags.highway, n: e.tags.name, s: e.tags.surface, v: e.tags.service, br: e.tags.bridge ? 1 : undefined, p: L_(e) })).filter((e) => hit(e.p));
 const areas = wb.filter((e) => e.geometry && (e.tags?.leisure || e.tags?.natural || e.tags?.waterway)).map((e) => ({ id: e.id, k: e.tags.leisure || e.tags.natural || e.tags.waterway, n: e.tags.name, p: L_(e) })).filter((e) => hit(e.p));
