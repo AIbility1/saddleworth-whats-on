@@ -53,7 +53,18 @@ Downloads (about 200 MB a tile) stay outside the repo, in a folder you name. Fro
 
 1. `node <repo>/scripts/street/around/get.mjs TILE DOWNLOADS` fetches the map (OpenStreetMap) and 1 m heights (Environment Agency). It stops after four minutes: run it again until it says `all here`. It fetches nothing that is in the folder already, in squares of any size (`up-*.json` or `osm_*.json`, and `l-dtm_*.tif`, `l-dsm_*.tif`). `DOWNLOADS` can be several folders with commas between: new files go in the first.
 2. `node <repo>/scripts/street/around/build.mjs TILE DOWNLOADS [OUT]` builds the tile: half a minute to three minutes, up to 2 GB of memory. With no `OUT` the files go into `app/street/data`. `--top` adds `top.png`, a picture from above to check by (do not publish it). It runs `around2.mjs` (ground, roads, houses, walls, trees: `around.json`, `around.gz`, `around1-3.png`, `cover.png`; for home also `far.gz`, `far.png`, `routes.json`), `clutter.mjs` (bins, poles, wires, names, speed limits), `alive.mjs` (parking bays, paths people walk on, fields for sheep) and `steps.mjs`. Each can be run on its own the same way.
-3. `node <repo>/scripts/street/check/seam.mjs TILE_A TILE_B [FOLDER_A FOLDER_B]` proves that two tiles that touch agree along their edge.
+3. `node <repo>/scripts/street/check/tile.mjs TILE` (or a folder, and a box `x0,x1,z0,z1` for part of it) tests the tile against `RULES.md` from its files, in a few seconds and without a browser. `check/plan.mjs TILE OUT.png x,z x,z ...` draws small plans of the spots it lists.
+4. `node <repo>/scripts/street/check/seam.mjs TILE_A TILE_B [FOLDER_A FOLDER_B]` proves that two tiles that touch agree along their edge.
+
+Houses the map lacks: `node <repo>/scripts/street/around/houses.mjs TILE DOWNLOADS`, before building. It reads Ordnance Survey OpenMap Local (the file says where from), keeps the blocks that the map does not have and the survey sees standing, cuts them into houses and writes `facts/os-<tile>.json`. The page has to credit it.
+
+What the build does so that a new tile keeps the rules, wherever the map data leaves it open:
+
+- a road moves over, or narrows, where a wall or a house stands closer than its width; a lane a car may use is never drawn under 3 m wide unless walls make it so;
+- pavement stops at the first wall or house, and a kerb alone runs on where there is no room for paving; there is no kerb across the mouth of a lane or a private road; the kerb runs up to a bridge's own;
+- a bridge, and the road each side of it, take their height from the survey of what is on top, because the ground survey has bridges taken out;
+- signs, poles, bins, benches and stops that would stand in a road stand beside it;
+- **guesses:** a road that stops with nothing there gets a fence across its end; roofs steeper than .64 a metre across are taken as a badly seen eave and flattened by lifting it.
 
 For a quick trial, give a box in place of a name: `node build.mjs 0,400,700,1000 DOWNLOADS OUT`.
 
