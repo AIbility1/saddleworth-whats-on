@@ -1,0 +1,24 @@
+// Nothing new is shown until the graphics card is ready for it. The country, the traffic, the wild things and the routes all arrive after the
+// first picture. Drawing something whose materials are not ready stops everything while they are made, which on a phone looks like a crash. So
+// whatever is added is kept back, its materials are made ready a few at a time in the background, and then it is let in a little at a time.
+export function makeGate({ rd, scene, cam, targets }) {
+  const add = scene.add, shut = new Set(), kinds = new Map(); let fresh = [], todo = [], ready = [], busy = 0, calls = [];
+  scene.add = function (...L) { add.apply(scene, L); for (const o of L) if (!o.isLight && !o.isCamera) fresh.push(o); return scene; };
+  // things alike in all that a material's program depends on share one kind, and one of them is made ready for all
+  const kind = (m) => [].concat(m.material).map((q) => q.uuid).join() + '|' + Object.keys(m.geometry ? m.geometry.attributes : {}).sort().join() + '|' + !!m.isInstancedMesh + !!m.instanceColor + !!m.receiveShadow;
+  const show = (h) => { if (shut.delete(h)) h.m.layers.mask = h.k; };
+  const hold = (o) => o.traverse((m) => { if (!(m.isMesh || m.isPoints || m.isLine || m.isSprite) || !m.layers.mask) return; const n = kind(m), q = kinds.get(n); if (q && q.done) return; const h = { m, k: m.layers.mask }; m.layers.mask = 0; shut.add(h); if (q) q.L.push(h); else { const e = { m, L: [h], done: false }; kinds.set(n, e); todo.push(e); } });
+  const bytes = (m) => { let n = 2e4; const g = m.geometry; if (g) { for (const a of Object.values(g.attributes)) n += (a.array || a.data.array).byteLength; if (g.index) n += g.index.array.byteLength; } return n + (m.instanceMatrix ? m.instanceMatrix.array.byteLength : 0); };
+  return {
+    frame() { // before each picture
+      if (fresh.length) { for (const o of fresh) hold(o); fresh = []; }
+      if (todo.length && busy < 3) { const E = todo.splice(0, 4), was = rd.getRenderTarget(), few = { traverse: (f) => E.forEach((e) => f(e.m)), traverseVisible() {} }; busy++; // the lights are the scene's own
+        const all = targets.map((t) => { rd.setRenderTarget(t); return rd.compileAsync(few, cam, scene); }); rd.setRenderTarget(was);
+        Promise.race([Promise.all(all), new Promise((ok) => setTimeout(ok, 15000))]).catch((e) => console.error('gate', e)).then(() => { busy--; for (const e of E) { e.done = true; ready.push(...e.L); e.L = []; } }); }
+      for (let room = 3e6; ready.length && room > 0;) { const h = ready.shift(); room -= bytes(h.m); show(h); } // about 3 MB at once
+      if (!busy && !todo.length && !ready.length && calls.length) { for (const f of calls) f(); calls = []; } },
+    all() { fresh = []; todo = []; ready = []; for (const h of [...shut]) show(h); for (const e of kinds.values()) e.done = true; }, // for the tests and for jumps: everything, now
+    idle: () => new Promise((ok) => { calls.push(ok); setTimeout(ok, 20000); }),
+    get shut() { return shut.size; },
+  };
+}
