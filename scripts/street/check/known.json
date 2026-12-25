@@ -65,5 +65,8 @@
   {"rule":"9","x":-1710,"z":1793,"r":8,"why":"Dale Lane: two field walls come to the edge of a lane under 3 m wide."},
   {"rule":"8","x":-1240,"z":4701,"r":10,"why":"Mantley Lane runs between two drystone walls that the map puts under 3 m apart."},
   {"rule":"9","x":-1264,"z":2206,"r":6,"why":"A short wall that stands in the car park, as on the map."},
-  {"rule":"4","x":-317,"z":1620,"r":6,"why":"Shutt Lane meets its bridge over the old railway path with a rise of 17 cm in half a metre, the very edge of the rule."}
+  {"rule":"4","x":-317,"z":1620,"r":6,"why":"Shutt Lane meets its bridge over the old railway path with a rise of 17 cm in half a metre, the very edge of the rule."},
+  {"rule":8,"x":-337,"z":431,"why":"Den Lane bends here between a wall or a house on each side, and the map leaves less than a car's width for two metres."},
+  {"rule":6,"x":2039,"z":2450,"why":"The tip of the paving between two roads that stand at different heights: the kerb is there, but the ground falls away across it."},
+  {"rule":13,"x":2757,"z":2296,"why":"One metre at the back corner of a pavement, against a house."}
 ]
