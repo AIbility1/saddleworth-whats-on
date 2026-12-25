@@ -12,7 +12,7 @@ export const WEAR = `uniform float uHth;
     float t=lum/.075;vec3 straw=mix(vec3(.098,.108,.040),vec3(.190,.150,.078),mix(.45,1.,win));straw=mix(straw,straw*vec3(.62,.70,.55),smoothstep(.45,.75,c*.5+a*.5));straw=mix(straw,vec3(.120,.082,.045),smoothstep(.60,.80,e*.6+b*.4)*.5);straw*=(.50+.50*t)*(.72+.5*c)*(.8+.4*d);{float tk=vn(w*1.35+5.)*.62+vn(w*4.3)*.38;straw*=mix(.60,1.20,smoothstep(.30,.70,tk));straw=mix(straw,vec3(.060,.080,.026)*(.5+c),smoothstep(.52,.36,tk)*.22);}
     vec3 peat=vec3(.030,.022,.016)*(.6+.8*c);straw=mix(straw,peat,smoothstep(.70,.78,a*.55+b*.45)*smoothstep(.6,.9,cv.r)*.8*(1.-.4*far_));
     vec3 hc=mix(mix(vec3(.050,.052,.026),vec3(.058,.040,.030),win),vec3(.105,.056,.078),uHth);hc*=(.45+.9*c)*(.7+.5*b);
-    vec3 bc=mix(vec3(.050,.082,.020),vec3(.112,.064,.034),smoothstep(.15,.6,win));bc*=(.45+.85*c)*(.75+.5*b);
+    vec3 bc=mix(vec3(.050,.082,.020),vec3(.112,.064,.034),smoothstep(.15,.6,win));bc*=(.45+.85*c)*(.75+.5*b);{float nr=1.-smoothstep(14.,55.,distance(cameraPosition,w));if(nr>0.){float f1=vn(w*13.),f2=vn(w*41.+2.);vec3 un=mix(vec3(.046,.036,.025),vec3(.088,.064,.038),smoothstep(.35,.75,f1))*(.5+.7*f2);un=mix(un,field*(.7+.4*f2),smoothstep(.40,.62,b*.35+c*.35+f1*.3)*.85);bc=mix(bc,un,nr);}}
     vec3 o=mix(field,straw,mo);o=mix(o,hc,he*.92);return mix(o,bc,br*.9);}`;
 
 // AR is the whole joined-up ground (world.js); `hills` is home's around.json, which says how the far hills are laid out
