@@ -31,7 +31,7 @@
         "Sunday roasts",
         "Cask ale"
       ],
-      "hours": "Mo 12:00-23:00; Tu off; We-Th 12:00-23:00; Fr-Su 10:00-23:00"
+      "hours": "Mo 12:00-23:00; Tu off; We-Th 12:00-23:00; Fr-Su 10:00-23:00; 26 Dec 12:30-24:00 (food to 18:00); 27-30 Dec 10:00-23:30 (food to 19:00); 31 Dec 10:00-23:00 (food to 20:00); 1 Jan 12:00-21:00 (food to 19:00); 2-3 Jan 10:00-23:00 (food to 19:00); 4-7 Jan closed"
     },
     "commie": {
       "type": "Pub",
@@ -64,7 +64,7 @@
       "links": {
         "website": "https://www.saddleworthmuseum.co.uk"
       },
-      "hours": "Mo-Su 13:00-16:00"
+      "hours": "Mo-Su 13:00-16:00; 31 Dec & 1 Jan closed"
     },
     "uppermill-civic-hall": {
       "type": "Community hall",
@@ -86,7 +86,7 @@
       "links": {
         "website": "https://www.theoldbellinn.co.uk"
       },
-      "hours": "Mo-Th 12:00-20:00; Fr-Sa 12:00-21:00; Su 12:00-19:00 (restaurant)"
+      "hours": "Mo-Th 12:00-20:00; Fr-Sa 12:00-21:00; Su 12:00-19:00 (restaurant); 26 Dec 12:00-19:00; 31 Dec food 12:00-20:00, then a DJ"
     },
     "white-lion": {
       "type": "Pub",
@@ -107,7 +107,7 @@
         "Film nights",
         "Delph Library inside"
       ],
-      "hours": "Library: Tu-Th 14:00-17:00; Fr-Sa 10:00-13:00 · bar open around shows"
+      "hours": "Library: Tu-Th 14:00-17:00; Fr-Sa 10:00-13:00, closed until Tu 5 Jan 14:00 · bar open around shows"
     },
     "swan": {
       "type": "Pub",
@@ -129,7 +129,7 @@
         "Tapas",
         "Canalside"
       ],
-      "hours": "Mo 17:00-21:00; Tu off; We-Th 12:00-22:00; Fr-Sa 12:00-23:00; Su 12:00-21:00",
+      "hours": "Mo 17:00-21:00; Tu off; We-Th 12:00-22:00; Fr-Sa 12:00-23:00; Su 12:00-21:00; 28 Dec 12:00-21:00",
       "address": "21-23 Wool Road, Dobcross, OL3 5NS"
     },
     "grandpa-greenes": {
@@ -198,7 +198,7 @@
       "links": {
         "website": "https://www.thewhitehart.co.uk"
       },
-      "hours": "Bar: Mo-Tu 16:00-23:00; We-Sa 12:00-24:00; Su 12:00-23:00"
+      "hours": "Bar: Mo-Tu 16:00-23:00; We-Sa 12:00-24:00; Su 12:00-23:00; 26 Dec closed; 27-30 Dec from 12:00; 31 Dec 12:00-01:00; 1 Jan from 13:00; 2 Jan from 12:00; 4-6 Jan closed; 7 Jan from 16:00"
     },
     "rams-head-inn": {
       "type": "Restaurant",
@@ -208,7 +208,7 @@
         "Farm shop",
         "Moorland setting"
       ],
-      "hours": "Mo-Tu off; We-Th 12:00-17:30; Fr 12:00-21:30; Sa 10:00-21:30; Su 10:00-20:30"
+      "hours": "Mo-Tu off; We-Th 12:00-17:30; Fr 12:00-21:30; Sa 10:00-21:30; Su 10:00-20:30; Last food orders over New Year: 26 Dec closed; 27 Dec 10:00-19:30; 28-30 Dec 12:00-16:30; 31 Dec 10:00-20:30; 1 Jan closed; 2-3 Jan 10:00-17:30"
     },
     "printers-arms": {
       "type": "Pub",
@@ -263,7 +263,7 @@
         "2-for-£15 cocktails Sun–Thu",
         "Outdoor seating"
       ],
-      "hours": "Mo off; Tu-Th 12:00-22:30 (food till 20:15); Fr-Sa 12:00-01:00 (food till 20:45); Su 12:00-22:30 (food till 18:45)"
+      "hours": "Mo off (open bank holidays); Tu off; We-Th 12:00-22:30 (food till 20:15); Fr-Sa 12:00-01:00 (food till 20:45); Su 12:00-22:30 (food till 18:45)"
     },
     "saddleworth-hotel": {
       "blurb": "Scarlotti's, the hotel's restaurant, is open to residents and large private bookings only. A public reopening is planned for 2027, alongside a new spa.",
@@ -293,13 +293,13 @@
       "dropLinks": ["website"]
     },
     "royal-george": {
-      "hours": "Mo-Sa 12:00-23:00; Su 12:00-22:30"
+      "hours": "Mo-Sa 12:00-23:00; Su 12:00-22:30; 26 Dec 12:00-21:00 (food to 18:00); 31 Dec 12:00-01:00 (food to 20:00); 1 Jan 12:00-20:00 (food to 18:00)"
     },
     "kingfisher": {
-      "hours": "Mo-Su 11:00-23:00"
+      "hours": "Mo-Su 11:00-23:00; 31 Dec 11:00-01:00; 1 Jan 11:00-22:00"
     },
     "old-original-inn": {
-      "hours": "Mo-Fr 16:00-23:30; Sa 13:00-23:30; Su 13:00-22:30"
+      "hours": "Mo-Fr 16:00-23:30; Sa 13:00-23:30; Su 13:00-22:30; 31 Dec & 1 Jan from 13:00"
     },
     "roebuck-inn": {
       "hours": "Mo-Su from 12:00 (food last orders 19:30-20:30)"
@@ -387,7 +387,7 @@
         "Cheese counter",
         "Deli"
       ],
-      "hours": "Mo-Tu off; We-Fr 10:00-17:00; Sa 09:00-17:00; Su 11:00-16:00"
+      "hours": "Mo off; Tu-Sa 09:00-17:00; Su 10:00-16:00"
     },
     "golden-house": {
       "village": "Greenfield",
@@ -456,7 +456,8 @@
       "blurb": "Greek restaurant on Lees High Street serving kleftiko, souvlaki and moussaka, in the former La Bella.",
       "tags": [
         "Greek"
-      ]
+      ],
+      "hours": "Mo 17:00-22:00; Tu off; We-Th 17:00-22:00; Fr 17:00-23:00; Sa 15:00-23:00; Su 15:00-21:00"
     },
     "diggle-chippy": {
       "address": "152 Huddersfield Road, Diggle, OL3 5PF",
@@ -481,7 +482,8 @@
     },
     "lees-spice-lounge": {
       "village": "Lees",
-      "address": "73 High Street, Lees, OL4 3BN"
+      "address": "73 High Street, Lees, OL4 3BN",
+      "hours": "Mo-Th 17:00-23:00; Fr-Sa 17:00-24:00; Su 15:00-22:00; 26 Dec 15:30-24:00"
     },
     "lees-tandoori": {
       "village": "Lees",
@@ -528,6 +530,24 @@
     },
     "satellite-centre": {
       "dropLinks": ["website"]
+    },
+    "weavers-arms": {
+      "hours": "Mo-Th 14:00-23:00; Fr-Sa 12:00-01:00; Su 12:00-23:30; 26 Dec, 31 Dec & 1 Jan 12:00-01:00"
+    },
+    "village-manor-bakery": {
+      "hours": "Su-Mo off; Tu-Fr 08:00-17:00 (café to 14:30); Sa 08:00-14:30; 26-28 Dec closed; 29-30 Dec 08:00-17:00; 31 Dec 08:00-14:00; 1-3 Jan closed"
+    },
+    "old-cobblers": {
+      "hours": "Mo 10:00-15:00; Tu-Sa 10:00-18:00; Su 10:00-16:00"
+    },
+    "kobe-coffee": {
+      "hours": "Mo-Su 09:00-16:30"
+    },
+    "diggle-lock": {
+      "hours": "Mo-Tu off; We-Fr 09:00-16:00; Sa-Su 10:00-16:00"
+    },
+    "fresca": {
+      "hours": "Mo-We off; Th-Sa 12:00-21:30; Su 12:00-20:00"
     }
   },
   "customVenues": [
@@ -2183,7 +2203,7 @@
         "website": "https://www.oldham.gov.uk/directory_record/15597/uppermill_library",
         "phone": "01457 872777"
       },
-      "hours": "Mo-Th 09:00-19:00; Fr 09:00-17:00; Sa 09:30-13:00"
+      "hours": "Mo-Th 09:00-19:00; Fr 09:00-17:00; Sa 09:30-13:00; Closed until Sa 2 Jan, 09:30"
     },
     {
       "id": "uppermill-methodist",
@@ -2393,7 +2413,7 @@
       "links": {
         "website": "https://dobcrossvillagestore.com/"
       },
-      "hours": "Mo-Fr 07:00-20:00; Sa-Su until 18:00"
+      "hours": "Mo-Fr 08:30-17:30; Sa 08:30-12:30; Su 08:30-11:30 (shop only, no post office)"
     },
     {
       "id": "top-house",
@@ -2503,7 +2523,7 @@
         "website": "https://rugerfjord.co.uk/",
         "instagram": "https://www.instagram.com/ruger.fjord/"
       },
-      "hours": "Mo-We off; Th-Su times vary, see their website"
+      "hours": "Mo-We off; Sandwiches Th-Fr 11:00-18:45, Sa-Su 11:00-14:00; Tasting menu Th-Fr 19:30, Sa 15:30 & 19:30, Su 16:00"
     },
     {
       "id": "alora-coffee",
@@ -2534,7 +2554,8 @@
         "New 2026",
         "Live music"
       ],
-      "links": {}
+      "links": {},
+      "hours": "Hours not published; 3 Jan closed"
     },
     {
       "id": "pick-me-up-co",
@@ -2587,7 +2608,8 @@
       ],
       "links": {
         "website": "https://saltuppermill.co.uk/"
-      }
+      },
+      "hours": "Booking times over New Year: 25-29 Dec closed; 30 Dec 17:00-20:45; 31 Dec 16:00-20:00; 1 Jan 13:00-18:45; 2 Jan 17:00-20:45; 3 Jan 13:00-18:45"
     },
     {
       "id": "the-cotton",
@@ -2966,8 +2988,8 @@
       "start": "2026-08-13",
       "end": "2027-08-31",
       "offer": "2 courses £19.90 · 3 for £24.90",
-      "description": "Includes a 10oz rump among the mains. Steak-collection night menu runs Fridays and Saturdays too.",
-      "source": "http://42high.co.uk/wp-content/uploads/2026/02/42-Day-Early-Bird-Menu.pdf"
+      "description": "Includes a 10oz rump among the mains. Steak-collection night menu runs Fridays and Saturdays too. The menu link on their site was broken on Christmas Day, so ring 01457 761858 to confirm the price.",
+      "source": "https://42high.co.uk/"
     },
     {
       "id": "abaco-small-plate-thu",
