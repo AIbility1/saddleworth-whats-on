@@ -22,7 +22,7 @@ paint([-122, 27, -112, 38], (x, z, o) => o > 12 && o < 17.5 && x < -117 + .448 *
 paint([-157, -6, -145, 2], (x, z) => Math.abs(x + 130.7 - .728 * (z - 25)) < 2.3, TAR);
 paint([-81, 86, -74.5, 91.6], (x, z) => x > -80 + (z - 86) * .9, TAR); // the fork of Hopkinson Close
 paint([65, -30, 70, -26.5], () => true, TAR); // a hole in Spring Street
-paint([26.6, -34, 32, 1.2], () => true, [[0, 255, 0], [0, 0, 0]]);
+paint([25.2, -34, 32, 1.2], () => true, [[0, 255, 0], [0, 0, 0]]);
 paint([-146, 10, -122, 34], (x, z, o) => { const m = -130.7 + .728 * (z - 25); return o < .4 && z > 12 && x > m - 2.6 && x < m + (o < -1.5 ? 2.9 : 1.7); }, TAR);
 const crc = (b) => { let c = ~0; for (const v of b) { c ^= v; for (let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0xedb88320 : c >>> 1; } return ~c >>> 0; }, chunk = (t, d) => { const b = Buffer.concat([Buffer.from(t), d]), l = Buffer.alloc(4), c = Buffer.alloc(4); l.writeUInt32BE(d.length); c.writeUInt32BE(crc(b)); return Buffer.concat([l, b, c]); };
 const write = (f, I) => { const st = I.W * I.ch, raw = Buffer.alloc((st + 1) * I.H); for (let y = 0; y < I.H; y++) { raw[y * (st + 1)] = y ? 2 : 0; for (let i = 0; i < st; i++) raw[y * (st + 1) + 1 + i] = (I.out[y * st + i] - (y ? I.out[(y - 1) * st + i] : 0)) & 255; } const h = Buffer.alloc(13); h.writeUInt32BE(I.W, 0); h.writeUInt32BE(I.H, 4); h[8] = 8; h[9] = { 1: 0, 3: 2, 4: 6 }[I.ch]; fs.writeFileSync(f, Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', h), chunk('IDAT', zlib.deflateSync(raw, { level: 9 })), chunk('IEND', Buffer.alloc(0))])); };
