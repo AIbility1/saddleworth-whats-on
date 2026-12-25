@@ -137,7 +137,9 @@ export function makeRides({ scene, cam, me, U, room, surf, yc, kerbs, onStreet, 
   function set(k) {
     if (!RIDES[k] || k === kind) return kind; if (model) model.g.visible = false; kind = k; now = RIDES[k]; v = steer = lean = look = 0; me.vx = me.vz = 0; me.clear = now.clear || .75; model = null;
     if (k !== 'walk') { model = made[k] ||= BUILD[k](P.m); if (!model.g.parent) scene.add(model.g); model.g.visible = true; me.pitch = k === 'car' ? -.03 : -.1; }
-    if (k === 'car') { if (!DF) roads(); if (road(me.x, me.z) < 1.2) { const p = nearest(me.x, me.z); if (p) [me.x, me.z] = p; else { onChange(kind = 'walk', now = RIDES.walk); model.g.visible = false; model = null; me.clear = .75; return kind; } }
+    if (k === 'car') { if (!DF) roads(); if (road(me.x, me.z) < 1.2) { const p = nearest(me.x, me.z); if (p) [me.x, me.z] = p; else { onChange(kind = 'walk', now = RIDES.walk); model.g.visible = false; model = null; me.clear = .75; return kind; } 
+      // point it along the road: the way you were already facing if the road goes there, otherwise the nearest way that does
+      let best = me.yaw, most = -1e9; for (let i = -18; i <= 18; i++) { const h = me.yaw + i * Math.PI / 18; let d = 0; while (d < 30 && road(me.x - Math.sin(h) * d, me.z - Math.cos(h) * d) >= 1) d += .5; const n = d - Math.abs(i) * .55; if (n > most) { most = n; best = h; } } me.yaw = best; }
       let best = me.yaw, bs = -1; for (let i = 0; i < 24; i++) { const a = me.yaw + i / 24 * Math.PI * 2, s = clearRun(me.x, me.z, a, road, 1) * (1.15 + .35 * Math.cos(a - me.yaw)); if (s > bs) { bs = s; best = a; } } me.yaw = best; }
     me.y = surf(me.x, me.z); onChange(kind, now); return kind;
   }
@@ -155,5 +157,5 @@ export function makeRides({ scene, cam, me, U, room, surf, yc, kerbs, onStreet, 
     cam.position.set(x + c * R.side, me.y + R.eye + jig, z - s * R.side); cam.rotation.set(clamp(me.pitch + slope * .85, -1.2, 1.2), me.yaw + look, clamp(lean, -.3, .3) * .45, 'YXZ');
     P.light(); const mph = Math.round(av * 2.237); if (model.show) model.show(mph); if ($('mph').textContent !== String(mph)) $('mph').textContent = mph;
   }
-  return { set, step, get kind() { return kind; }, get riding() { return kind !== 'walk'; }, get speed() { return v; }, turnHead: (d) => { look = clamp(look + d, -2.6, 2.6); }, hold: (on) => { held = on; }, roadAt: (x, z) => { if (!DF) roads(); return road(x, z); }, map: () => { if (!DF) roads(); return DF; } };
+  return { set, step, hide: () => { const m = model; if (m) m.g.visible = false; return () => { if (m && m === model) m.g.visible = true; }; }, get kind() { return kind; }, get riding() { return kind !== 'walk'; }, get speed() { return v; }, turnHead: (d) => { look = clamp(look + d, -2.6, 2.6); }, hold: (on) => { held = on; }, roadAt: (x, z) => { if (!DF) roads(); return road(x, z); }, map: () => { if (!DF) roads(); return DF; } };
 }
