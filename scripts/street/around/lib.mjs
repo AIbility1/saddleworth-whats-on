@@ -2,6 +2,8 @@
 import fs from 'node:fs'; import path from 'node:path'; import { DL, BOX } from './tile.mjs';
 export const N = new Map(), W = new Map(), R = new Map();
 const c = Math.cos(53.5488 * Math.PI / 180); export const scene = (lat, lon) => { const X = (lon + 2.0055) * 111320 * c * .99985 + .5, Y = (lat - 53.5488) * 111290 - .8; return [-(X + 17.71) * .5167 - (Y + 88.08) * .8562, -((X + 17.71) * .8562 - (Y + 88.08) * .5167)]; };
+// a width on the map in metres: "3.5", "12ft" or 12'
+export const metres = (s) => (parseFloat(s) || 0) * (/ft|'/.test(s || '') ? .3048 : 1);
 export const pts = (w) => w.nodes.map((i) => N.get(i)).filter(Boolean).map((n) => n.s || scene(n.lat, n.lon));
 export const osmFiles = () => { const o = []; for (const d of DL) if (fs.existsSync(d)) for (const f of fs.readdirSync(d).sort()) if (/^(up-|osm_).*\.json$/.test(f)) o.push(path.join(d, f)); return o; };
 // where a file's square lies, from its first lines, without reading all of it
