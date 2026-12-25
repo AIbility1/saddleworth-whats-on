@@ -1,5 +1,5 @@
 // The named routes that cross the modelled land, laid along the map's own paths: routes.json
-import fs from 'node:fs';import {W as WY,N as ND,pts,scene} from './lib.mjs';
+import fs from 'node:fs';import {W as WY,N as ND,pts,scene} from './lib.mjs';import {DL} from './tile.mjs';
 const r1=v=>Math.round(v*10)/10,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const OSM=id=>'https://www.openstreetmap.org/relation/'+id;
 export const DEF=[
@@ -12,8 +12,8 @@ export const DEF=[
  {id:'bridle',n:'Pennine Bridleway, on the old railway',rel:50288,via:[[1025,-541],[214,-351],[-42,-248],[-484,4],[-847,191],[-1164,84],[-1247,92]],who:['walk','bike','horse'],from:'Higher Arthurs, Greenfield',to:'the lane above Ryefields',post:'Pennine Bridleway',back:'Greenfield',
   note:'The bed of the old Delph branch railway, nearly level, along the back of the village. Locally the Saddleworth Linear.',whole:'205 miles, Middleton Top to Ravenstonedale',also:[9296700,9987076],src:[OSM(50288),OSM(9296700),'https://www.nationaltrail.co.uk/en_GB/trails/pennine-bridleway/']}];
 const LATER=[{id:'donkey',n:'Delph Donkey trail',rel:9296762,who:['walk','bike','horse'],why:'Starts just beyond the edge of the modelled land, by Moorgate, and runs to Delph.',src:[OSM(9296762),'https://www.oldham.gov.uk/info/200393/parks_countryside_and_canals/678/brownhill']}];
-export function routes({OUT,X0,X1,ZA,ZB,Hat,Z0,ROADS,MASK,log,at,inCore}){
- const G=new Map(),P=new Map(),RL=new Map(JSON.parse(fs.readFileSync('routes-osm.json')).elements.map(r=>[r.id,r])),hwOf=new Map(ROADS.map(r=>[r.id,r])),add=(a,b,e)=>{if(!G.has(a))G.set(a,[]);G.get(a).push([b,e])};
+export function routes({OUT,OX0:X0,OX1:X1,OZ0:ZA,OZ1:ZB,Hat,Z0,ROADS,MASK,log,at,inCore}){
+ const G=new Map(),P=new Map(),RL=new Map(JSON.parse(fs.readFileSync(DL.map(d=>d+'/routes-osm.json').find(f=>fs.existsSync(f)))).elements.map(r=>[r.id,r])),hwOf=new Map(ROADS.map(r=>[r.id,r])),add=(a,b,e)=>{if(!G.has(a))G.set(a,[]);G.get(a).push([b,e])};
  for(const w of WY.values()){const t=w.tags||{},h=t.highway;if(!h||(t.access==='private'&&!t.designation&&!/yes|designated/.test(t.foot||''))||t.foot==='no'||/construction|proposed/.test(h))continue;const n=w.nodes.filter(i=>ND.get(i));for(const i of n)if(!P.has(i))P.set(i,scene(ND.get(i).lat,ND.get(i).lon));for(let i=1;i<n.length;i++){const a=P.get(n[i-1]),b=P.get(n[i]),e={l:Math.hypot(a[0]-b[0],a[1]-b[1]),w};add(n[i-1],n[i],e);add(n[i],n[i-1],e)}}
  const near=([x,z])=>{let b=null,d=1e9;for(const [i,p] of P){const e=Math.hypot(p[0]-x,p[1]-z);if(e<d&&G.has(i)){d=e;b=i}}return b};
  const go=(a,b,mem)=>{const D=new Map([[a,0]]),pr=new Map(),Q=new Set([a]),done=new Set();while(Q.size){let x=null,d=1e9;for(const q of Q)if(D.get(q)<d){d=D.get(q);x=q}Q.delete(x);done.add(x);if(x===b)break;for(const [y,e] of G.get(x)||[]){if(done.has(y))continue;const k=mem.has(e.w.id)?.4:/primary|secondary/.test(e.w.tags.highway)?1.8:/footway|path|track|bridle|cycle|steps/.test(e.w.tags.highway)?1:1.2,c=d+e.l*k;if(c<(D.get(y)??1e9)){D.set(y,c);pr.set(y,[x,e]);Q.add(y)}}}const o=[];for(let x=b;x!==a&&pr.has(x);){const [p,e]=pr.get(x);o.push([x,e]);x=p}return o.reverse()};

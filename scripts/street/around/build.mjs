@@ -1,0 +1,8 @@
+// Builds one tile from its downloads: node build.mjs TILE [DOWNLOADS] [OUT]. With no OUT the files go straight into app/street/data, where the page reads them.
+import path from 'node:path'; import fs from 'node:fs'; import { spawnSync } from 'node:child_process';
+const [tile, dl = 'dl', out] = process.argv.slice(2).filter((a) => !a.startsWith('--')), T = JSON.parse(fs.readFileSync(new URL('./tiles.json', import.meta.url))).tiles[tile];
+if (!T && !out) { console.log('which tile? ' + tile + ' is not in tiles.json, and a test box needs an OUT folder'); process.exit(2); }
+const here = import.meta.dirname, to = path.resolve(out || path.join(here, '../../../app/street/data', T.dir)); fs.mkdirSync(to, { recursive: true }); const t0 = Date.now();
+for (const s of ['around2', 'clutter', 'alive', 'steps']) { const r = spawnSync(process.execPath, ['--max-old-space-size=6000', path.join(here, s + '.mjs'), tile, dl, to, ...process.argv.filter((a) => a.startsWith('--'))], { stdio: 'inherit' }); if (r.status) { console.log(s + ' failed'); process.exit(1); } }
+const L = ['around.json', 'around.gz', 'around1.png', 'around2.png', 'around3.png', 'cover.png', 'clutter.json', 'alive.json', 'steps.json'], zlib = await import('node:zlib'); let n = 0; for (const f of L) { const b = fs.readFileSync(path.join(to, f)); n += /json$/.test(f) ? zlib.gzipSync(b).length : b.length; }
+const a = T ? (T.box[1] - T.box[0]) * (T.box[3] - T.box[2]) / 1e6 : 0; console.log(tile, 'built in', Math.round((Date.now() - t0) / 1000) + ' s,', (n / 1e6).toFixed(2) + ' MB to download' + (a ? ', ' + (n / 1e6 / a).toFixed(2) + ' a square kilometre' : ''));

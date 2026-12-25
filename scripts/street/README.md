@@ -47,16 +47,28 @@ Weather, for anyone changing the street:
 
 ## The country round Uppermill (`scripts/street/around/`)
 
-Run these from an empty working folder outside the repo; the downloads are about 200 MB and are not kept here.
+It is built in tiles: boxes that touch and never overlap, listed in `tiles.json`. `home` is Uppermill and the hills beside it, and its files lie in `app/street/data`; the others lie in `app/street/data/r/<tile>/`, the same files in the same format. A tile is worked out from the map and the survey 60 m past its own edge, always in the same order, and then cut, so the row of points two tiles share is the same in both.
 
-1. `node <repo>/scripts/street/around/get.mjs`: roads, paths, walls, buildings and street furniture from OpenStreetMap (`up-*.json`).
-2. `node <repo>/scripts/street/around/more.mjs`: 1 m ground and surface heights from the Environment Agency (`l-*.tif`). Needs the first village's `wide.json`, which is in this folder.
-3. `node <repo>/scripts/street/around/up.mjs`: the hill side, up to Pots and Pans and Dick Hill (`up-g.json` to `up-j.json` and more `l-*.tif`). One download at a time: the height service turns you away if you hurry it.
-   Then `node <repo>/scripts/street/around/routes-get.mjs`: the named walking and riding routes (`routes-osm.json`). For the far hills, also copy in from `data-raw`: `tour/dtm10-*.tif`, `overpass-basemap.json` as `far-map.json` and `overpass-buildings.json` as `far-buildings.json`.
-4. `node <repo>/scripts/street/around/around2.mjs . out`: about a minute and a half. Writes `around.gz`, `around.json`, `around1-3.png`, `cover.png` (heather, moor grass, bracken, field colours), `far.gz` and `far.png` (the hills to the skyline) and `routes.json`. Every route line in the output should say `inside true`.
-5. `node <repo>/scripts/street/around/clutter.mjs out`: bins, poles, wires, street names and speed limits. Writes `clutter.json`.
-6. `node <repo>/scripts/street/around/alive.mjs out`: parking bays, the network people walk on, picnic tables, and fields for sheep. Writes `alive.json`.
-7. Copy those files into `app/street/data/` (not `top.png`, which is only a picture to check by).
+Downloads (about 200 MB a tile) stay outside the repo, in a folder you name. From anywhere:
+
+1. `node <repo>/scripts/street/around/get.mjs TILE DOWNLOADS` fetches the map (OpenStreetMap) and 1 m heights (Environment Agency). It stops after four minutes: run it again until it says `all here`. It fetches nothing that is in the folder already, in squares of any size (`up-*.json` or `osm_*.json`, and `l-dtm_*.tif`, `l-dsm_*.tif`). `DOWNLOADS` can be several folders with commas between: new files go in the first.
+2. `node <repo>/scripts/street/around/build.mjs TILE DOWNLOADS [OUT]` builds the tile: half a minute to three minutes, up to 2 GB of memory. With no `OUT` the files go into `app/street/data`. `--top` adds `top.png`, a picture from above to check by (do not publish it). It runs `around2.mjs` (ground, roads, houses, walls, trees: `around.json`, `around.gz`, `around1-3.png`, `cover.png`; for home also `far.gz`, `far.png`, `routes.json`), `clutter.mjs` (bins, poles, wires, names, speed limits), `alive.mjs` (parking bays, paths people walk on, fields for sheep) and `steps.mjs`. Each can be run on its own the same way.
+3. `node <repo>/scripts/street/check/seam.mjs TILE_A TILE_B [FOLDER_A FOLDER_B]` proves that two tiles that touch agree along their edge.
+
+For a quick trial, give a box in place of a name: `node build.mjs 0,400,700,1000 DOWNLOADS OUT`.
+
+Things in a tile's files, for whoever draws them: a building, tree, lamp, post, stop, gate or bay is in one tile only, the one its middle is in. Roads, kerbs, walls, rails and canal are cut exactly on the edge. `roads` have the map's way `id`. `water` is ponds and reservoirs as level sheets (`y`, outline, triangles), with their bed 1.5 m down. `cover` says where its own first dot is (`x0`, `z0`). You can walk from tile to tile, so ground with no tile loaded must count as closed; only the outside of them all is shut.
+
+### Facts (`around/facts/<area>.json`)
+
+What somebody local, a photograph or a listing tells us, over the top of the map. `facts/example.txt` shows every part. All are optional, and each entry has its source, or `guess`, in `src`. Points are `[x, z]` in the scene. All the files are read for every tile, so two that touch are told the same.
+
+- `buildings`, by OpenStreetMap way id: `n` name; `s` wall: `dark` old gritstone, `buff` lighter stone, `brick`, `render`; `st` storeys; `e` and `r` eave and ridge in metres above its ground, in place of the survey's; `hand` the area's own module (`app/street/r/<area>.js`) draws it: its whole outline is the one entry in `q`, and its walls still stop you; `gone` leave it out. In `around.json` a building with facts has `id`, and `f` for storeys.
+- `zones`: a shape, and the share of each wall in it (`mix`); `k` keeps it to some kinds of building. A building's own fact or a material on the map beats a zone, and a later zone an earlier one. Which house gets which goes by its id, so it never changes.
+- `roads`: `w` whole width in metres, `side` pavement: 0 none, 1 left, 2 right (as the map draws the way), 3 both; `skip` leave it out.
+- `tags`: corrects any tag of a way or node; `null` takes one off. `skip`: ways or nodes to leave out altogether.
+- `add`: something the map lacks, with map tags. One point is a node; `closed` is a shape. A building here can have the keys of `buildings`, and an `id` of your own.
+- `poles`: which side a street's telephone poles stand (1, -1, or 0 for none).
 
 The rules every part of this world must keep are in `RULES.md`; `node scripts/street/check/world.mjs` tests them (start the preview first). Run it before anything is published.
 
