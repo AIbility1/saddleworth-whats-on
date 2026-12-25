@@ -14,9 +14,6 @@ export const SHOPS = [
   { k: 'auger', t: 'AUGER', bg: '#2c2f33', fg: '#e6e2d8', o: [3039.21, 3376.83], t_: [0.3612, 0.9325], n: [-0.9325, 0.3612], w: 3.42 },
   { k: 'frydays', t: 'FRYDAYS', bg: '#1f4b8c', fg: '#f7f2dc', o: [3020.26, 2816.51], t_: [-0.6349, -0.7726], n: [0.7726, -0.6349], w: 6.2 },
   { k: 'raja', t: 'RAJA BROS  NEWS & GROCERS', bg: '#1f5b3a', fg: '#f4efdc', o: [3028.43, 2826.97], t_: [-0.6298, -0.7768], n: [0.7768, -0.6298], w: 4.52 },
-  { k: 'harrison', t: 'HARRISON JAMES HAIR CO', bg: '#1e1f22', fg: '#d8d2c2', o: [3102.21, 2920.65], t_: [-0.6318, -0.7751], n: [0.7751, -0.6318], w: 4.68 },
-  { k: 'amigos', t: 'AMIGOS BARBERS', bg: '#1d2b44', fg: '#efe9da', o: [3104.66, 2923.78], t_: [-0.616, -0.7878], n: [0.7878, -0.616], w: 3.98 },
-  { k: 'front', t: 'THE FRONT HOUSE', bg: '#2a2d2f', fg: '#ddd0a8', serif: 1, kind: 'pub', o: [3099.26, 2917.03], t_: [-0.6345, -0.7729], n: [0.7729, -0.6345], w: 15.24 },
   { k: 'carpet', t: 'CARPET WORLD NORTH WEST', bg: '#a32a22', fg: '#f5f0e2', o: [2888.56, 2523.46], t_: [0.2993, 0.9542], n: [-0.9542, 0.2993], w: 9 },
   { k: 'diy', t: 'LEES DIY CENTRE', bg: '#214f8f', fg: '#f4f0dc', o: [3494.82, 3446.55], t_: [0.7434, 0.6689], n: [-0.6689, 0.7434], w: 9 },
   { k: 'grot1', t: '', bg: '#3a3d40', fg: '#e8e4d8', o: [2622.67, 2162.12], t_: [-0.9932, 0.1163], n: [-0.1163, -0.9932], w: 5.01 },
@@ -30,7 +27,6 @@ export const SHOPS = [
   { k: 'albion', t: 'ALBION FARM SHOP', bg: '#2f4a33', fg: '#f0ead2', serif: 1, o: [-76.46, 2157.1], t_: [-0.9396, 0.3423], n: [-0.3423, -0.9396], w: 9 },
   { k: 'liberal', t: 'SPRINGHEAD LIBERAL CLUB', bg: '#23313f', fg: '#e8dfc0', serif: 1, kind: 'pub', o: [2863.05, 2454.39], t_: [0.2894, 0.9572], n: [-0.9572, 0.2894], w: 21.82 },
   { k: 'classic', t: 'SADDLEWORTH CLASSIC MOTORCYCLES', bg: '#23262a', fg: '#e2ddd0', o: [-157.02, 2013.18], t_: [-0.498, 0.8672], n: [-0.8672, -0.498], w: 9 },
-  { k: 'tele', t: 'TELEAERIALS', bg: '#24508a', fg: '#f2efe4', o: [3099.45, 3194.03], t_: [-0.1113, 0.9938], n: [-0.9938, -0.1113], w: 6.2 },
   { k: 'asa', t: 'ASA AESTHETICS', bg: '#e9e2dc', fg: '#5a4a48', o: [2110.94, 3684.25], t_: [0.0216, 0.9998], n: [-0.9998, 0.0216], w: 4.78 }
 ];
 // Listed houses of the weaving days: middle of each, and 3 where it has a third floor. They get long rows of windows.
