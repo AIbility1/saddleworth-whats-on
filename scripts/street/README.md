@@ -95,6 +95,8 @@ What somebody local, a photograph or a listing tells us, over the top of the map
 - `add`: something the map lacks, with map tags. One point is a node; `closed` is a shape. A building here can have the keys of `buildings`, and an `id` of your own.
 - `poles`: which side a street's telephone poles stand (1, -1, or 0 for none).
 
+The villages on the "Go to" list are typed into `app/street/data/r/villages.json`: the middle, how far it reaches, and where you are put down. The arrival names, the road signs and the miles on the finger posts all hang on them. After changing that file, or building a tile again, run `node scripts/street/signs.mjs` and then `node scripts/street/check/villages.mjs`, which holds each middle to OpenStreetMap's own point and each set-down to a real road.
+
 The rules every part of this world must keep are in `RULES.md`; `node scripts/street/check/world.mjs` tests them (start the preview first). Run it before anything is published.
 
 What is real and what is a guess:
