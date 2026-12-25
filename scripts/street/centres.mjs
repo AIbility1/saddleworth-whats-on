@@ -5,7 +5,7 @@ import fs from 'node:fs'; import zlib from 'node:zlib'; import path from 'node:p
 const HERE = path.dirname(fileURLToPath(import.meta.url)), DATA = path.join(HERE, '../../app/street/data'), R = process.argv[2] ? path.resolve(process.argv[2]) : path.join(DATA, 'r'), read = (f) => JSON.parse(fs.readFileSync(f, 'utf8')), OUT = path.join(DATA, 'r/centres.json');
 const gz = (f) => { const b = fs.readFileSync(f); return b[0] === 31 ? zlib.gunzipSync(b) : b; }, med = (L) => L.sort((a, b) => a - b)[L.length >> 1], twos = (p) => { const o = []; for (let i = 0; i < p.length; i += 2) o.push([p[i], p[i + 1]]); return o; };
 const out = {};
-for (const [id, tile] of [['lees', 'west-2'], ['delph', 'delph-1']]) {
+for (const [id, tile] of [['lees', 'west-4'], ['delph', 'delph-1']]) {
   const dir = path.join(R.replace(/\{\}/, tile), R.includes('{}') ? '' : tile); if (!fs.existsSync(path.join(dir, 'around.json'))) { console.log(id, 'waits for', dir); continue; }
   const A = read(path.join(dir, 'around.json')), V = read(path.join(DATA, id, 'roads.json')), D = read(path.join(DATA, id, 'street.json')), segs = [];
   for (const r of A.roads) { const p = twos(r.p); for (let i = 1; i < p.length; i++) segs.push([...p[i - 1], ...p[i], r.n || '']); }
