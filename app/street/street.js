@@ -10,7 +10,7 @@ import { makeWeather } from './weather.js';
 import { makeSky } from './sky.js';
 import { AIR } from './air.js';
 import { read, usual } from './climate.js';
-import { DAMP, WET, WETLAND, WHITE, RIPPLE, MIRROR, SHEEN } from './damp.js';
+import { DAMP, WET, WETLAND, WHITE, RIPPLE, MIRROR, SHEEN, SHEENLAND } from './damp.js';
 import { village } from './villages.js';
 import { makeAround } from './around.js';
 import { makeGrass } from './grass.js';
@@ -91,7 +91,7 @@ vec3 nFlat=normal;\n${mp.tex ? 'vec3 mapN=vec3((texture2DGradEXT(normalMap,vNorm
           if(tg>.5&&vA.g>.5){float on=tg<1.5?uPub:tg<2.5?uShop:tg<3.5?uShops:step(vA.b,uHomes)*(.55+.45*fract(tg*.37));if(tg<3.5&&vOp>-.5)on=vOp>.5?(tg<1.5?uOnP:uOnS):.025;
             ${name === 'inner' ? 'vec3 wc=(tg>2.5&&tg<3.5?vec3(.44,.29,.16):vec3(.60,.30,.11))*(.35+.75*vn(vW*1.3+tg));' : 'vec3 wc=diffuseColor.rgb*(tg>1.5&&tg<3.5?vec3(1.15,1.05,.9):vec3(1.3,.85,.45));'}
             reflectedLight.directDiffuse+=wc*on*(.35+ao);}
-          ${tar ? MIRROR : flag ? SHEEN : ''}`);
+          ${tar ? MIRROR : flag ? SHEEN : grd ? SHEENLAND : ''}`);
     }; 
     // paints that are drawn the same way share one program: a phone or PC then has about fifteen to prepare, not seventy
     const key = (cut ? 'cut-' : 'st-') + [stone, tar, flag, grd, name === 'flaky', name === 'inner', name === 'yard' || name === 'lane', name === 'grass' || name === 'hill', !!mp.tex, !!mp.noise].map(Number).join('') + (slate ? 'sl' : '') + (name === 'leafy' ? 'lf' : ''); m.customProgramCacheKey = () => key; return m; };

@@ -6,7 +6,8 @@ export const BLOCK = `layout(std140) uniform Air{vec4 aFog,aGlo,aSun,aGrid,aMist
 vec3 airCol(vec3 v){float m=max(dot(v,aSun.xyz),0.);return aFog.rgb+aGlo.rgb*(pow(m,6.)*.35+pow(m,40.)*.5);}
 float airMist(float up,float d){if(aMist.x<=0.)return 0.;float h=aMist.y,q=clamp(up/h,-8.,60.);return aMist.x*exp(-max(cameraPosition.y-aMist.z,-h)/h)*d*(abs(q)<.02?1.-.5*q:(1.-exp(-q))/q);}`;
 export const AIR = `${BLOCK}
-vec3 airOver(vec3 c,vec3 P){float d=max(length(P),1e-3);return mix(c,airCol(P/d),1.-exp(-aFog.w*d-airMist(P.y,d)));}
+// a sliver of a triangle can come out as not-a-number: call it black, and let the air lie over it
+vec3 airOver(vec3 c,vec3 P){if(!(c.r+c.g+c.b<1e6))c=vec3(0.);float d=max(length(P),1e-3);return mix(c,airCol(P/d),1.-exp(-aFog.w*d-airMist(P.y,d)));}
 float airSun(vec3 w){vec2 g=clamp((w.xz-aGrid.xy)*aGrid.z,0.,${GRID - 1}.-.001),i=floor(g),f=g-i;f=f*f*(3.-2.*f);vec4 s=aSh[int(i.y)*${GRID}+int(i.x)];return mix(mix(s.x,s.y,f.x),mix(s.z,s.w,f.x),f.y);}`;
 
 export function makeAir(rd) {

@@ -64,7 +64,7 @@ export function read(w, ms) {
   w.showery = (c >= 80 && c <= 82) || c === 85 || c === 86 || (w.showers > .1 && w.showers > .5 * w.rain && w.showers < w.rain + .2); const pass = w.showery ? ss(.42, .62, wave(ms / 54e4)) * 1.7 : 1;
   w.fall = w.snowing ? clamp(.35 + w.snow * .5, 0, 1) * Math.min(1, pass) : w.raining ? clamp((.14 + Math.sqrt(w.rain) * .34) * pass, 0, 1) : 0;
   w.low1 = low; w.mid1 = mid; w.high1 = high; w.over = over; w.bright = w.kt ?? dullness(over, high, w.fall); w.sunny = w.kb ?? clamp((1 - over) * (1 - .45 * high), 0, 1);
-  w.wet = clamp(Math.max(w.film / .32, w.raining && w.rain > .05 ? .85 : 0), 0, 1); w.pool = clamp(w.pud / 1.7, 0, 1); w.lying = clamp(w.depth / .03, 0, 1); w.tyres = clamp(Math.min(w.lying, w.road), 0, 1); w.frost = clamp(w.frost, 0, 1) * (1 - w.lying * .5);
+  w.wet = clamp(Math.max(w.film / .32, w.snowing ? 0 : .85 * ss(0, .25, w.rain)), 0, 1); w.pool = clamp(w.pud / 1.7, 0, 1); w.lying = clamp(w.depth / .03, 0, 1); w.tyres = clamp(Math.min(w.lying, w.road), 0, 1); w.frost = clamp(w.frost, 0, 1) * (1 - w.lying * .5);
   // mist lies in the valley on still, clear, damp nights and mornings, when the air is all but at its dew point
   w.mist = ss(1.6, .3, w.temp - w.dew) * ss(13, 5, w.wind) * ss(.85, .35, low) * (w.rain > .1 ? 0 : 1); w.name = nameOf(w); return w; }
 export function nameOf(w) { const c = w.code, r = w.wetRate ?? w.rain; if (c >= 95) return 'Thunder'; if (w.snowing) return w.sleet ? 'Sleet' : w.showery ? 'Snow showers' : 'Snow'; if (c === 56 || c === 57 || c === 66 || c === 67) return 'Freezing rain';
