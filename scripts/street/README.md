@@ -129,6 +129,18 @@ Viewer files: `around.js` (ground, roads, houses), `country.js` (far hills, moor
 
 Credit: © OpenStreetMap contributors (ODbL); Department for Transport road traffic statistics and TfGM timetables (Open Government Licence v3.0); Environment Agency lidar (Open Government Licence v3.0).
 
+### What they look like (`scripts/street/movers/`, `app/street/data/movers/`)
+
+Two pairs of small files, fetched once the street is up: `cars.gz` and `cars.webp`, `folk.gz` and `folk.webp`. `pack.js` opens them. Both are made in Blender:
+
+- `blender -b --factory-startup --python bake.py -- app/street/data/movers` makes the cars. `cars.py` and `sets.py` hold each vehicle as a stack of thirteen outlines and the lines drawn on it (shut lines, windows, lamps, grilles); `shape.py` turns them into a body. `python look.py out.png hatch van` draws them without Blender. The picture holds distances to those lines, not colours, so the edges stay sharp close to. Seats, driver and passengers are worked out behind the glass in `cars.js`.
+- `blender -b --factory-startup --python people.py -- MPFB_DATA PACKS app/street/data/movers` makes the people. `MPFB_DATA` is `src/mpfb/data` in <https://github.com/makehumancommunity/mpfb2>; `PACKS` is a folder with each asset pack below unzipped in a folder of its own name. `human.py` shapes the body, lowers the arms, curls the fingers and puts the joints where `folk.js` bends them (`joints.js`); hats, hood, scarf, bags, skirts and coat tails are made there.
+- `train.js` is the train, still drawn by code. `santa.js` is the old figure made by code, kept for the Santas.
+
+**Sources.** Bodies, clothes, shoes, hair, beard and skins: MakeHuman's core assets and its packs `makehuman_system_assets`, `shirts01`, `hats01`, `hair01` and `bodyparts05`, only the pieces marked CC0 (<https://static.makehumancommunity.org/assets/assetpacks.html>, <https://static.makehumancommunity.org/about/license.html>). The pictures are kept as light and dark only and dyed on the page. The cars are our own; no make is copied. Number plates are two figures, three letters, two figures, which has never been a British form.
+
+**Colours of cars:** new cars registered in 2025, from the SMMT: 27.6% grey, 23.0% black, 15.2% blue, 13.1% white, 6.3% silver, 5.8% red (<https://cardealermagazine.co.uk/grey-remains-supreme-as-britains-favourite-new-car-colour-but-one-shade-surged/321410>). Guesses: how far older cars lean to silver, white and red; how many of each body there are; how dirty they are; what people wear, and their ages, builds and colouring.
+
 ## The landmark buildings (`app/street/landmarks.js`)
 
 Built one at a time from facts, in place of the general rule for houses. Heights are from the 1 m aerial survey, plans from OpenStreetMap. Photographs were learnt from and none is used on the page.

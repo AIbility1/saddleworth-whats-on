@@ -1,8 +1,8 @@
-# Makes app/street/data/movers/cars.gz and cars.png. Run in Blender, which works out how much sky each spot can see:
+# Makes app/street/data/movers/cars.gz and cars.webp. Run in Blender, which works out how much sky each spot can see:
 #   blender -b --factory-startup --python bake.py -- OUT_FOLDER
-import sys, os, json, gzip, struct, numpy as np
+import sys, os, numpy as np, OpenImageIO as oiio
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import cars, sets; from cars import CARS, field; from shape import *; from look import png
+import cars, sets; from cars import CARS, field; from shape import *; import pack
 try: from mathutils.bvhtree import BVHTree; from mathutils import Vector
 except ImportError: BVHTree = None
 DRAFT = os.environ.get("DRAFT")
@@ -119,16 +119,16 @@ def shade(P, N, tri, wheelish):                               # how much sky eac
     return out
 
 if __name__ == '__main__':
-    out = sys.argv[sys.argv.index('--') + 1] if '--' in sys.argv else '.'; os.makedirs(out, exist_ok=True); names = ['small', 'hatch', 'estate', 'suv', 'van', 'pickup', 'busL', 'busR']; A = np.zeros((2048, 2048, 3), np.uint8); head, blob_, F = {}, b'', {}
+    out = sys.argv[sys.argv.index('--') + 1] if '--' in sys.argv else '.'; os.makedirs(out, exist_ok=True); names = ['small', 'hatch', 'estate', 'suv', 'van', 'pickup', 'busL', 'busR']; A = np.zeros((2048, 2048, 3), np.uint8); F, out_ = {}, pack.File()
     enc = lambda v, r: np.clip(np.round((.5 + v / (2 * r)) * 255), 0, 255).astype(np.uint8)
     for i, nm in enumerate(names): D = F[nm] = field(nm)[1] if not DRAFT else {k: (np.repeat(np.repeat(v, 4, 0), 4, 1) if getattr(v, "ndim", 0) >= 2 else v) for k, v in field(nm, 256, 64)[1].items()}; y = i * 256; A[y:y + 256, :1024] = np.stack([enc(D['L'] - .03, .03), enc(D['G'], .06), enc(D['K'], .06)], -1); A[y:y + 256, 1024:] = np.stack([enc(D['H'], .06), enc(D['D'], .06), np.zeros_like(D['L'], np.uint8)], -1); print('skin', nm, flush=True)
-    png(os.path.join(out, 'cars.png'), A)
+    im = oiio.ImageBuf(oiio.ImageSpec(2048, 2048, 3, oiio.UINT8)); im.set_pixels(oiio.ROI(0, 2048, 0, 2048), np.ascontiguousarray(A / 255., np.float32)); im.specmod().attribute('Compression', 'lossless'); im.write(os.path.join(out, 'cars.webp'))
     for i, nm in enumerate(names):
         for lod in range(3):
             m, one = build(nm, lod, F[nm], i); parts = {}
             if lod == 0: H0 = m.done(); tri = (np.concatenate([H0[0], H0[0] * [-1, 1, 1]]), np.concatenate([H0[4], H0[4] + len(H0[0])]))
             for key, q in (('h', m), ('w', one)):
                 if not q.n: continue
-                P, N, UV, M, I = q.done(); ao = shade(P, N, tri, M[:, 1] > 0); n = len(P); b1 = np.round(np.concatenate([P, M[:, 2:3]], 1) * 5000).astype('<i2').tobytes(); b2 = np.concatenate([np.round(N * 127), np.round(ao[:, None] * 127)], 1).astype('i1').tobytes(); b3 = np.round(np.clip(UV, 0, 1) * 65535).astype('<u2').tobytes(); b4 = np.stack([M[:, 0], M[:, 1], np.round(M[:, 3] * 100), M[:, 0] * 0], 1).astype('u1').tobytes(); b5 = I.astype('<u2').tobytes(); b5 += b'\0' * (-len(b5) % 4); parts[key] = [len(blob_), n, len(I) * 3]; blob_ += b1 + b2 + b3 + b4 + b5
-            head[f'{nm}{lod}'] = parts; print(nm, lod, {k: v[1:] for k, v in parts.items()}, flush=True)
-    j = json.dumps(head, separators=(',', ':')).encode(); j += b' ' * (-len(j) % 4); raw = struct.pack('<I', len(j)) + j + blob_; open(os.path.join(out, 'cars.gz'), 'wb').write(gzip.compress(raw, 9, mtime=0)); print('bytes', len(raw), os.path.getsize(os.path.join(out, 'cars.gz')), os.path.getsize(os.path.join(out, 'cars.png')))
+                P, N, UV, M, I = q.done(); ao = shade(P, N, tri, M[:, 1] > 0); I, inv = pack.order(I.ravel(), len(P)); P, N, UV, M, ao = P[inv], N[inv], UV[inv], M[inv], ao[inv]; q = np.round(np.concatenate([P, M[:, 2:3]], 1) * 5000); u = np.round(np.clip(UV, 0, 1) * 65535); parts[key] = [len(P), len(I)]; out_.add(f'{nm}{lod}{key}', I, [*q.T, *u.T], [*np.round(N * 127).T, np.round(ao * 127), M[:, 0], M[:, 1], np.round(M[:, 3] * 100)])
+            print(nm, lod, parts, flush=True)
+    out_.save(os.path.join(out, 'cars.gz')); print('bytes', *(os.path.getsize(os.path.join(out, 'cars' + e)) for e in ('.gz', '.webp')))
