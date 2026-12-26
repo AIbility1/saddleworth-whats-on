@@ -8,6 +8,7 @@ Working copies of the scripts that build `app/street/data`. To run them, put the
    - `fronts.py` and `fronts2.py`: each modelled wall's windows, doors, shopfront, sign and colours. `x` runs left to right as you face the wall, `z` is height above the pavement.
    - `area.py`: the ground away from the High Street, side streets and kerbs, the park, the stepping stones, walls and hedges, the Methodist church and Greene's.
 4. `web.py` (run in Blender) traces soft shading and lamplight, works out where you can walk, and writes `web/street.gz`, `web/street.json`, `web/ground1.png` and `web/ground2.png`. `DRAFT=1` gives a faster build with rough shading.
+   For Uppermill, copy those four files into `app/street/data/` and run `node fix-ground.mjs` every time: it repaints a few spots the build gets wrong, and without it a dirt path cuts across Spring Street and stops a car. `check/crossings.mjs` (part `core`) catches it.
    Then `node pack.mjs` (add `lees delph` for those) splits it into `near.gz`, what the first picture needs, and `rest.gz`, which follows; `small.py` makes the half-size pictures for the first view. The page reads only these. `check/pack.mjs` says if they are older than `street.gz`.
 5. `web_places.py` is `web.py` cut short: it only writes `web/edges.json`. `node places.mjs web/edges.json ../../app/street/data/places.json` then turns that into the front door of each business. Add a new business to the list in `places.mjs`.
 6. `surfaces.py` makes the stone, brick, paving and tarmac now in use (colour, slope and height); it replaces step 2 for those.
@@ -198,3 +199,9 @@ Built one at a time from facts, in place of the general rule for houses. Heights
 Sources: British Listed Buildings and Historic England list entries 1162501, 1067427, 1356384, 1163181, 1356716, 1467726; the listed-building points at planning.data.gov.uk (Open Government Licence v3.0); Wikipedia, "Listed buildings in Saddleworth"; Geograph photographs 3421140, 2670482, 2433032, 2669873, 483904, 5789799, 2379231, 3541445, 2366848, 8268119, 3841029, 948649, 268972, 5970427, 2670539, 2670537 and 6275726 (CC BY-SA 2.0), for reference only.
 
 `tidy.js` takes up pavement, kerbs and yellow lines that the model left lying across a side road. It goes by the ground plan, so a stray one is mended by painting that spot as road in `ground1.png`.
+
+## The look: railway poster
+
+Since 26 December 2026 the map is drawn like an old railway poster (`app/street/styles.js`): a few flat colours, light sorted into steps, every stone, brick, slate and flag drawn. `?look=real` shows the old realistic look. `KIND` says which colour each material takes and `LOOKS.poster` holds the colours, the sky, and dusk and night. A new material needs a line in `KIND` or it keeps its own colour. Trees come from each piece of the map through `trees.grove`. The other looks in that file were the ones not chosen.
+
+Side roads: `between_walls()` in `area.py` slides a side road to the middle of the gap between houses, and prints what it moved (`SLID`).
