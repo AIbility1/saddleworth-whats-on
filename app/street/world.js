@@ -55,7 +55,7 @@ export async function makeWorld({ dir, rd, scene, cam, me, U, M, skin, trees, no
   const tell = (t, on) => { for (const f of ears_) try { f(t, on); } catch (e) { console.error(t.id, e); } };
   const touching = (a, b) => a[0] <= b[1] && a[1] >= b[0] && a[2] <= b[3] && a[3] >= b[2];
   // the long jobs of putting a piece up are cut into slices with room for the street to be drawn in between
-  const slices = (ms, gap) => { let t = performance.now(); return () => (performance.now() - t < ms || world.rush ? null : new Promise((ok) => setTimeout(() => { t = performance.now(); ok(); }, gap))); };
+  const slices = (ms, gap) => { let t = performance.now(); return () => (performance.now() - t < (world.rush ? 120 : ms) ? null : new Promise((ok) => setTimeout(() => { t = performance.now(); ok(); }, gap))); };
   // the graphics card has everything ready (gate.js), or has had long enough
   world.shown = (ms = 5000) => { const g = (window.STREET || {}).gate; return g && !world.rush ? Promise.race([g.idle(), new Promise((ok) => setTimeout(ok, ms))]) : null; };
   async function bring(p) { p.state = 'coming'; try { const t = await makeAround({ piece: p, world, rd, scene, me, U, M, skin, trees, noise, core, touch, rest: p.home ? slices(14, 0) : slices(touch ? 5 : 8, touch ? 12 : 6) }); await world.shown(); if (p.unwanted) { t.drop(); world.unblock(p.id); p.state = null; p.unwanted = false; return; }
