@@ -1,0 +1,3 @@
+{ "about": "Places whose pin, name or front scripts/street/doors.mjs gets wrong. b: the building, by its OpenStreetMap number. at: where to look instead, in metres in the scene. skip: why it gets no sign. src: how we know.", "places": {
+  "village-manor-bakery-eat-in": { "sign": "VILLAGE MANOR  EAT-IN", "src": "the two fronts stand side by side (west.shops.js)" }
+} }

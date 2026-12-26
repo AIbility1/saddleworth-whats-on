@@ -42,7 +42,7 @@ const $ = (i) => document.getElementById(i), clamp = (v, a, b) => Math.min(b, Ma
 const touch = matchMedia('(pointer: coarse)').matches, Q = new URLSearchParams(location.search), canvas = $('c');
 const FINE = Q.has('fine') ? Q.get('fine') !== '0' : !touch; // the passes after the picture: computers only, ?fine=1 or ?fine=0 to choose
 // ?village=dobcross (or ?v=) starts in that village. Lees and Delph can also be opened by themselves, as they were, with &alone
-const ASK = Q.get('village') || Q.get('v'); let TO = Q.has('alone') ? null : await wanted('data/', ASK);
+const ASK = Q.get('village') || Q.get('v'); let TO = Q.has('alone') ? null : await wanted('data/', ASK, Q.get('at'));
 const VG = village(TO ? 'uppermill' : ASK), LAT = VG.lat * Math.PI / 180, LON = VG.lon;
 if (VG.id !== 'uppermill') { document.title = `${VG.title} in 3D — Saddleworth Live`; canvas.setAttribute('aria-label', `${VG.title} in 3D. Use the arrow keys to walk.`); $('load').querySelector('b').textContent = VG.title; if (VG.about) $('about-what').textContent = VG.about; for (const e of document.querySelectorAll('.vname')) e.textContent = VG.name; }
 if (TO) $('load').querySelector('b').textContent = TO.n;
@@ -258,7 +258,7 @@ vec3 nFlat=normal;\n${name === 'leafy' ? 'normal=normalize(normal+vec3(lfN*1.5,0
   const post = FINE ? makePost({ rd, scene, cam }) : null;
   Object.assign(VG, { walk: D.walk, sun: sky.bare, noise: NOISE }); // for the people and the traffic
   let CV = null, PC = null, CO = null, RO = null, HG = null; // the open country and the named routes, once the surroundings are in
-  await CO_.now('Shops, people and lamps…', .66); life = await makeLife({ village: VG, scene, cam, me, U, room, surf, yc, kerbs, canvas, jump: (y, doy, h) => { live = false; setTime(ukTime(y, doy, h)); }, stand: (x, z, yaw, pitch) => { if (ride) ride.set('walk'); Object.assign(me, { x, z, yaw, pitch, vx: 0, vz: 0, y: surf(x, z) }); shadowAt = null; } }).catch((e) => { console.error(e); return null; });
+  await CO_.now('Shops, people and lamps…', .66); life = await makeLife({ village: VG, scene, cam, me, U, room, surf, yc, kerbs, canvas, travel: (p) => PC && PC.to(p.id), jump: (y, doy, h) => { live = false; setTime(ukTime(y, doy, h)); }, stand: (x, z, yaw, pitch) => { if (ride) ride.set('walk'); Object.assign(me, { x, z, yaw, pitch, vx: 0, vz: 0, y: surf(x, z) }); shadowAt = null; } }).catch((e) => { console.error(e); return null; });
   wx = makeWeather({ where: VG.wx, lat: LAT, lon: LON, scene, cam, axis: D.axis, U, onNews: () => { if (window.STREET) setTime(live ? Date.now() : when); } });
   await CO_.now('Setting the light and the weather…', .68); setTime(Q.has('t') ? (live = false, Date.parse(Q.get('t'))) : Date.now()); if (life && Q.has('at')) life.visit(Q.get('at')); step(.016);
   // the first part of the model is what is seen from the usual start; standing anywhere else needs the whole of it

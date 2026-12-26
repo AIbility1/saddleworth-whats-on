@@ -334,12 +334,16 @@
   // places you can stand outside in the 3D streets: place id → its link. A village without its files has no button and no links
   const STREETS = [{ name: 'Uppermill', dir: '', q: '' }, { name: 'Lees', dir: 'lees/', q: 'v=lees' }, { name: 'Delph', dir: 'delph/', q: 'v=delph' }];
   const street3d = {};
-  Promise.all(STREETS.map((s) => fetch(`street/data/${s.dir}places.json`).then((r) => (r.ok ? r.json() : {})).catch(() => ({})))).then((all) => {
+  const file = (f) => fetch(f).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  Promise.all([Promise.all(STREETS.map((s) => file(`street/data/${s.dir}places.json`))), file('street/data/r/doors.json'), file('street/data/r/villages.json')]).then(([all, doors, towns]) => {
     const there = STREETS.filter((s, i) => {
       const ids = Object.keys(all[i]);
       for (const id of ids) street3d[id] = `street/index.html?${s.q ? s.q + '&' : ''}at=${id}`;
       return ids.length;
     });
+    // everywhere else on the 3D map: every other listed place, and every village
+    if (there.length) for (const [id, p] of Object.entries(doors)) street3d[id] ??= `street/index.html?v=${p.v}&at=${id}`;
+    if (there.length) for (const v of towns.villages || []) if (!there.some((s) => s.name === v.n)) there.push({ name: v.n, q: 'v=' + v.id });
     const btn = $('street-btn'), pick = $('street-pick'), url = (s) => 'street/index.html' + (s.q ? '?' + s.q : '');
     btn.hidden = !there.length;
     if (!there.length) return;
