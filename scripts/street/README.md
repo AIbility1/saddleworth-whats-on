@@ -85,6 +85,15 @@ For a quick trial, give a box in place of a name: `node build.mjs 0,400,700,1000
 
 Things in a tile's files, for whoever draws them: a building, tree, lamp, post, stop, gate or bay is in one tile only, the one its middle is in. Roads, kerbs, walls, rails and canal are cut exactly on the edge. `roads` have the map's way `id`. `water` is ponds and reservoirs as level sheets (`y`, outline, triangles), with their bed 1.5 m down. `cover` says where its own first dot is (`x0`, `z0`). You can walk from tile to tile, so ground with no tile loaded must count as closed; only the outside of them all is shut.
 
+### The ordinary houses (`app/street/houses.js`, `around/homes.mjs`, `facts/homes.json`)
+
+- `facts/homes.json` is what street photographs show: 321 photographs on 244 streets, each with what stands on its left and right (wall, and kind of house). To add a street, add a line.
+- `node scripts/street/around/homes.mjs` spreads that to the buildings and writes `app/street/data/homes.json`: two letters a building, in the tile's own order. It takes seconds and needs no downloads. `build.mjs` runs it. If a tile was built since and it was not run, the page says so in the console and falls back to a rule.
+- How sure it is, of 15,273 houses: 1,495 are in a photograph, 379 are in a row with one that is, 123 are in a listed building's entry. The other 13,276 are guesses: 2,150 from like houses on the same street, 3,096 from like houses within 170 m, 8,030 from the shape of the plan and the wall the map or the district gives.
+- Kinds: `w` weavers' cottage or old farmhouse, `v` Victorian row, `e` row with bays, `i` 1920s to 1940s, `p` 1950s to 1980s, `b` bungalow, `s` bungalow with rooms in the roof, `n` since about 1990.
+- `houses.js` has a set of proportions for each kind. A row shares its habits (heads, sills, tiles, gutters); each house in it has its own door, frames, shade and curtains. All of those are drawn by lot, seeded by the building, and are guesses. So are hipped roofs, garden walls, hedges, drives, aerials and where a side window goes: they follow the kind of house, not a photograph of that one.
+- Close to, openings are holes in the wall with the frame set back. Further off the same plan is drawn flat in one mesh, with the same colours. `shade` packs a house's own warmth and lightness into one byte that the stone, brick and roof paints read (`uHouse` in `street.js`).
+
 ### Facts (`around/facts/<area>.json`)
 
 What somebody local, a photograph or a listing tells us, over the top of the map. `facts/example.txt` shows every part. All are optional, and each entry has its source, or `guess`, in `src`. Points are `[x, z]` in the scene. All the files are read for every tile, so two that touch are told the same.

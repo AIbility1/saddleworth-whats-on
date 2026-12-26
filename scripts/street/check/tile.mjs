@@ -16,6 +16,9 @@ const B = area ? area.split(',').map(Number) : [X0, X1, Z0, Z1], core = J.core; 
 const mine = (x, z, e = 0) => x >= B[0] + e && x <= B[1] - e && z >= B[2] + e && z <= B[3] - e, centre = (x, z, e = 3) => !!core && ((x > core[0] - e && x < core[1] + e && z > core[2] - e && z < core[3] + e) || high(x, z)), seen = (x, z) => mine(x, z) && !centre(x, z), rim = (x, z) => Math.min(x - X0, X1 - x, z - Z0, Z1 - z);
 const out = {}, add = (rule, w, x, z, size = 1) => (out[rule] ||= []).push({ what: w, x: Math.round(x), z: Math.round(z), size: +size.toFixed(2) });
 
+// the kinds of houses (around/homes.mjs) are kept in the order of the tile's buildings, so they must be worked out again after every build
+if (T[what]) { const t = JSON.parse(fs.readFileSync(path.join(data, 'homes.json'))).tiles[what]; let s = 0; for (const b of J.b) s = (s * 31 + Math.round((b.q[0].p[0] + b.q[0].p[1] * 3) * 10)) | 0; if (!t || t.n !== J.b.length || t.sum !== s) add('0 run around/homes.mjs', 'homes.json is older than this tile', X0, Z0); }
+
 // bridges, and what you stand on
 const DK = J.decks.map((d) => { const p = []; for (let i = 0; i < d.p.length; i += 3) p.push([d.p[i], d.p[i + 2], d.p[i + 1]]); return { ...d, p, b: [Math.min(...p.map((q) => q[0])) - d.w - 1, Math.max(...p.map((q) => q[0])) + d.w + 1, Math.min(...p.map((q) => q[1])) - d.w - 1, Math.max(...p.map((q) => q[1])) + d.w + 1] }; });
 const deck = (x, z) => { let o = null; for (const d of DK) { if (x < d.b[0] || x > d.b[1] || z < d.b[2] || z > d.b[3]) continue; for (let i = 1; i < d.p.length; i++) { const a = d.p[i - 1], b = d.p[i], ex = b[0] - a[0], ez = b[1] - a[1], l = ex * ex + ez * ez || 1, t = ((x - a[0]) * ex + (z - a[1]) * ez) / l; if (t < -.02 || t > 1.02) continue; const s = Math.abs((x - a[0]) * ez - (z - a[1]) * ex) / Math.sqrt(l); if (s <= d.w && (!o || s < o.s)) o = { d, s, y: lerp(a[2], b[2], clamp(t, 0, 1)) }; } } return o; };
