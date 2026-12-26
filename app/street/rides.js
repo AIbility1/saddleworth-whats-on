@@ -1,6 +1,7 @@
 // Ways to get about that are quicker than running: a bike, a stand-on electric scooter and a car.
 // You see the handlebars or the bonnet in front of you. The bike and the scooter go wherever you can walk; the car keeps to the roads.
 import * as T from './lib/three.street.js';
+import { gloss } from './cars.js';
 const $ = (i) => document.getElementById(i), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t, V = (x, y, z) => new T.Vector3(x, y, z);
 // top: fastest, metres a second · acc: how briskly it gets there · back: fastest in reverse · turn: sharpest turn, radians a second · grip: sideways pull before it runs wide
 // eye: how high you sit or stand · side: how far right of the middle · tilt: how far it leans · clear: how close people may come before they step out of view
@@ -28,7 +29,7 @@ const ring = (R, r, n = 40, m = 10, sq = 1) => sheet(n, m, (u, v) => { const a =
 function paint(U) {
   const all = [], m = (c, rough, metal = 0, o = {}) => { const k = new T.MeshStandardMaterial({ color: c, roughness: rough, metalness: metal, side: T.DoubleSide, ...o }); if (!o.emissive) { k.emissive = new T.Color(c); all.push(k); } return k; };
   // the street lamps are baked into the street, so what you ride picks up a little of their light here
-  return { m, light: (k = 1) => { for (const q of all) q.emissiveIntensity = .015 + .16 * k * U.uLamp.value; } };
+  m.U = U; return { m, light: (k = 1) => { for (const q of all) q.emissiveIntensity = .015 + .16 * k * U.uLamp.value; } };
 }
 const add = (g, geo, mat, x = 0, y = 0, z = 0) => { const o = new T.Mesh(geo, mat); o.position.set(x, y, z); o.frustumCulled = false; g.add(o); return o; };
 
@@ -82,8 +83,8 @@ function scooter(m) {
   return { g, front, wheels: [[w, .125]], pivot: V(0, 0, z), max: .45, show };
 }
 function car(m) {
-  const g = new T.Group(), body = m(0x123a66, .34), trim = m(0x0b0c0e, .88), soft = m(0x08090a, .9), chrome = m(0xb7bcc1, .3, .8), felt = m(0x3b3a38, .95);
-  body.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <aomap_fragment>', 'reflectedLight.indirectSpecular*=.34;'); }; body.customProgramCacheKey = () => 'body';
+  const g = new T.Group(), body = m(0x1f4a7c, .10), trim = m(0x0b0c0e, .88), soft = m(0x08090a, .9), chrome = m(0xb7bcc1, .3, .8), felt = m(0x3b3a38, .95);
+  gloss(body, m.U); // the same paint as every other car
   // bonnet: crowned, with a crease down each side
   add(g, sheet(22, 36, (u, v) => { const x = (v - .5) * 2, nose = Math.pow(u, 3), w = .80 - .07 * u * u; return V(x * w, .985 - .075 * u - .13 * nose - .07 * Math.pow(Math.abs(x), 3.2) + .016 * Math.exp(-Math.pow((Math.abs(x) - .62) / .07, 2)) * (1 - nose), -1.2 - u * (1.02 - .10 * x * x)); }), body);
   add(g, sheet(4, 24, (u, v) => { const x = (v - .5) * 1.5; const X = x * 1.08, e = .974 - .07 * Math.pow(Math.abs(X / .8), 3.2); return V(X, lerp(.90, e, Math.min(1, u * 1.5)), -1.06 - u * .16); }), soft);
@@ -103,8 +104,14 @@ function car(m) {
   for (const s of [-1, 1]) add(g, bar([[s * .3 - .1, .985, -1.17], [s * .3 + .12, .99, -1.13], [s * .3 + .34, .992, -1.1]], .006, 6), soft); // wipers at rest
   // steering wheel, right-hand drive, with your hands on it
   const col = new T.Group(), sw = new T.Group(); col.position.set(.36, .925, -.62); col.rotation.x = .38; const rim = add(sw, ring(.182, .0155, 48, 12), soft); rim.rotation.y = Math.PI / 2;
-  add(sw, sheet(10, 24, (u, v) => { const a = v * Math.PI * 2, r = .062 * Math.sin(Math.min(1, u * 1.2) * Math.PI / 2); return V(Math.cos(a) * r * 1.15, Math.sin(a) * r, .012 * (1 - u) - .012); }), trim); for (const a of [0, Math.PI, -Math.PI / 2]) add(sw, bar([[Math.cos(a) * .05, Math.sin(a) * .05, -.004], [Math.cos(a) * .174, Math.sin(a) * .174, 0]], (w) => .013 - .003 * w, 8), chrome);
-  const glove = m(0x9c6b4f, .8), sleeve = m(0x16273a, .95); for (const s of [-1, 1]) { const a = s > 0 ? .5 : Math.PI - .5, c = Math.cos(a) * .182, q = Math.sin(a) * .182; add(sw, bar([[c + s * .012, q - .05, .012], [c + s * .016, q, .02], [c - s * .004, q + .045, .012]], (w) => .022 + .008 * Math.sin(w * Math.PI), 10), glove); for (let i = 0; i < 4; i++) { const f = -.034 + i * .022; add(sw, bar([[c + s * .012, q + f, .024], [c + s * .022, q + f, -.008], [c - s * .008, q + f, -.022]], .0095, 7, 4), glove); } add(sw, bar([[c + s * .02, q - .04, .03], [c + s * .05, q - .12, .12], [c + s * .03, q - .26, .34]], (w) => .026 + .018 * w, 10), sleeve); }
+  add(sw, sheet(10, 24, (u, v) => { const a = v * Math.PI * 2, r = .062 * Math.sin(Math.min(1, u * 1.2) * Math.PI / 2); return V(Math.cos(a) * r * 1.15, Math.sin(a) * r, .012 * (1 - u) - .012); }), trim); for (const a of [0, Math.PI, -Math.PI / 2]) add(sw, bar([[Math.cos(a) * .05, Math.sin(a) * .05, -.004], [Math.cos(a) * .174, Math.sin(a) * .174, 0]], (w) => .015 - .003 * w, 10), trim);
+  const skin = m(0xb98468, .62), sleeve = m(0x16273a, .95), cuff = m(0x101a28, .95), tip = (r) => (w) => r * Math.pow(Math.max(.0004, Math.sin(Math.PI * clamp(w, .02, .98))), .28);
+  for (const s of [-1, 1]) { const a = s > 0 ? .5 : Math.PI - .5, c = Math.cos(a) * .182, q = Math.sin(a) * .182;
+    add(sw, bar([[c + s * .034, q - .058, .034], [c + s * .026, q - .02, .034], [c + s * .022, q + .018, .028], [c + s * .014, q + .044, .018]], (w) => tip(.0245)(w) * (1 + .22 * Math.sin(w * 3)), 16, 7), skin); // the back of the hand
+    for (let i = 0; i < 4; i++) { const f = -.026 + i * .0205, l = i === 0 ? .85 : 1; add(sw, bar([[c + s * .026, q + f, .032], [c + s * .034 * l, q + f + .002, .006], [c + s * .018, q + f + .002, -.021], [c - s * .010 * l, q + f, -.019]], tip(.0102 - (i === 0 ? .0012 : 0)), 12, 6), skin); }
+    add(sw, bar([[c + s * .020, q - .030, .040], [c - s * .002, q + .004, .034], [c - s * .010, q + .034, .024]], tip(.0118), 12, 7), skin); // thumb along the rim
+    add(sw, bar([[c + s * .036, q - .046, .040], [c + s * .044, q - .078, .070]], (w) => .0215 + .003 * w, 16), skin); add(sw, bar([[c + s * .043, q - .074, .064], [c + s * .046, q - .086, .078]], .030, 16), cuff);
+    add(sw, bar([[c + s * .044, q - .078, .070], [c + s * .055, q - .14, .15], [c + s * .035, q - .27, .36]], (w) => .029 + .018 * w + .0014 * Math.sin(w * 46), 16, 14), sleeve); }
   col.add(sw); g.add(col);
   let last = -1; const show = (mph) => { if (mph === last) return; last = mph; cx.fillStyle = '#0a0c0f'; cx.fillRect(0, 0, 256, 128); cx.lineWidth = 7; cx.strokeStyle = '#39424c'; cx.beginPath(); cx.arc(128, 84, 66, Math.PI * .95, Math.PI * 2.05); cx.stroke(); cx.strokeStyle = '#e07a4f'; cx.beginPath(); cx.arc(128, 84, 66, Math.PI * .95, Math.PI * (.95 + 1.1 * Math.min(1, mph / 40))); cx.stroke(); cx.fillStyle = '#f3f6f8'; cx.textAlign = 'center'; cx.font = '700 50px system-ui, sans-serif'; cx.fillText(mph, 128, 92); cx.font = '600 18px system-ui, sans-serif'; cx.fillStyle = '#9aa7b2'; cx.fillText('mph', 128, 116); tx.needsUpdate = true; }; show(0);
   return { g, wheels: [], turnWheel: sw, max: .5, show };
