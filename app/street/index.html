@@ -17,7 +17,7 @@
   #tips { left: 50%; bottom: 22px; transform: translateX(-50%); padding: 9px 16px; font-size: 14px; white-space: nowrap; transition: opacity .5s; } #tips.off { opacity: 0; pointer-events: none; }
   #stick { display: none; position: fixed; left: calc(22px + env(safe-area-inset-left)); bottom: calc(26px + env(safe-area-inset-bottom)); width: 120px; height: 120px; border-radius: 50%; background: rgba(255, 253, 248, .22); border: 2px solid rgba(255, 253, 248, .65); touch-action: none; } #stick i { position: absolute; left: 50%; top: 50%; width: 52px; height: 52px; margin: -26px; border-radius: 50%; background: rgba(255, 253, 248, .9); }
   #run { right: calc(16px + env(safe-area-inset-right)); bottom: calc(20px + env(safe-area-inset-bottom)); min-width: 92px; height: 48px; padding: 0 18px; border-radius: 99px; font-weight: 700; touch-action: manipulation; } #run[aria-pressed=true] { background: var(--accent); color: #fff; }
-  #load { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; background: #22262c; color: #f4efe6; transition: opacity .6s; z-index: 5; } #load b { font-size: 24px; display: block; } #load.off { opacity: 0; pointer-events: none; }
+  #load { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; background: #22262c; color: #f4efe6; transition: opacity .6s; z-index: 5; } #load b { font-size: 24px; display: block; } #load.off { opacity: 0; pointer-events: none; } #load i { display: block; height: 4px; border-radius: 2px; } #load div > i { width: 220px; margin: 14px auto 0; background: #ffffff22; overflow: hidden; } #load div > i[hidden] { display: none; } #load-b { background: #ffd98a; transform: scaleX(0); transform-origin: left; transition: transform .3s; }
   #about { inset: 0; margin: auto; width: min(520px, calc(100vw - 24px)); height: fit-content; max-height: calc(100vh - 24px); overflow: auto; padding: 18px 20px; z-index: 4; } #about h2 { margin: 0 0 6px; font-size: 19px; } #about p { margin: 8px 0; } #about a { color: var(--accent); } #about button { min-height: 44px; padding: 0 20px; border: 0; border-radius: 99px; background: #f3ece2; font-weight: 600; }
   #ride { right: calc(16px + env(safe-area-inset-right)); bottom: calc(78px + env(safe-area-inset-bottom)); min-width: 92px; height: 48px; padding: 0 16px; border-radius: 99px; font-weight: 700; white-space: nowrap; touch-action: manipulation; }
   #rides { right: calc(16px + env(safe-area-inset-right)); bottom: calc(134px + env(safe-area-inset-bottom)); padding: 6px; display: flex; flex-direction: column; min-width: 140px; z-index: 3; } #rides button { min-height: 46px; padding: 0 14px; border: 0; border-radius: 10px; background: none; text-align: left; font-weight: 600; } #rides button[aria-pressed=true] { background: #f6e3d8; }
@@ -68,7 +68,7 @@
 <section id="events" class="panel side" aria-label="What’s on" hidden></section>
 <section id="goto" class="panel side" aria-label="Go to another village" hidden></section>
 <section id="walks" class="panel side" aria-label="Walking and riding routes" hidden></section>
-<div id="load"><div><b>Uppermill High Street</b><span id="load-t">Loading the street…</span></div></div>
+<div id="load"><div><b>Uppermill High Street</b><span id="load-t" role="status">Loading the street…</span><i><i id="load-b"></i></i></div></div>
 <script type="module" src="street.js"></script>
 </body>
 </html>

@@ -13,6 +13,10 @@ export function makeGate({ rd, scene, cam, targets }) {
   const bytes = (m) => { let n = 2e4; const g = m.geometry; if (g) { for (const a of Object.values(g.attributes)) n += (a.array || a.data.array).byteLength; if (g.index) n += g.index.array.byteLength; } return n + (m.instanceMatrix ? m.instanceMatrix.array.byteLength : 0); };
   const made = async (L) => { while (!L.every((p) => p.isReady())) await new Promise((ok) => setTimeout(ok, 40)); };
   return {
+    // the first picture: only what is in it is made ready, and all else waits its turn, soonest first what shares its materials with something seen
+    async first(seen, tell) { const K = new Map(), was = rd.getRenderTarget(); for (const m of seen) if (!K.has(kind(m))) K.set(kind(m), m); const L = [...K.values()]; for (const t of targets) { rd.setRenderTarget(t); rd.compile({ traverse: (f) => L.forEach(f), traverseVisible() {} }, cam, scene); } rd.setRenderTarget(was);
+      const P = [...rd.info.programs], t0 = performance.now(); for (;;) { const n = P.filter((p) => p.isReady()).length; tell(n, P.length); if (n === P.length || performance.now() - t0 > 45000) break; await new Promise((ok) => setTimeout(ok, 40)); }
+      for (const n of K.keys()) kinds.set(n, { m: null, L: [], done: true }); for (const o of [...scene.children]) if (!o.isLight && !o.isCamera) hold(o); },
     frame() { // before each picture
       if (fresh.length) { for (const o of fresh) hold(o); fresh = []; }
       for (const t0 = performance.now(); todo.length && busy < 6 && performance.now() - t0 < 6;) { const E = todo.splice(0, 1), was = rd.getRenderTarget(), few = { traverse: (f) => E.forEach((e) => f(e.m)), traverseVisible() {} }; busy++; // the lights are the scene's own

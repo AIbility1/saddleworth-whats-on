@@ -11,6 +11,7 @@ export const marks = (q, t) => { const f = Math.min(1, Math.max(0, t / q.deep));
 export function moveThings({ list = [], M, yc, gz, kerbs, WK, WC }) {
   const spots = (x, set) => { for (let j = 0; j < WK.ny; j++) for (let i = 0; i < WK.nx; i++) { const u = WK.x0 + i * WK.s, v = WK.z0 + j * WK.s; for (const [px, pz] of x) { const d = Math.hypot(u - px, v - pz); if (d < 1.3) WC[j * WK.nx + i] = set(d, WC[j * WK.nx + i]); } } };
   for (const { from, to, by, of, posts } of list) { for (const n of of) { const seen = new Set(); if (M[n]) M[n].traverse((o) => { const P = o.geometry && o.geometry.attributes.position; if (!P || seen.has(P)) return; seen.add(P); const A = P.array; for (let i = 0; i < A.length; i += 3) { const x = A[i], z = A[i + 2] - yc(x), k = kerbs(x); if (x < from || x > to || z < k[0] - 1.2 || z > k[1] + 1.2) continue; A[i] = x + by; A[i + 1] += gz(x + by) - gz(x); A[i + 2] += yc(x + by) - yc(x); } P.needsUpdate = true; }); }
+    if (!WC) continue; // the second part of the model: the ground plan has been put right already
     const at = (d) => posts.flatMap((x) => [[x + d, yc(x + d) + kerbs(x + d)[0] - .6], [x + d, yc(x + d) + kerbs(x + d)[1] + .62]]); spots(at(0), () => 255); spots(at(by), (d, was) => Math.min(was, Math.max(0, (d - .1) * 255))); }
 }
 

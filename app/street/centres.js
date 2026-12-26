@@ -6,6 +6,7 @@ import { clamp } from './build.js';
 import { makeSlabs } from './slabs.js';
 import { makeSignals } from './signals.js';
 import { leanPanes } from './glass.js';
+import { whole } from './pack.js';
 
 // what the country already draws, and what only fits the centre's own ground
 const LEFT = /^(tar|flag|yellow|line|grass|grd|hill|lane|yard|tree\d|leaf\d)$/, ROOF = /^(slate|dark|buff|brick|brickp|render|renderd|cope|stonew|lgrey|mgrey|dgrey|timb)$/;
@@ -18,7 +19,7 @@ export async function makeCentres({ dir, scene, AR, me, paint, xmas, noCast, unp
   let slice = performance.now(); const rest = () => (AR.rush || performance.now() - slice < (touch ? 5 : 8) ? null : new Promise((ok) => setTimeout(() => { slice = performance.now(); ok(); }, 10)));
 
   async function bring(c, t) { c.state = 'coming'; const at = dir + c.id + '/', G = new T.Group(); try {
-    const [D, places, raw] = await Promise.all([fetch(at + 'street.json').then((r) => r.json()), fetch(at + 'places.json').then((r) => r.json()), fetch(at + 'street.gz').then((r) => { if (!r.ok) throw new Error(r.url + ' ' + r.status); return r.arrayBuffer(); }).then(unpack)]);
+    const [[D, raw], places] = await Promise.all([whole(at), fetch(at + 'places.json').then((r) => r.json())]);
     const K = D.walk, H = new Int16Array(raw.slice(K.o, K.o + K.nx * K.ny * 2)), to = (x, z) => [c.cos * x + c.sin * z + c.x, -c.sin * x + c.cos * z + c.z], floor = (x, z) => { const i = clamp(Math.round((x - K.x0) / K.s), 0, K.nx - 1), j = clamp(Math.round((z - K.z0) / K.s), 0, K.ny - 1); return H[j * K.nx + i] / 100; };
     // the two surveys of the ground differ by a hand here and there: every building is moved up or down to stand on the country's
     const CS = 6, W = Math.ceil((K.nx - 1) * K.s / CS) + 1, N = Math.ceil((K.ny - 1) * K.s / CS) + 1; let gap = new Float32Array(W * N); for (let j = 0; j < N; j++) { await rest(); for (let i = 0; i < W; i++) { const x = K.x0 + i * CS, z = K.z0 + j * CS, [u, v] = to(x, z); gap[j * W + i] = clamp(AR.land(u, v) - floor(x, z) - c.y, -1.5, 1.5); } } for (let n = 0; n < 2; n++) { const was = gap; gap = new Float32Array(W * N); for (let j = 0; j < N; j++) for (let i = 0; i < W; i++) { let s = 0, k = 0; for (let a = -1; a < 2; a++) for (let b = -1; b < 2; b++) if (i + a >= 0 && i + a < W && j + b >= 0 && j + b < N) { s += was[(j + b) * W + i + a]; k++; } gap[j * W + i] = s / k; } }
