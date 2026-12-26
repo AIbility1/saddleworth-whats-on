@@ -6,4 +6,4 @@ rm -f web/street.gz web/street.json web/places.json
 "${BLENDER:-blender}" -b -t 8 -P "$H/village.py" -- "$PWD" > build.log 2>&1
 grep -E "Error|Traceback|BYTES|missed|^IN ROAD|^walkable|^REACH.*(NO|blocked)|NO EDGE|NO PLACE" build.log
 if grep -q "^Traceback" build.log || [ ! -s web/street.gz ] || [ ! -s web/places.json ]; then echo BUILD FAILED; tail -5 build.log; exit 1; fi
-mkdir -p "$A" && cp web/street.gz web/street.json web/places.json web/ground1.png web/ground2.png "$A/" && ls -la web/street.gz
+mkdir -p "$A" && cp web/street.gz web/street.json web/places.json web/ground1.png web/ground2.png "$A/" && ls -la web/street.gz && node "$H/pack.mjs" "$v"

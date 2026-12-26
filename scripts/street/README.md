@@ -8,6 +8,7 @@ Working copies of the scripts that build `app/street/data`. To run them, put the
    - `fronts.py` and `fronts2.py`: each modelled wall's windows, doors, shopfront, sign and colours. `x` runs left to right as you face the wall, `z` is height above the pavement.
    - `area.py`: the ground away from the High Street, side streets and kerbs, the park, the stepping stones, walls and hedges, the Methodist church and Greene's.
 4. `web.py` (run in Blender) traces soft shading and lamplight, works out where you can walk, and writes `web/street.gz`, `web/street.json`, `web/ground1.png` and `web/ground2.png`. `DRAFT=1` gives a faster build with rough shading.
+   Then `node pack.mjs` (add `lees delph` for those) splits it into `near.gz`, what the first picture needs, and `rest.gz`, which follows; `small.py` makes the half-size pictures for the first view. The page reads only these. `check/pack.mjs` says if they are older than `street.gz`.
 5. `web_places.py` is `web.py` cut short: it only writes `web/edges.json`. `node places.mjs web/edges.json ../../app/street/data/places.json` then turns that into the front door of each business. Add a new business to the list in `places.mjs`.
 6. `surfaces.py` makes the stone, brick, paving and tarmac now in use (colour, slope and height); it replaces step 2 for those.
 7. `three-entry.js` lists the parts of three.js bundled into `app/street/lib` with esbuild.
