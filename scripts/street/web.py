@@ -156,7 +156,7 @@ for m,(b,u) in B.items():
     if m in HID: continue
     o=len(VS);b.verts.index_update();VS+=[v.co.copy() for v in b.verts];PS+=[[o+v.index for v in f.verts] for f in b.faces]
 # the one ground surface, 1.5 m squares, tucked just under the High Street's own paving
-HD=HT.copy();HD=np.where((OO>-.2)&(OO<13.7),gzv(XX)+np.interp(OO,[-.2,.5,2.5,4,12.3,13.1,13.7],[.105,.09,.03,-.3,-.3,.085,.105]),HD);HD=np.where(LANE,np.minimum(HD,LV-np.where((XX>19)&(XX<26.4),.3,.05)),HD);SK=(OO>1.5)&(OO<12.6)|BMASK
+HD=HT.copy();HD=np.where((OO>-.2)&(OO<13.7),gzv(XX)+np.interp(OO,[-.2,.5,2.5,4,12.3,13.1,13.7],[.105,.09,.03,-.3,-.3,.085,.105]),HD);HD=np.where(LANE,np.minimum(HD,LV-np.where((XX>fv_(FW)+.1)&(XX<fv_(FE)-.1),.3,.05)),HD);SK=(OO>1.5)&(OO<12.6)|BMASK
 gs=3;ys_,xs_=np.arange(0,ny_,gs),np.arange(0,nx_,gs);gN=len(xs_);GV_=[(AX0+i*AS,AY0+j*AS,float(HD[j,i])) for j in ys_ for i in xs_]
 GF_=[(a:=j*gN+i,a+1,a+gN+1,a+gN) for j in range(len(ys_)-1) for i in range(gN-1) if not(SK[ys_[j],xs_[i]] and SK[ys_[j],xs_[i+1]] and SK[ys_[j+1],xs_[i]] and SK[ys_[j+1],xs_[i+1]])]
 # where the river goes under the High Street: open the bank slope across the arch, and carry the water through

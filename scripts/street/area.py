@@ -47,6 +47,39 @@ def edge_(b,k):
             if ux[0]*side<0: ux=(-ux[0],-ux[1]);o=q
             return dict(o=o,ux=ux,L=L,seg=[],b=b)
     return False
+# ---- a side road keeps clear of the houses: where a wall stands inside its width, its line slides to the middle of the room there is. The map is good to a metre or so,
+# and its line can sit nearer one side than the road really does. Nothing moves beside the main street, where the openings are set out by hand
+def between_walls(ways,blds,wide,still):
+    seg=np.array([(*a,*b) for b_ in blds for ps in [[loc(*q) for q in b_['p']]] for a,b in zip(ps,ps[1:]+ps[:1])]);out=[];said=[]
+    for t,p,i in ways:
+        w=wide(t)
+        if not w or t.get('bridge') or t.get('tunnel') or len(p)<2: out.append((t,p,i));continue
+        q=[p[0]]
+        for a,b in zip(p,p[1:]): n=max(1,round(math.dist(a,b)));q+=[(a[0]+(b[0]-a[0])*k/n,a[1]+(b[1]-a[1])*k/n) for k in range(1,n+1)]
+        A=np.array(q);n=len(q);T=A[np.minimum(np.arange(n)+2,n-1)]-A[np.maximum(np.arange(n)-2,0)];T/=np.maximum(1e-9,np.hypot(T[:,0],T[:,1]))[:,None];N=np.stack([-T[:,1],T[:,0]],1);s=np.zeros(n)
+        for k in range(n):
+            if still(*q[k]): continue
+            r=[9.,9.];d=seg[:,2:]-seg[:,:2];o=seg[:,:2]-A[k]
+            for e,g in ((0,1),(1,-1)):   # how far to a wall, straight out on each side
+                m=N[k]*g;c=m[0]*d[:,1]-m[1]*d[:,0];c=np.where(np.abs(c)<1e-9,1e-9,c);u=(o[:,0]*d[:,1]-o[:,1]*d[:,0])/c;v=(o[:,0]*m[1]-o[:,1]*m[0])/c;h=u[(u>0)&(v>=0)&(v<=1)];r[e]=min(9.,h.min()) if len(h) else 9.
+            L,R=r;h=min(w,max(1.3,(L+R)/2-.2));s[k]=np.clip(h-(L-.2) if L-.2<h else -(h-(R-.2)) if R-.2<h else 0,-2.2,2.2)*(-1)
+        if not np.abs(s).max()>.15: out.append((t,p,i));continue
+        near=[(np.array(ps),ps) for ps in ([loc(*q) for q in b_['p']] for b_ in blds) if min(math.hypot(ps[0][0]-x,ps[0][1]-y) for x,y in q[::4])<60]
+        def tight(X):   # how much of the road's width the walls take, all along it
+            f=0
+            for x,y in X:
+                e=9
+                for a_,ps in near:
+                    b_=np.roll(a_,-1,0);d=b_-a_;u=np.clip(((x-a_[:,0])*d[:,0]+(y-a_[:,1])*d[:,1])/np.maximum(1e-9,(d**2).sum(1)),0,1);g=float(np.hypot(x-a_[:,0]-u*d[:,0],y-a_[:,1]-u*d[:,1]).min());e=min(e,-g if g<4 and inpoly(np.array(x),np.array(y),ps) else g)
+                f+=max(0,w-e)**2
+            return f
+        soft=lambda s,m:np.convolve(np.pad(s,m,mode='edge'),np.ones(2*m+1)/(2*m+1),'valid')*np.clip(np.minimum(np.arange(n),np.arange(n)[::-1])/4,0,1)
+        tries=[soft(np.array([max(s[max(0,k-3):k+4],key=abs) for k in range(n)]),4),soft(s,2),soft(s,5)];was=tight(A);got=[tight(A+N*c[:,None]) for c in tries];k=int(np.argmin(got))
+        if got[k]>was*.9: out.append((t,p,i));continue
+        s=tries[k]
+        said.append((t.get('name') or t['highway'],[round(v) for v in A[np.abs(s).argmax()]],round(float(np.abs(s).max()),1)));out.append((t,[tuple(v) for v in A+N*s[:,None]],i))
+    print('SLID',said);return out
+WY=between_walls(WY,W['b'],lambda t:0 if t.get('name') in('High Street','Court Street') else {'residential':2.7,'unclassified':2.7,'tertiary':2.7,'service':1.9}.get(t.get('highway'),0),lambda x,y:-14<-(y+yc(x))<28)
 # ---- the height of the ground
 nx_,ny_=int((AX1-AX0)/AS)+1,int((AY1-AY0)/AS)+1;XX,YY=np.meshgrid(np.linspace(AX0,AX1,nx_),np.linspace(AY0,AY1,ny_))
 DT=np.fromfile(D+'/dtm.bin','<f4').reshape(660,660).astype('f8')
@@ -65,8 +98,9 @@ def pull(H,mask,val,R):   # hold the ground to a level here and ease it back to 
         for a,b in ((0,1),(2,1),(1,0),(1,2),(0,0),(2,2),(0,2),(2,0)): k=.7 if a!=1 and b!=1 else 1;S=S+k*dd[a:a+H.shape[0],b:b+H.shape[1]];C=C+k*w[a:a+H.shape[0],b:b+H.shape[1]]
         new=~have&(C>0);d[new]=(S[new]/C[new]);dist[new]=s*AS*.92;have|=new
     t=np.clip(dist/R,0,1);t=t*t*(3-2*t);return H+np.where(have,d*(1-t),0)
-OO=-(YY+ycv(XX));LANE=(XX>18.6)&(XX<26.8)&(YY>-2)&(YY<46);LV=np.zeros(XX.shape)
-for j,i in zip(*np.nonzero(LANE)): LV[j,i]=sz(XX[j,i],YY[j,i])+(.12 if not 20.1<XX[j,i]<25.3 else 0)
+OO=-(YY+ycv(XX));fv_=lambda f:np.interp(YY,[p[0] for p in f.pts],[p[1] for p in f.pts])
+LANE=(XX>fv_(FW)-.3)&(XX<fv_(FE)+.3)&(YY>-2)&(YY<CY1);LV=np.zeros(XX.shape)
+for j,i in zip(*np.nonzero(LANE)): LV[j,i]=sz(XX[j,i],YY[j,i])+(.12 if not KW(YY[j,i])<XX[j,i]<KE(YY[j,i]) else 0)
 COR=(OO>-.2)&(OO<13.7);NEARC=(OO>-1.9)&(OO<15.4)&~COR
 fx_=COR|LANE|NEARC;vl_=np.where(COR|NEARC,gzv(XX)+.105,LV)
 for key,(m,el,k) in FR.items():
@@ -157,6 +191,7 @@ for t,p,i in WY:
     h=t.get('highway');n=t.get('name')
     if h in RD and n!='High Street': path_(SETT if t.get('surface') in('sett','cobblestone') or i in(0,) else TAR,p,2.7 if h!='service' else 1.9)
     elif h in('footway','path','pedestrian','steps') and not t.get('ford'): path_(SETT if t.get('surface')=='sett' else FLAG if h=='steps' or t.get('surface')=='paving_stones' else YARD if t.get('surface') in('compacted','dirt') else TAR,p,1.05)
+_y=[-2+k for k in range(CY1+3)];area_(FLAG,[(FW(y),y) for y in _y]+[(FE(y),y) for y in _y[::-1]]);area_(TAR,[(KW(y),y) for y in _y]+[(KE(y),y) for y in _y[::-1]])   # Court Street, as built in scene.py
 for t,p,i in WY:
     if t.get('leisure')=='playground': area_(RUB,p)
     if t.get('leisure')=='outdoor_seating': area_(FLAG,p)
@@ -181,7 +216,7 @@ def pieces(p,st=1.6):
         L=math.hypot(b[0]-a[0],b[1]-a[1]);n=max(1,math.ceil(L/st))
         for k in range(n):
             q,r=[(a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t) for t in (k/n,(k+1)/n)];mx,my=(q[0]+r[0])/2,(q[1]+r[1])/2
-            if not(AX0+2<mx<AX1-2 and AY0+2<my<AY1-2) or -1.0<-(my+yc(mx))<14.2 or 17.5<mx<27.5 and -3<my<46 or any(nm and min(min(math.hypot(e_[0]-c[0],e_[1]-c[1]) for c in st) for e_ in(q,r))<ww-.15 for _t,st,_z,ww,nm in STREETS) or any(math.hypot(mx-g[0],my-g[1])<g[2] for g in GAPS): continue
+            if not(AX0+2<mx<AX1-2 and AY0+2<my<AY1-2) or -1.0<-(my+yc(mx))<14.2 or 17.5<mx<31.8 and -3<my<CY1 or any(nm and min(min(math.hypot(e_[0]-c[0],e_[1]-c[1]) for c in st) for e_ in(q,r))<ww-.15 for _t,st,_z,ww,nm in STREETS) or any(math.hypot(mx-g[0],my-g[1])<g[2] for g in GAPS): continue
             yield q,r
 def wall_(p,h=1.0,m='dark',cap='kerb',w=.17,down=.6):
     for a,b in pieces(p):
@@ -265,7 +300,7 @@ def kerbs():   # raised pavements and kerbs along the named side streets
                 if d.length<.2: continue
                 p0,p2=Vector(q[max(0,k-1)]),Vector(q[min(len(q)-1,k+2)]);n0=(b-p0).normalized();n1=(p2-a).normalized();n0=Vector((-n0.y,n0.x))*s;n1=Vector((-n1.y,n1.x))*s;za,zb=z[k],z[k+1];g0,g1=(lambda o:ground(*(a+n0*o))),(lambda o:ground(*(b+n1*o)));P=lambda o,h:[(*(a+n0*o[0]),g0(o[0])+h[0]),(*(b+n1*o[0]),g1(o[0])+h[0]),(*(b+n1*o[1]),g1(o[1])+h[1]),(*(a+n0*o[1]),g0(o[1])+h[1])];za,zb=g0(w),g1(w)
                 m=a+n0*(w+.7);oo=-(m.y+yc(m.x))
-                if -.6<oo<14.1 or 15<m.x<32 and m.y<48 or not(AX0+3<m.x<AX1-3 and AY0+3<m.y<AY1-3): continue
+                if -.6<oo<14.1 or 15<m.x<33 and m.y<CY1 or not(AX0+3<m.x<AX1-3 and AY0+3<m.y<AY1-3): continue
                 if any(st is not q and min(math.hypot(m.x-r[0],m.y-r[1]) for r in st[::2])<ww+.9 for _,st,_z,ww,_n in STREETS): continue
                 quad('kerb',P((w,w),(-.05,.11)));quad('kerb',P((w,w+.15),(.11,.11)))
                 quad('flag',P((w+.15,w+2.0),(.11,.11)));quad('kerb',P((w+2.0,w+2.0),(.11,-.3)))
