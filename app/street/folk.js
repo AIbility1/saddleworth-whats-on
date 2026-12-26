@@ -27,13 +27,13 @@ else if(b==4||b==5){float s=b==4?1.:-1.;vec3 A=b==4?iM.xyz:iN.xyz;vec2 X=b==4?iX
 else if(b==1){float k=1.+max(0.,.93-iB.x)*.62;p=(p-vec3(0.,1.5,0.))*k+vec3(0.,1.5,0.);tx(p,n,iF.z*w.x,vec3(0.,1.55,uEye.z-.10));ty(p,n,iB.w*w.x,vec3(0.,0.,uEye.z-.10));}
 ty(p,n,iM.w*up,vec3(0.));tz(p,n,iF.w*up,vec3(0.,${HIP},0.));tx(p,n,iB.z*up,vec3(0.,${HIP},0.));p.x+=iN.w*smoothstep(${ANK},${HIP},position.y/8000.);
 p*=iB.x;ty(p,n,iA.w,vec3(0.));if(!on)p=vec3(0.);vec3 transformed=p+iA.xyz;vec3 objectNormal=n;float sd0=fract(iD.w);bool aged=sd0>=.5;vP=uv;if(pal==0&&uv.x>0.)vP.y+=(aged?${(170 / 1024).toFixed(6)}:0.)+(pt==0&&uJ.x<.18?${(340 / 1024).toFixed(6)}:0.);if(pal==4&&fract(sd0*23.7)>.5)vP.y+=${(192 / 1024).toFixed(6)};
-vCol=pal==0||pal==8?unp(iC.x):pal==1?unp(iC.y):pal==2?unp(iC.z):pal==3?unp(iC.w):pal==4?unp(iD.y):pal==5?unp(iD.x):pal==6?vec3(.62,.61,.58):pal==9?mix(vec3(.42,.42,.41),vec3(fract(sd0*31.),fract(sd0*47.),fract(sd0*59.))*.22+.02,step(.35,fract(sd0*17.))):pal==10?vec3(.06):vec3(.018);vBr=unp(iC.y);vK=vec4(float(pal),aP.z/255.,floor(iD.w)/100.,sd0);`;
+vCol=pal==0||pal==8?unp(iC.x):pal==1?unp(iC.y):pal==2?unp(iC.z):pal==3?unp(iC.w):pal==4?unp(iD.y):pal==5?unp(iD.x):pal==6?vec3(.62,.61,.58):pal==9?mix(vec3(.42,.42,.41),mix(vec3(.10,.16,.26),vec3(.20,.19,.18),fract(sd0*31.))*(.25+fract(sd0*47.)),step(.45,fract(sd0*17.))):pal==10?vec3(.06):vec3(.018);vBr=unp(iC.y);vK=vec4(float(pal),aP.z/255.,floor(iD.w)/100.,sd0);`;
 // the picture's detail, dyed; then eyes, brows and lids
 const FRAG = `int pl=int(vK.x+.5);float sd=vK.w*91.,ro=.86;vec3 q=vO,col=vCol;vec4 tx4=vP.x>0.?texture2D(uPic,vP):vec4(.5,.5,.5,1.);vec3 d3=tx4.rgb*2.;float near=smoothstep(9.,2.5,distance(cameraPosition,vWp)),ax=abs(q.x);
 if(pl==1){if(tx4.a<.42)discard;float st=vP.x>0.?d3.g:1.;col*=.30+.72*st*st;ro=.52;}
 else if(pl==0){col*=vP.x>0.?mix(vec3(1.),d3,.85):vec3(.99,1.01,1.03);ro=.58;if(!gl_FrontFacing)col=vec3(.045,.014,.012);float lip=(q.y-uMouth.y)/.0075;col=mix(col,vec3(.10,.028,.024),.62*exp(-lip*lip*3.)*smoothstep(.030,.018,ax)*step(uEye.z-.02,q.z)*step(.0001,vP.x));if(vP.x>0.){float f=step(uEye.z-.05,q.z);vec2 e=vec2(ax-uEye.x,q.y-uEye.y);
   col*=1.-.28*f*exp(-pow(e.x/.019,2.)-pow((e.y-.006)/.013,2.));float lid=length(vec2(e.x/.0172,(e.y-.0015)/.0092));col=mix(col,vec3(.018,.012,.010),f*.75*smoothstep(1.22,1.0,lid)*smoothstep(-.004,.003,e.y));
-  float u=(ax-uEye.x+.002)/.0205,br=smoothstep(1.,.35,length(vec2(u,(e.y-.0205-.0035*(1.-u*u)+.0015*u)/.0036)))*(.65+.5*vn(vec3(q.x*900.,q.y*260.,sd)));col=mix(col,vBr*.55+.004,clamp(br*f,0.,1.)*.80);}
+  float u=(ax-uEye.x+.002)/.0205,br=smoothstep(1.,.3,length(vec2(u,(e.y-.0205-.0035*(1.-u*u)+.0015*u)/.0042)))*(.65+.5*vn(vec3(q.x*900.,q.y*260.,sd)));col=mix(col,vBr*.55+.004,clamp(br*f,0.,1.)*.80);}
   col*=.93+.14*vn(vec3(q*140.+sd));}
 else if(pl==8){vec3 c=q-vec3(sign(q.x)*uEye.x,uEye.yz);float r=length(c.xy);vec3 iris=mix(vec3(.075,.040,.020),vec3(.075,.12,.15),step(.45,fract(sd*3.7)));col=mix(vec3(.40,.375,.355),iris*(.6+.9*smoothstep(.002,.006,r)),smoothstep(.0064,.0056,r));col=mix(col,vec3(.004),smoothstep(.0028,.0022,r));col=mix(col,vec3(.004),.5*smoothstep(.0050,.0062,r)*smoothstep(.0068,.0062,r));col*=mix(.35,1.,smoothstep(.0085,.001,c.y));ro=.12;}
 else if(pl==4){col*=mix(vec3(1.),d3,.8);ro=.48;if(q.y<.022)col=mix(vec3(.02),col*.5,.25);}
@@ -41,7 +41,7 @@ else if(pl==6){col*=.75+.4*vn(vec3(q*31.+sd));ro=.45;}
 else if(pl==2||pl==3||pl==5||pl==9||pl==10){float w1=vn(vec3(q.x*9.,q.y*22.,q.z*9.)+sd);col*=vP.x>0.?mix(vec3(1.),d3,pl==3?.62:.8):vec3(.86+.26*w1);float th=vn(vec3(q*460.));col*=1.-.22*near*(th-.4);
   if(pl==5&&q.y>1.55){float a=atan(q.x,q.z-uEye.z+.09);col*=.70+.38*smoothstep(.2,.5,abs(fract(a*17.)-.5));}
   if(pl==2&&vP.x<=0.&&near>.01)col*=1.-.16*near*smoothstep(.3,.5,abs(fract(atan(q.x,q.z)*46.)-.5));}
-if(!gl_FrontFacing&&(pl==2||pl==3||pl==9))col*=.3;diffuseColor.rgb=col;`;
+if(!gl_FrontFacing&&(pl==2||pl==3||pl==9))col*=.3;if(pl==2||pl==3||pl==5)col=mix(vec3(dot(col,vec3(.3,.59,.11))),col,pl==3?.55:.62+.25*fract(sd*5.3))*.88;diffuseColor.rgb=col;`;
 // folds in cloth, quilting on some jackets, and hair that lies in strands
 const FOLD = `{float fr=smoothstep(26.,4.,distance(cameraPosition,vWp));if(pl==2||pl==3||pl==5||pl==9){bool puff=pl==2&&fract(vK.w*37.3)>.70&&vP.x>0.;vec3 k=vec3(vO.x*7.,vO.y*17.+vO.x*5.,vO.z*7.)+sd;vec3 w=vec3(vn(k)-.5,vn(k+11.)-.5,vn(k+23.)-.5)+.5*vec3(vn(k*2.3)-.5,vn(k*2.3+5.)-.5,vn(k*2.3+9.)-.5);normal=normalize(normal+w*(pl==3?.5:.42)*fr);
 if(puff){float t=fract(vO.y/.082),c=(t-.5)*2.;vec3 u=(viewMatrix*vec4(0.,1.,0.,0.)).xyz;normal=normalize(normal+u*c*abs(c)*.95*fr);diffuseColor.rgb*=1.-.45*smoothstep(.80,1.,abs(c))*fr;roughnessFactor=.45;}}}`;

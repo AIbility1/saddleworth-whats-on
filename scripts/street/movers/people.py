@@ -60,7 +60,7 @@ def build(sex):
     for age, w in (('young', 1 - old), ('old', old)): mix[f'macrodetails/caucasian-{g}-{age}'] = w; mix[f'macrodetails/universal-{g}-{age}-averagemuscle-averageweight'] = w
     V = H.person(b, mix); Q, info = H.settle(b, V, H.hands(b, V), b.W); parts = {}
     suit, gone = wear(V, C_ + 'male_casualsuit05'); tee, _ = wear(V, C_ + ('male_casualsuit04' if sex == 'm' else 'female_casualsuit01')); kn, _ = wear(V, PACKS + '/shirts01/clothes/toigo_fisherman_sweater')
-    for M in (kn, tee): n = normals(M); M.P = M.P + n * (.003 + .016 * sm(1.14, 1.0, M.P[:, 1]) * (abs(M.P[:, 0]) < .19) * (M.P[:, 1] > .8))[:, None]
+    for M in (kn, tee): n = normals(M); M.P = M.P + n * (.003 + .027 * sm(1.14, 1.0, M.P[:, 1]) * (abs(M.P[:, 0]) < .19) * (M.P[:, 1] > .8))[:, None]
     # the suit is one mesh: sort it into jacket, shirt and jeans by the colour of its picture
     img = pic(C_ + 'male_casualsuit05/male_casualsuit05_diffuse.png'); hh = img.shape[0]; isl = islands(suit); vote = {}
     for f, i in zip(suit.F, isl): u = np.mean([suit.uv[t] for _, t in f], 0); vote.setdefault(i, []).append(img[min(hh - 1, int((1 - u[1]) * hh)), min(hh - 1, int(u[0] * hh)), :3])
@@ -76,7 +76,7 @@ def build(sex):
     W = b.W; arm = W['arm1L'] + W['arm1R'] + W['arm2L'] + W['arm2R']; hand = W['handL'] + W['handR']; hd = W['head'] + W['neck']; leg = W['leg1L'] + W['leg1R'] + W['leg2L'] + W['leg2R']; Y = Q[:, 1]
     sk = [f for f, gn in zip(b.F, b.G) if gn == 'body']; big = lambda w, f: max(w[i] for i, _ in f); low = lambda w, f: min(w[i] for i, _ in f); bodyof = lambda k: Mesh(Q, [f for f in sk if k(f)], b.T, W)
     P_ = parts.__setitem__
-    P_('head', (SKIN, 0, 'face0', bodyof(lambda f: low(Y, f) > 1.30 and big(arm, f) < .05 and (low(hd, f) > .05 or (abs(Q[f[0][0], 0]) < .105 and Q[f[0][0], 2] > -.02))), .55, .12))
+    P_('head', (SKIN, 0, 'face0', bodyof(lambda f: low(Y, f) > 1.30 and big(arm, f) < .05 and (low(hd, f) > .05 or (abs(Q[f[0][0], 0]) < .135 and low(Y, f) > (1.30 if Q[f[0][0], 2] > -.02 else 1.38)))), .55, .12))
     P_('hand', (SKIN, 0, None, bodyof(lambda f: big(hand, f) > .45), .20, .05)); P_('arm', (SKIN, PART['sleeves'], None, bodyof(lambda f: big(arm, f) > .5 and big(hand, f) <= .5 and low(Y, f) < 1.36), .7, .2)); P_('shin', (SKIN, PART['bare'], None, bodyof(lambda f: big(leg, f) > .5 and big(Y, f) < .74 and low(Y, f) > .05), .6, .2))
     P_('eye', (EYE, 0, None, Mesh(Q, [f for f, gn in zip(b.F, b.G) if gn in ('helper-l-eye', 'helper-r-eye')], b.T, W), .6, .2))
     P_('jacket', (COAT, PART['jacket'], 'suit', S3['jacket'], .85, .17)); P_('shirt', (SHIRT, PART['jacket'], 'suit', S3['shirt'], 1., .25))
@@ -122,7 +122,7 @@ def main():
     f = pack.File(); rng = np.random.default_rng(3); dirs = rng.normal(size=(40, 3)); dirs /= np.linalg.norm(dirs, axis=1)[:, None]; meta = {}
     for sex in ('m', 'f'):
         parts, info, Q = build(sex); tree = {}
-        for nm, ks in (('coat', ('head', 'hand', 'jacket', 'shirt', 'jeans', 'jeans2', 'shoe')), ('tee', ('head', 'hand', 'arm', 'tee', 'jeans', 'shin', 'shoe'))):
+        for nm, ks in (('coat', ('head', 'hand', 'jacket', 'shirt', 'jeans', 'jeans2', 'shoe')), ('tee', ('head', 'hand', 'arm', 'tee', 'jeans', 'shin', 'shoe')), ('jumper', ('hand', 'jumper', 'jeans', 'shoe'))):
             P, I, o = [], [], 0
             for k in ks: p, _, _, i = flat(parts[k][3]); P.append(p); I.append(i + o); o += len(p)
             tree[nm] = BVHTree.FromPolygons([tuple(p) for p in np.concatenate(P)], [tuple(int(x) for x in t) for t in np.concatenate(I).reshape(-1, 3)])
@@ -131,11 +131,11 @@ def main():
             for nm, (pal, pt, tile, M, r0, r1) in parts.items():
                 n0 = normals(M); m = M; r = (r0, r1 * .8, max(r1 * .28, 24 / len(tris(M.F))))[lod]
                 if r < 1: m = fewer(M, r); n0 = n0[m.near]
-                p, uv, s, I = flat(m); nn = n0[s]; B = bone(p, {k: v[s] for k, v in m.W.items()}, pal); T = tree['tee' if nm in ('tee', 'arm', 'shin') else 'coat']; ao = np.zeros(len(p)); w = np.full(len(p), 1e-6)
+                p, uv, s, I = flat(m); nn = n0[s]; B = bone(p, {k: v[s] for k, v in m.W.items()}, pal); T = tree['tee' if nm in ('tee', 'arm', 'shin') else 'jumper' if nm == 'jumper' else 'coat']; ao = np.zeros(len(p)); w = np.full(len(p), 1e-6)
                 for d in dirs:
                     c = nn @ d
                     for j in np.nonzero(c > .05)[0]: w[j] += c[j]; ao[j] += c[j] * (T.ray_cast(Vector(p[j] + nn[j] * .006), Vector(d), .30)[0] is None)
-                ao = .25 + .75 * np.clip(ao / w, 0, 1); ao = np.full_like(ao, .8) if nm == 'eye' else np.maximum(ao, .62) if nm in ('hand', 'jeans', 'arm') else np.where((p[:, 1] < 1.52), np.maximum(ao, .6), ao) if nm == 'head' else ao
+                ao = .25 + .75 * np.clip(ao / w, 0, 1); ao = np.full_like(ao, .8) if nm == 'eye' else np.maximum(ao, .62) if nm in ('hand', 'jeans', 'arm', 'jumper', 'tee', 'coat') else np.where((p[:, 1] < 1.52), np.maximum(ao, .6), ao) if nm == 'head' else ao
                 if tile == 'face0': x, y, w_, h_, a, c, d, e = TILE[tile]; t = np.c_[x + np.clip((1 - uv[:, 1] - c) / (e - c), .002, .998) * w_, y + np.clip((uv[:, 0] - a) / (d - a), .004, .996) * h_]
                 else: t = tuv(tile, uv) if tile else np.zeros((len(p), 2))
                 I, inv = pack.order(I, len(p)); p, nn, B, t, ao = p[inv], nn[inv], B[inv], t[inv], ao[inv]; q = np.round(p * 8000); u = np.round(t * 65535); nq = np.round(nn * 127)

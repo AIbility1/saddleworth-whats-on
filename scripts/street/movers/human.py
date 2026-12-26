@@ -68,6 +68,7 @@ def settle(b, V, X, WX):
     for s, sg in (('l', 1), ('r', -1)):
         S = s.upper(); sh, el, ha = J[f'{s}-shoulder'], J[f'{s}-elbow'], J[f'{s}-hand']; a1, a2, h = WX['arm1' + S], WX['arm2' + S], WX['hand' + S]; low = a1 + a2 + h; d = el - sh; ang = np.arctan2(d[0] * sg, -d[1]); go = -(ang - .075) * sg; Y = turn(X, sh, go, 'z'); el2 = turn(el, sh, go, 'z'); ha2 = turn(ha, sh, go, 'z'); d2 = ha2 - el2; ang2 = np.arctan2(d2[0] * sg, -d2[1]); go2 = -(ang2 - .05) * sg; k2 = (a2 + h)[:, None] / np.maximum(low, 1e-6)[:, None]; Z = turn(Y, el2, go2, 'z'); fw = np.arctan2(turn(ha2, el2, go2, 'z')[2] - el2[2], el2[1] - turn(ha2, el2, go2, 'z')[1]); Z = turn(Z, el2, fw * .8, 'x'); Y = Y * (1 - k2) + Z * k2; ha3 = turn(turn(ha2, el2, go2, 'z'), el2, fw * .8, 'x'); ax = el2 - ha3; ln = np.linalg.norm(ax); along = np.clip(((el2 - Y) @ ax) / ln / ln, 0, 1); tw = np.clip((h + a2 * along) / np.maximum(low, 1e-6), 0, 1); T = np.zeros_like(Y); nb = 12
         for q in range(nb + 1): m = np.round(tw * nb) == q; T[m] = about(Y[m], ha3, ax, -sg * TWIST * q / nb)
+        T = T * (1 - h[:, None]) + turn(T, ha3, -sg * .20, 'z') * h[:, None]
         Y = T; X = X * (1 - low[:, None]) + Y * low[:, None]; info[s] = (sh, el2)
     for s, sg in (('l', 1), ('r', -1)):                  # feet together, and hip, knee and ankle one above the other
         S = s.upper(); hp, kn_, an_ = J[f'{s}-upper-leg'], J[f'{s}-knee'], J[f'{s}-ankle']; f = WX['foot' + S]; lg = np.clip(WX['leg1' + S] + WX['leg2' + S] + f, 0, 1); a = -sg * (np.arctan2(abs(an_[0]) - abs(hp[0]), hp[1] - an_[1]) - np.arctan2(.084 - abs(hp[0]), hp[1] - an_[1])); Y = turn(X, hp, a, 'z'); an2, kn2 = turn(an_, hp, a, 'z'), turn(kn_, hp, a, 'z'); Y = Y * (1 - f[:, None]) + turn(Y, an2, -a, 'z') * f[:, None]; Y[:, 2] -= np.interp(Y[:, 1], [an2[1], kn2[1], hp[1]], [an2[2] - hp[2], kn2[2] - hp[2], 0]); X = X * (1 - lg[:, None]) + Y * lg[:, None]; J[f'{s}-knee'], J[f'{s}-ankle'] = kn2, an2
@@ -124,7 +125,7 @@ def hands(b, V):                                         # fingers a little curl
                 w = np.zeros(len(V))
                 for q in range(k, 4):
                     for i, v in raw.get(f'finger{fi}-{q}.{S}', []): w[i] += v
-                p = V[b.J[f'{s}-finger-{fi}-{k}']].mean(0); ang = (.20 + .04 * fi, .34, .26)[k - 1]; T = about(V, p, ax, ang if (np.cross(ax, V[b.J[f'{s}-finger-{fi}-4']].mean(0) - p) @ palm) > 0 else -ang); V = V * (1 - w[:, None]) + T * w[:, None]
+                p = V[b.J[f'{s}-finger-{fi}-{k}']].mean(0); ang = (.28 + .05 * fi, .46, .34)[k - 1]; T = about(V, p, ax, ang if (np.cross(ax, V[b.J[f'{s}-finger-{fi}-4']].mean(0) - p) @ palm) > 0 else -ang); V = V * (1 - w[:, None]) + T * w[:, None]
     return V
 
 def tube(R, n, W=None, sq=1., shut=False):               # rings: y, half width, front, back, middle x, middle z
@@ -190,10 +191,10 @@ def extras(b, Q, S3, kn, PART, C):                           # what is made here
     # the long part of a coat, and a skirt: hung from the hem above, with folds that open downwards
     low = JP[(JP[:, 1] < JP[:, 1].min() + .09)]; hw_, zf, zb = abs(low[:, 0]).max(), low[:, 2].max(), low[:, 2].min(); y0 = JP[:, 1].min() + .06
     def skirt(y1, grow, n, k, w0, f0, b0, top_):
-        def fn(s, t): a = t * 2 * np.pi; fold = k * s * (np.sin(a * n) * .6 + np.sin(a * (n * 2 - 1) + 1) * .4); g = 1 + grow * s; return (np.sin(a) * (w0 * g + fold), top_ + (y1 - top_) * s + .006 * np.sin(a * n) * s, (f0 + b0) / 2 + np.cos(a) * ((f0 - b0) / 2 * g + fold))
+        def fn(s, t): a = (t * 2 + 1) * np.pi; fold = k * s * (np.sin(a * n) * .6 + np.sin(a * (n * 2 - 1) + 1) * .4); g = 1 + grow * s; return (np.sin(a) * (w0 * g + fold), top_ + (y1 - top_) * s + .006 * np.sin(a * n) * s, (f0 + b0) / 2 + np.cos(a) * ((f0 - b0) / 2 * g + fold))
         return sheet(12, 44, fn)
     legw = lambda p: (lambda v: {q: (v * (.5 if q in ('leg1L', 'leg1R') else 0)) for q in W})(sm(1.0, .62, p[:, 1]))
-    q = skirt(.58, .05, 5, .007, hw_ - .006, zf - .003, zb + .003, y0); out['coat'] = (C['COAT'], PART['coat'], None, Mesh(q[0], q[1], q[2], legw(q[0])), 1., .25); jn = S3['jeans']; jp = jn.P[sorted({i for f in jn.F for i, _ in f})]; jt = jp[(jp[:, 1] > .84) & (jp[:, 1] < .93)]; q = skirt(.50, .22, 8, .016, abs(jt[:, 0]).max() + .008, jt[:, 2].max() + .008, jt[:, 2].min() - .008, .98); q[0][:, 0] *= 1 - .12 * sm(.86, .98, q[0][:, 1]); out['skirt'] = (C['LEGS'], PART['skirt'], None, Mesh(q[0], q[1], q[2], legw(q[0])), 1., .25)
+    q = skirt(.58, .05, 5, .007, hw_ - .001, zf + .002, zb - .002, y0); out['coat'] = (C['COAT'], PART['coat'], None, Mesh(q[0], q[1], q[2], legw(q[0])), 1., .25); jn = S3['jeans']; jp = jn.P[sorted({i for f in jn.F for i, _ in f})]; jt = jp[(jp[:, 1] > .84) & (jp[:, 1] < .93)]; q = skirt(.50, .22, 8, .016, abs(jt[:, 0]).max() + .008, jt[:, 2].max() + .008, jt[:, 2].min() - .008, .98); q[0][:, 0] *= 1 - .12 * sm(.86, .98, q[0][:, 1]); out['skirt'] = (C['LEGS'], PART['skirt'], None, Mesh(q[0], q[1], q[2], legw(q[0])), 1., .25)
     return out
 def face(b, Q):                                          # where the eyes, brows, nose and mouth are, so the page can paint them
     J = {k: Q[i].mean(0) for k, i in b.J.items()}; I = np.arange(len(Q)) < 13380; f = Q[I & (abs(Q[:, 0]) < .006) & (Q[:, 1] < J['l-eye'][1] - .01) & (Q[:, 1] > J['l-eye'][1] - .06)]; tip = f[f[:, 2].argmax()]; e = [round(float(x), 4) for x in J['l-eye']]; q = [round(float(x), 4) for x in J['mouth']] if 'mouth' in J else [0, 0, 0]; return dict(eye=e, tip=[round(float(x), 4) for x in tip], mouth=q, lids=[round(float(J[k][1]), 4) for k in ('l-upperlid', 'l-lowerlid')])
