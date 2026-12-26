@@ -1,15 +1,15 @@
 // Ways to get about that are quicker than running: a bike, a stand-on electric scooter and a car.
-// You see the handlebars or the bonnet in front of you. The bike and the scooter go wherever you can walk; the car keeps to the roads.
+// On the bike and the scooter you see the handlebars. The car is a supercar seen from behind, made to be fun and easy: see drive(). It keeps to the roads; the other two go wherever you can walk.
 import * as T from './lib/three.street.js';
-import { gloss } from './cars.js';
-const $ = (i) => document.getElementById(i), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t, V = (x, y, z) => new T.Vector3(x, y, z);
+import { makeHero } from './cars.js';
+const $ = (i) => document.getElementById(i), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t, smooth = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, V = (x, y, z) => new T.Vector3(x, y, z);
 // top: fastest, metres a second · acc: how briskly it gets there · back: fastest in reverse · turn: sharpest turn, radians a second · grip: sideways pull before it runs wide
 // eye: how high you sit or stand · side: how far right of the middle · tilt: how far it leans · clear: how close people may come before they step out of view
 export const RIDES = {
   walk: { icon: '🚶', name: 'Walk' },
   bike: { icon: '🚲', name: 'Bike', top: 9.4, acc: 3.2, back: 1.2, turn: 1.7, grip: 6.5, eye: 1.66, side: 0, tilt: .16, rad: .42, clear: 1.3 },
   scooter: { icon: '🛴', name: 'Scooter', top: 8, acc: 3.6, back: 1.2, turn: 1.9, grip: 6, eye: 1.8, side: 0, tilt: .1, rad: .4, clear: 1.3 },
-  car: { icon: '🚗', name: 'Car', top: 13.4, acc: 4.2, back: 3.5, turn: 1.15, grip: 6, eye: 1.3, side: .36, tilt: -.012, rad: 1, clear: 2.4 },
+  car: { icon: '🏎️', name: 'Supercar', top: 27, acc: 11, back: 6, turn: 2, grip: 17, rad: 1, clear: 3 },
 };
 
 // ---------- shapes: everything is a sheet bent into place, u along it and v around it
@@ -82,39 +82,11 @@ function scooter(m) {
   let last = -1; const show = (mph) => { if (mph === last) return; last = mph; cx.fillStyle = '#0b0e12'; cx.fillRect(0, 0, 128, 96); cx.fillStyle = '#eaf6ff'; cx.textAlign = 'center'; cx.font = '700 62px system-ui, sans-serif'; cx.fillText(mph, 64, 60); cx.font = '600 20px system-ui, sans-serif'; cx.fillStyle = '#8fd0b0'; cx.fillText('mph', 64, 84); tx.needsUpdate = true; }; show(0);
   return { g, front, wheels: [[w, .125]], pivot: V(0, 0, z), max: .45, show };
 }
+// the supercar, and the soft dark patch under it. It is fetched the first time it is wanted
 function car(m) {
-  const g = new T.Group(), body = m(0x1f4a7c, .10), trim = m(0x0b0c0e, .88), soft = m(0x08090a, .9), chrome = m(0xb7bcc1, .3, .8), felt = m(0x3b3a38, .95);
-  gloss(body, m.U); // the same paint as every other car
-  // bonnet: crowned, with a crease down each side
-  add(g, sheet(22, 36, (u, v) => { const x = (v - .5) * 2, nose = Math.pow(u, 3), w = .80 - .07 * u * u; return V(x * w, .985 - .075 * u - .13 * nose - .07 * Math.pow(Math.abs(x), 3.2) + .016 * Math.exp(-Math.pow((Math.abs(x) - .62) / .07, 2)) * (1 - nose), -1.2 - u * (1.02 - .10 * x * x)); }), body);
-  add(g, sheet(4, 24, (u, v) => { const x = (v - .5) * 1.5; const X = x * 1.08, e = .974 - .07 * Math.pow(Math.abs(X / .8), 3.2); return V(X, lerp(.90, e, Math.min(1, u * 1.5)), -1.06 - u * .16); }), soft);
-  // dashboard, a cowl over the dials, and the screen in the middle
-  add(g, sheet(22, 40, (u, v) => { const x = (v - .5) * 1.56, a = u * 1.7, c = .035 * Math.exp(-Math.pow((x - .36) / .2, 2) * 1.2); return V(x, (u < .5 ? lerp(.56, .86, Math.sin(u * Math.PI)) : .86 + .07 * (u - .5) * 2) + c * Math.sin(Math.min(1, u * 1.6) * Math.PI), (u < .5 ? -.62 - .16 * (1 - Math.cos(u * Math.PI)) : -.78 - (u - .5) * .76)); }), trim);
-  const cv = document.createElement('canvas'); cv.width = 256; cv.height = 128; const cx = cv.getContext('2d'), tx = new T.CanvasTexture(cv); tx.colorSpace = T.SRGBColorSpace;
-  for (const x of [-.62, -.12, .04, .68]) for (let i = 0; i < 4; i++) add(g, bar([[x - .055, .775 + i * .014, -.672 - i * .012], [x + .055, .775 + i * .014, -.672 - i * .012]], .0042, 6, 2), chrome);
-  add(g, bar([[-.76, .742, -.647], [0, .742, -.65], [.76, .742, -.647]], .0075, 8), chrome); add(g, sheet(8, 20, (u, v) => { const a = v * Math.PI * 2, sq = (q) => Math.sign(q) * Math.pow(Math.abs(q), .3); return V(-.04 + sq(Math.cos(a)) * .125 * Math.min(1, u * 5), .885 + sq(Math.sin(a)) * .062 * Math.min(1, u * 5), -.735 + .012 * u); }), m(0x0c1016, .18));
-  const dial = add(g, new T.PlaneGeometry(.23, .115), new T.MeshBasicMaterial({ map: tx, toneMapped: false }), .36, .965, -.80); dial.rotation.x = -.3;
-  add(g, sheet(10, 24, (u, v) => { const x = (v - .5) * .34, h = .085 * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(x / .17), 3)), .5); return V(.36 + x, .895 + h * Math.sin(Math.min(1, u * 1.2) * Math.PI / 2) + .045, -.92 + u * .15); }), soft);
-  const mv = document.createElement('canvas'); mv.width = 8; mv.height = 64; const mq = mv.getContext('2d'), mg = mq.createLinearGradient(0, 0, 0, 64); for (const [p, q] of [[0, '#a9b4bd'], [.44, '#c3c8c9'], [.5, '#5d5a4e'], [.6, '#4a4a47'], [1, '#6a6a68']]) mg.addColorStop(p, q); mq.fillStyle = mg; mq.fillRect(0, 0, 8, 64); const mirror = m(0xffffff, .5); mirror.map = new T.CanvasTexture(mv); mirror.map.colorSpace = T.SRGBColorSpace;
-  for (const s of [-1, 1]) add(g, sheet(6, 20, (u, v) => { const a = v * Math.PI * 2; return V(s * .93 + Math.cos(a) * .092 * u, 1.0 + Math.sin(a) * .054 * u, -.776); }), mirror);
-  // pillars, roof edge, door tops, mirror
-  for (const s of [-1, 1]) { add(g, bar([[s * .80, .93, -1.16], [s * .75, 1.26, -.80], [s * .67, 1.53, -.40], [s * .64, 1.57, .1]], .024, 10), felt); add(g, bar([[s * .77, .93, -1.0], [s * .79, .93, -.4], [s * .79, .92, .4]], .045, 10), trim); add(g, sheet(12, 14, (u, v) => { const a = u * Math.PI / 2, b = v * Math.PI * 2; return V(s * .93 + Math.cos(a) * Math.cos(b) * .102, 1.0 + Math.cos(a) * Math.sin(b) * .064, -.768 - Math.sin(a) * .09); }), body); add(g, bar([[s * .78, .96, -.8], [s * .86, .98, -.81]], .017, 8), soft); }
-  add(g, bar([[-.67, 1.53, -.40], [0, 1.56, -.46], [.67, 1.53, -.40]], .024, 10), felt);
-  add(g, sheet(12, 20, (u, v) => { const a = u * Math.PI, b = v * Math.PI * 2, sq = (q) => Math.sign(q) * Math.pow(Math.abs(q), .6); return V(sq(Math.cos(b)) * Math.sin(a) * .105, 1.485 + sq(Math.sin(b)) * Math.sin(a) * .028, -.55 - Math.cos(a) * .018); }), soft); add(g, bar([[0, 1.5, -.55], [0, 1.55, -.48]], .008, 8), soft);
-  for (const s of [-1, 1]) add(g, bar([[s * .3 - .1, .985, -1.17], [s * .3 + .12, .99, -1.13], [s * .3 + .34, .992, -1.1]], .006, 6), soft); // wipers at rest
-  // steering wheel, right-hand drive, with your hands on it
-  const col = new T.Group(), sw = new T.Group(); col.position.set(.36, .925, -.62); col.rotation.x = .38; const rim = add(sw, ring(.182, .0155, 48, 12), soft); rim.rotation.y = Math.PI / 2;
-  add(sw, sheet(10, 24, (u, v) => { const a = v * Math.PI * 2, r = .062 * Math.sin(Math.min(1, u * 1.2) * Math.PI / 2); return V(Math.cos(a) * r * 1.15, Math.sin(a) * r, .012 * (1 - u) - .012); }), trim); for (const a of [0, Math.PI, -Math.PI / 2]) add(sw, bar([[Math.cos(a) * .05, Math.sin(a) * .05, -.004], [Math.cos(a) * .174, Math.sin(a) * .174, 0]], (w) => .015 - .003 * w, 10), trim);
-  const skin = m(0xb98468, .62), sleeve = m(0x16273a, .95), cuff = m(0x101a28, .95), tip = (r) => (w) => r * Math.pow(Math.max(.0004, Math.sin(Math.PI * clamp(w, .02, .98))), .28);
-  for (const s of [-1, 1]) { const a = s > 0 ? .5 : Math.PI - .5, c = Math.cos(a) * .182, q = Math.sin(a) * .182;
-    add(sw, bar([[c + s * .034, q - .058, .034], [c + s * .026, q - .02, .034], [c + s * .022, q + .018, .028], [c + s * .014, q + .044, .018]], (w) => tip(.0245)(w) * (1 + .22 * Math.sin(w * 3)), 16, 7), skin); // the back of the hand
-    for (let i = 0; i < 4; i++) { const f = -.026 + i * .0205, l = i === 0 ? .85 : 1; add(sw, bar([[c + s * .026, q + f, .032], [c + s * .034 * l, q + f + .002, .006], [c + s * .018, q + f + .002, -.021], [c - s * .010 * l, q + f, -.019]], tip(.0102 - (i === 0 ? .0012 : 0)), 12, 6), skin); }
-    add(sw, bar([[c + s * .020, q - .030, .040], [c - s * .002, q + .004, .034], [c - s * .010, q + .034, .024]], tip(.0118), 12, 7), skin); // thumb along the rim
-    add(sw, bar([[c + s * .036, q - .046, .040], [c + s * .044, q - .078, .070]], (w) => .0215 + .003 * w, 16), skin); add(sw, bar([[c + s * .043, q - .074, .064], [c + s * .046, q - .086, .078]], .030, 16), cuff);
-    add(sw, bar([[c + s * .044, q - .078, .070], [c + s * .055, q - .14, .15], [c + s * .035, q - .27, .36]], (w) => .029 + .018 * w + .0014 * Math.sin(w * 46), 16, 14), sleeve); }
-  col.add(sw); g.add(col);
-  let last = -1; const show = (mph) => { if (mph === last) return; last = mph; cx.fillStyle = '#0a0c0f'; cx.fillRect(0, 0, 256, 128); cx.lineWidth = 7; cx.strokeStyle = '#39424c'; cx.beginPath(); cx.arc(128, 84, 66, Math.PI * .95, Math.PI * 2.05); cx.stroke(); cx.strokeStyle = '#e07a4f'; cx.beginPath(); cx.arc(128, 84, 66, Math.PI * .95, Math.PI * (.95 + 1.1 * Math.min(1, mph / 40))); cx.stroke(); cx.fillStyle = '#f3f6f8'; cx.textAlign = 'center'; cx.font = '700 50px system-ui, sans-serif'; cx.fillText(mph, 128, 92); cx.font = '600 18px system-ui, sans-serif'; cx.fillStyle = '#9aa7b2'; cx.fillText('mph', 128, 116); tx.needsUpdate = true; }; show(0);
-  return { g, wheels: [], turnWheel: sw, max: .5, show };
+  const g = new T.Group(), cv = document.createElement('canvas'); cv.width = 32; cv.height = 64; const q = cv.getContext('2d'); for (let i = 0; i < 15; i++) { q.fillStyle = 'rgba(0,0,0,.13)'; q.beginPath(); q.roundRect(i * .62 + .5, i * .72 + .5, 31 - i * 1.24, 63 - i * 1.44, 9); q.fill(); }
+  const under = new T.Mesh(new T.PlaneGeometry(2.5, 5), new T.MeshBasicMaterial({ map: new T.CanvasTexture(cv), transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -20 })); under.rotation.order = 'YXZ'; under.renderOrder = 1; g.add(under);
+  const M = { g, wheels: [], hero: null, under }; (car.file ||= makeHero(m.U, matchMedia('(pointer: coarse)').matches)).then((h) => { M.hero = h; g.add(h.o); }).catch((e) => { car.file = null; console.error('supercar', e); }); return M;
 }
 const BUILD = { bike, scooter, car };
 
@@ -153,7 +125,7 @@ export function makeRides({ scene, cam, me, U, room, surf, yc, kerbs, onStreet, 
   // glide along an edge instead of stopping dead at it
   function ease(F, r, x, z) { for (let n = 0; n < 4; n++) { const c = F(x, z); if (c >= r) return [x, z]; const e = .4, gx = F(x + e, z) - F(x - e, z), gz = F(x, z + e) - F(x, z - e), l = Math.hypot(gx, gz); if (l < .02) break; x += gx / l * (r - c + .01); z += gz / l * (r - c + .01); } return F(x, z) >= r - .07 ? [x, z] : null; }
 
-  function set(k) { U.uHeadK.value = 0;
+  function set(k) { U.uHeadK.value = 0; if (cam.userData.fov && cam.fov !== cam.userData.fov) { cam.fov = cam.userData.fov; cam.updateProjectionMatrix(); }
     if (!RIDES[k] || k === kind) return kind; if (model) model.g.visible = false; kind = k; now = RIDES[k]; v = steer = lean = look = 0; me.vx = me.vz = 0; me.clear = now.clear || .75; model = null;
     if (k !== 'walk') { model = made[k] ||= BUILD[k](P.m); if (!model.g.parent) scene.add(model.g); model.g.visible = true; me.pitch = k === 'car' ? -.03 : -.1; }
     if (k === 'car') { if (!DF) roads(); const [ci, cj] = cell(me.x, me.z); if (road(me.x, me.z) < 1.2 || (inner(me.x, me.z) && cross[Math.round(cj) * NX + Math.round(ci)])) { const p = nearest(me.x, me.z); if (p) [me.x, me.z] = p; else { onChange(kind = 'walk', now = RIDES.walk); model.g.visible = false; model = null; me.clear = .75; return kind; } }
@@ -161,26 +133,53 @@ export function makeRides({ scene, cam, me, U, room, surf, yc, kerbs, onStreet, 
       let best = me.yaw, most = -1e9; for (let i = -18; i <= 18; i++) { const h = me.yaw + i * Math.PI / 18; let d = 0; while (d < 30 && road(me.x - Math.sin(h) * d, me.z - Math.cos(h) * d) >= 1) d += .5; const n = d - Math.abs(i) * (d < 10 ? .2 : .55) - (d < 10 ? 20 : 0); if (n > most) { most = n; best = h; } } me.yaw = best;
       // and on the left
       const lx = -Math.cos(best), lz = Math.sin(best), to = (g) => { let d = 0; while (d < 12 && road(me.x + lx * g * d, me.z + lz * g * d) >= 1) d += .25; return d; }, L = to(1), W = L + to(-1); if (W > 3 && W < 12) { for (const share of [.2, .3, .4, .5]) { const m = L - W * share, x = me.x + lx * m, z = me.z + lz * m; if (clearRun(x, z, best, road, 1.3) >= Math.min(20, clearRun(me.x, me.z, best, road, 1))) { me.x = x; me.z = z; break; } } } }
-    me.y = surf(me.x, me.z); onChange(kind, now); return kind;
+    me.y = surf(me.x, me.z); fresh = true; slip = squat = 0; onChange(kind, now); return kind;
   }
   // on a footpath or open ground a cyclist gets off and pushes
   const pushing = () => { const o = beyond && beyond(); return kind !== 'car' && !!o && !!o.rideable && !o.rideable(me.x, me.z); };
+  // ---------- the car: quick, and hard to get wrong. It looks up the road for the way that goes furthest, leans gently towards it when you are not steering, lifts off
+  // by itself before a bend that is too sharp for its speed, and glances off a wall and keeps going. The camera follows behind
+  let cy = 0, cd = 6, slip = 0, spin = 0, squat = 0, fresh = true; const turnBy = (a) => Math.atan2(Math.sin(a), Math.cos(a));
+  const runs = (h, most) => { const s = Math.sin(h), c = Math.cos(h); let d = 2; while (d < most && road(me.x - s * d, me.z - c * d) >= .9) d += 1.5; return d; };
+  function drive(dt, f, r) {
+    const R = now, most = 14 + Math.abs(v) * 1.7, g0 = v < -.1 ? -1 : 1; steer = lerp(steer, r, 1 - Math.exp(-(Math.abs(r) > Math.abs(steer) ? 8 : 12) * dt));
+    let aim = 0, open = 0, best = -1e9; if (v >= 0) for (let i = -6; i <= 6; i++) { const o = i * .11, d = runs(me.yaw + o, most), n = d - Math.abs(o) * 9 - Math.abs(o + steer * .45) * 16 * Math.abs(steer); if (n > best) { best = n; aim = o; open = d; } }
+    const cap = open >= most ? R.top : Math.min(R.top, 6.5 + open * .62), want = f > 0 ? Math.min(f * R.top, cap) : f < 0 ? (v > .3 ? 0 : f * R.back) : 0, k0 = Math.abs(v) / R.top, was = v;
+    const rate = f < 0 && v > .3 ? 19 : f > 0 ? (v > want ? 15 : R.acc * (1.15 - .85 * k0)) : f < 0 ? 7 : 3.2; v += clamp(want - v, -rate * dt, rate * dt); if (!f && Math.abs(v) < .08) v = 0;
+    const av = Math.abs(v), k = clamp(av / R.top, 0, 1), w = Math.min(R.turn, R.grip / Math.max(av, .1), av * .34); me.yaw -= steer * w * dt * g0; if (v > 2) me.yaw += clamp(aim, -.4, .4) * Math.min(1, av / 9) * (3.4 - 2.6 * Math.abs(steer)) * dt;
+    const s = Math.sin(me.yaw), c = Math.cos(me.yaw), dx = -s * v * dt, dz = -c * v * dt, n = Math.max(1, Math.ceil(Math.hypot(dx, dz) / .12)); let x = me.x, z = me.z, stop = false;
+    for (let i = 0; i < n; i++) { const nx = x + dx / n, nz = z + dz / n, tip = room(nx - s * 1.8 * g0, nz - c * 1.8 * g0), q = v && tip < .5 && tip <= room(x - s * 1.8 * g0, z - c * 1.8 * g0) + .001 ? null : ease(road, R.rad, nx, nz) || (road(nx, nz) > road(x, z) + .0005 ? [nx, nz] : null); if (!q) { stop = true; break; } [x, z] = q; }
+    const went = Math.hypot(x - me.x, z - me.z), asked = Math.hypot(dx, dz); shut = stop;
+    if (stop) { const L = runs(me.yaw + .7, 16), Q = runs(me.yaw - .7, 16); if (v > 0) me.yaw += (Math.abs(r) > .2 ? -Math.sign(r) : L >= Q ? 1 : -1) * 2.4 * dt; v *= Math.exp(-(av > 4 ? 5 : 2) * dt); } else if (asked > .001 && went < asked * .8) v *= Math.exp(-.9 * dt);
+    if (went > .001 && v > 1) { const d = turnBy(Math.atan2(-(x - me.x), -(z - me.z)) - me.yaw); if (Math.abs(d) < 1.2) me.yaw += d * Math.min(1, 5 * dt); }
+    me.x = x; me.z = z; me.vx = dx / dt; me.vz = dz / dt; const S = Math.sin(me.yaw), C = Math.cos(me.yaw), fy = surf(x - S * 1.35, z - C * 1.35), by = surf(x + S * 1.35, z + C * 1.35); me.y = fresh ? (fy + by) / 2 : lerp(me.y, (fy + by) / 2, 1 - Math.exp(-14 * dt)); slope = lerp(slope, clamp(Math.atan2(fy - by, 2.7), -.35, .35), 1 - Math.exp(-9 * dt));
+    // the tail steps out a little in a fast bend, the body rolls, and the nose lifts and dips
+    slip = lerp(slip, clamp(-steer * w * av * .024 * smooth(6, 14, av), -.32, .32), 1 - Math.exp(-5 * dt)); lean = lerp(lean, clamp(steer * w * v * .0032, -.05, .05), 1 - Math.exp(-7 * dt)); squat = lerp(squat, clamp((v - was) / Math.max(dt, .001) * .0022, -.03, .025), 1 - Math.exp(-6 * dt)); spin = (spin + v * dt / .34) % 6.28318;
+    const lamps = U.uLamp.value > .25 ? 1 : 0, yaw = me.yaw + slip; if (model.hero) model.hero.pose(x, me.y, z, yaw + Math.PI, slope + squat, lean, spin, f < 0 && v > .3 ? 1 : v > want + 1 ? .6 : 0, lamps, -steer * (.42 - .26 * k) - slip * .6);
+    model.under.position.set(x, me.y + .025, z); model.under.rotation.set(slope - Math.PI / 2, yaw, 0);
+    // behind and above, a beat late in the turns, further back the faster it goes; drawn in where a wall is in the way
+    const tall = cam.aspect < 1, base = cam.userData.fov || cam.fov, to = me.yaw + look; if (fresh) { cy = to; cd = 5; } cy += turnBy(to - cy) * (1 - Math.exp(-(held ? 12 : 3.6 + 3 * k) * dt)); if (!held && av > 1) look *= Math.exp(-1.6 * dt);
+    const far = (tall ? 6.9 : 5.6) + 1.5 * k, sy = Math.sin(cy), cz = Math.cos(cy); let free = 1.8; while (free < far && room(x + sy * (free + .4), z + cz * (free + .4)) > .12) free += .3; free = Math.min(free, far); cd = fresh ? free : lerp(cd, free, 1 - Math.exp(-(free < cd ? 14 : 2.4) * dt));
+    const up = clamp(1.95 + .25 * k - (me.pitch + .03) * 4, .7, 5) + (far - cd) * .22, px = x + sy * cd, pz = z + cz * cd, py = Math.max(me.y + up - Math.sin(slope) * cd * .8, surf(px, pz) + .75), shake = Math.sin(U.uT.value * 47) * .006 * k * k; cam.position.set(px, py + shake, pz);
+    const ax = x - S * (1.4 + 2.6 * k) - px, az = z - C * (1.4 + 2.6 * k) - pz, ay = me.y + 1.0 + Math.sin(slope) * 2 - py; cam.rotation.set(Math.atan2(ay, Math.hypot(ax, az)), Math.atan2(-ax, -az), clamp(-lean * .35, -.02, .02), 'YXZ'); const fov = base + 11 * k * k; if (Math.abs(fov - cam.fov) > .05) { cam.fov = fov; cam.updateProjectionMatrix(); } fresh = false;
+    U.uHeadK.value = Math.min(1, U.uLamp.value / 2) * 30; U.uHead.value.set(x - S * 2.1, me.y + .6, z - C * 2.1); U.uHeadD.value.set(-S, -.075, -C).normalize(); const mph = Math.round(av * 2.237); if ($('mph').textContent !== String(mph)) $('mph').textContent = mph;
+  }
   function step(dt, f, r) {
+    if (kind === 'car') return drive(dt, f, r);
     const push = pushing(); step.p = push;
-    const R = push ? { ...now, top: 1.5, back: Math.min(1, now.back) } : now, isCar = kind === 'car'; const want = f > 0 ? f * R.top : f < 0 ? (v > .3 ? 0 : f * R.back) : 0, rate = f < 0 && v > .3 ? 9 : f ? R.acc * (1.25 - .7 * Math.abs(v) / R.top) : 1.6; v += clamp(want - v, -rate * dt, rate * dt); if (!f && Math.abs(v) < .05) v = 0;
-    steer = lerp(steer, r, 1 - Math.exp(-(isCar ? 5 : 7) * dt)); const av = Math.abs(v); let w = av < .7 && (!f || shut) ? .9 * Math.min(1, 1 - av) : Math.min(R.turn, R.grip / Math.max(av, .1), av * (isCar ? .2 : .75) + (av > .1 ? .25 : 0)); me.yaw -= steer * w * dt * (v < -.1 ? -1 : 1);
-    const F = isCar ? road : room, s = Math.sin(me.yaw), c = Math.cos(me.yaw), dx = -s * v * dt, dz = -c * v * dt; let x = me.x, z = me.z; const n = Math.max(1, Math.ceil(Math.hypot(dx, dz) / .12)); let stop = false;
-    for (let i = 0; i < n; i++) { const g = v >= 0 ? 1 : -1, nose = isCar ? 1.7 : .75; const nx = x + dx / n, nz = z + dz / n, tip = room(nx - s * nose * g, nz - c * nose * g), q = (v && tip < (isCar ? .5 : .2) && tip <= room(x - s * nose * g, z - c * nose * g) + .001) ? null : ease(F, R.rad, nx, nz) || (F(nx, nz) > F(x, z) + .0005 ? [nx, nz] : null); /* the front stops at a wall, but may always back out of one */ if (!q) { stop = true; break; } [x, z] = q; }
+    const R = push ? { ...now, top: 1.5, back: Math.min(1, now.back) } : now, want = f > 0 ? f * R.top : f < 0 ? (v > .3 ? 0 : f * R.back) : 0, rate = f < 0 && v > .3 ? 9 : f ? R.acc * (1.25 - .7 * Math.abs(v) / R.top) : 1.6; v += clamp(want - v, -rate * dt, rate * dt); if (!f && Math.abs(v) < .05) v = 0;
+    steer = lerp(steer, r, 1 - Math.exp(-7 * dt)); const av = Math.abs(v); let w = av < .7 && (!f || shut) ? .9 * Math.min(1, 1 - av) : Math.min(R.turn, R.grip / Math.max(av, .1), av * .75 + (av > .1 ? .25 : 0)); me.yaw -= steer * w * dt * (v < -.1 ? -1 : 1);
+    const F = room, s = Math.sin(me.yaw), c = Math.cos(me.yaw), dx = -s * v * dt, dz = -c * v * dt; let x = me.x, z = me.z; const n = Math.max(1, Math.ceil(Math.hypot(dx, dz) / .12)); let stop = false;
+    for (let i = 0; i < n; i++) { const g = v >= 0 ? 1 : -1, nose = .75; const nx = x + dx / n, nz = z + dz / n, tip = room(nx - s * nose * g, nz - c * nose * g), q = (v && tip < .2 && tip <= room(x - s * nose * g, z - c * nose * g) + .001) ? null : ease(F, R.rad, nx, nz) || (F(nx, nz) > F(x, z) + .0005 ? [nx, nz] : null); /* the front stops at a wall, but may always back out of one */ if (!q) { stop = true; break; } [x, z] = q; }
     const went = Math.hypot(x - me.x, z - me.z), asked = Math.hypot(dx, dz); shut = stop || (Math.abs(f) > .1 && went < .002); if (stop) v *= Math.exp(-14 * dt); else if (asked > .001 && went < asked * .8) v *= Math.exp(-2.5 * dt);
-    if (isCar && went > .001 && v > 1) { const h = Math.atan2(-(x - me.x), -(z - me.z)); let d = h - me.yaw; d = Math.atan2(Math.sin(d), Math.cos(d)); if (Math.abs(d) < 1.2) me.yaw += d * Math.min(1, 3 * dt); } // brushing a kerb turns the car along it
-    me.x = x; me.z = z; me.vx = dx / dt; me.vz = dz / dt; const L = isCar ? 1.3 : .55, fy = surf(x - s * L, z - c * L), by = surf(x + s * L, z + c * L); me.y = lerp(me.y, (fy + by) / 2, 1 - Math.exp(-(isCar ? 9 : 12) * dt)); slope = lerp(slope, clamp(Math.atan2(fy - by, 2 * L), -.35, .35), 1 - Math.exp(-6 * dt));
+    me.x = x; me.z = z; me.vx = dx / dt; me.vz = dz / dt; const L = .55, fy = surf(x - s * L, z - c * L), by = surf(x + s * L, z + c * L); me.y = lerp(me.y, (fy + by) / 2, 1 - Math.exp(-12 * dt)); slope = lerp(slope, clamp(Math.atan2(fy - by, 2 * L), -.35, .35), 1 - Math.exp(-6 * dt));
     lean = lerp(lean, -steer * w * v * .12 * R.tilt * 4, 1 - Math.exp(-6 * dt)); if (!held && av > 1) look *= Math.exp(-1.6 * dt);
-    me.bob += went * 1.1; const jig = isCar ? 0 : Math.sin(me.bob * 5.1) * .0025 * Math.min(1, av / 4);
+    me.bob += went * 1.1; const jig = Math.sin(me.bob * 5.1) * .0025 * Math.min(1, av / 4);
     model.g.position.set(x, me.y + jig, z); model.g.rotation.set(slope, me.yaw, clamp(lean, -.3, .3), 'YXZ'); if (model.front) { model.front.position.copy(model.pivot).multiplyScalar(1); model.front.rotation.y = -steer * model.max * (1 - .72 * av / R.top); const q = -model.front.rotation.y, pz = model.pivot.z; model.front.position.set(Math.sin(q) * pz, 0, pz - Math.cos(q) * pz); } if (model.turnWheel) model.turnWheel.rotation.z = -steer * 1.5; for (const [o, rr] of model.wheels) o.rotation.x -= v * dt / rr;
     cam.position.set(x + c * R.side, me.y + R.eye + jig, z - s * R.side); cam.rotation.set(clamp(me.pitch + slope * .85, -1.2, 1.2), me.yaw + look, clamp(lean, -.3, .3) * .45, 'YXZ');
     // lamps come on with the street lights
-    U.uHeadK.value = Math.min(1, U.uLamp.value / 2) * { car: 24, scooter: 9, bike: 6 }[kind]; U.uHead.value.set(me.x - s * 1.1, me.y + .72, me.z - c * 1.1); U.uHeadD.value.set(-s, -.075, -c).normalize();
-    P.light(kind === 'car' ? .18 : 1); const mph = Math.round(av * 2.237); if (model.show) model.show(mph); if ($('mph').textContent !== String(mph)) $('mph').textContent = mph;
+    U.uHeadK.value = Math.min(1, U.uLamp.value / 2) * { scooter: 9, bike: 6 }[kind]; U.uHead.value.set(me.x - s * 1.1, me.y + .72, me.z - c * 1.1); U.uHeadD.value.set(-s, -.075, -c).normalize();
+    P.light(1); const mph = Math.round(av * 2.237); if (model.show) model.show(mph); if ($('mph').textContent !== String(mph)) $('mph').textContent = mph;
   }
-  return { set, step, hide: () => { const m = model; if (m) m.g.visible = false; return () => { if (m && m === model) m.g.visible = true; }; }, get kind() { return kind; }, get pushing() { return kind !== 'walk' && !!step.p; }, get riding() { return kind !== 'walk'; }, get speed() { return v; }, turnHead: (d) => { look = clamp(look + d, -2.6, 2.6); }, hold: (on) => { held = on; }, roadAt: (x, z) => { if (!DF) roads(); return road(x, z); }, map: () => { if (!DF) roads(); return DF; } };
+  return { set, step, warm: () => { car.file ||= makeHero(P.m.U, matchMedia('(pointer: coarse)').matches).catch(() => { car.file = null; }); }, hide: () => { const m = model; if (m) m.g.visible = false; return () => { if (m && m === model) m.g.visible = true; }; }, get kind() { return kind; }, get pushing() { return kind !== 'walk' && !!step.p; }, get riding() { return kind !== 'walk'; }, get speed() { return v; }, turnHead: (d) => { look = clamp(look + d, -2.6, 2.6); }, hold: (on) => { held = on; }, roadAt: (x, z) => { if (!DF) roads(); return road(x, z); }, map: () => { if (!DF) roads(); return DF; } };
 }
