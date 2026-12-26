@@ -12,6 +12,7 @@ export function makeGate({ rd, scene, cam, targets }) {
   const show = (h) => { if (shut.delete(h)) h.m.layers.mask = h.k; };
   const hold = (o) => o.traverse((m) => { if (!(m.isMesh || m.isPoints || m.isLine || m.isSprite) || !m.layers.mask) return; const n = kind(m), q = kinds.get(n); if (q && q.done) { if (q.half) half.add(m); return; } const h = { m, k: m.layers.mask }; m.layers.mask = 0; shut.add(h); if (q) q.L.push(h); else { const e = { m, L: [h], done: false }; kinds.set(n, e); todo.push(e); } });
   const bytes = (m) => { let n = 2e4; const g = m.geometry; if (g) { for (const a of Object.values(g.attributes)) n += (a.array || a.data.array).byteLength; if (g.index) n += g.index.array.byteLength; } return n + (m.instanceMatrix ? m.instanceMatrix.array.byteLength : 0); };
+  const off = (m, x, z) => { let s = m.boundingSphere; if (!s && m.geometry) { if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere(); s = m.geometry.boundingSphere; } if (!s) return 1e9; const e = m.matrixWorld.elements, c = s.center; return Math.hypot(e[0] * c.x + e[4] * c.y + e[8] * c.z + e[12] - x, e[2] * c.x + e[6] * c.y + e[10] * c.z + e[14] - z) - s.radius; }; // how far off it is
   const made = async (L) => { while (!L.every((p) => p.isReady())) await new Promise((ok) => setTimeout(ok, 40)); };
   return {
     // the first picture: only what is in it is made ready, and all else waits its turn, soonest first what shares its materials with something seen
@@ -30,6 +31,10 @@ export function makeGate({ rd, scene, cam, targets }) {
     // leave out what is not ready to be mirrored; gives back the way to put it back
     half() { if (!half.size) return null; const L = []; for (const m of half) if (m.visible) { m.visible = false; L.push(m); } return () => { for (const m of L) m.visible = true; }; },
     idle: () => new Promise((ok) => { calls.push(ok); setTimeout(ok, 20000); }),
+    // how many things within r metres are still being got ready
+    near(x, z, r) { let n = fresh.length; for (const h of shut) if (!h.m.userData.off && h.m.parent && off(h.m, x, z) < r) n++; return n; },
+    // what is closest is got ready first
+    from(x, z) { const d = new Map(todo.map((e) => [e, e.L.reduce((a, h) => Math.min(a, off(h.m, x, z)), 1e9)])); todo.sort((a, b) => d.get(a) - d.get(b)); },
     get shut() { return shut.size; },
   };
 }
