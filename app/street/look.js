@@ -33,7 +33,7 @@ export function expose(rd, sun, deg) { if (rd.toneMappingExposure !== set) base 
 export function makePost({ rd, scene, cam, look = null, finishAs = null }) {
   const half = (o = {}) => new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, depthBuffer: false, ...o }), depth = new T.DepthTexture(4, 4);
   const main = new T.WebGLRenderTarget(4, 4, { type: T.HalfFloatType, samples: 4, depthTexture: depth }), shade = half(), soft = half(), glow = half({ generateMipmaps: true, minFilter: T.LinearMipmapLinearFilter });
-  const u = { tC: { value: main.texture }, tD: { value: depth }, tS: { value: shade.texture }, tA: { value: soft.texture }, tG: { value: glow.texture }, uP: { value: new T.Vector4() }, uPx: { value: new T.Vector2() }, uHx: { value: new T.Vector2() }, uGx: { value: new T.Vector2() }, uE: { value: 1 }, uT: { value: 0 }, uFog: { value: 0 }, uSee: { value: 0 }, uLite: { value: look && !look.ao ? 1 : 0 }, uCam: { value: cam.matrixWorld }, uTod: { value: new T.Vector2(0, 0) } };
+  const u = { tC: { value: main.texture }, tD: { value: depth }, tS: { value: shade.texture }, tA: { value: soft.texture }, tG: { value: glow.texture }, uP: { value: new T.Vector4() }, uPx: { value: new T.Vector2() }, uHx: { value: new T.Vector2() }, uGx: { value: new T.Vector2() }, uE: { value: 1 }, uT: { value: 0 }, uFog: { value: 0 }, uSee: { value: 0 }, uLite: { value: look && !look.ao ? 1 : 0 }, uCam: { value: cam.matrixWorld }, uTod: { value: new T.Vector2(0, 0) }, uWx: { value: new T.Vector4(0, 0, 0, 0) } };
   const eye = `uniform sampler2D tD;uniform vec4 uP;uniform vec2 uPx,uHx;varying vec2 v;
     float zAt(vec2 q){return -uP.w/(texture2D(tD,q).r*2.-1.+uP.z);}
     vec3 at(vec2 q){float z=zAt(q);return vec3((q*2.-1.)*-z/uP.xy,z);}`;

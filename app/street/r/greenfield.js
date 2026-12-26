@@ -19,7 +19,7 @@ export function landmarks(kit) {
   const { T, Build, board, ears, clip, plane, poly, rect, block, head, wallOf, hash, M, MAT, FAR, land, skin, solid, tracery, plank, louvre } = kit, list = [];
 
   // ---------- paint, all of it one material with the colour in the mesh, and one sheet of signs
-  const paintM = new T.MeshStandardMaterial({ side: T.DoubleSide, roughness: .62, vertexColors: true }); skin(paintM, 'far');
+  const paintM = new T.MeshStandardMaterial({ side: T.DoubleSide, roughness: .62, vertexColors: true }); skin(paintM, 'paint');
   { const was = paintM.onBeforeCompile; paintM.onBeforeCompile = (s, r) => { was(s, r); s.fragmentShader = s.fragmentShader.replace('#include <color_fragment>', 'diffuseColor.rgb*=vColor.rgb*vColor.rgb;'); }; } paintM.customProgramCacheKey = () => 'gf-paint';
   const SZ = 1024; let ctx = null; const tex = board(SZ, SZ, (g) => { ctx = g; g.clearRect(0, 0, SZ, SZ); }), slots = new Map(); let sx = 2, sy = 2, sh = 0;
   const signM = new T.MeshStandardMaterial({ side: T.DoubleSide, roughness: .6, map: tex, alphaTest: .45 }); skin(signM, 'signs'); signM.customProgramCacheKey = () => 'gf-signs';
