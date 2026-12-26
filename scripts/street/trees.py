@@ -16,7 +16,7 @@ KIND=[
  dict(name='pine',base=.50,rx=.27,rz=.24,cz=.76,thick=.020,lead=.90,up=.12,kink=.20,e=2.2,droop=0,len=(.060,.096),n=1150,cell=3,bark=(.60,.47,.38),top=(1.0,.56,.34),leaf=(.78,1.0,.92),limbs=(.1,.6),full=.45,ever=1),
  dict(name='holly',base=.05,rx=.27,rz=.475,cz=.525,thick=.017,lead=.92,up=.12,kink=.12,e=2.2,droop=0,len=(.075,.120),n=1250,cell=2,bark=(.66,.66,.60),top=(.5,.52,.42),leaf=(.60,.80,.56),limbs=(.3,.8),full=.30,ever=1,cone=.42),
  dict(name='spruce',base=.07,rx=.21,rz=.465,cz=.535,thick=.014,lead=.985,up=-.10,kink=.05,e=2.3,droop=.25,len=(.060,.100),n=1500,cell=3,bark=(.50,.42,.36),top=(.46,.38,.32),leaf=(.62,.86,.72),limbs=(-.1,.2),full=.40,ever=1,cone=.93)]
-buf=bytearray();meta=[]
+buf=bytearray();meta=[]   # places (1.2 = 32767) and picture places (1 = 1024) are whole numbers, one axis after another, and each corner is told as a step from the last: a third of the download
 def put(a):
     while len(buf)%4: buf.append(0)
     o=len(buf);buf.extend(a.tobytes());return o
@@ -77,7 +77,9 @@ for number,K in enumerate(KIND):
         if k[-1]!=c[-1]: k.append(c[-1])
         pt=S[k];rr=R[k].copy()
         if c[0]!=0 and len(rr)>1: rr[0]=min(rr[0],rr[1]*1.35)
-        rr[-1]*=.45;t=np.gradient(pt,axis=0) if len(pt)>1 else np.array([[0,0,1.]]);t/=np.linalg.norm(t,axis=1)[:,None]+1e-9;u=unit(np.cross(t[0],[.3,.9,.2]));b0=len(pos);L=0
+        rr[-1]*=.25
+        if len(k)<4 and r0<.0045: rr=np.minimum(rr,.0013*np.linspace(1,.3,len(rr)))   # a short side shoot is a thin twig, not a peg
+        t=np.gradient(pt,axis=0) if len(pt)>1 else np.array([[0,0,1.]]);t/=np.linalg.norm(t,axis=1)[:,None]+1e-9;u=unit(np.cross(t[0],[.3,.9,.2]));b0=len(pos);L=0
         for j in range(len(pt)):
             if j: L+=np.linalg.norm(pt[j]-pt[j-1])
             u=u-t[j]*u.dot(t[j]);u/=np.linalg.norm(u)+1e-9;w=np.cross(t[j],u)
@@ -102,7 +104,7 @@ for number,K in enumerate(KIND):
         CI+=[b,b+1,b+2,b,b+2,b+3]
     def mesh(p,nr,uvs,c,ix):
         p=np.array(p,np.float32);nr=np.array(nr);y=lambda a:np.stack([a[:,0],a[:,2],-a[:,1]],1);assert len(p)<65536
-        return dict(n=len(p),i=len(ix),p=put(y(p).astype('<f4')),nr=put((np.clip(np.c_[y(nr),np.zeros(len(nr))],-1,1)*127).astype('i1')),uv=put(np.array(uvs,'<f4')),c=put((np.clip(np.c_[np.array(c),np.ones(len(c))],0,1)*255).astype('u1')),ix=put(np.array(ix,'<u2')))
+        return dict(n=len(p),i=len(ix),p=put(np.round(np.clip(y(p)/1.2,-1,1)*32767).astype('<i2').T),nr=put((np.clip(np.c_[y(nr),np.zeros(len(nr))],-1,1)*127).astype('i1')),uv=put(np.round(np.array(uvs)*1024).astype('<i2').T),c=put((np.clip(np.c_[np.array(c),np.ones(len(c))],0,1)*255).astype('u1')),ix=put(np.diff(np.array(ix,'<i4'),prepend=0).astype('<i2')))
     w=mesh(pos,nor,uv,col,idx);w['far']=cut;t=mesh(CP,CN,CU,CC,CI);meta.append(dict(name=name,ever=g('ever'),leaf=[round(float(v),3) for v in tl],wood=w,twig=t));print(name,'nodes',n,'wood tris',len(idx)//3,'far',cut//3,'sprays',len(take),'%.0f s'%(time.time()-t0),flush=True)
 while len(buf)%4: buf.append(0)
 open(OUT+'/trees.gz','wb').write(gzip.compress(bytes(buf),9));json.dump(meta,open(OUT+'/trees.json','w'),separators=(',',':'));print(os.path.getsize(OUT+'/trees.gz'),len(buf))

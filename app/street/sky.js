@@ -10,9 +10,11 @@ const KEY = [ // sun height in degrees: zenith, horizon, glow, cloud, sun colour
   [-7, [.012, .022, .06], [.07, .06, .075], [.10, .05, .03], [.035, .035, .05], [1, .4, .2], 0, 1.6],
   [-2, [.06, .11, .26], [.42, .27, .20], [.9, .38, .14], [.20, .15, .16], [1, .38, .16], 0, 1.4],
   [2, [.13, .24, .50], [.95, .66, .42], [2.2, 1.0, .38], [.80, .56, .40], [1, .50, .20], 3.4, 1.25],
-  [9, [.21, .35, .62], [.92, .83, .70], [1.7, 1.1, .6], [1.05, .90, .76], [1, .70, .40], 6.4, 1.1],
-  [25, [.13, .31, .76], [.70, .84, 1.0], [.9, .8, .65], [1.15, 1.14, 1.12], [1, .90, .76], 6, 1],
-  [50, [.12, .30, .70], [.78, .85, .92], [.9, .8, .65], [1.3, 1.27, 1.2], [1, .93, .80], 7.2, .86]];
+  [9, [.17, .31, .60], [.92, .83, .70], [1.7, 1.1, .6], [1.05, .90, .76], [1, .70, .40], 6.4, 1.1],
+  [25, [.080, .225, .64], [.60, .78, 1.0], [.9, .8, .65], [1.15, 1.14, 1.12], [1, .90, .76], 6, 1],
+  [50, [.070, .205, .58], [.62, .77, .92], [.9, .8, .65], [1.3, 1.27, 1.2], [1, .93, .80], 7.2, .86]];
+// a grey day, set against photographs of Saddleworth under cloud: the soft lamp overhead, how much of the sky's light reaches everything, and how far the camera opens (the sky goes nearly white, the road stays dark)
+const GREY = { lamp: .75, env: .28, open: 1.65 };
 const mix = (a, b, t) => Array.isArray(a) ? a.map((v, i) => lerp(v, b[i], t)) : lerp(a, b, t), lum = (c) => c[0] * .3 + c[1] * .55 + c[2] * .15, wash = (c, k, d) => { const g = lum(c); return c.map((v, i) => lerp(v, g * [.97, 1, 1.05][i], k) * d); };
 
 export function makeSky({ rd, scene, cam, U, lat, lon, axis, hill, floor, touch }) {
@@ -47,7 +49,7 @@ export function makeSky({ rd, scene, cam, U, lat, lon, axis, hill, floor, touch 
   scene.fog = new T.FogExp2(0xffffff, .00085); const pm = new T.PMREMGenerator(rd); let envA;
   const sun = new T.DirectionalLight(0xffffff, 1); sun.castShadow = true; { const q = touch ? 2048 : 4096, e = touch ? 46 : 84; sun.shadow.mapSize.set(q, q); Object.assign(sun.shadow.camera, { left: -e, right: e, top: e, bottom: -e }); } Object.assign(sun.shadow.camera, { near: 1, far: 320 }); sun.shadow.bias = -.0006; sun.shadow.normalBias = .03; scene.add(sun, sun.target);
   const ray = new T.Raycaster(), eye = new T.Vector3(5, 5, 8), behind = (p) => (ray.set(eye, dirOf(p)), ray.intersectObject(hill, false).length > 0);
-  const dir = new T.Vector3(0, 1, 0), bounce = [0, 0, 0], spots = new Float32Array(GRID * GRID), run = [0, 0, 0, 0, 0, 0]; let W = null, share = 1, bareSun = 0, lidK = 0, tLow = .05, tMid = .35, expo = 1, seed = null, first = true;
+  const dir = new T.Vector3(0, 1, 0), bounce = [0, 0, 0], spots = new Float32Array(GRID * GRID), run = [0, 0, 0, 0, 0, 0]; let W = null, share = 1, bareSun = 0, lidK = 0, lidWas = 0, tLow = .05, tMid = .35, expo = 1, seed = null, first = true;
 
   function set(ms, w) {
     const s = sunAt(ms, lat, lon), mo = moonAt(ms, lat, lon), deg = s.el / RAD, mdeg = mo.el / RAD; W = w; let i = 0; while (i < KEY.length - 2 && deg > KEY[i + 1][0]) i++; const a = KEY[i], b = KEY[i + 1], K = a.map((v, j) => mix(v, b[j], clamp((deg - a[0]) / (b[0] - a[0]), 0, 1)));
@@ -65,16 +67,16 @@ export function makeSky({ rd, scene, cam, U, lat, lon, axis, hill, floor, touch 
     const power = byMoon ? .55 * mo.lit * mo.lit * ss(-1, 8, mdeg) * ss(-5, -8, deg) * (1 - .4 * w.high1) : K[6] * 1.30 * open; if (byMoon) sun.color.setRGB(.62, .78, 1); else sun.color.setRGB(...K[5]); sun.intensity = bareSun = power * (1 - hid); sun.shadow.radius = 1.3 + 2.6 * thin + 2 * ss(.3, .9, w.mid1);
     const c = sun.color; bounce[0] = c.r; bounce[1] = c.g; bounce[2] = c.b; for (let j = 0; j < 3; j++) bounce[j] *= sun.intensity * Math.max(.12, dir.y) * .15; // sunlight thrown back up by the ground and the walls opposite
     // Under a lid of cloud there is no sun to cast a shadow, but most of the light still comes from overhead: a soft lamp up there darkens what is under eaves, trees and cars, so they sit on the ground
-    lidK = byMoon ? 0 : ss(.55, .95, dim) * ss(.34, .10, w.sunny) * ss(-3, 4, deg); if (lidK > .02 && bareSun * Math.max(.05, dir.y) < 2.2 * lidK) { const s = lum(K[4]); dir.set(dir.x * .30, 1, dir.z * .30).normalize(); sun.color.setRGB(.985, 1, 1.02); sun.intensity = 2.7 * s * lidK; sun.shadow.radius = 5; } else lidK = 0;
+    lidWas = lidK = byMoon ? 0 : ss(.55, .95, dim) * ss(.34, .10, w.sunny) * ss(-3, 4, deg); if (lidK > .02 && bareSun * Math.max(.05, dir.y) < 2.2 * lidK) { const s = lum(K[4]); dir.set(dir.x * .30, 1, dir.z * .30).normalize(); sun.color.setRGB(.985, 1, 1.02); sun.intensity = GREY.lamp * s * lidK; sun.shadow.radius = 5; } else lidK = 0;
     U.uSunD.value.copy(dir); SU.disc.value = deg > -1 ? 1 - hid : 0; U.uWarm.value.setRGB(lerp(1.03, 1, dim), 1, lerp(.97, 1, dim));
     // ----- the air
     const see = clamp(w.vis, 40, 45000), fog = 3 / see + w.fall * (w.snowing ? .0030 : .0007), sigma = clamp(fog, .00010, .05), thick = ss(3000, 400, see), H = K[2].map((v, j) => lerp(v * .92, (v * .55 + K[4][j] * .45) * .92, thick * day)), D = A.d; D.set([...H, sigma], 0); D.set([...K[3].map((v) => v * (1 - .5 * thick)), 0], 4); D.set([SU.sunD.value.x, SU.sunD.value.y, SU.sunD.value.z, 0], 8); D.set([w.mist * .0075 * lerp(1, .25, ss(8, 24, deg)), 11, floor, 0], 16);
     scene.fog.density = sigma; scene.fog.color.setRGB(...H); SU.haze.value = sigma; SU.deep.value = lerp(180, 420, thick);
     // ----- how the eye settles: a grey day is dim, but not as dim as the numbers
-    expo = K[7] * lerp(1, 1.10, dim * day * (1 - kt)) * lerp(1, .76, w.lying * day * (1 - .6 * dim));
+    expo = K[7] * lerp(1, GREY.open, lidWas) * lerp(1, 1.10, dim * day * (1 - kt)) * lerp(1, .76, w.lying * day * (1 - .6 * dim));
     const dayN = Math.floor(ms / 864e5); if (seed !== dayN) { seed = dayN; run[0] = (dayN * 37.7) % 211; run[1] = (dayN * 19.3) % 197; run[2] = (dayN * 11.9) % 173; run[3] = (dayN * 29.1) % 181; run[4] = (dayN * 7.7) % 163; run[5] = (dayN * 5.3) % 151; first = true; }
     shade(true); envA && envA.dispose(); SU.lit.value = 1; SU.lid.value = lidK; { const g = lum(K[2]) * lerp(.13, .09, lidK) * (1 + 3 * w.lying), b = Math.max(0, bareSun * dir.y) * (lidK ? 0 : .030); SU.gnd.value.setRGB(g * 1.02 + b * sun.color.r * 1.05, g + b * sun.color.g, g * .86 + b * sun.color.b * .80); } envA = pm.fromScene(skyS, 0, .1, 10); SU.lit.value = 0; scene.environment = envA.texture;
-    scene.environmentIntensity = (lerp(1.25, 1.42, ss(-4, 10, deg)) * lerp(1, .86, ss(3, 14, deg) * (1 - dim)) + 1.5 * ss(-3, -9, deg) + 1.70 * dim * ss(-2, 6, deg)) * lerp(1, .72, lidK);
+    scene.environmentIntensity = (lerp(1.25, 1.42, ss(-4, 10, deg)) * lerp(1, .86, ss(3, 14, deg) * (1 - dim)) + 1.5 * ss(-3, -9, deg) + 1.70 * dim * ss(-2, 6, deg)) * lerp(1, GREY.env, lidK);
     return { deg, mdeg, moon: mo.lit, hid, dim, thin, cl: K[4], dir, sun: bareSun, body, hidden: hid > .6 }; }
 
   // ----- cloud over the ground: how much of the sun (or moon) reaches each point, from the same clouds the sky draws
