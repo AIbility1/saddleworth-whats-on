@@ -1,6 +1,7 @@
 // Ways to get about that are quicker than running: a bike, a stand-on electric scooter and a car.
 // You see the handlebars or the bonnet in front of you. The bike and the scooter go wherever you can walk; the car keeps to the roads.
 import * as T from './lib/three.street.js';
+import { gloss } from './cars.js';
 const $ = (i) => document.getElementById(i), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t, V = (x, y, z) => new T.Vector3(x, y, z);
 // top: fastest, metres a second · acc: how briskly it gets there · back: fastest in reverse · turn: sharpest turn, radians a second · grip: sideways pull before it runs wide
 // eye: how high you sit or stand · side: how far right of the middle · tilt: how far it leans · clear: how close people may come before they step out of view
@@ -28,7 +29,7 @@ const ring = (R, r, n = 40, m = 10, sq = 1) => sheet(n, m, (u, v) => { const a =
 function paint(U) {
   const all = [], m = (c, rough, metal = 0, o = {}) => { const k = new T.MeshStandardMaterial({ color: c, roughness: rough, metalness: metal, side: T.DoubleSide, ...o }); if (!o.emissive) { k.emissive = new T.Color(c); all.push(k); } return k; };
   // the street lamps are baked into the street, so what you ride picks up a little of their light here
-  return { m, light: (k = 1) => { for (const q of all) q.emissiveIntensity = .015 + .16 * k * U.uLamp.value; } };
+  m.U = U; return { m, light: (k = 1) => { for (const q of all) q.emissiveIntensity = .015 + .16 * k * U.uLamp.value; } };
 }
 const add = (g, geo, mat, x = 0, y = 0, z = 0) => { const o = new T.Mesh(geo, mat); o.position.set(x, y, z); o.frustumCulled = false; g.add(o); return o; };
 
@@ -82,8 +83,8 @@ function scooter(m) {
   return { g, front, wheels: [[w, .125]], pivot: V(0, 0, z), max: .45, show };
 }
 function car(m) {
-  const g = new T.Group(), body = m(0x123a66, .34), trim = m(0x0b0c0e, .88), soft = m(0x08090a, .9), chrome = m(0xb7bcc1, .3, .8), felt = m(0x3b3a38, .95);
-  body.onBeforeCompile = (s) => { s.fragmentShader = s.fragmentShader.replace('#include <aomap_fragment>', 'reflectedLight.indirectSpecular*=.34;'); }; body.customProgramCacheKey = () => 'body';
+  const g = new T.Group(), body = m(0x1f4a7c, .10), trim = m(0x0b0c0e, .88), soft = m(0x08090a, .9), chrome = m(0xb7bcc1, .3, .8), felt = m(0x3b3a38, .95);
+  gloss(body, m.U); // the same paint as every other car
   // bonnet: crowned, with a crease down each side
   add(g, sheet(22, 36, (u, v) => { const x = (v - .5) * 2, nose = Math.pow(u, 3), w = .80 - .07 * u * u; return V(x * w, .985 - .075 * u - .13 * nose - .07 * Math.pow(Math.abs(x), 3.2) + .016 * Math.exp(-Math.pow((Math.abs(x) - .62) / .07, 2)) * (1 - nose), -1.2 - u * (1.02 - .10 * x * x)); }), body);
   add(g, sheet(4, 24, (u, v) => { const x = (v - .5) * 1.5; const X = x * 1.08, e = .974 - .07 * Math.pow(Math.abs(X / .8), 3.2); return V(X, lerp(.90, e, Math.min(1, u * 1.5)), -1.06 - u * .16); }), soft);
