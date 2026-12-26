@@ -97,6 +97,8 @@ What somebody local, a photograph or a listing tells us, over the top of the map
 
 The villages on the "Go to" list are typed into `app/street/data/r/villages.json`: the middle, how far it reaches, and where you are put down. The arrival names, the road signs and the miles on the finger posts all hang on them. After changing that file, or building a tile again, run `node scripts/street/signs.mjs` and then `node scripts/street/check/villages.mjs`, which holds each middle to OpenStreetMap's own point and each set-down to a real road.
 
+`node scripts/street/check/crossings.mjs ADDRESS [EDGES]` drives a car over every road that crosses the edge of a piece, of the hand-built middle of Uppermill, or of the centres of Lees and Delph, both ways, and lists any that stop it or have a step over 5 cm. All of them take longer than one run allows: name a few edges at a time (`home+greenfield-1,core`). `LIST=1` only lists them.
+
 The rules every part of this world must keep are in `RULES.md`; `node scripts/street/check/world.mjs` tests them (start the preview first). Run it before anything is published.
 
 What is real and what is a guess:
