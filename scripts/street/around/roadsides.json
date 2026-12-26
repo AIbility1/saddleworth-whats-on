@@ -1,4 +1,4 @@
-{"about":"seen: What street photographs (Mapillary) show on each side of the road, 5 to 20 m ahead of the camera, read by eye on 26 Dec 2026. Each: photograph, x, z, which way it looks (x, z), left, right, when it was taken, how far ahead if more than 20 m. W wall, H hedge, F fence or railings, B a building at the pavement, O open, ? cannot tell. walls.mjs puts a wall where one is seen and none where something else is. The photographs themselves are not used on the page. To add a place, add a line and build its tile again. apart: spots on the line between two tiles (x, z, how far round) where the two come out a little differently and so neither adds a wall.",
+{"about":"seen: What street photographs (Mapillary) show on each side of the road, 5 to 20 m ahead of the camera, read by eye on 26 Dec 2026. Each: photograph, x, z, which way it looks (x, z), left, right, when it was taken, how far ahead if more than 20 m. W wall, H hedge, F fence or railings, B a building at the pavement, O open, ? cannot tell. walls.mjs puts a wall where one is seen and none where something else is. The photographs themselves are not used on the page. To add a place, add a line and build its tile again. apart: spots on the line between two tiles (x, z, how far round) where the two come out a little differently and so neither adds a wall; and the raised terrace of the Farrars Arms (1552.7, 374.5), which real.json describes.",
 "seen":[
 ["1050406732629662",2281.2,1442.9,0.14,0.99,"W","W","2023-09"],
 ["231515199427284",2973.2,-274.6,-0.88,0.47,"W","F","2023-04"],
@@ -125,4 +125,4 @@
 ["1489379029762352",1538.2,326.2,0.42,0.91,"W","W","2026-11"],
 ["2951457731884000",1559.7,379.2,-0.62,-0.79,"W","?","2026-10"]
 ],
-"apart":[[-1440,713,6],[-285,1500,6],[-300,2087,8],[-300,2121,6],[-300,2134,6],[2200,2457,6],[3198,2800,6]]}
+"apart":[[1552.7,374.5,5],[-1440,713,6],[-285,1500,6],[-300,2087,8],[-300,2121,6],[-300,2134,6],[2200,2457,6],[3198,2800,6]]}
