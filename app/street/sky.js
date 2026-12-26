@@ -77,6 +77,7 @@ export function makeSky({ rd, scene, cam, U, lat, lon, axis, hill, floor, touch 
     const dayN = Math.floor(ms / 864e5); if (seed !== dayN) { seed = dayN; run[0] = (dayN * 37.7) % 211; run[1] = (dayN * 19.3) % 197; run[2] = (dayN * 11.9) % 173; run[3] = (dayN * 29.1) % 181; run[4] = (dayN * 7.7) % 163; run[5] = (dayN * 5.3) % 151; first = true; }
     shade(true); envA && envA.dispose(); SU.lit.value = 1; SU.lid.value = lidK; { const g = lum(K[2]) * lerp(.13, .09, lidK) * (1 + 3 * w.lying), b = Math.max(0, bareSun * dir.y) * (lidK ? 0 : .030); SU.gnd.value.setRGB(g * 1.02 + b * sun.color.r * 1.05, g + b * sun.color.g, g * .86 + b * sun.color.b * .80); } envA = pm.fromScene(skyS, 0, .1, 10); SU.lit.value = 0; scene.environment = envA.texture;
     scene.environmentIntensity = (lerp(1.25, 1.42, ss(-4, 10, deg)) * lerp(1, .86, ss(3, 14, deg) * (1 - dim)) + 1.5 * ss(-3, -9, deg) + 1.70 * dim * ss(-2, 6, deg)) * lerp(1, GREY.env, lidK);
+    U.uShn.value = lerp(1, 1 / (GREY.env * GREY.open), lidK); // the softer light under cloud is for dull things: water, wet roads and glass mirror the sky as bright as it is
     return { deg, mdeg, moon: mo.lit, hid, dim, thin, cl: K[4], dir, sun: bareSun, body, hidden: hid > .6 }; }
 
   // ----- cloud over the ground: how much of the sun (or moon) reaches each point, from the same clouds the sky draws

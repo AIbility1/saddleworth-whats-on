@@ -135,7 +135,8 @@ Credit: © OpenStreetMap contributors (ODbL); Department for Transport road traf
 - `trees.js` draws them: whole trees near you, pictures of the same trees further off, one fading into the other.
 - `hedges.js` stands leaves out of the clipped hedge shapes close to you. `grass.js` tells mown lawn, verge, pasture and rough grass apart.
 - `sky.js`: under a full lid of cloud the light comes softly from overhead, not from the sun's side, and brightness was set against photographs of Saddleworth on grey days (Geograph, by way of Wikimedia Commons, CC BY-SA 2.0; looked at only).
-- Where a tree stands and how tall it is come from the map and the survey. **Guesses:** which kind it is (worked out from its height, whether it is in a wood, and chance); which gardens are mown; where lawns are worn, mossy or dry; where the gully grates lie (one about every 31 m of kerb).
+- Where a tree stands and how tall it is come from the map and the survey. **Guesses:** which kind it is (worked out from its height, whether it is in a wood, and chance); which gardens are mown; where lawns are worn, mossy or dry; where the gully grates lie (one about every 31 m of kerb); where rushes stand in damp pasture (by the lie of the land); how muddy a field gateway is (worst in winter); what a hedge is made of.
+- Joints between slabs are dark grit. `check/world.js` looks straight down at the paving and counts green points (rule 13).
 
 ## The landmark buildings (`app/street/landmarks.js`)
 
