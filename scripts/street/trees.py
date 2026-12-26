@@ -98,7 +98,8 @@ for number,K in enumerate(KIND):
     for i in take:
         o=unit(S[i]-cen);d=unit(S[i]-S[par[i]])*.8+o*.5+np.array([0,0,.12-K['droop']*1.6])+rng.normal(0,.22,3);d=unit(d);s=unit(np.cross(d,rng.normal(size=3)))
         if cone and cone>.6: s=unit(np.cross(d,[0,0,1])+rng.normal(0,.35,3)*1.0)   # a spruce holds its sprays flat
-        L=rng.uniform(*K['len']);a0=S[i]-d*L*.10;f=np.cross(s,d)*L*.12
+        L=rng.uniform(*K['len'])*(1.30 if rng.random()<.16 else 1);   # the odd spray stands out past the rest, so the crown has a broken edge
+        a0=S[i]-d*L*.10;f=np.cross(s,d)*L*.12
         dep=np.linalg.norm((S[i]-[0,0,cz])/[rx,rx,rz]);shade=np.clip(.30+.62*dep**1.7+.16*(S[i][2]-cz)/rz,.26,1);b=len(CP);v=tl*(1+rng.normal(0,.05,3))
         for x,y in((-.5,0),(.5,0),(.5,1),(-.5,1)): CP.append(a0+s*x*L+d*y*L+f*(4*(y-.5)**2-1)*.5);nn=o*.85+np.array([0,0,.35])+s*x*.5;CN.append(unit(nn));CU.append((cu+(x+.5)*.5,cv+y*.5));CC.append(np.clip(v*shade*(.88+.12*y),0,1))
         CI+=[b,b+1,b+2,b,b+2,b+3]
