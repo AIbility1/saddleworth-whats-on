@@ -30,6 +30,7 @@ for (const id of process.argv[2] ? process.argv.slice(2).map((v) => (v === 'uppe
   }
   if (process.env.BY) console.log(by.sort((a, b) => b[1] - a[1]).slice(0, 26).map((v) => v.join(' ')).join('\n'));
   { const F = files.near, w = D.walk; F.ints(Int32Array.from(new Int16Array(bin.slice(w.o, w.o + w.nx * w.ny * 2))), 3); F.ints(Int32Array.from(new Uint8Array(bin, w.o + w.nx * w.ny * 2, w.nx * w.ny)), 2); }
+  if (!id) { const A = JSON.parse(fs.readFileSync(new URL('around.json', dir))), o = {}; for (const k of ['far', 'gates', 'lines', 'obelisk', 'od', 'rocks']) if (A[k] !== undefined) o[k] = A[k]; fs.writeFileSync(new URL('far.json', dir), JSON.stringify(o)); } // all that somebody who starts in another village needs of Uppermill's surroundings (country.js)
   const of = createHash('sha1').update(gz).digest('hex').slice(0, 12), sizes = {};
   for (const s of ['near', 'rest']) { const g = zlib.gzipSync(Buffer.concat(files[s].L), { level: 9 }); fs.writeFileSync(new URL(s + '.gz', dir), g); sizes[s] = g.length; }
   const weigh = (f) => [f, fs.statSync(new URL(f, at(''))).size], first = [...fs.readdirSync(at('small')).map((f) => 'small/' + f), 'wet.jpg', 'trees.gz'].map(weigh), all = first.reduce((a, [, n]) => a + n, 0) + sizes.near;

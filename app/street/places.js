@@ -8,17 +8,17 @@ export const villages = (dir) => get(dir + 'r/villages.json').then((d) => (d ? d
 // which village a link asks for (?village=lees, or ?v=lees as before), if the country it stands in is here
 export async function wanted(dir, id) { if (!id) return null; const v = (await villages(dir)).find((q) => q.id === id.toLowerCase()); if (!v || v.id === 'uppermill') return null; if (v.tile === 'home') return v; const t = await fetch(dir + 'r/' + v.tile + '/around.json', { method: 'HEAD' }).catch(() => null); return t && t.ok ? v : null; }
 
-export async function makePlaces({ dir, scene, me, U, AR, ride, touch, canvas, moved, life, centres }) {
+export async function makePlaces({ dir, scene, me, U, AR, ride, touch, canvas, moved, life, centres, ready, tell }) {
   const V = (await villages(dir)).filter((v) => v.tile === 'home' || AR.pieces.some((p) => p.id === v.tile && p.state !== 'none')); if (!V.length) return null;
 
   // ---------- going there
   let CV = null; const wait = async (ms) => { await rest(ms); AR.frame(); if (CV) CV.frame(); };
   const cover = (on, name = '') => { const L = $('load'); if (on) { L.querySelector('b').textContent = name; $('load-t').textContent = 'On the way…'; } L.classList.toggle('off', !on); };
-  let going = false; async function go(v, at) { if (going) return false; going = true; cover(true, v.n); ride.set('walk'); AR.hurry(true); try {
-      const p = v.at || [v.x, v.z]; Object.assign(me, { x: p[0], z: p[1], vx: 0, vz: 0, pitch: .03 }); if (v.at) me.yaw = p[2]; for (let i = 0; i < 1200 && !AR.at(me.x, me.z); i++) { if (AR.pieces.some((q) => q.id === v.tile && q.state === 'none')) return false; await wait(50); }
-      if (!AR.at(me.x, me.z)) return false; if (centres) { CV = await centres(); if (CV) { CV.frame(); await CV.settled(v.id); } }
+  let going = false; async function go(v, at) { if (going) return false; going = true; cover(true, v.n); ride.set('walk'); AR.hurry(true); const say = (t, f) => { $('load-t').textContent = t; if (tell) tell(t, f); }; try {
+      const p = v.at || [v.x, v.z]; Object.assign(me, { x: p[0], z: p[1], vx: 0, vz: 0, pitch: .03 }); say(`Fetching the ground round ${v.n}…`, .72); if (v.at) me.yaw = p[2]; for (let i = 0; i < 1200 && !AR.at(me.x, me.z); i++) { if (AR.pieces.some((q) => q.id === v.tile && q.state === 'none')) return false; await wait(50); }
+      if (!AR.at(me.x, me.z)) return false; say(`Building ${v.n}…`, .8); if (centres) { CV = await centres(); if (CV) { CV.frame(); await CV.settled(v.id); } }
       if (!v.at) { const s = AR.nearestRoad(p[0], p[1]); if (s) { me.x = s[0]; me.z = s[1]; const q = along(me.x, me.z); if (q !== null) me.yaw = q; } }
-      me.y = AR.surf(me.x, me.z); if (at && life) life.visit(at); moved(); for (let i = 0; i < 300 && AR.waiting() < 60; i++) await wait(50); { const g = (window.STREET || {}).gate; if (g) await Promise.race([g.idle(), rest(8000)]); } inside = v.id; hello(v.n); return true;
+      me.y = AR.surf(me.x, me.z); if (at && life) life.visit(at); moved(); say('Walls, trees and houses near you…', .88); for (let i = 0; i < 300 && AR.waiting() < 60; i++) await wait(50); say('Getting the graphics ready…', .93); { const g = (window.STREET || {}).gate; if (g) await Promise.race([g.idle(), rest(8000)]); } if (ready) await ready(); inside = v.id; hello(v.n); return true;
     } finally { AR.hurry(false); cover(false); going = false; } }
   // along the road, whichever way is the clearer view
   const along = (x, z) => { let b = null; for (let a = 0; a < 6.283; a += .131) { let n = 0; while (n < 60 && AR.car(x - Math.sin(a) * n, z - Math.cos(a) * n) > .9) n += 2; if (!b || n > b[0]) b = [n, a]; } return b && b[0] > 6 ? b[1] : null; };

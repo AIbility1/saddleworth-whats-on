@@ -12,6 +12,7 @@ export function makeCover(words, bar) {
     // a new step, shown before the work starts
     async now(t, f) { step = 'work'; show(t, f); await new Promise((ok) => { const k = setTimeout(ok, 120); requestAnimationFrame(() => setTimeout(() => { clearTimeout(k); ok(); }, 0)); }); },
     part: (t, f) => show(t, f),
+    get over() { return step === 'done'; },
     done() { step = 'done'; clearInterval(timer); if (bar) bar.parentNode.hidden = true; },
   };
 }
