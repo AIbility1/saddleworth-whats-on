@@ -127,6 +127,14 @@ Viewer files: `around.js` (ground, roads, houses), `country.js` (far hills, moor
 
 Credit: © OpenStreetMap contributors (ODbL); Department for Transport road traffic statistics and TfGM timetables (Open Government Licence v3.0); Environment Agency lidar (Open Government Licence v3.0).
 
+## Trees, hedges, grass and ground
+
+- `trees.py` grows the eight kinds of tree and writes `app/street/data/trees.gz` and `trees.json`: `python scripts/street/trees.py app/street/data` (needs numpy). Outlines, branching and bark follow the Woodland Trust's and Forest Research's descriptions. No photograph is used: leaves, twigs and bark are drawn in code.
+- `trees.js` draws them: whole trees near you, pictures of the same trees further off, one fading into the other.
+- `hedges.js` stands leaves out of the clipped hedge shapes close to you. `grass.js` tells mown lawn, verge, pasture and rough grass apart.
+- `sky.js`: under a full lid of cloud the light comes softly from overhead, not from the sun's side, and brightness was set against photographs of Saddleworth on grey days (Geograph, by way of Wikimedia Commons, CC BY-SA 2.0; looked at only).
+- Where a tree stands and how tall it is come from the map and the survey. **Guesses:** which kind it is (worked out from its height, whether it is in a wood, and chance); which gardens are mown; where lawns are worn, mossy or dry; where the gully grates lie (one about every 31 m of kerb).
+
 ## The landmark buildings (`app/street/landmarks.js`)
 
 Built one at a time from facts, in place of the general rule for houses. Heights are from the 1 m aerial survey, plans from OpenStreetMap. Photographs were learnt from and none is used on the page.
