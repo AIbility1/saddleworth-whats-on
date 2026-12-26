@@ -11,7 +11,7 @@ export function landmarks(kit) {
 
   // ---------- one sheet of signs: name, background, lettering, words, and a typeface
   const SERIF = 'Georgia, "Times New Roman", serif', SANS = '"Segoe UI", Arial, sans-serif';
-  const SIGNS = { cotton: ['#23221f', '#e6dcc4', 'T H E   C O T T O N', SERIF], crowns: ['#efe9da', '#2a2420', 'The Three Crowns', SERIF], coop: ['#eceeea', '#1b6a86', 'co-op food', SANS], old: ['#8e1b1c', '#f0dfae', 'The Old Original', SERIF], grapes: ['#24202e', '#d8c690', 'THE GRAPES', SERIF], storage: ['#20427a', '#f1f1ec', 'SADDLEWORTH SELF STORAGE', SANS], leesbrook: ['#8f8672', '#2b2620', 'LEESBROOK MILL 1884', SERIF], spinners: ['#23392c', '#e0cf98', 'THE SPINNERS ARMS', SERIF], peels: ['#301d1c', '#dcc88e', 'PEELS ARMS', SERIF] };
+  const SIGNS = { cotton: ['#23221f', '#e6dcc4', 'T H E   C O T T O N', SERIF], crowns: ['#efe9da', '#2a2420', 'The Three Crowns', SERIF], coop: ['#eceeea', '#0f4a63', 'co-op food', SANS], old: ['#8e1b1c', '#f0dfae', 'The Old Original', SERIF], grapes: ['#24202e', '#d8c690', 'THE GRAPES', SERIF], storage: ['#20427a', '#f1f1ec', 'SADDLEWORTH SELF STORAGE', SANS], leesbrook: ['#8f8672', '#2b2620', 'LEESBROOK MILL 1884', SERIF], spinners: ['#23392c', '#e0cf98', 'THE SPINNERS ARMS', SERIF], peels: ['#301d1c', '#dcc88e', 'PEELS ARMS', SERIF] };
   for (const s of SHOPS) SIGNS[s.k] ||= [s.bg, s.fg, s.t, s.serif ? SERIF : SANS];
   const keys = Object.keys(SIGNS), CW = 512, CH = Math.min(64, Math.floor(1024 / Math.ceil((keys.length + 1) / 2)));
   const cell = (k) => { const i = keys.indexOf(k); return [(i % 2) * CW, Math.floor(i / 2) * CH]; };
