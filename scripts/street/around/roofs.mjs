@@ -1,0 +1,14 @@
+// A building's own shape from the 1 m survey: node roofs.mjs TILE DOWNLOADS ID   (ID: the number in the map; TILE may be a small box round it, x0,x1,z0,z1)
+// First every wall of its outline in the map, numbered, with its ends, its length and the ground at its foot. Then the
+// heights inside, in metres above the scene's nought: a row for each metre back from wall WALL (4th argument, the longest if left out), read from left to right as you face it.
+import fs from 'node:fs';
+import { dtm, dsm } from './survey.mjs'; import { osmFiles, scene } from './lib.mjs';
+const id = +process.argv[4], pick = process.argv[5]; let P = null, tags; for (const f of osmFiles()) { const E = JSON.parse(fs.readFileSync(f)).elements, w = E.find((e) => e.type === 'way' && e.id === id); if (!w) continue; const N = new Map(E.filter((e) => e.type === 'node').map((n) => [n.id, n])); const p = w.nodes.map((n) => N.get(n)); if (p.every(Boolean)) { P = p.map((n) => scene(n.lat, n.lon)); tags = w.tags; break; } }
+if (!P) { console.log('no such building in the map squares here: ' + id); process.exit(1); }
+P.pop(); const area = P.reduce((s, q, i) => { const r = P[(i + 1) % P.length]; return s + q[0] * r[1] - r[0] * q[1]; }, 0); if (area < 0) P.reverse(); console.log(JSON.stringify(tags));
+const W = P.map((q, i) => { const p = P[(i + 1) % P.length], L = Math.hypot(p[0] - q[0], p[1] - q[1]); return { a: p, b: q, L, n: [(p[1] - q[1]) / L, -(p[0] - q[0]) / L] }; }); // a is the left end as you face it from outside
+W.forEach((w, i) => { const g = (p) => dtm(p[0] + w.n[0] * 1.5, p[1] + w.n[1] * 1.5).toFixed(1); console.log(`wall ${i}: ${w.a.map((v) => v.toFixed(2))} to ${w.b.map((v) => v.toFixed(2))}, ${w.L.toFixed(2)} m, faces ${w.n.map((v) => v.toFixed(2))}, ground ${g(w.a)} to ${g(w.b)}`); });
+const w = pick === undefined ? W.reduce((m, q) => (q.L > m.L ? q : m)) : W[+pick], t = [(w.b[0] - w.a[0]) / w.L, (w.b[1] - w.a[1]) / w.L], U = P.map((p) => (p[0] - w.a[0]) * t[0] + (p[1] - w.a[1]) * t[1]), V = P.map((p) => -((p[0] - w.a[0]) * w.n[0] + (p[1] - w.a[1]) * w.n[1]));
+const u0 = Math.floor(Math.min(...U)) - 1, u1 = Math.ceil(Math.max(...U)) + 1, v0 = Math.floor(Math.min(...V)) - 2, v1 = Math.ceil(Math.max(...V)) + 1; console.log('along the wall, m:\n      ' + Array.from({ length: u1 - u0 + 1 }, (_, i) => String(u0 + i).padStart(5)).join(''));
+const inP = (x, z) => { let o = false; for (let i = 0, j = P.length - 1; i < P.length; j = i++) if ((P[i][1] > z) !== (P[j][1] > z) && x < (P[j][0] - P[i][0]) * (z - P[i][1]) / (P[j][1] - P[i][1]) + P[i][0]) o = !o; return o; };
+for (let v = v0; v <= v1; v++) console.log(String(v).padStart(4) + ': ' + Array.from({ length: u1 - u0 + 1 }, (_, i) => { const u = u0 + i, x = w.a[0] + t[0] * u - w.n[0] * v, z = w.a[1] + t[1] * u - w.n[1] * v; return (dsm(x, z).toFixed(1) + (inP(x, z) ? '' : '.')).padStart(5).slice(-6); }).join(''));

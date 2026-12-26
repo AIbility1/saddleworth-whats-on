@@ -180,13 +180,13 @@
    "n": "The Farrars Arms",
    "s": "dark",
    "hand": 1,
-   "src": "Commons 114249480; which house has the door a guess"
+   "src": "described in data/r/greenfield-1/real.json; sources there"
   },
   "552758975": {
    "n": "White Hart",
    "s": "dark",
    "hand": 1,
-   "src": "listing text; Commons 142489386, 118582332"
+   "src": "described in data/r/greenfield-1/real.json; sources there"
   },
   "747617154": {
    "s": "brick",

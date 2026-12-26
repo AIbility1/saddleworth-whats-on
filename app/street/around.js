@@ -113,7 +113,7 @@ export async function makeAround({ piece, world, rd, scene: stage, me, U, M, ski
   MAT.hedge = hedge;
   houseStuff({ M, MAT, FAR, skin });
   return { plain, MAT, FAR, hedge, lampHead, water, kit, shots, cards0, cardM, LM: makeLandmarks({ M, MAT, FAR, land: world.land, surf: world.surf, skin }) }; })(); // the church and the pubs, built from the facts
-  const { plain, MAT, FAR, hedge, lampHead, water, kit, shots, cards0, cardM, LM } = K; if (piece.area) await world.area(piece.area);
+  const { plain, MAT, FAR, hedge, lampHead, water, kit, shots, cards0, cardM, LM } = K; if (piece.area) await world.area(piece.area); if (piece.real) await world.real(piece);
 
 
   // ---------- the village model's outlying buildings had blank walls: these are built again below, with windows and doors
