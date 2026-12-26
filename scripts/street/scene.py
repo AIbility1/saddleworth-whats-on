@@ -208,30 +208,51 @@ def strip(m,o0,o1,dz,a=-336,b=256,step=1.5,gap=None):
 def kerb(x,y0,y1,w_=.905):
     a,b=gz(x)+.135,gz(x+w_)+.135;c,d=yc(x),yc(x+w_);quad('kerb',[(x,y0-c,a),(x+w_,y0-d,b),(x+w_,y1-d,b),(x,y1-c,a)])
     for y in (y0,y1): quad('kerb',[(x,y-c,a-.24),(x+w_,y-d,b-.24),(x+w_,y-d,b),(x,y-c,a)])
-strip('tar',4.7,11.98,-.02);strip('flag',-.2,4.55,.12,gap=(20.2,25.3))
+# Court Street, beside the Co-op: where its walls and kerbs run, going up from the High Street (y). The walls are the map's and the survey's; the kerbs are set
+# from them by photographs of 2023 and 2026: a pavement each side, and room for a parked car, two lanes, and another parked car
+CY1=62
+def along(pts):
+    def f(y):
+        for (a,p),(b,q) in zip(pts,pts[1:]):
+            if y<=b: return p+(q-p)*max(0,(y-a)/(b-a))
+        return pts[-1][1]
+    f.pts=pts;return f
+FW=along([(-5,18.95),(9,19.0),(25,19.45),(25.02,21.3),(62,21.3)]);KW=along([(-5,20.95),(0,21.0),(25,22.45),(46,22.7),(54,22.8),(62,23.75)])
+FE=along([(-5,30.4),(0,30.6),(8,31.05),(26,31.45),(62,31.6)]);KE=along([(-5,29.0),(0,29.1),(8,29.6),(46,30.05),(54,30.05),(62,29.15)]);GAP=(KW(-4.6),KE(-4.6))
+strip('tar',4.7,11.98,-.02);strip('flag',-.2,4.55,.12,gap=GAP)
 x=-334
 while x<254:
-    if x+.905<=20.2 or x>=25.3: kerb(x,-4.74,-4.56)
-    elif x<20.2: kerb(x,-4.74,-4.56,20.2-x)
-    elif x+.905>25.3: kerb(25.3,-4.74,-4.56,x+.91-25.3)
+    if x+.905<=GAP[0] or x>=GAP[1]: kerb(x,-4.74,-4.56)
+    elif x<GAP[0]: kerb(x,-4.74,-4.56,GAP[0]-x)
+    elif x+.905>GAP[1]: kerb(GAP[1],-4.74,-4.56,x+.91-GAP[1])
     x+=.91
 strip('flag',12.1,13.6,.12)
 x=-334
 while x<254: kerb(x,-12.1,-11.94);x+=.91
-for o in (4.98,5.2): strip('yellow',o,o+.075,-.012,-334,254,gap=(20.2,25.3))
+for o in (4.98,5.2): strip('yellow',o,o+.075,-.012,-334,254,gap=GAP)
 for o in (11.55,11.75): strip('yellow',o,o+.075,-.012,-334,254)
 x=-333
 while x<253: strip('line',8.32,8.42,-.012,x,x+2,1);x+=5
 # the side road beside the Co-op, with its yellow lines
 def sz(x,y): t=min(1,max(0,(y-1)/10));t=t*t*(3-2*t);return (gz(x)-.02)*(1-t)+(ground(x,y)+.06)*t
-def side(m,x0,x1,dz,y0=-3.2,y1=46,st=1.0):
+def side(m,f0,f1,dz,y0=-3.2,y1=CY1,st=1.0,n=1):   # a band between two lines that run up the street, n pieces wide so it follows the ground
     y=y0
-    while y<y1: b=y+st;quad(m,[(x0,y,sz(x0,y)+dz),(x1,y,sz(x1,y)+dz),(x1,b,sz(x1,b)+dz),(x0,b,sz(x0,b)+dz)],[(x0,y),(x1,y),(x1,b),(x0,b)]);y=b
-side('tar',19.9,25.6,0,-4.9);side('flag',18.6,20.05,.13,-4.5);side('flag',25.3,26.8,.13,-4.5)
-for xa,xb in ((20.05,20.2),(25.15,25.3)):
-    side('kerb',xa,xb,.145,-4.6);y=-4.6
-    while y<46: xx=xb if xa<22 else xa;quad('kerb',[(xx,y,sz(xx,y)-.1),(xx,y+1,sz(xx,y+1)-.1),(xx,y+1,sz(xx,y+1)+.145),(xx,y,sz(xx,y)+.145)]);y+=1
-for x in (20.42,20.62,24.66,24.86): side('yellow',x,x+.075,.012,-4.4)
+    while y<y1-1e-6:
+        b=min(y1,y+st)
+        for k in range(n): p=[(f0(v)+(f1(v)-f0(v))*(k+u)/n,v) for u,v in ((0,y),(1,y),(1,b),(0,b))];quad(m,[(*q,sz(*q)+dz) for q in p],p)
+        y=b
+off=lambda f,d:lambda y:f(y)+d
+side('tar',off(KW,-.1),off(KE,.1),0,-4.9,n=5);side('flag',off(FW,-.3),off(KW,-.15),.13,-4.5,n=2);side('flag',off(KE,.15),off(FE,.3),.13,-4.5,n=2)
+for f,d in ((KW,-.15),(KE,.15)):
+    side('kerb',f if d>0 else off(f,d),off(f,d) if d>0 else f,.145,-4.6);y=-4.6
+    while y<CY1-1e-6: b=min(CY1,y+1);quad('kerb',[(f(y),y,sz(f(y),y)-.1),(f(b),b,sz(f(b),b)-.1),(f(b),b,sz(f(b),b)+.145),(f(y),y,sz(f(y),y)+.145)]);y=b
+    [side('yellow',off(f,q),off(f,q+.075),.012,-4.4,3.6) for q in ((.22,.42) if d<0 else (-.295,-.495))]   # only round the corner
+# the loading bay beside the shop, and the broken line up the middle
+y=4.4
+while y<21: side('line',off(KW,2.15),off(KW,2.25),.014,y,y+.6);y+=1.0
+for y in (4.4,20.9): side('line',KW,off(KW,2.2),.014,y,y+.1)
+mid=lambda y:(KW(y)+KE(y))/2+.35
+for y in (0,5,10,15): side('line',off(mid,-.05),off(mid,.05),.014,y,y+2)
 quad('iron',[(14.2,-7.4,gz(14.2)-.014),(14.9,-7.4,gz(14.9)-.014),(14.9,-6.9,gz(14.9)-.014),(14.2,-6.9,gz(14.2)-.014)])
 # planters / screens, tables, lamp, ramp rail
 x=.1
