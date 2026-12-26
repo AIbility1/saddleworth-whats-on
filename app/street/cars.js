@@ -12,6 +12,7 @@ const SPEC = {
   suv: { L: 4.45, W: 1.86, H: 1.66, axle: [-1.33, 1.37], r: .350, belt: 1.07, seat: -.16, end: -1.70, head: [.68, .85], tail: [.76, 1.02] },
   van: { L: 5.15, W: 1.94, H: 2.02, axle: [-1.50, 1.62], r: .335, belt: 1.19, seat: .72, end: .46, head: [.72, .93], tail: [.88, 1.10] },
   pickup: { L: 5.15, W: 1.87, H: 1.80, axle: [-1.52, 1.60], r: .375, belt: 1.15, seat: .16, end: -.62, head: [.70, .93], tail: [.82, .92] },
+  super: { L: 4.50, W: 1.99, H: 1.16, axle: [-1.33, 1.37], r: .340, belt: .82, seat: .02, end: -.52, head: [.78, .60], tail: [.70, .70] }, // yours to drive: see makeHero
   bus: { L: 10.7, W: 2.52, H: 4.28, axle: [-2.75, 2.95], r: .48, belt: 1.12, seat: 0, end: -5.2, head: [1.0, .74], tail: [1.1, 1.2], bus: 1 },
   ...RAIL,
 };
@@ -74,9 +75,6 @@ reflectedLight.directDiffuse+=diffuseColor.rgb*(vec3(.115,.105,.10)*uLamp+vec3(1
 if(seeK>0.){float lit=mt==11?uLamp*.22*vS.z:.07*uLamp;vec3 in_=see.rgb*(amb*uWarm*.85+vec3(.02)*uLamp)+see.a*far*uWarm*.62*mix(mix(vec3(.13,.13,.125),vec3(.23,.20,.165),smoothstep(-.10,.0,eyeY)),vec3(1.),smoothstep(.10,.17,eyeY))*(1.-.8*dark)+(mt==11?see.rgb*3.+.02:see.rgb)*vec3(1.,.88,.70)*lit;reflectedLight.directDiffuse=mix(reflectedLight.directDiffuse,in_*vec3(.80,.87,.84),seeK);reflectedLight.indirectDiffuse*=1.-seeK;}
 reflectedLight.directDiffuse+=vec3(1.,.96,.88)*(vS.z*3.2*emH+emD*(.10+vS.z)*.55*step(.5,vK.y))+vec3(1.,.03,.015)*emT*(vS.z*.55+vS.y*2.4);}`;
 
-// the same paint for the car you drive yourself (rides.js)
-export function gloss(m, U) { m.onBeforeCompile = (q) => { q.uniforms.uBounce = U.uBounce; q.uniforms.uWarm = U.uWarm; q.vertexShader = q.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvWp=(modelMatrix*vec4(transformed,1.)).xyz;'); q.fragmentShader = q.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp;uniform vec3 uBounce,uWarm;\n' + NOISE).replace('#include <map_fragment>', '#include <map_fragment>\ndiffuseColor.rgb*=.58+.62*abs(dot(normalize(vNormal),normalize(vViewPosition)));').replace('#include <lights_fragment_maps>', SHINE).replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse*=uWarm;reflectedLight.directDiffuse+=diffuseColor.rgb*uBounce*.3;'); }; m.customProgramCacheKey = () => 'st-gloss'; return m; }
-
 function plates() { // made-up plates: two figures, three letters, two figures has never been a British form
   const c = document.createElement('canvas'); c.width = 512; c.height = 512; const q = c.getContext('2d'); let s = 7; const R = () => (s = (s * 16807) % 2147483647) / 2147483647, A = 'ABCDEFGHJKLMNPRSTUVWXYZ', n2 = () => String(Math.floor(R() * 90) + 10); q.textAlign = 'center'; q.textBaseline = 'middle'; q.font = '700 50px "Arial Narrow", "Liberation Sans Narrow", Arial, sans-serif';
   for (let i = 0; i < 8; i++) { const t = `${n2()} ${[0, 0, 0].map(() => A[Math.floor(R() * A.length)]).join('')} ${n2()}`; for (const [x, bg] of [[0, '#e3e3dc'], [256, '#dda90f']]) { q.fillStyle = bg; q.fillRect(x, i * 64, 256, 64); q.strokeStyle = 'rgba(20,20,20,.5)'; q.lineWidth = 2; q.strokeRect(x + 3, i * 64 + 3, 250, 58); q.fillStyle = '#101112'; q.fillText(t, x + 128, i * 64 + 35, 228); } }
@@ -89,12 +87,25 @@ function unpack(F) { return (id, r) => { const out = [];
   for (const [{ n, I: e, c16: [x, y, z, w, a, b], c8: [nx, ny, nz, ao, m0, m1, m2] }, sg] of out) { for (let i = 0; i < n; i++) { const k = v + i; P[k * 3] = sg * x[i] / 5000; P[k * 3 + 1] = y[i] / 5000; P[k * 3 + 2] = z[i] / 5000; Z[k] = w[i] / 5000; O[k] = ao[i] / 127; N[k * 4] = sg * (nx[i] << 24 >> 24); N[k * 4 + 1] = ny[i]; N[k * 4 + 2] = nz[i]; U[k * 2] = a[i]; U[k * 2 + 1] = b[i]; M[k * 4] = m0[i]; M[k * 4 + 1] = m1[i]; M[k * 4 + 2] = m2[i]; M[k * 4 + 3] = R; } for (let i = 0; i < e.length; i += 3) { I[j + i] = v + e[i]; I[j + i + 1] = v + e[i + (sg > 0 ? 1 : 2)]; I[j + i + 2] = v + e[i + (sg > 0 ? 2 : 1)]; } v += n; j += e.length; }
   const A = (a, n, norm = false) => new T.BufferAttribute(a, n, norm); return { position: A(P, 3), normal: A(N, 4, true), uv: A(U, 2, true), aM: A(M, 4), aZ: A(Z, 1), aAO: A(O, 1), index: A(I, 1) }; }; }
 
-export function makeCars({ scene, U, touch, lampAt = () => 0, dir = 'data/' }) {
-  const col = new T.Color(), mx = new T.Matrix4(), qt = new T.Quaternion(), eu = new T.Euler(), v1 = new T.Vector3(), one = new T.Vector3(1, 1, 1); let ready = false, ex = 0, ez = 0;
-  const uSkin = { value: null }, mat = new T.MeshStandardMaterial({ roughness: .1, metalness: 0, side: T.DoubleSide, color: 0xffffff }); mat.onBeforeCompile = (q) => { q.uniforms.uSkin = uSkin; q.uniforms.uPlate = { value: plates() }; for (const u of ['uLamp', 'uBounce', 'uWarm', 'uSnow']) q.uniforms[u] = U[u];
+// what every car is painted with. uSkin: its picture
+const PLATE = { value: null };
+function carMat(U, uSkin) {
+  const mat = new T.MeshStandardMaterial({ roughness: .1, metalness: 0, side: T.DoubleSide, color: 0xffffff }); PLATE.value ||= plates(); mat.onBeforeCompile = (q) => { q.uniforms.uSkin = uSkin; q.uniforms.uPlate = PLATE; for (const u of ['uLamp', 'uBounce', 'uWarm', 'uSnow']) q.uniforms[u] = U[u];
     q.vertexShader = q.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vWp;' + VERT.replace('uniform float uSmall;', '')).replace('#include <beginnormal_vertex>', TURN + 'vAO=aAO;').replace('attribute float aZ;', 'attribute float aZ,aAO;').replace('#include <begin_vertex>', 'vec3 transformed=cp;vWp=(instanceMatrix*vec4(cp,1.)).xyz;');
     q.fragmentShader = q.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vO,vE,vNw,vWp;varying vec4 vS,vQ,vK;varying vec2 vU;varying float vM,vAO,vL;uniform sampler2D uSkin,uPlate;uniform float uLamp,uSnow;uniform vec3 uBounce,uWarm;\n${NOISE}\n${CABIN}`)
       .replace('#include <map_fragment>', 'float vNw3x=1.,vNw3z=1.;{vec3 g=normalize(cross(dFdx(vO),dFdy(vO)));vNw3x=abs(g.x);vNw3z=abs(g.z);}' + FRAG).replace('#include <color_fragment>', '').replace('#include <roughnessmap_fragment>', 'float roughnessFactor=ro;').replace('#include <metalnessmap_fragment>', 'float metalnessFactor=me;').replace('#include <normal_fragment_maps>', CREASE).replace('#include <lights_fragment_maps>', SHINE).replace('#include <aomap_fragment>', GLOW); }; mat.customProgramCacheKey = () => 'st-car';
+  return mat; }
+
+// the supercar you drive (rides.js): one car at one level of detail, fetched the first time it is wanted. pose() puts it on the road
+export async function makeHero(U, touch, dir = 'data/') {
+  const [F, img] = await Promise.all([fetchPack(dir + 'movers/super.gz'), fetchPicture(dir + 'movers/super.webp')]), cv = document.createElement('canvas'); cv.width = touch ? 1024 : 2048; cv.height = cv.width / 8; cv.getContext('2d').drawImage(img, 0, 0, cv.width, cv.height); const t = new T.CanvasTexture(cv); t.flipY = false; t.colorSpace = T.NoColorSpace; t.anisotropy = 4;
+  const { index, ...geo } = unpack(F)('super', 0), g = new T.BufferGeometry(); for (const [n, a] of Object.entries(geo)) g.setAttribute(n, a); g.setIndex(index); const p = SPEC.super, own = (n, v) => { const a = new T.InstancedBufferAttribute(new Float32Array(v), 4); g.setAttribute(n, a); return a; }, S = own('iS', [0, 0, 0, 0]); own('iQ', [p.belt, p.H, p.seat, p.end]); own('iK', [.37, 1, 1, p.r * .735]);
+  const o = new T.InstancedMesh(g, carMat(U, { value: t }), 1), mx = new T.Matrix4(), qt = new T.Quaternion(), eu = new T.Euler(), at = new T.Vector3(), one = new T.Vector3(1, 1, 1); o.frustumCulled = false; o.receiveShadow = true; o.layers.enable(1); o.setColorAt(0, new T.Color('#d8430a'));
+  return { o, spec: p, pose(x, y, z, yaw, slope, roll, spin, brake, lights, steer) { mx.compose(at.set(x, y, z), qt.setFromEuler(eu.set(-slope, yaw, roll, 'YXZ')), one); o.setMatrixAt(0, mx); o.instanceMatrix.needsUpdate = true; S.array.set([spin, brake, lights, steer]); S.needsUpdate = true; } }; }
+
+export function makeCars({ scene, U, touch, lampAt = () => 0, dir = 'data/' }) {
+  const col = new T.Color(), mx = new T.Matrix4(), qt = new T.Quaternion(), eu = new T.Euler(), v1 = new T.Vector3(), one = new T.Vector3(1, 1, 1); let ready = false, ex = 0, ez = 0;
+  const uSkin = { value: null }, mat = carMat(U, uSkin);
   const SETS = [], KIND = {}; // KIND[k].move[lod], KIND[k].still[lod]
   const NEAR = touch ? [8.5, 30] : [15, 48], CAP = touch ? [4, 12, 40] : [8, 30, 90];
   const addSet = (geo, material, cap, cast) => { const gg = new T.BufferGeometry(); for (const [n, a] of Object.entries(geo)) if (n !== 'index') gg.setAttribute(n, a); gg.setIndex(geo.index); const mk = (n) => { const a = new T.InstancedBufferAttribute(new Float32Array(cap * 4), 4); gg.setAttribute(n, a); return a; }, S = mk('iS'), Q = mk('iQ'), K = mk('iK'), o = new T.InstancedMesh(gg, material, cap); o.count = 0; o.visible = false; o.frustumCulled = false; o.castShadow = cast; o.receiveShadow = true; o.layers.enable(1); o.setColorAt(0, col); scene.add(o); const s = { o, S, Q, K, cap, cast }; SETS.push(s); return s; };

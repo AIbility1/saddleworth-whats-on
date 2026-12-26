@@ -1,5 +1,5 @@
 # Makes app/street/data/movers/cars.gz and cars.webp. Run in Blender, which works out how much sky each spot can see:
-#   blender -b --factory-startup --python bake.py -- OUT_FOLDER
+#   blender -b --factory-startup --python bake.py -- OUT_FOLDER            (add the word super to make super.gz and super.webp, the car you drive yourself)
 import sys, os, numpy as np, OpenImageIO as oiio
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import cars, sets; from cars import CARS, field; from shape import *; import pack
@@ -7,7 +7,7 @@ try: from mathutils.bvhtree import BVHTree; from mathutils import Vector
 except ImportError: BVHTree = None
 DRAFT = os.environ.get("DRAFT")
 SKIN, TYRE, RIM, DARK, PLF, PLR, PAINTED, GLASSY, TRIM, DISC, FACE, BUS = range(12); TAU = 2 * np.pi
-SPOKES = dict(small=(8, .020, 0), hatch=(5, .017, .16), estate=(10, .013, 0), suv=(5, .021, .20), van=(6, .034, 0), pickup=(6, .026, 0), busL=(10, .03, 0), busR=(10, .03, 0))
+SPOKES = dict(small=(8, .020, 0), hatch=(5, .017, .16), estate=(10, .013, 0), suv=(5, .021, .20), van=(6, .034, 0), pickup=(6, .026, 0), super=(5, .020, .17), busL=(10, .03, 0), busR=(10, .03, 0))
 
 class Mesh:
     def __init__(m): m.P, m.N, m.UV, m.M, m.I, m.n = [], [], [], [], [], 0
@@ -43,7 +43,7 @@ def clip(P, N, UV, I, keep):                                  # cut a mesh along
     used = sorted({i for t in out for i in t}); at = {k: i for i, k in enumerate(used)}; return np.array([P[i] for i in used]), np.array([N[i] for i in used]), np.array([UV[i] for i in used]), np.array([[at[i] for i in t] for t in out])
 
 def wheel(m, name, a, front, lod):
-    c = CARS[name]; r = c['r']; bus = c.get('bus'); W = .28 if bus else .245 if name == 'pickup' else .215; xo = c['W'] / 2 - (.03 if bus else .035); w = (2 if front else 1, a, xo - W / 2); seg = (30, 16, 10)[lod]; rr = r * (.60 if bus else .665 if name in ('hatch', 'estate', 'suv') else .62)
+    c = CARS[name]; r = c['r']; bus = c.get('bus'); W = .28 if bus or name == 'super' else .245 if name == 'pickup' else .215; xo = c['W'] / 2 - (.03 if bus else .035); w = (2 if front else 1, a, xo - W / 2); seg = (30, 16, 10)[lod]; rr = r * (.60 if bus else .665 if name in ('hatch', 'estate', 'suv') else .735 if name == 'super' else .62)
     h = np.linspace(0, TAU, seg + 1); C, Sn = np.cos(h), np.sin(h); at = lambda x, q: np.stack([np.full_like(h, x), r + C * q, a + Sn * q], -1); uvw = lambda G: np.stack([(G[..., 2] - a) * 1.0 + .5, (G[..., 1] - r) * 1.0 + .5], -1)
     prof = [(xo - .012, rr), (xo + .002, rr * 1.06), (xo + .004, (r + rr) / 2 + .01), (xo - .006, r * .955), (xo - .026, r * .994), (xo - W * .5, r), (xo - W + .02, r * .99), (xo - W, r * .90)] if lod == 0 else [(xo - .008, rr), (xo, (r + rr) / 2 + .01), (xo - .02, r * .995), (xo - W, r * .97)] if lod == 1 else [(xo - .004, rr), (xo - .012, r), (xo - W, r)]
     G = np.stack([at(x, q) for x, q in prof]); m.grid(G, TYRE, uvw(G), w, flip=True)
@@ -70,7 +70,7 @@ def build(name, lod, D, cell):
     P, N = b.full(s, t); uv = np.stack(np.broadcast_arrays(s[None, :], t[:, None]), -1); uv = np.stack([.002 + uv[..., 0] * .996, .008 + uv[..., 1] * .984], -1); a, k = P.shape[:2]; i, j = np.meshgrid(np.arange(a - 1), np.arange(k - 1), indexing='ij'); q = (i * k + j).ravel(); I = np.concatenate([np.stack([q, q + k, q + 1], 1), np.stack([q + 1, q + k, q + k + 1], 1)]); p, n, w = P.reshape(-1, 3), N.reshape(-1, 3), uv.reshape(-1, 2)
     f = np.cross(p[I[:, 1]] - p[I[:, 0]], p[I[:, 2]] - p[I[:, 0]]); I = I[np.linalg.norm(f, axis=1) > 1e-9]; f = np.cross(p[I[:, 1]] - p[I[:, 0]], p[I[:, 2]] - p[I[:, 0]])
     if (f * n[I[:, 0]]).sum() < 0: I = I[:, ::-1]
-    d = np.min([np.hypot(p[:, 2] - z, p[:, 1] - c['r']) - c['arch'] for z in c['axle']], 0); p, n, w, I = clip(p, n, w, I, d); m.add(p, n, I, BUS if bus else SKIN, (w + [0, cell]) * [.5, .125])
+    d = np.min([np.hypot(p[:, 2] - z, p[:, 1] - c['r']) - c['arch'] for z in c['axle']], 0); p, n, w, I = clip(p, n, w, I, d); m.add(p, n, I, BUS if bus else SKIN, (w + [0, cell]) * [.5, 1 if name == 'super' else .125])
     Q, dense = D['P'], ~D['cut']; sx = Q[..., 0].ravel()[dense.ravel()]; sy, sz = Q[..., 1].ravel()[dense.ravel()], Q[..., 2].ravel()[dense.ravel()]; low = sy < c['rings'][H][3][2] + .1; sx, sy, sz = sx[low], sy[low], sz[low]
     skin = lambda y, z: np.array([sx[np.argmin((sy - v) ** 2 + (sz - u) ** 2 - .02 * (sx > .5))] for v, u in zip(np.atleast_1d(y), np.atleast_1d(z))])
     bot = c['rings'][1][3][2]
@@ -95,6 +95,12 @@ def build(name, lod, D, cell):
     if name in ('estate', 'suv') and lod < 2:
         u = np.linspace(.27, .70, (14, 6)[lod]); K = b.at(u, [T[c['top'] + 1] + .004])[0]; K[:, 0] -= .015; lift = .034 * np.minimum(1, np.minimum(np.linspace(0, 9, len(u)), np.linspace(9, 0, len(u)))); q = [(-.012, -.02), (-.012, .012), (.012, .012), (.012, -.02)]; G = np.stack([K + np.stack([np.full(len(u), dx), lift + dy, np.zeros(len(u))], -1) for dx, dy in q]); m.grid(G, RIM if name == 'estate' else TRIM)
         if m.N[-1].reshape(G.shape)[1:3, :, 1].sum() < 0: m.N[-1] = -m.N[-1]; m.I[-1] = m.I[-1][:, ::-1]
+    if name == 'super':
+        x = np.linspace(0, .86, (12, 5)[lod]); k = np.linspace(0, TAU, (15, 9)[lod]); lift = -.05 * (x / .86) ** 4; G = np.stack([np.stack([x, 1.085 + lift + .017 * np.sin(q) + .020 * np.cos(q) * -1, -2.03 + .135 * np.cos(q) + .02 * (x / .86) ** 2], -1) for q in k]); N = np.stack([np.stack([x * 0, np.full_like(x, np.sin(q)), np.full_like(x, .25 * np.cos(q))], -1) for q in k]); m.grid(G, TRIM, N=N, flip=True)
+        m.box((.875, 1.05, -2.02), (.008, .065, .15), PAINTED); m.box((.52, .955, -1.97), (.010, .115, .055), TRIM)
+        for x0 in (.20, .33): h = np.linspace(0, TAU, (17, 9)[lod]); at = lambda q, z: np.stack([x0 + np.cos(h) * q, .565 + np.sin(h) * q, np.full_like(h, z)], -1); G = np.stack([at(.040, -2.06), at(.052, -2.20), at(.044, -2.20), at(.042, -2.08)]); m.grid(G, RIM, flip=True); G = np.stack([at(.043, -2.10), at(.001, -2.10)]); m.grid(G, DARK, N=np.tile([0., 0, -1], G.shape[:2] + (1,)))
+        for x0 in (.12, .32, .52): m.box((x0, .33, -1.98), (.007, .075, .16), TRIM)
+        m.box((.45, .118, 2.10), (.45, .010, .11), TRIM); m.box((.975, .165, .02), (.022, .020, .86), TRIM)
     X_, Y_, Z_ = D['P'][..., 0], D['P'][..., 1], D['P'][..., 2]
     for y, mat, sg in ((c['plate'][0], PLF, 1), (c['plate'][1], PLR, -1)):
         col = -1 if sg > 0 else 0; o = np.argsort(np.abs(Y_[:, col] - y) + (Y_[:, col] > c['rings'][H][3][2]) * 9)[0]; z = Z_[o, col]; n = D['N'][o, col]; n = np.array([0, np.clip(n[1], -.35, .35), n[2]]); n /= np.linalg.norm(n); up = np.array([0, abs(n[2]), -n[1] * np.sign(n[2])]); cc = np.array([0, y, z]) + n * .012; q = [cc + np.array([ex * .26, 0, 0]) + up * ey * .0555 for ex, ey in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; one.add(q, [n] * 4, [(0, 1, 2), (0, 2, 3)] if sg > 0 else [(0, 2, 1), (0, 3, 2)], mat, [(0, 0), (1, 0), (1, 1), (0, 1)] if sg > 0 else [(1, 0), (0, 0), (0, 1), (1, 1)])
@@ -119,16 +125,16 @@ def shade(P, N, tri, wheelish):                               # how much sky eac
     return out
 
 if __name__ == '__main__':
-    out = sys.argv[sys.argv.index('--') + 1] if '--' in sys.argv else '.'; os.makedirs(out, exist_ok=True); names = ['small', 'hatch', 'estate', 'suv', 'van', 'pickup', 'busL', 'busR']; A = np.zeros((2048, 2048, 3), np.uint8); F, out_ = {}, pack.File()
+    out = sys.argv[sys.argv.index('--') + 1] if '--' in sys.argv else '.'; os.makedirs(out, exist_ok=True); own = 'super' in sys.argv; names = ['super'] if own else ['small', 'hatch', 'estate', 'suv', 'van', 'pickup', 'busL', 'busR']; file, tall = ('super', 256) if own else ('cars', 2048); A = np.zeros((tall, 2048, 3), np.uint8); F, out_ = {}, pack.File()
     enc = lambda v, r: np.clip(np.round((.5 + v / (2 * r)) * 255), 0, 255).astype(np.uint8)
     for i, nm in enumerate(names): D = F[nm] = field(nm)[1] if not DRAFT else {k: (np.repeat(np.repeat(v, 4, 0), 4, 1) if getattr(v, "ndim", 0) >= 2 else v) for k, v in field(nm, 256, 64)[1].items()}; y = i * 256; A[y:y + 256, :1024] = np.stack([enc(D['L'] - .03, .03), enc(D['G'], .06), enc(D['K'], .06)], -1); A[y:y + 256, 1024:] = np.stack([enc(D['H'], .06), enc(D['D'], .06), np.zeros_like(D['L'], np.uint8)], -1); print('skin', nm, flush=True)
-    im = oiio.ImageBuf(oiio.ImageSpec(2048, 2048, 3, oiio.UINT8)); im.set_pixels(oiio.ROI(0, 2048, 0, 2048), np.ascontiguousarray(A / 255., np.float32)); im.specmod().attribute('Compression', 'lossless'); im.write(os.path.join(out, 'cars.webp'))
+    im = oiio.ImageBuf(oiio.ImageSpec(2048, tall, 3, oiio.UINT8)); im.set_pixels(oiio.ROI(0, 2048, 0, tall), np.ascontiguousarray(A / 255., np.float32)); im.specmod().attribute('Compression', 'lossless'); im.write(os.path.join(out, file + '.webp'))
     for i, nm in enumerate(names):
-        for lod in range(3):
+        for lod in range(2 if own else 3):
             m, one = build(nm, lod, F[nm], i); parts = {}
             if lod == 0: H0 = m.done(); tri = (np.concatenate([H0[0], H0[0] * [-1, 1, 1]]), np.concatenate([H0[4], H0[4] + len(H0[0])]))
             for key, q in (('h', m), ('w', one)):
                 if not q.n: continue
                 P, N, UV, M, I = q.done(); ao = shade(P, N, tri, M[:, 1] > 0); I, inv = pack.order(I.ravel(), len(P)); P, N, UV, M, ao = P[inv], N[inv], UV[inv], M[inv], ao[inv]; q = np.round(np.concatenate([P, M[:, 2:3]], 1) * 5000); u = np.round(np.clip(UV, 0, 1) * 65535); parts[key] = [len(P), len(I)]; out_.add(f'{nm}{lod}{key}', I, [*q.T, *u.T], [*np.round(N * 127).T, np.round(ao * 127), M[:, 0], M[:, 1], np.round(M[:, 3] * 100)])
             print(nm, lod, parts, flush=True)
-    out_.save(os.path.join(out, 'cars.gz')); print('bytes', *(os.path.getsize(os.path.join(out, 'cars' + e)) for e in ('.gz', '.webp')))
+    out_.save(os.path.join(out, file + '.gz')); print('bytes', *(os.path.getsize(os.path.join(out, file + e)) for e in ('.gz', '.webp')))
