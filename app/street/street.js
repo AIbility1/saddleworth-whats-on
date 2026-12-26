@@ -49,7 +49,7 @@ if (TO) $('load').querySelector('b').textContent = TO.n;
 const unpack = (b) => { const h = new Uint8Array(b, 0, 2); return h[0] === 0x1f && h[1] === 0x8b ? new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : b; };
 (async () => {
   const CO_ = makeCover($('load-t'), $('load-b')), got = model(VG.dir, CO_.tell); got.catch(() => {});
-  const rd = new T.WebGLRenderer({ canvas, antialias: !FINE, powerPreference: 'high-performance' });
+  const rd = new T.WebGLRenderer({ canvas, antialias: !FINE, powerPreference: 'high-performance' }); if (!/^(localhost|127\.)/.test(location.hostname)) rd.debug.checkShaderErrors = false; // asking each program for its errors holds everything up; the tests, on this computer, still ask
   setCurve(rd); rd.shadowMap.enabled = true; rd.shadowMap.type = T.PCFShadowMap; rd.shadowMap.autoUpdate = false;
   const scene = new T.Scene(), cam = new T.PerspectiveCamera(60, 1, .08, 2600), aniso = Math.min(8, rd.capabilities.getMaxAnisotropy());
   // the first picture has every surface at half the sharpness; sharpen() brings the full ones once it is up. What is made from a texture is made sharp with it
@@ -184,7 +184,7 @@ vec3 nFlat=normal;\n${name === 'leafy' ? 'normal=normalize(normal+vec3(lfN*1.5,0
   const me = { ...VG.start, ...(TO ? { x: TO.at ? TO.at[0] : TO.x, z: TO.at ? TO.at[1] : TO.z, yaw: TO.at ? TO.at[2] : 0 } : {}), y: 0, vx: 0, vz: 0, bob: 0 }, keys = new Set(), stick = { x: 0, y: 0 };
   let AR = null, EX = null, CL = null, WD = null, SO = null; const room0 = (x, z) => at(WC, x, z) / 255, room = (x, z) => (AR ? AR.room(x, z) : room0(x, z)), onStreet = (x, z) => { if (x < P0 || x > P0 + PT.length - 1) return false; const o = z - yc(x); if (o < -4 || o > 20) return false; const k = kerbs(x); return o > k[2] && o < k[3] && !VG.side(x, o); };
   const surf0 = (x, z) => { const my = MO && MO.height(x, z); if (my !== null && my !== undefined) return my; if (!onStreet(x, z)) { const up = ST && ST.height(x, z); return up ?? (LV ? LV.height(x, z) : baked(x, z)); } const o = z - yc(x), k = kerbs(x); return gz(x) + (o < k[0] - .05 || o > k[1] + .02 ? .12 : -.02) + crown(o, k); };
-  if (VG.around) tidy({ M, ground: [TX.ground1, TX.ground2], walk: WK, H: WH, C: WC, yc, kerbs, surf: (x, z) => at(WH, x, z) / 100 }); // stray paving off the side roads
+  await CO_.now('Laying the roads and pavements…', .64); if (VG.around) tidy({ M, ground: [TX.ground1, TX.ground2], walk: WK, H: WH, C: WC, yc, kerbs, surf: (x, z) => at(WH, x, z) / 100 }); // stray paving off the side roads
   const surf = (x, z) => (AR ? AR.surf(x, z) : surf0(x, z));
   if (MO) { const corner = (n) => { const was = M[n].isMesh ? M[n] : M[n].children[0], m = new T.MeshStandardMaterial(); m.copy(was.material); m.userData = { corner: true }; if (n === 'yellow') { m.polygonOffset = true; m.polygonOffsetFactor = -5; m.polygonOffsetUnits = -90; } skin(m, n); return m; }; for (const o of MO.draw({ tar: M.tar.material || M.tar.children[0].material, kerb: corner('kerb'), line: M.line.material || M.line.children[0].material })) scene.add(o); if (MO.all.some((q) => q.yellow)) scene.add(makeLines({ MO, M, level: LV.height, marks: VG.marks }).draw(corner('yellow'))); const kc = corner('kerb'); LV.draw(() => new Build(), (K, F) => { scene.add(K.mesh(kc, false)); scene.add(F.mesh(corner('flag'), false)); });
     if (VG.gaps) VG.flagged = fillGaps({ VG, M, MO, LV, WK, yc, gz, kerbs, crown, scene, plain: corner });
@@ -251,9 +251,9 @@ vec3 nFlat=normal;\n${name === 'leafy' ? 'normal=normalize(normal+vec3(lfN*1.5,0
   const post = FINE ? makePost({ rd, scene, cam }) : null;
   Object.assign(VG, { walk: D.walk, sun, noise: NOISE }); // for the people and the traffic
   let CV = null, PC = null, CO = null, RO = null; // the open country and the named routes, once the surroundings are in
-  life = await makeLife({ village: VG, scene, cam, me, U, room, surf, yc, kerbs, canvas, jump: (y, doy, h) => { live = false; setTime(ukTime(y, doy, h)); }, stand: (x, z, yaw, pitch) => { if (ride) ride.set('walk'); Object.assign(me, { x, z, yaw, pitch, vx: 0, vz: 0, y: surf(x, z) }); shadowAt = null; } }).catch((e) => { console.error(e); return null; });
+  await CO_.now('Shops, people and lamps…', .66); life = await makeLife({ village: VG, scene, cam, me, U, room, surf, yc, kerbs, canvas, jump: (y, doy, h) => { live = false; setTime(ukTime(y, doy, h)); }, stand: (x, z, yaw, pitch) => { if (ride) ride.set('walk'); Object.assign(me, { x, z, yaw, pitch, vx: 0, vz: 0, y: surf(x, z) }); shadowAt = null; } }).catch((e) => { console.error(e); return null; });
   wx = makeWeather({ where: VG.wx, lat: LAT, lon: LON, scene, cam, axis: D.axis, U, onNews: () => { if (window.STREET) setTime(live ? Date.now() : when); } });
-  setTime(Q.has('t') ? (live = false, Date.parse(Q.get('t'))) : Date.now()); if (life && Q.has('at')) life.visit(Q.get('at')); step(.016);
+  await CO_.now('Setting the light and the weather…', .68); setTime(Q.has('t') ? (live = false, Date.parse(Q.get('t'))) : Date.now()); if (life && Q.has('at')) life.visit(Q.get('at')); step(.016);
   // the first part of the model is what is seen from the usual start; standing anywhere else needs the whole of it
   part(parts); bin = null; if (!TO && (Q.has('still') || Math.hypot(me.x - VG.start.x, me.z - VG.start.z) > 20)) await addRest().catch((e) => console.error('the rest of the street', e));
   // prepare the drawing programs together, for the screen and for the reflections, before the first picture
