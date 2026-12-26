@@ -11,6 +11,9 @@ export const colourAt = (s, i, j) => { i += s.ox; j += s.oz; const n = (j >> 5) 
 // one square of a painted sheet, 32 x 32 colours, laid over what is in `to`: a colour with nothing in its top byte is not ours
 export function square(s, bx, bz, to) { const i = bx - s.bx, j = bz - s.bz; if (i < 0 || j < 0 || i >= s.nx || j >= s.nz) return; const k = s.at[j * s.nx + i]; if (k < 0) { to.fill(~k | 0xff000000); return; } const o = s.po[k], a = k << 10; for (let q = 0; q < N; q++) { const c = s.pal[o + s.d[a + q]]; if (c >>> 24) to[q] = c; } }
 
+// how near a wall, house or fence is (0 against it, 255 a metre off or more), put in the unused fourth part of the same square: the ground is darker at the foot of things
+export function closeness(s, bx, bz, to) { const i = bx - s.bx, j = bz - s.bz; if (i < 0 || j < 0 || i >= s.nx || j >= s.nz) return; const k = s.at[j * s.nx + i], a = k << 10; for (let q = 0; q < N; q++) if (to[q] >>> 24) to[q] = to[q] & 0xffffff | Math.max(1, k < 0 ? ~k : s.d[a + q]) << 24; }
+
 function bytes(x0, z0, w, h, src) { const s = frame(x0, z0, w, h), S = store(), sq = new Uint8Array(N);
   for (let b = 0; b < s.nz; b++) for (let a = 0; a < s.nx; a++) { const i0 = Math.max(0, a * 32 - s.ox), i1 = Math.min(w, a * 32 + 32 - s.ox), j0 = Math.max(0, b * 32 - s.oz), j1 = Math.min(h, b * 32 + 32 - s.oz), v = src[j0 * w + i0]; let one = true; for (let j = j0; one && j < j1; j++) for (let i = i0, k = j * w + i0; i < i1; i++, k++) if (src[k] !== v) { one = false; break; } if (one) { s.at[b * s.nx + a] = ~v; continue; } sq.fill(0); for (let j = j0; j < j1; j++) sq.set(src.subarray(j * w + i0, j * w + i1), ((j + s.oz) & 31) * 32 + ((i0 + s.ox) & 31)); s.at[b * s.nx + a] = S.put(sq); }
   s.d = S.end(); return s; }

@@ -24,7 +24,7 @@ These hold everywhere: every village, road and path, now and as the map grows. M
 12. **Setts and cobbles are separate stones,** each one domed, with sunken joints, so they catch the light and wet one by one. The same goes for anything laid by hand: flags, walls and slates are never one flat printed sheet.
 
 ## What grows and what stands
-13. **Nothing grows through tarmac, setts, paving or a bridge. (checked)** A few small tufts at the foot of a wall are the most. Leaves gather against walls, not across the road.
+13. **Nothing grows through tarmac, setts, paving or a bridge. (checked)** A few small tufts at the foot of a wall are the most. Leaves gather against walls, not across the road. **The joints between slabs and along kerbs are dark grit. (checked)** At most a dull, patchy moss in the damp shade at the foot of a wall, and never a line of it: at phone size a green joint reads as grass.
 14. Nothing floats and nothing is sunk: chimneys stand on roofs, poles and doorsteps on the ground, things on the setts at the level of the setts.
 15. Poles and cabinets never stand in front of a door.
 16. No ruler-straight change from one ground to another unless there is an edge there in real life.

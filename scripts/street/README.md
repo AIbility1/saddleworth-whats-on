@@ -139,6 +139,7 @@ Viewer files: `around.js` (ground, roads, houses), `country.js` (far hills, moor
 
 Credit: © OpenStreetMap contributors (ODbL); Department for Transport road traffic statistics and TfGM timetables (Open Government Licence v3.0); Environment Agency lidar (Open Government Licence v3.0).
 
+
 ### What they look like (`scripts/street/movers/`, `app/street/data/movers/`)
 
 Two pairs of small files, fetched once the street is up: `cars.gz` and `cars.webp`, `folk.gz` and `folk.webp`. `moverpack.js` opens them. Both are made in Blender:
@@ -150,6 +151,16 @@ Two pairs of small files, fetched once the street is up: `cars.gz` and `cars.web
 **Sources.** Bodies, clothes, shoes, hair, beard and skins: MakeHuman's core assets and its packs `makehuman_system_assets`, `shirts01`, `hats01`, `hair01` and `bodyparts05`, only the pieces marked CC0 (<https://static.makehumancommunity.org/assets/assetpacks.html>, <https://static.makehumancommunity.org/about/license.html>). The pictures are kept as light and dark only and dyed on the page. The cars are our own; no make is copied. Number plates are two figures, three letters, two figures, which has never been a British form.
 
 **Colours of cars:** new cars registered in 2025, from the SMMT: 27.6% grey, 23.0% black, 15.2% blue, 13.1% white, 6.3% silver, 5.8% red (<https://cardealermagazine.co.uk/grey-remains-supreme-as-britains-favourite-new-car-colour-but-one-shade-surged/321410>). Guesses: how far older cars lean to silver, white and red; how many of each body there are; how dirty they are; what people wear, and their ages, builds and colouring.
+
+## Trees, hedges, grass and ground
+
+- `trees.py` grows the eight kinds of tree and writes `app/street/data/trees.gz` and `trees.json`: `python scripts/street/trees.py app/street/data` (needs numpy). Outlines, branching and bark follow the Woodland Trust's and Forest Research's descriptions. No photograph is used: leaves, twigs and bark are drawn in code.
+- `trees.js` draws them: whole trees near you, pictures of the same trees further off, one fading into the other.
+- `hedges.js` stands leaves out of the clipped hedge shapes close to you. `grass.js` tells mown lawn, verge, pasture and rough grass apart.
+- `sky.js`: under a full lid of cloud the light comes softly from overhead, not from the sun's side, and brightness was set against photographs of Saddleworth on grey days (Geograph, by way of Wikimedia Commons, CC BY-SA 2.0; looked at only).
+- Where a tree stands and how tall it is come from the map and the survey. **Guesses:** which kind it is (worked out from its height, whether it is in a wood, and chance); which gardens are mown; where lawns are worn, mossy or dry; where the gully grates lie (one about every 31 m of kerb); where rushes stand in damp pasture (by the lie of the land); how muddy a field gateway is (worst in winter); what a hedge is made of.
+- Joints between slabs are dark grit. `check/world.js` looks straight down at the paving and counts green points (rule 13).
+
 
 ## The landmark buildings (`app/street/landmarks.js`)
 
