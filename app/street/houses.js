@@ -18,7 +18,7 @@ export async function sortHouses(id, B, dir) {
 }
 
 // window and door patterns, by number, as the glass paints them (around.js); frame colours likewise
-const SASH = 1, PICTURE = 2, DOOR = 3, GARAGE = 4, CASE = 6, SIDE = 7, HALF = 8, BAY = 9, SMALL = 10, PATIO = 11;
+const SASH = 12, DOOR = 3, CASE = 6, SIDE = 7, HALF = 8, BAY = 9, SMALL = 10, PATIO = 11;
 const WHITE = 0, BLACK = 1, WOOD = 5, GREY = 6, CREAM = 7;
 export const PANES = `else if(kd<6.5){float f=max(max(BAR(0.,.055),BAR(1.,.055)),max(RAIL(0.,.05),RAIL(1.,.05)));f=max(f,max(BAR(.5,.036),RAIL(.70,.024)));gl=1.-f;}
       else if(kd<7.5){float f=max(max(BAR(0.,.035),BAR(1.,.035)),max(RAIL(0.,.05),RAIL(1.,.05)));f=max(f,max(BAR(.68,.022),RAIL(.72,.024)*step(.68,q.x)));gl=1.-f;}
@@ -26,7 +26,10 @@ export const PANES = `else if(kd<6.5){float f=max(max(BAR(0.,.055),BAR(1.,.055))
       else if(kd<9.5){float f=max(max(BAR(0.,.025),BAR(1.,.025)),max(RAIL(0.,.045),RAIL(1.,.045)));f=max(f,max(max(BAR(.25,.018),BAR(.5,.018)),max(BAR(.75,.018),RAIL(.73,.022))));gl=1.-f;}
       else if(kd<10.5){float f=max(max(BAR(0.,.055),BAR(1.,.055)),max(RAIL(0.,.05),RAIL(1.,.05)));f=max(f,max(BAR(.5,.034),max(BAR(.25,.012),BAR(.75,.012))));f=max(f,max(RAIL(.333,.012),RAIL(.667,.012)));gl=1.-f;}
       else if(kd<11.5){float f=max(max(BAR(0.,.03),BAR(1.,.03)),max(RAIL(0.,.035),RAIL(1.,.03)));f=max(f,BAR(.5,.028));gl=1.-f;}
-      `;
+      else {float f=max(max(BAR(0.,.07),BAR(1.,.07)),max(RAIL(0.,.05),RAIL(1.,.05)));f=max(f,RAIL(.5,.035));gl=1.-f;}
+      if(kd>5.5&&(abs(pc-1.)<.5||abs(pc-6.)<.5))fc=mix(fc,vec3(.10,.104,.112),.6);`;
+// behind the glass by day: a room with a little light in it, the sky caught in the upper part, and more often than not curtains
+export const ROOM = 'float hm=kd>5.5&&abs(kd-8.)>.5?1.:0.;inC=mix(inC,vec3(.030,.033,.036)+vec3(.062,.072,.084)*smoothstep(.15,1.15,q.y+.35*vn(vW*1.1)),hm);';
 
 // ---------- what they are made of: the street's own stone, brick and slate, told to take a shade of their own, and tiles
 export function houseStuff({ M, MAT, FAR, skin }) {
@@ -148,11 +151,11 @@ export function makeHouses({ A, land, grid, inCore, coreRoom, lampAt, toRoad, fl
     else if (near && P.old && dy > .35 && P.r(65) > .72) { const l = Math.hypot(1, dy); for (const t of P.r(66) > .5 ? [.35, .7] : [.5]) { const u = L * t, d = -q.h * .42, h = .5; get('pane').quad(at(u - .38, Y(d + h) + .07, d + h), at(u + .38, Y(d + h) + .07, d + h), at(u + .38, Y(d - h) + .07, d - h), at(u - .38, Y(d - h) + .07, d - h), [nx * dy / l, 1 / l, nz * dy / l], [[PATIO * 2 + .5, 12], [PATIO * 2 + 1, 12], [PATIO * 2 + 1, 13], [PATIO * 2 + .5, 13]], { tag: 1, lit: P.r(67) > .5 ? 60 : 254 }); } } }
 
   // ---------- what stands between a house and the pavement: a low wall or a hedge with a way in, a path to the door, and a drive where there is room
-  const CRv = (x, z) => grid('CR', x, z), PVv = (x, z) => grid('PV', x, z), free = (x, z) => inBox(x, z, 1) && !inCore(x, z, -2) && CRv(x, z) < 6 && PVv(x, z) < 40 && !whose(x, z, null);
-  function garden(b, P, f, G) { if (!f || f.d > 16 || f.L < 3.4 || b.hand) return 'none'; const get = (n) => G[n] ||= new Build(), out = (u) => { for (let d = 1; d < 15; d += .25) { const [x, z] = f.at(u, d); if (PVv(x, z) >= 40 || CRv(x, z) >= 6) return d; if (whose(x, z, null)) return 0; } return 0; };
+  const CRv = (x, z) => grid('CR', x, z), PVv = (x, z) => grid('PV', x, z), free = (x, z) => inBox(x, z, 1) && !inCore(x, z, -2) && CRv(x, z) < 11 && PVv(x, z) < 78 && !whose(x, z, null);
+  function garden(b, P, f, G) { if (!f || f.d > 16 || f.L < 3.4 || b.hand) return 'none'; const get = (n) => G[n] ||= new Build(), out = (u) => { for (let d = 1; d < 15; d += .25) { const [x, z] = f.at(u, d); if (PVv(x, z) >= 78 || CRv(x, z) >= 11) return d; if (whose(x, z, null)) return 0; } return 0; };
     const n = Math.max(3, Math.ceil(f.L / 1.2)), us = Array.from({ length: n }, (_, i) => .4 + (f.L - .8) * i / (n - 1)), e = us.map(out); if (Math.min(...e) < 1.6) return 'near';
     // the straightest line that keeps inside the pavement all along: lean with it, then draw back until nothing is over
-    let su = 0, se = 0, uu = 0, ue = 0; us.forEach((u, i) => { su += u; se += e[i]; uu += u * u; ue += u * e[i]; }); const lean = clamp((n * ue - su * se) / (n * uu - su * su), -.35, .35); let back = Math.min(...us.map((u, i) => e[i] - lean * u)) - .35; if (us.some((u, i) => e[i] - lean * u - back > 1.7)) return 'crooked'; const D = (u) => back + lean * u, pt = (u, o = 0) => f.at(u, D(u) + o); const over_ = () => { for (let u = 0; u <= f.L; u += .35) if (!free(...pt(u)) || !free(...pt(u, .16))) return true; return !free(...pt(f.L)); }; for (let i = 0; i < 4 && over_(); i++) back -= .3; if (Math.min(D(0), D(f.L)) < 1.3) return 'near'; if (over_()) return 'taken'; for (let u = 0; u <= f.L; u += 1) if (walled(...pt(u))) return 'walled';
+    let su = 0, se = 0, uu = 0, ue = 0; us.forEach((u, i) => { su += u; se += e[i]; uu += u * u; ue += u * e[i]; }); const lean = clamp((n * ue - su * se) / (n * uu - su * su), -.35, .35); let back = Math.min(...us.map((u, i) => e[i] - lean * u)) - .16; if (us.some((u, i) => e[i] - lean * u - back > 1.7)) return 'crooked'; const D = (u) => back + lean * u, pt = (u, o = 0) => f.at(u, D(u) + o); const over_ = () => { for (let u = -.2; u < f.L + .4; u += .2) if (!free(...pt(u)) || !free(...pt(u, .2))) return true; return false; }; for (let i = 0; i < 8 && over_(); i++) back -= .12; if (Math.min(D(0), D(f.L)) < 1.3) return 'near'; if (over_()) return 'taken'; for (let u = 0; u <= f.L; u += 1) if (walled(...pt(u))) return 'walled';
     const hedge = P.old ? P.r(71) > .85 : P.r(71) > .55, H = P.old ? .85 : .6, door = f.doors && f.doors[0] ? f.doors[0].u : f.L / 2, gaps = f.units > 1 && f.doors ? f.doors.map((o) => [o.u - .5, o.u + .5]) : [[door - .5, door + .5]], drive = !P.old && f.L > 5.5 && Math.min(...e) > 4.4; if (drive) { const s = door < f.L / 2; gaps[0] = s ? [.1, Math.min(2.9, f.L * .45)] : [f.L - Math.min(2.9, f.L * .45), f.L - .1]; }
     gaps.sort((p, q) => p[0] - q[0]); let u = 0; const runs = []; for (const [a, c] of gaps) { if (a - u > .35) runs.push([u, a]); u = c; } if (f.L - u > .35) runs.push([u, f.L]); const mat = P.stone || P.old && b.s !== 'brick' ? 'hdark' : b.s === 'brick' ? 'hbrick' : P.rr(72) > .5 ? 'hbrick' : 'hdark', lit = mat === P.wall ? P.ws : shade(.55, .5);
     const strip = (p, q, m, y, w) => { const S = get(m), n = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 1.5)), l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1, sx = (q[1] - p[1]) / l * w / 2, sz = -(q[0] - p[0]) / l * w / 2; let v = null; for (let i = 0; i <= n; i++) { const x = lerp(p[0], q[0], i / n), z = lerp(p[1], q[1], i / n), A_ = [x - sx, land(x - sx, z - sz) + y, z - sz], B_ = [x + sx, land(x + sx, z + sz) + y, z + sz]; if (v) S.quad(v[0], v[1], B_, A_, [0, 1, 0], [[-w / 2, (i - 1) * l / n], [w / 2, (i - 1) * l / n], [w / 2, i * l / n], [-w / 2, i * l / n]]); v = [A_, B_]; } };

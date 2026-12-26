@@ -7,7 +7,7 @@ import { makeLandmarks } from './landmarks.js';
 import { WEAR } from './country.js';
 import { makeSteps } from './steps.js';
 import { byteAt, colourAt, fetchSheets } from './sheets.js';
-import { PANES, houseStuff, makeHouses, sortHouses, unshade } from './houses.js';
+import { PANES, ROOM, houseStuff, makeHouses, sortHouses, unshade } from './houses.js';
 
 const veil = (m, b) => { if (m.userData.veil === b) return; m.userData.veil = b; m.transparent = m.forceSinglePass = b; m.depthWrite = m.alphaToCoverage = !b; m.alphaTest = b ? .015 : .3; m.needsUpdate = true; };
 const LISTS = ['b', 'lines', 'trees', 'lamps', 'decks', 'rails', 'canal', 'water', 'locks', 'stops', 'kerbs', 'give', 'bits', 'pitch', 'gates', 'roads', 'ride', 'take', 'ways', 'rocks'];
@@ -95,7 +95,7 @@ export async function makeAround({ piece, world, rd, scene: stage, me, U, M, ski
       else if(kd<4.5){fc*=.75+.25*step(.12,fract(q.y*8.));}
       else if(kd<5.5){float h=1.-smoothstep(0.,.02,length(vec2(q.x-.5,max(0.,q.y-.62)*1.1))-.47);if(h<.02)discard;float lead=max(BAR(.5,.03),step(.86,fract(q.y*5.)));gl=1.-lead;fc=vec3(.12,.105,.085);}
       ${PANES}
-      vec3 inC=vec3(.018,.02,.022);float cu=kd<2.5?smoothstep(.17,.13,min(q.x,1.-q.x))*step(.35,h3(vec3(floor(vW.xz*.7),2.))):0.;inC=mix(inC,vec3(.20,.18,.15)*(.6+.4*sin(q.x*90.)),cu);diffuseColor.rgb=mix(fc,inC,gl);
+      vec3 inC=vec3(.018,.02,.022);${ROOM}float cu=kd<2.5||hm>.5?smoothstep(.17,.13,min(q.x,1.-q.x))*step(.35,h3(vec3(floor(vW.xz*.7),2.))):0.;if(hm>.5)cu=max(cu,smoothstep(.30,.26,min(q.x,1.-q.x))*step(.72,h3(vec3(floor(vW.xz*.7),7.))));inC=mix(inC,vec3(.20,.18,.15)*(.6+.4*sin(q.x*90.)),cu);diffuseColor.rgb=mix(fc,inC,gl);
       float n1=vn(vW*.55)`).replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nroughnessFactor=mix(.55,.06,gl);').replace('if(tg>.5&&vA.g>.5){', 'if(tg>.5&&vA.g>.5&&gl>.5){').replace(/vec3 wc=diffuseColor\.rgb\*[^;]*;/, 'vec3 wc=mix(vec3(.62,.36,.15),vec3(.60,.44,.26),cu)*(.55+.6*vn(vW*1.7+tg))*(.75+.5*fract(tg*.137));'); }; pane.customProgramCacheKey = () => 'st-pane'; }
   const plain = new T.MeshStandardMaterial({ side: T.DoubleSide, roughness: .85, vertexColors: true }); skin(plain, 'far'); plain.customProgramCacheKey = () => 'st-far';
   const mean = (m) => { const im = m.map && m.map.image; const c = document.createElement('canvas'); c.width = c.height = 32; const x = c.getContext('2d'); x.drawImage(im, 0, 0, 32, 32); const q = x.getImageData(0, 0, 32, 32).data, s = [0, 0, 0]; for (let i = 0; i < q.length; i += 4) for (let k = 0; k < 3; k++) s[k] += Math.pow(q[i + k] / 255, 2.2) / 1024; /* every dot counted: squeezed to one, brick came out grey and the far terraces blue */ return [s[0] * m.color.r, s[1] * m.color.g, s[2] * m.color.b]; };
