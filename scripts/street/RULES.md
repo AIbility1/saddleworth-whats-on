@@ -29,6 +29,9 @@ These hold everywhere: every village, road and path, now and as the map grows. M
 15. Poles and cabinets never stand in front of a door.
 16. No ruler-straight change from one ground to another unless there is an edge there in real life.
 
+17. **Lanes and main roads have the walls they have in life.** Dry stone or mortared gritstone on field edges, low walls with a way in before older houses, a retaining wall wherever ground is held up. They come from the map, then the height survey, then a guess; where the survey sees a line and cannot say what it is, a photograph decides (`around/walls.mjs`).
+18. **A wall never stands in a road, a pavement, a gateway, a path or a bus stop, or across a door,** and one that meets a pavement stands at its back in one even line.
+
 ## Before it is published
-17. The checker finds nothing new. Whatever it does find is fixed, or written in `check/known.json` with the reason.
-18. It is looked at from eye level and from above, on a phone size too, at each kind of place that changed, by someone who did not build it.
+19. The checker finds nothing new. Whatever it does find is fixed, or written in `check/known.json` with the reason.
+20. It is looked at from eye level and from above, on a phone size too, at each kind of place that changed, by someone who did not build it.

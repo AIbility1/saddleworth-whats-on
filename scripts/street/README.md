@@ -85,6 +85,16 @@ For a quick trial, give a box in place of a name: `node build.mjs 0,400,700,1000
 
 Things in a tile's files, for whoever draws them: a building, tree, lamp, post, stop, gate or bay is in one tile only, the one its middle is in. Roads, kerbs, walls, rails and canal are cut exactly on the edge. `roads` have the map's way `id`. `water` is ponds and reservoirs as level sheets (`y`, outline, triangles), with their bed 1.5 m down. `cover` says where its own first dot is (`x0`, `z0`). You can walk from tile to tile, so ground with no tile loaded must count as closed; only the outside of them all is shut.
 
+### Walls beside the roads (`around/walls.mjs`, `around/roadsides.json`)
+
+- OpenStreetMap has a wall, hedge or fence on only part of the roadside: 1 to 7% of it in Grasscroft, Lydgate, Springhead and Lees, 18 to 34% in most of the rest. `around2.mjs` lays the mapped ones first, then `walls.mjs` goes along both sides of every road, a metre at a time, and adds what is missing. A mapped wall that the pavement was drawn over moves to the back of the pavement, 1.3 m at most.
+- It adds a wall where the 1 m height survey sees a thin raised line of 8 m or more, a retaining wall (`r`) where the ground behind goes up 1 m or more, and a low garden wall (`g`) where the line is under .75 m and a house stands close behind. A plain wall is `w`.
+- **Guesses:** where trees hide the ground beside a country road with a class of its own, a wall is assumed; every house behind a low wall gets a way in, and a very long wall now and then a field gate, at places drawn by lot. Heights are the usual ones for the kind (1.1 m, or .8 m for a garden wall), not measured.
+- **How sure it is.** The survey cannot tell a clipped hedge from a wall. Tested on 60 street photographs that were not used to make the rule: they show a wall on 58 sides of the road; the map alone drew 18 of those, and 44 are drawn now. Of the 40 walls the rule itself added there, 26 really are walls (65%), 9 are a hedge or a fence, and 5 are open or a house front. On the 65 photographs it was tuned on it did better (29 of 41), so take the 65%.
+- `around/roadsides.json` is what those photographs show on each side of the road, read by eye. It beats the rule for the 15 to 20 m each one covers, so 55 of those 58 walls are now drawn, and the 65% is for everywhere else. To add a place, add a line and build its tile again. It must not go in `facts/`: the houses added from `facts/` are numbered by the order of the files there, and one more file changes the stone of hundreds of them.
+- No wall is put on a road, pavement, path, yard or water, in a gateway, at a bus stop, in front of a shop, a pub or a listed place's door, or where a village's visitors are put down. Where a photograph shows a wall in front of a pub it is drawn, but never across the door.
+- After building tiles run `signs.mjs`: name boards need a free bit of verge, and a new wall can take it.
+
 ### The ordinary houses (`app/street/houses.js`, `around/homes.mjs`, `facts/homes.json`)
 
 - `facts/homes.json` is what street photographs show: 321 photographs on 244 streets, each with what stands on its left and right (wall, and kind of house). To add a street, add a line.
@@ -115,8 +125,8 @@ What is real and what is a guess:
 
 - **From the map:** roads, paths, canal, locks, railway, walls, fences, hedges, buildings and their heights, trees, bus stops, litter and grit bins, electricity poles, speed limits, street names, stiles and gates, rock edges, the line of every named route and who may use it.
 - **From the survey:** the hills, the war memorial's place and the shape of the Pots and Pans stone.
-- **Worked out by rule:** where heather, bracken and moor grass grow (height, slope and size of field), each field's shade of green, loose boulders, the far fields' walls, where finger posts and markers stand.
-- **A guess:** the memorial's height in the model (8.9 m) and the detail of its base, the kind of each stile and gate, the posts' wording.
+- **Worked out by rule:** the roadside walls the map lacks (see above: about two in three are walls in life, most of the others a hedge or a fence), where heather, bracken and moor grass grow (height, slope and size of field), each field's shade of green, loose boulders, the far fields' walls, where finger posts and markers stand.
+- **A guess:** walls where trees hide the roadside, and the ways in through garden walls; the memorial's height in the model (8.9 m) and the detail of its base, the kind of each stile and gate, the posts' wording.
 - **Placed by rule:** telephone poles and their wires, green cabinets, wheelie bins, the two speed-reading signs, loose stones, ivy, weeds, moss, chimney smoke, house doors, windows and which rooms are lit.
 
 Viewer files: `around.js` (ground, roads, houses), `country.js` (far hills, moor plants, memorial, rocks, stiles and gates), `routes.js` (the Routes button, the way on, finger posts and markers), `clutter.js` (street furniture), `wild.js` (stones, ivy, smoke, birds, ducks), `grass.js` (grass and leaves), `extras.js` (boat, flag, bus stops), `sound.js` (all sound is made in the browser; there are no recordings).
