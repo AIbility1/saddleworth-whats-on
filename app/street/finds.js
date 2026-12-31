@@ -4,6 +4,7 @@ import * as T from './lib/three.street.js';
 import { beast, KIND } from './beasts.js';
 import { lathe, tube } from './tippler.js';
 import { esc } from './play.js';
+import { shown } from './off.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), get = (f) => fetch(f).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 // won by finishing a place: every sheep, instrument and card there is in it. One that has been won can be chosen on the page Places and prizes, for whatever the visitor rides.
 // Whatever paints the car needs nothing from here: it listens for the event swo-paint on window, whose detail is { id, name, hex }, or null for the colour it came in. It is sent once when the finds are ready,
@@ -62,7 +63,7 @@ export async function makeFinds({ play, dir, scene, me, ride, surf, touch, life,
     if (k === 'oompah') many(4, .42, (q, i) => note(q, i % 2 ? 175 : 87, i % 2 ? 175 : 87, .3, .14, 0, 'triangle', .02)); }); };
   function found(o) { if (!keep(o)) return; const L = o.set === 'sheep' ? sheep : o.set === 'band' ? band : cards, n = count(L);
     if (o.set === 'sheep') { joy.set(o.id, now); baa(0); play.toast(`${o.name}. ${o.line} ${n === L.length ? 'That is the whole flock found!' : `${n} of ${L.length} sheep.`}`); if (n === L.length) play.unlock('whole-flock'); }
-    else if (o.set === 'band') { const full = n === L.length; if (full) play.unlock('full-band'); play.toast(full ? 'You found the last of them. Here is the whole band.' : `You found ${o.name}. ${n} of ${L.length} in the band.${sound.on ? '' : ' Turn the sound on to hear it play.'}`, sound.on ? undefined : { label: 'The band', go: bandPage }); if (sound.on) perform(full ? 20 : 8); if (play.get('asked', '') === o.id) { const x = nextRiddle(); if (x) play.toast(`That was the gentleman’s riddle. Here is his next: “${x.riddle}” ${name(x.place)}, he says.`); } }
+    else if (o.set === 'band') { const full = n === L.length; if (full) play.unlock('full-band'); play.toast(full ? 'You found the last of them. Here is the whole band.' : `You found ${o.name}. ${n} of ${L.length} in the band.${sound.on ? '' : ' Turn the sound on to hear it play.'}`, sound.on ? undefined : { label: 'The band', go: bandPage }); if (sound.on) perform(full ? 20 : 8); if (shown('riddles') && play.get('asked', '') === o.id) { const x = nextRiddle(); if (x) play.toast(`That was the gentleman’s riddle. Here is his next: “${x.riddle}” ${name(x.place)}, he says.`); } }
     else { if (!o.quiet) hear(o.hear); play.toast(o.title, { label: 'Read the card', go: () => card(o.id) }); }
     wins(o.place); }
   const nextRiddle = () => { const M = left(band), last = play.get('asked', ''), i = band.findIndex((o) => o.id === last), o = [...band.slice(i + 1), ...band.slice(0, i + 1)].find((b) => M.includes(b)); play.set('asked', o ? o.id : ''); return o; };
@@ -93,7 +94,7 @@ export async function makeFinds({ play, dir, scene, me, ride, surf, touch, life,
   const games = () => want('games', './games.js', (m) => m.makeGames(kit, F.games)), eggs = () => want('eggs', './eggs.js', (m) => m.makeEggs(kit, F.eggs)), photo = () => want('photo', './photo.js', (m) => m.makePhoto(kit, F.views)), days = () => want('days', './days.js', (m) => Object.assign(m.makeDays(kit, F.days), { m }));
   const tally = (k, L) => { const v = play.get(k, []), n = Array.isArray(v) ? v.length : Object.keys(v || {}).length; return `${Math.min(n, L.length)} of ${L.length}`; };
   if (F.games) play.add({ id: 'games', icon: '🚩', name: 'Challenges', note: () => tally('games', F.games), start: async () => { const g = await games(); if (g) g.page(); } });
-  if (F.views) play.add({ id: 'views', icon: '📷', name: 'Camera', note: () => tally('views', F.views) + ' views', start: async () => { const p = await photo(); if (p) p.page(); } });
+  if (F.views && shown('photo')) play.add({ id: 'views', icon: '📷', name: 'Camera', note: () => tally('views', F.views) + ' views', start: async () => { const p = await photo(); if (p) p.page(); } });
 
   // ---------- every picture
   let now = 0, look = 0, by = [], walked = 0, wx = me.x, wz = me.z, called = 0, met = 0, G = null; const HOST = [28.5, 42.5];
@@ -107,7 +108,7 @@ export async function makeFinds({ play, dir, scene, me, ride, surf, touch, life,
       if (walked > 4 && !play.get('told', 0)) { const n = by.find((o) => o.set === 'sheep' && !have(o)); if (got.size) play.set('told', 1); else if (n && Math.hypot(n.at[0] - me.x, n.at[1] - me.z) < 45) { play.set('told', 1); play.toast('That sheep in the scarf is lost. Walk up to it.'); } }
       if (t > called) { const n = by.find((o) => o.set === 'sheep' && !have(o)); if (n && Math.hypot(n.at[0] - me.x, n.at[1] - me.z) < 60) { baa(Math.hypot(n.at[0] - me.x, n.at[1] - me.z)); called = t + 9 + Math.random() * 8; } }
       // the gentleman in the park at Uppermill knows where the band left its things
-      const h = Math.hypot(me.x - HOST[0], me.z - HOST[1]); if (h < 5 && !met) { met = 1; const o = left(band).find((b) => b.id === play.get('asked', '')) || nextRiddle(); play.toast(o ? `“${o.riddle}” says the gentleman in the hat. “${name(o.place)}, that is.”` : '“They play beautifully now,” says the gentleman in the hat. “Shame about the noise.”'); } else if (h > 25) met = 0;
+      const h = Math.hypot(me.x - HOST[0], me.z - HOST[1]); if (h < 5 && !met && shown('riddles')) { met = 1; const o = left(band).find((b) => b.id === play.get('asked', '')) || nextRiddle(); play.toast(o ? `“${o.riddle}” says the gentleman in the hat. “${name(o.place)}, that is.”` : '“They play beautifully now,” says the gentleman in the hat. “Shame about the noise.”'); } else if (h > 25) met = 0;
       pubs().then((p) => p && p.frame()); if (F.games && F.games.some((g) => Math.hypot(g.at[0] - me.x, g.at[1] - me.z) < 130)) games(); if (F.eggs && !more.eggs && F.eggs.some((g) => Math.hypot(g.at[0] - me.x, g.at[1] - me.z) < 85)) eggs(); festival(); if (!G && info() && info().deg < 5 && info().deg > -14 && Math.hypot(me.x - 900, me.z + 2700) < 1700) { G = {}; import('./giants.js').then((m) => { G = m.makeGiants({ scene, me, surf }); }).catch((e) => console.error('giants', e)); } }
     if (G && G.frame) G.frame(t, info());
     if (!by.length) { if (made) for (const k of ['sheep', 'wear', 'cards', 'faces']) made[k].visible = false; for (const m of horns.values()) m.visible = false; return; }

@@ -1,5 +1,5 @@
 // The slower ways of getting about, fetched after everything else: a tractor, a narrowboat and a paraglider. Each is a file of its own; this one gives them their buttons and their lines in the panel.
-import * as TR from './tractor.js'; import * as BO from './boat.js'; import * as WI from './wing.js';
+import * as TR from './tractor.js'; import * as BO from './boat.js'; import * as WI from './wing.js'; import { shown } from './off.js';
 const $ = (i) => document.getElementById(i), rest = (ms) => new Promise((ok) => setTimeout(ok, ms));
 export async function makeMachines(E) {
   E.trees_ = E.trees; const { AR, me, ride, life, places, play, canvas, moved } = E, out = {}; let busy = false;
@@ -11,7 +11,7 @@ export async function makeMachines(E) {
   E.trees = (x, z, r) => { const G = E.grove || (E.trees_ && E.trees_.grove), S = G ? [...G.sets].filter((q) => !q.gone).map((q) => sorted(q, () => q.L)) : AR.here.map((t) => sorted(t, own(t))), out = []; for (const m of S) for (let i = Math.floor((x - r) / 16); i <= (x + r) / 16; i++) for (let j = Math.floor((z - r) / 16); j <= (z + r) / 16; j++) for (const t of m.get(i * 8192 + j) || []) if (Math.hypot(t[0] - x, t[2] - z) < r) out.push(t); return out; };
   E.data = await fetch(new URL('data/machines.json', import.meta.url)).then((r) => r.json()); E.moored = () => AR.here.filter((t) => t.A.boat).map((t) => ({ x: t.A.boat[0], z: t.A.boat[1], yaw: t.A.boat[2], half: 7.6 }));
   const add = (k, m, make) => { const t = make(E); ride.more(k, m.SPEC, t); out[k] = t; const b = document.createElement('button'); b.dataset.ride = k; b.setAttribute('aria-pressed', 'false'); b.textContent = `${m.SPEC.icon} ${m.SPEC.name}`; $('rides').append(b); return t; };
-  add('tractor', TR, TR.makeTractor); const BOAT = /[?&]boat\b/.test(location.search); if (BOAT) add('boat', BO, BO.makeBoat); /* off until the view of it is right by the Uppermill mooring, in the locks and at the tunnel's end: add &boat to the address to try it */ add('wing', WI, WI.makeWing);
+  add('tractor', TR, TR.makeTractor); const BOAT = shown('boat'); if (BOAT) add('boat', BO, BO.makeBoat); /* off until the view of it is right by the Uppermill mooring, in the locks and at the tunnel's end: see off.js */ add('wing', WI, WI.makeWing);
   if (BOAT) play.add({ id: 'boat', icon: '🛶', name: 'Narrowboat', note: () => 'On the canal, through the locks', start: () => out.boat.page() }); play.add({ id: 'wing', icon: '🪂', name: 'Paraglider', note: () => 'Off the tops and down to a field', start: () => out.wing.page() });
   (async () => { for (;;) { const T = life() && life().traffic; if (T) { for (const k in out) if (out[k].draw) T.more(out[k].draw); return; } await rest(250); } })(); // whoever is at the wheel is drawn with everybody else
   return Object.assign(out, { frame(dt) { for (const k in out) if (out[k].frame) out[k].frame(dt); }, go: E.go });

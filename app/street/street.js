@@ -39,6 +39,7 @@ import { makeRoutes } from './routes.js';
 import { model } from './pack.js';
 import { FINE as SMALL, MID } from './pack.js';
 import { makeCover } from './cover.js';
+import { turn } from './turn.js';
 const $ = (i) => document.getElementById(i), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t, ss = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 const touch = matchMedia('(pointer: coarse)').matches, Q = new URLSearchParams(location.search), canvas = $('c');
 const LOOK = lookOf(Q.get('look'), Q.has('real') ? +Q.get('real') : 3), FINE = LOOK ? true : Q.has('fine') ? Q.get('fine') !== '0' : !touch; // the passes after the picture: computers only, ?fine=1 or ?fine=0 to choose
@@ -231,7 +232,7 @@ vec3 nFlat=normal;\n${name === 'leafy' ? 'normal=normalize(normal+vec3(lfN*1.5,0
   const say = (t) => { const e = $('tips'); e.textContent = t; e.classList.remove('off'); clearTimeout(say.t); say.t = setTimeout(() => e.classList.add('off'), 6000); };
   const menu = (on) => { if (on) ride.warm(); $('rides').hidden = !on; $('ride').setAttribute('aria-expanded', on); };
   ride = makeRides({ scene, cam, me, U, room, surf, yc, kerbs, onStreet, walk: WK, ground: [TX.ground1, TX.ground2], noCar: VG.noCar || [], mouth: MO && ((x, z) => !!MO.find(x, z)), beyond: () => AR, onChange: (k, r) => {
-    const on = k !== 'walk'; document.body.classList.toggle('riding', on); $('speed').hidden = k === 'walk' || k === 'scooter'; $('run').hidden = on; $('ride').textContent = on ? `${r.icon} ${r.name}` : '🛴 Ride'; $('mph').textContent = '0'; for (const b of $('rides').children) b.setAttribute('aria-pressed', b.dataset.ride === k); shadowAt = null;
+    const on = k !== 'walk'; if (on) turn.wheels(); document.body.classList.toggle('riding', on); $('speed').hidden = k === 'walk' || k === 'scooter'; $('run').hidden = on; $('ride').textContent = on ? `${r.icon} ${r.name}` : '🛴 Ride'; $('mph').textContent = '0'; for (const b of $('rides').children) b.setAttribute('aria-pressed', b.dataset.ride === k); shadowAt = null;
     say(r.say ? r.say(touch) : on ? (touch ? 'Push up to go, back to brake, left and right to steer' : 'Up to go, down to brake, left and right to steer') + (k === 'car' ? '. The car keeps to the roads' : '') : touch ? 'Round control to walk, drag to look' : 'Arrow keys or W A S D to walk, R to run, drag to look'); } });
   $('rides').innerHTML = Object.entries(RIDES).map(([k, r]) => `<button data-ride="${k}" aria-pressed="${k === 'walk'}">${r.icon} ${r.name}</button>`).join('');
   $('ride').onclick = () => menu($('rides').hidden); $('rides').onclick = (e) => { const b = e.target.closest('button'); if (!b) return; menu(false); ride.set(b.dataset.ride); canvas.focus(); };

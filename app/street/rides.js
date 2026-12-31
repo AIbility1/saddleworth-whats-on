@@ -82,6 +82,9 @@ function scooter(m) {
   let last = -1; const show = (mph) => { if (mph === last) return; last = mph; cx.fillStyle = '#0b0e12'; cx.fillRect(0, 0, 128, 96); cx.fillStyle = '#eaf6ff'; cx.textAlign = 'center'; cx.font = '700 62px system-ui, sans-serif'; cx.fillText(mph, 64, 60); cx.font = '600 20px system-ui, sans-serif'; cx.fillStyle = '#8fd0b0'; cx.fillText('mph', 64, 84); tx.needsUpdate = true; }; show(0);
   return { g, front, wheels: [[w, .125]], pivot: V(0, 0, z), max: .45, show };
 }
+// The car wears the colour chosen in the finds panel. finds.js says so with the event swo-paint, once when it is ready and at each choice; the car may be fetched before or after
+let coat = '#b50d14'; const dress = (h) => { h.o.setColorAt(0, new T.Color(coat)); h.o.instanceColor.needsUpdate = true; return h; }, hero = (U) => (car.file ||= makeHero(U, matchMedia('(pointer: coarse)').matches).then(dress));
+if (typeof addEventListener !== 'undefined') addEventListener('swo-paint', (e) => { coat = e.detail ? e.detail.hex : '#b50d14'; if (car.file) car.file.then((h) => h && dress(h)); });
 // the supercar, and the soft dark patch under it. It is fetched the first time it is wanted
 function car(m) {
   const g = new T.Group(), cv = document.createElement('canvas'); cv.width = 32; cv.height = 64; const q = cv.getContext('2d'); for (let i = 0; i < 15; i++) { q.fillStyle = 'rgba(0,0,0,.13)'; q.beginPath(); q.roundRect(i * .62 + .5, i * .72 + .5, 31 - i * 1.24, 63 - i * 1.44, 9); q.fill(); }
@@ -89,7 +92,7 @@ function car(m) {
   // the pool of light its headlamps throw on the road
   const bc = document.createElement('canvas'); bc.width = 64; bc.height = 128; const b2 = bc.getContext('2d'), im = b2.createImageData(64, 128); for (let j = 0; j < 128; j++) for (let i = 0; i < 64; i++) { const t = 1 - j / 127, w = .22 + .75 * t, e = (o) => Math.max(0, 1 - (((i - 31.5) / 32 - o * (.18 + .12 * t)) / (w * .62)) ** 2), p = Math.max(e(-1), e(1)) ** 1.4 * Math.min(1, t * 9) * (1 - t) ** 1.25, k = (j * 64 + i) * 4; im.data[k] = 255 * p; im.data[k + 1] = 238 * p; im.data[k + 2] = 200 * p; im.data[k + 3] = 255; } b2.putImageData(im, 0, 0);
   const beam = new T.Mesh(new T.PlaneGeometry(1, 1, 1, 10), new T.MeshBasicMaterial({ map: new T.CanvasTexture(bc), transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -30, toneMapped: false })); beam.frustumCulled = false; beam.renderOrder = 2; beam.visible = false; g.add(beam);
-  const M = { g, wheels: [], hero: null, under, beam }; (car.file ||= makeHero(m.U, matchMedia('(pointer: coarse)').matches)).then((h) => { M.hero = h; g.add(h.o); }).catch((e) => { car.file = null; console.error('supercar', e); }); return M;
+  const M = { g, wheels: [], hero: null, under, beam }; hero(m.U).then((h) => { M.hero = h; g.add(h.o); }).catch((e) => { car.file = null; console.error('supercar', e); }); return M;
 }
 const BUILD = { bike, scooter, car };
 
@@ -208,5 +211,5 @@ export function makeRides({ scene, cam, me, U, room: room0, surf: surf0, yc, ker
   }
   return { set, step, game: (g) => { G = g; }, more: (k, spec, impl) => { RIDES[k] = spec; X[k] = impl; }, /* the tractor, the boat and the wing bring their own way of moving */
     nudge: (dx, dz, to) => { const x = me.x + dx, z = me.z + dz; if (kind !== 'car' ? room(x, z) > .5 : road(x, z) >= .9) { me.x = x; me.z = z; } if (to !== undefined) v = to; }, // a bump from the side, or from behind
-    stop: (to = 0) => { v = to; steer = lean = look = 0; fresh = true; if (kind !== 'walk') me.pitch = kind === 'car' || X[kind] ? -.03 : -.1; }, get body() { return model && model.hero ? model.hero.o.geometry : null; }, warm: () => { car.file ||= makeHero(P.m.U, matchMedia('(pointer: coarse)').matches).catch(() => { car.file = null; }); }, hide: () => { const m = model; if (m) m.g.visible = false; return () => { if (m && m === model) m.g.visible = true; }; }, get kind() { return kind; }, get pushing() { return kind !== 'walk' && !!step.p; }, get riding() { return kind !== 'walk'; }, get speed() { return v; }, turnHead: (d) => { look = clamp(look + d, -2.6, 2.6); }, hold: (on) => { held = on; }, roadAt: (x, z) => { if (!DF) roads(); return road(x, z); }, map: () => { if (!DF) roads(); return DF; } };
+    stop: (to = 0) => { v = to; steer = lean = look = 0; fresh = true; if (kind !== 'walk') me.pitch = kind === 'car' || X[kind] ? -.03 : -.1; }, get body() { return model && model.hero ? model.hero.o.geometry : null; }, warm: () => { if (!car.file) hero(P.m.U).catch(() => { car.file = null; }); }, hide: () => { const m = model; if (m) m.g.visible = false; return () => { if (m && m === model) m.g.visible = true; }; }, get kind() { return kind; }, get pushing() { return kind !== 'walk' && !!step.p; }, get riding() { return kind !== 'walk'; }, get speed() { return v; }, turnHead: (d) => { look = clamp(look + d, -2.6, 2.6); }, hold: (on) => { held = on; }, roadAt: (x, z) => { if (!DF) roads(); return road(x, z); }, map: () => { if (!DF) roads(); return DF; } };
 }
