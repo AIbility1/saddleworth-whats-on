@@ -43,6 +43,7 @@
     { "id": "st-marys-field", "ground": "st-marys", "at": [1299, -1117], "goal": "seven", "size": [55, 36], "shift": [3, 0], "sure": "guess: the size of a usual 7-a-side pitch, inside a bigger outline" },
     { "id": "ladhill-court", "ground": "ladhill", "at": [1283, -794], "goal": "court", "hoops": 1, "size": [28, 15], "sure": "guess: a basketball court's usual lines, inside the 41 by 26 m of tarmac" },
     { "id": "greenfield-pitch", "ground": "dovestone-end", "at": [1242, -1842], "goal": "adult", "size": [94, 58], "sure": "map only: it is not in the council's list, so it may be out of use" },
+    { "at": [1330.5, -459.7], "paint": "tar" }, { "at": [1331.8, -473.7], "paint": "tar" }, { "at": [1304.1, -469.9], "paint": "tar" }, { "at": [1333.7, -486.6], "paint": "tar" },
     { "at": [2309.5, 196.3], "paint": "tar" }, { "at": [2320, 186.8], "paint": "tar" }, { "at": [2330.3, 177.5], "paint": "tar" }, { "at": [-1304.6, 1502.6], "paint": "tar", "sure": "guess: that it is tarmac" },
     { "id": "lydgate-field", "ground": "lydgate", "at": [2279, 1137], "goal": "five", "size": [43, 23], "sure": "map only: the ground falls 5 m from end to end" },
     { "id": "diggle-field", "ground": "diggle", "at": [-2422, 602], "goal": "seven", "size": [48, 26] },
