@@ -23,14 +23,15 @@ const LOOKS = `#menu-b, #menu { display: none; } ${GAME} #place { visibility: hi
   body.riding :is(#head, #clock, #when) { display: none; } body.riding #menu-b { left: ${L()}; } 
   body #race-go { top: ${TOP(52)}; }
   /* playing: its own card at the top, and its own buttons */
-  ${GAME} :is(#head, #menu-b, #menu, #clock, #when, #way, #tips, #ride, #rides, #race-go, .sign), body:is(.sport, .racing, .sailing, .balled) #stop-t, ${GAME}:not(.balled) :is(#kick, #drop), body:is(.sailing, .dared, .balled) :is(#game, #run) { display: none !important; }
+  ${GAME} :is(#head, #menu-b, #menu, #clock, #when, #way, #tips, #ride, #rides, #race-go, .sign), body:is(.sport, .racing, .sailing, .balled) #stop-t, ${GAME}:not(.balled) :is(#kick, #drop), body:is(.sport, .dared, .balled) #sail-b, body:is(.sailing, .dared, .balled) :is(#game, #run) { display: none !important; }
   body:is(.sport, .dared, .balled) :is(#game, #dare, #pitch) { top: ${TOP()} !important; }
   body.balled #pitch { visibility: visible; } body.balled #kick { right: ${SIDE}; bottom: ${FOOT(52)}; } body.balled #drop { right: ${SIDE}; bottom: ${FOOT(138)}; min-width: 104px; }
+  body.dared #dare button { width: auto; padding: 0 14px; border-radius: 12px; background: #f6e3d8; }
   body.sport.board #cry { top: ${TOP(70)}; }
   body #race-hud { left: ${L()}; transform: none; gap: 10px; padding-right: 14px; } body #race-x { top: ${TOP(11)}; } #race-x [data-a=again], #race-x .w { display: none; } #race-x .q { display: inline; }
   body.sailing #sail-w { left: ${L()}; top: ${TOP()}; transform: none; } body.sailing #sail-b { left: auto; right: ${R()}; top: ${TOP(6)}; bottom: auto; transform: none; padding: 0 16px; font-size: 15px; }
 }
-@media (max-height: 430px) and (pointer: coarse) { #menu { width: min(640px, calc(100vw - 24px)); } #menu div { grid-template-columns: repeat(4, 1fr); } #menu button { font-size: 14px; padding: 4px 8px; } #tips, body.riding #tips, body:has(#way:not([hidden])) #tips { top: ${TOP()}; max-width: min(calc(100vw - 390px), 440px); } #place, body.riding #place { top: ${TOP(2)}; } body #race-go { top: ${TOP()}; max-width: calc(100vw - 380px); } body.gamed:not(.sport) #game, body:not(.sailing) #sail-b { right: calc(142px + env(safe-area-inset-right)); bottom: ${FOOT(56)}; } }`;
+@media (max-height: 430px) and (pointer: coarse) { #menu { width: min(640px, calc(100vw - 24px)); } #menu div { grid-template-columns: repeat(4, 1fr); } #menu button { font-size: 14px; padding: 4px 8px; } #menu h2 { margin: 5px 6px 3px; } #tips, body.riding #tips, body:has(#way:not([hidden])) #tips { top: ${TOP()}; max-width: min(calc(100vw - 390px), 440px); } #place, body.riding #place { top: ${TOP(2)}; } body #race-go { top: ${TOP()}; max-width: calc(100vw - 380px); } body.gamed:not(.sport) #game, body:not(.sailing) #sail-b { right: calc(142px + env(safe-area-inset-right)); bottom: ${FOOT(56)}; } }`;
 
 export function makeMenu({ canvas, play = () => null }) {
   const st = document.createElement('style'); st.textContent = LOOKS; document.head.append(st);
