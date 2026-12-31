@@ -10,7 +10,7 @@ const place = (r, x, z) => { const s = Math.sin(r.yaw), c = Math.cos(r.yaw), dx 
 export function makeJumps({ scene, AR, me, U, ride, touch, list, landed, back }) {
   const R = list.map((r) => ({ ...r })), REACH = touch ? 170 : 320; let near = [], act = null, on = null, up = null, scan = 0, lost = 0;
   const g = {
-    held: false, sport: null, fence: null, wish: 0, scraped: 0, free: true, get up() { return !!up; }, get on() { return on; },
+    held: false, sport: null, fence: null, wish: 0, scraped: 0, get up() { return !!up; }, get on() { return on; },
     // the foot of the ramp and the top of it, on the ground as it lies
     surf(x, z, y) { if (!act || !lane) return y; const [u, v] = place(act, x, z); if (u < 0 || u > act.len + 2.4 || Math.abs(v) > act.w / 2 + .6) return y; return Math.max(y, height(act, u)); },
     room(x, z, r) { if (act && lane) { const [u, v] = place(act, x, z); if (u > -3 && u < act.len + 4 && Math.abs(v) < act.w / 2 + .3) return 1; } return g.fence ? Math.min(r, g.fence(x, z)) : r; },
@@ -53,5 +53,5 @@ export function makeJumps({ scene, AR, me, U, ride, touch, list, landed, back })
     const G = new T.Group(); [top, side].forEach(([P, V, I], i) => { const q = new T.BufferGeometry(); q.setAttribute('position', new T.BufferAttribute(new Float32Array(P), 3)); q.setAttribute('uv', new T.BufferAttribute(new Float32Array(V), 2)); q.setIndex(I); q.computeVertexNormals(); const m = new T.Mesh(q, colours()[i]); m.castShadow = m.receiveShadow = true; m.matrixAutoUpdate = false; G.add(m); }); G.matrixAutoUpdate = false; return G; }
   // they stand when their piece of the map does, solid to walk round, and are drawn from near enough to matter
   AR.on((t, here) => { for (const r of R) { if (here) { if (r.t || AR.at(r.x, r.z) !== t) continue; r.t = t; const s = Math.sin(r.yaw), c = Math.cos(r.yaw); r.y0 = AR.surf(r.x, r.z); r.y1 = AR.surf(r.x - s * r.len, r.z - c * r.len); r.o = model(r); r.o.visible = false; scene.add(r.o); AR.block(r.x - s * r.len / 2, r.z - c * r.len / 2, r.w, r.len, r.yaw, 'ramp-' + r.id); } else if (r.t === t) { scene.remove(r.o); r.o.traverse((m) => { if (m.geometry) m.geometry.dispose(); }); r.o = r.t = null; AR.world.unblock('ramp-' + r.id); } } scan = 0; });
-  return { g, list: R, place, frame() { if (--scan > 0) return; scan = 15; near = []; for (const r of R) { if (!r.o) continue; const d = Math.hypot(r.x - me.x, r.z - me.z); r.o.visible = d < REACH; if (d < 160) near.push(r); } if (!up) look(); }, now() { scan = 0; this.frame(); }, drop() { up = null; on = null; lost = 0; } };
+  return { g, list: R, place, get by() { return act && !up && (inside || on) ? act : null; }, frame() { if (--scan > 0) return; scan = 15; near = []; for (const r of R) { if (!r.o) continue; const d = Math.hypot(r.x - me.x, r.z - me.z); r.o.visible = d < REACH; if (d < 160) near.push(r); } if (!up) look(); }, now() { scan = 0; this.frame(); }, drop() { up = null; on = null; lost = 0; } };
 }

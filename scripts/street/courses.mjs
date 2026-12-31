@@ -7,10 +7,10 @@ const COURSES = [
   { id: 'uppermill', n: 'Uppermill Round', ride: 'car', loop: 1, at: 'Uppermill', via: [[60, 9], [258, 11], [349, -158], [246, -406], [-35, -323], [-77, -134], [22, -82], [24, 8], [60, 9]] },
   { id: 'dobcross', n: 'Dobcross and Diggle Loop', ride: 'car', loop: 1, at: 'Diggle', via: [[-2211, 634], [-1100, 500], [-692, 562], [-395, 652], [-520, 926], [-872, 785], [-1700, 860], [-2300, 940], [-2211, 634]] },
   { id: 'denshaw', n: 'Denshaw and the Heights', ride: 'car', loop: 1, at: 'Denshaw', via: [[-2866, 4262], [-1819, 3888], [-1155, 3234], [-1329, 2499], [-1507, 2566], [-2737, 4156], [-2866, 4262]] },
-  { id: 'dovestone', n: 'Greenfield to Dovestone', ride: 'car', at: 'Greenfield', via: [[1163, -71], [1146, -2790]] },
+  { id: 'dovestone', n: 'Greenfield to Dovestone', ride: 'car', at: 'Greenfield', via: [[1163, -71], [1157, -2606]] },
   { id: 'lees', n: 'Grotton, Lees and Springhead', ride: 'car', at: 'Grotton', via: [[2558, 1934], [2799, 2347], [2663, 2552], [2309, 2760], [2389, 3024], [2640, 3171], [2915, 3170], [3230, 3198], [3179, 3007], [2890, 2578]] },
   { id: 'scouthead', n: 'Scouthead Sprint', ride: 'car', at: 'Austerlands', via: [[2174, 3230], [2008, 2977], [1255, 2264]] },
-  { id: 'delph', n: 'Uppermill to Delph and Back', ride: 'car', loop: 1, at: 'Uppermill', via: [[-206, 92], [-483, 451], [-1217, 2088], [-1052, 1800], [-539, 874], [-483, 451], [-206, 92]] },
+  { id: 'delph', n: 'Uppermill to Delph and Back', ride: 'car', at: 'Uppermill', via: [[-206, 92], [-483, 451], [-1217, 2088], [-1052, 1800], [-539, 874], [-483, 451], [-206, 92]] },
   { id: 'donkey', n: 'Delph Donkey by Bike', ride: 'bike', at: 'Dobcross', via: [[-285, 538], [-700, 1813]] },
 ];
 const only = process.argv.slice(2);
