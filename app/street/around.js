@@ -10,7 +10,7 @@ import { pond } from './styles.js';
 import { makeSteps } from './steps.js';
 import { byteAt, colourAt, fetchSheets, repaint } from './sheets.js';
 import { PANES, ROOM, houseStuff, makeHouses, sortHouses, unshade } from './houses.js';
-import { canalEdges, inside } from './canal.js';
+import { canalEdges, inside, bridgeAt } from './canal.js';
 
 // How far below the surveyed water the canal is drawn. The survey has the water only a hand or two under the grass, which from the towpath reads as a flooded
 // lawn. The banks, bridges, locks and towpath have to stay where they are, so the water goes down: with this the stone walls stand 80 cm to a metre out of it along a pool, and more below a lock.
@@ -251,10 +251,10 @@ export async function makeAround({ piece, world, rd, scene: stage, me, U, M, ski
     for (const [u, s] of [[mid - half, 1], [mid + half, -1]]) D.quad(at(u, o0, foot(u)), at(u, o1, foot(u)), at(u, o1, low), at(u, o0, low), [ux * s, 0, uz * s], [[0, 0], [o1, 0], [o1, 1], [0, 1]], { ao: [.6, .6, .7, .7] }); }
   if (!wet.empty) scene.add(wet.mesh(water, false)); if (!low.empty) scene.add(low.mesh(cut, false));
   // in the village the ground is the village's own: it is left out over the canal by a picture of how far inside the water each half metre is
-  if (home) { const w = Math.round((CX1 - CX0) * 2), h = Math.round((CZ1 - CZ0) * 2), d = new Uint8Array(w * h), T0 = A.canal.filter((c) => !c.l && c.E.some((e) => inCore(e[0], e[1], -3)));
+  if (home) { const w = Math.round((CX1 - CX0) * 2), h = Math.round((CZ1 - CZ0) * 2), d = new Uint8Array(w * h), over = bridgeAt(A, inCore), T0 = A.canal.filter((c) => !c.l && c.E.some((e) => inCore(e[0], e[1], -3)));
     for (const c of T0) { const B = [CX1, CX0, CZ1, CZ0]; for (const e of c.E) { B[0] = Math.min(B[0], e[0]); B[1] = Math.max(B[1], e[0]); B[2] = Math.min(B[2], e[1]); B[3] = Math.max(B[3], e[1]); } const S1 = []; for (let i = 0, j = c.p.length - 2; i < c.p.length; j = i, i += 2) S1.push([c.p[j], c.p[j + 1], c.p[i], c.p[i + 1]]);
       for (let j = Math.max(0, Math.floor((B[2] - 1 - CZ0) * 2)); j < Math.min(h, (B[3] + 1 - CZ0) * 2); j++) { const z = CZ0 + (j + .5) / 2, L = S1.filter((q) => Math.min(q[1], q[3]) < z + 1.2 && Math.max(q[1], q[3]) > z - 1.2), X = S1.filter((q) => (q[1] > z) !== (q[3] > z)).map((q) => q[0] + (q[2] - q[0]) * (z - q[1]) / (q[3] - q[1]));
-        for (let i = Math.max(0, Math.floor((B[0] - 1 - CX0) * 2)); i < Math.min(w, (B[1] + 1 - CX0) * 2); i++) { const x = CX0 + (i + .5) / 2; let o = 0, r = 1; for (const v of X) if (v > x) o ^= 1; for (const q of L) { const ex = q[2] - q[0], ez = q[3] - q[1], t = clamp(((x - q[0]) * ex + (z - q[1]) * ez) / (ex * ex + ez * ez || 1), 0, 1); r = Math.min(r, Math.hypot(q[0] + ex * t - x, q[1] + ez * t - z)); } const v = Math.round(127.5 + (o ? r : -r) * 127); if (v > d[j * w + i]) d[j * w + i] = v; } } }
+        for (let i = Math.max(0, Math.floor((B[0] - 1 - CX0) * 2)); i < Math.min(w, (B[1] + 1 - CX0) * 2); i++) { const x = CX0 + (i + .5) / 2; let o = 0, r = 1; for (const v of X) if (v > x) o ^= 1; for (const q of L) { const ex = q[2] - q[0], ez = q[3] - q[1], t = clamp(((x - q[0]) * ex + (z - q[1]) * ez) / (ex * ex + ez * ez || 1), 0, 1); r = Math.min(r, Math.hypot(q[0] + ex * t - x, q[1] + ez * t - z)); } const v = Math.round(127.5 + clamp(Math.min(o ? r : -r, over(x, z)), -1, 1) * 127); /* the road over a bridge stays */ if (v > d[j * w + i]) d[j * w + i] = v; } } }
     const t = new T.DataTexture(d, w, h, T.RedFormat); t.magFilter = t.minFilter = T.LinearFilter; t.unpackAlignment = 1; t.needsUpdate = true; U.uCan.value = t; U.uCanB.value.set(CX0, CZ0, CX1 - CX0, CZ1 - CZ0); }
   // lock gates: one wide leaf at the head, a pair at the foot, black with white ends to the beams
   const GT = {}, shutGates = [], gateOf = (n) => GT[n] ||= new Build(); // drawn apart from the rest, so that a boat can have them open (boat.js)
