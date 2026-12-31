@@ -85,7 +85,7 @@ LINES.push(...fill({ROADS,LINES,MASK,T,PV,X0,X1,ZA,ZB,FX,FZ,BP,at,resamp,segD,se
 // a wall beside the railway is one wall: where the pieces of it stop a few steps apart, they are joined up
 {let far=0,was=null;const C=TRACK.map(([a,b,c,d])=>{if(was)far+=Math.hypot(a-was[0],b-was[1]);const L=Math.hypot(c-a,d-b),o={a,b,L,ux:(c-a)/L,uz:(d-b)/L,far};far+=L;was=[c,d];return o});
  const on=([x,z])=>{let t=null;for(const q of C){const u=(x-q.a)*q.ux+(z-q.b)*q.uz;if(t===null&&Math.abs((x-q.a)*q.uz-(z-q.b)*q.ux)<8&&u>-12&&u<q.L+12)t=q.far+u}return t};
- const E=LINES.filter(l=>l[0]==='w'&&on(l[1][0])!==null&&on(l[1].at(-1))!==null).map(([,p])=>on(p[0])<on(p.at(-1))?[p[0],p.at(-1)]:[p.at(-1),p[0]]).sort((u,v)=>on(u[0])-on(v[0]));
+ /* a wall that turns away round a corner counts for as far as it runs beside the track */const E=LINES.filter(l=>l[0]==='w').flatMap(([,p])=>{const r=[];let c=null;for(const q of p){if(on(q)===null){c=null;continue}if(!c)r.push(c=[]);c.push(q)}return r.filter(c=>c.length>1)}).map(p=>on(p[0])<on(p.at(-1))?[p[0],p.at(-1)]:[p.at(-1),p[0]]).sort((u,v)=>on(u[0])-on(v[0]));
  let end=null;for(const [p,q] of E){if(end&&on(p)-on(end)>.6&&on(p)-on(end)<12)LINES.push(['w',[end,p]]);if(!end||on(q)>on(end))end=q}}
 // ---- trees: one for every crown the survey saw
 const inst=D.inst.map(t=>[t[1],t[3]]),cellT=new Map(),key=(x,z)=>Math.floor(x/12)+','+Math.floor(z/12),put=(x,z)=>{const k=key(x,z);if(!cellT.has(k))cellT.set(k,[]);cellT.get(k).push([x,z])};for(const t of inst)put(...t);
