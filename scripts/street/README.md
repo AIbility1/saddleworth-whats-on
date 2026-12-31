@@ -195,6 +195,10 @@ Credit: © OpenStreetMap contributors (ODbL); Department for Transport road traf
 - After 2 October 2027 the stops say the times have run out and no bus runs. The trains stop after 15 May 2027 in the same way.
 
 
+### What is switched off, and one thing at a time (`off.js`, `turn.js`)
+
+`off.js` lists what is written but not shown: the camera, the riddles, the narrowboat, bowls and cricket. Change `false` to `true` to bring one back, or try it with `?try=boat` in the address. `turn.js` sees that a race, a round, a game, the challenge with a ball and the dinghy never run together: a new game must `turn.add` how it is stopped and `turn.take` when it begins.
+
 ### Races, stunt jumps, the tractor, the narrowboat and the paraglider (`race.js`, `jumps.js`, `rivals.js`, `machines.js`)
 
 All of it is fetched after the first picture, and none of it is drawn or counted unless you are near it or using it.
@@ -206,7 +210,7 @@ All of it is fetched after the first picture, and none of it is drawn or counted
 - **The tractor** goes wherever there is room for it: tracks, open gates and fields, but not gardens or pitches. **The narrowboat** floats on the `canal` lengths in `around.json` and works the `locks` there; where the map leaves a gap under a road or over the river, `boat.js` joins the two ends. **The paraglider** lands by itself where `open()` says the ground is clear. Moorings and hills are in `app/street/data/machines.json`.
 - **The camera** behind the car, the tractor, the boat and the paraglider is never lower than their roof plus 40 cm, however it is dragged, and comes back by itself. `behind()` in `rides.js` is the shared one.
 
-Each has a check that uses it by itself: `check/race.mjs`, `ramps.mjs`, `camera.mjs`, `tractor.mjs`, `boat.mjs` and `wing.mjs` (what to type is at the top of each). The tractor, the narrowboat and the paraglider also have one each that needs no browser and covers the whole map: `check/plough.mjs all`, `check/sail.mjs all` and `check/fly.mjs all 6`. The narrowboat is switched off in `machines.js` until its view is right; add `&boat` to the address to have it, for `check/boat.mjs` too.
+Each has a check that uses it by itself: `check/race.mjs`, `ramps.mjs`, `camera.mjs`, `tractor.mjs`, `boat.mjs` and `wing.mjs` (what to type is at the top of each). The tractor, the narrowboat and the paraglider also have one each that needs no browser and covers the whole map: `check/plough.mjs all`, `check/sail.mjs all` and `check/fly.mjs all 6`. The narrowboat is switched off until its view is right; add `&try=boat` to the address to have it, for `check/boat.mjs` too.
 
 ### What they look like (`scripts/street/movers/`, `app/street/data/movers/`)
 
