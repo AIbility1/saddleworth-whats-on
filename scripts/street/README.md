@@ -160,15 +160,23 @@ Only our own lettering and simple marks go on signs: no brewery's or maker's bad
 - `places.js` is the Go to list, the name as you arrive, and the road signs. The villages are typed in at `data/r/villages.json`; where each sign stands is worked out from the map. **After any tile is built again run `node scripts/street/signs.mjs`** (ten seconds).
 - `gate.js` keeps anything new hidden until the graphics card is ready for it. Put new things in the scene, or in a group that is in it, and the rest is done for you. In a test, `STREET.gate.all()` shows everything at once.
 
-### What moves (`folk.js`, `people.js`, `cars.js`, `traffic.js`, `beasts.js`, `nearby.js`)
+### What moves (`folk.js`, `people.js`, `cars.js`, `traffic.js`, `transport.js`, `beasts.js`, `nearby.js`)
 
-`life.js` starts them all. `folk.js` draws the people and works out how a leg moves so the standing foot stays put; `people.js` decides who is out, where they go and what they do; `cars.js` draws vehicles; `traffic.js` drives them, parks them and runs the buses and trains; `beasts.js` is dogs, sheep, the cat and prams; `nearby.js` makes the sounds that come from a place. Lees and Delph get the people only.
+`life.js` starts them all. `folk.js` draws the people and works out how a leg moves so the standing foot stays put; `people.js` decides who is out, where they go and what they do; `cars.js` draws vehicles; `traffic.js` drives them and parks them; `transport.js` runs the buses and trains by the timetable; `beasts.js` is dogs, sheep, the cat and prams; `nearby.js` makes the sounds that come from a place. Lees and Delph get the people only.
 
-- **Published figures:** traffic is the Department for Transport's count point 7435, A670 Uppermill (15,335 motor vehicles a day in 2025: <https://roadtraffic.dft.gov.uk/manualcountpoints/7435>). Bus times are TfGM's for the 84, 184 and 350, December 2026 (<https://bustimes.org/services/84-manchester-uppermill>, <https://bustimes.org/services/184-manchester-huddersfield>, <https://bustimes.org/services/350-moorside-road-ashton-under-lyne-interchange>). Train times are TransPennine Express, winter 2026/27, for Greenfield and Huddersfield (<https://live-departures.info/rail/timetable/Greenfield/Huddersfield/>). All are typed into the top of `traffic.js`: check them when the timetables change.
+- **Published figures:** traffic is the Department for Transport's count point 7435, A670 Uppermill (15,335 motor vehicles a day in 2025: <https://roadtraffic.dft.gov.uk/manualcountpoints/7435>). Buses and trains: see below.
 - **From the map:** car parks, paths, crossings, bus stops, the railway.
-- **Guesses:** how traffic spreads over the day, which days each bus runs (the pages did not say, so every day but Christmas Day), how many people are about at each hour, who they are, which bays are full, cars outside houses, which fields have sheep, minutes between the station and the viaduct. Non-stop expresses are not shown, because no times were found for them.
+- **Guesses:** how traffic spreads over the day, how many people are about at each hour, who they are, which bays are full, cars outside houses, which fields have sheep, how a bus slows and pulls away between its timed stops.
 
-Credit: © OpenStreetMap contributors (ODbL); Department for Transport road traffic statistics and TfGM timetables (Open Government Licence v3.0); Environment Agency lidar (Open Government Licence v3.0).
+Credit: © OpenStreetMap contributors (ODbL); Department for Transport road traffic statistics (Open Government Licence v3.0); contains Transport for Greater Manchester data (Open Database Licence v1.0) and public sector information licensed under the Open Government Licence v3.0; Environment Agency lidar (Open Government Licence v3.0).
+
+### Buses and trains by the timetable (`timetable.js`, `transport.js`, `stopboard.js`, `data/buses.json`)
+
+- `scripts/street/timetable.json` is the timetable as gathered: every bus that touches the map, from TfGM's open data, 31 December 2026 to 2 October 2027, and the trains that stop at Greenfield. Trains that pass, and goods trains, are left out on purpose: the file they come from has no stated licence.
+- `node scripts/street/buses.mjs` lays every route on the map's own roads and writes `app/street/data/buses.json`, in a minute or two. **Run it again after any tile's roads or stops change**, and look at the report it prints. The few turning places the map paints but does not list as roads are typed into `scripts/street/turns.json`. To put in a new timetable, give it the path of a new gathered file.
+- `timetable.js` works out where every bus is at any second and what comes next at a stop, with nothing drawn. `transport.js` puts the ones near you on the road and holds what other parts of the map may ask (its first lines say what). `stopboard.js` is the sign over a stop, the list it opens and the notice at Greenfield station.
+- `node scripts/street/check/buses.mjs` checks seven kinds of day against the timetable, that every bus keeps to its road, and that no train runs while the line is shut. No browser, about twenty seconds. Run it after either file changes.
+- After 2 October 2027 the stops say the times have run out and no bus runs. The trains stop after 15 May 2027 in the same way.
 
 
 ### What they look like (`scripts/street/movers/`, `app/street/data/movers/`)
