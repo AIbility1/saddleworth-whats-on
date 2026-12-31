@@ -3,11 +3,11 @@
 import { esc } from './play.js';
 const get = (f) => fetch(f).then((r) => (r.ok ? r.json() : null)).catch(() => null);
 export async function makePassport({ play, life, me, places, dir, where, blip }) {
-  // Lees and Delph are only joined to the rest when you go there, so their doors are read from their own lists
-  const [A, B] = await Promise.all([get(dir + 'lees/places.json'), get(dir + 'delph/places.json')]), seen = new Map();
+  // Lees and Delph are only joined to the rest when you go there, so their doors are read from their own lists, which count from the middle of each village: centres.json says where that is on the map and which way round (as centres.js turns them)
+  const [A, B, C] = await Promise.all([get(dir + 'lees/places.json'), get(dir + 'delph/places.json'), get(dir + 'r/centres.json')]), seen = new Map();
   const isPub = (v) => v && (/^pub$/i.test(v.type || '') || v.kind === 'pub') && !/closed (until|for)|temporarily closed|permanently/i.test([v.hours, v.status, v.note].filter((s) => typeof s === 'string').join(' '));
   for (const p of [...life.places, ...life.wide]) if (isPub(p.v) && p.d) seen.set(p.id, { id: p.id, n: p.v.name, at: [p.d[0] + p.n[0] * 1.5, p.d[1] + p.n[1] * 1.5] });
-  for (const L of [A, B]) for (const [id, p] of Object.entries(L || {})) { const v = life.listing(id); if (!seen.has(id) && isPub(v) && Array.isArray(p.d) && Array.isArray(p.n)) seen.set(id, { id, n: v.name, at: [p.d[0] + p.n[0] * 1.5, p.d[1] + p.n[1] * 1.5] }); }
+  for (const [L, c] of [[A, C && C.lees], [B, C && C.delph]]) if (c) for (const [id, p] of Object.entries(L || {})) { const v = life.listing(id); if (!seen.has(id) && isPub(v) && Array.isArray(p.d) && Array.isArray(p.n)) { const x = p.d[0] + p.n[0] * 1.5, z = p.d[1] + p.n[1] * 1.5, k = Math.cos(c.turn), s = Math.sin(c.turn); seen.set(id, { id, n: v.name, at: [k * x + s * z + c.x, -s * x + k * z + c.z] }); } }
   const L = [...seen.values()].map((p) => ({ ...p, place: places.map((v) => [Math.hypot((v.mid ? v.mid[0] : v.x) - p.at[0], (v.mid ? v.mid[1] : v.z) - p.at[1]), v]).sort((a, b) => a[0] - b[0])[0][1].id })).sort((a, b) => a.n.localeCompare(b.n));
   const got = () => { const l = play.get('pubs', []); return Array.isArray(l) ? l : []; }, count = () => L.filter((p) => got().includes(p.id)).length, on = (q) => (q && q.today ? q.today.map((o) => [o.ev.title, o.ev.time].filter(Boolean).join(', ')) : []);
   let told = null;
