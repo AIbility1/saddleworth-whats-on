@@ -47,7 +47,7 @@ vNw=mat3(instanceMatrix)*objectNormal;`;
 const FRAG = `int mt=int(vM+.5);vec3 base=vColor.rgb;float ro=.10,me=0.,emH=0.,emT=0.,emD=0.,seeK=0.,wet=0.,dark=0.,eyeY=0.;vec4 see=vec4(0.);float px=max(length(dFdx(vO)),length(dFdy(vO)))+1e-5,nov=abs(dot(normalize(vNormal),normalize(vViewPosition))),nose=step(0.,vO.z);vec3 eye=normalize(vO-vE);bool skin=mt==0||mt==11;
 if(skin){vec3 A=texture2D(uSkin,vU).rgb,B=texture2D(uSkin,vU+vec2(.5,0.)).rgb;float L=A.r*.06,G=(A.g-.5)*.12,K=(A.b-.5)*.12,H=(B.r-.5)*.12,D=(B.g-.5)*.12,e=px*.8;
   base*=mix(1.,.58+.62*nov,vK.z);base*=1.-.22*exp(-L/.012)*min(1.,.02/px);base=mix(base,vec3(.004),(1.-smoothstep(.0022,.0030+px,L))*min(1.,.0075/px)*.92);
-  float k=smoothstep(-e,e,K),g=smoothstep(-e,e,G),h=smoothstep(-e,e,H);
+  float k=smoothstep(-e,e,K),g=smoothstep(-e,e,G),h=smoothstep(-min(e,.035),min(e,.035),H);
   if(k>0.){vec3 tr=vec3(.0135);float rt=.52;if(mt==0&&nose>.5&&vNw3z>.45&&vO.y<vQ.x-.08){float sl=abs(fract(vO.y*24.)-.5)*2.,ed=smoothstep(.0,.03,K);tr=mix(vec3(.02),mix(vec3(.0015),vec3(.034),smoothstep(.45,.62,sl)*min(1.,.012/px+.25)),ed);rt=.32;}else if(G>-.03){tr=vec3(.006);rt=.16;}base=mix(base,tr,k);ro=mix(ro,rt,k);}
   if(h>0.){vec3 lc;if(nose>.5){float f=smoothstep(e,-e,D);float ln=smoothstep(-.013,-.018,D);lc=mix(vec3(.10,.104,.11)+.08*smoothstep(.02,.0,H),mix(vec3(.42,.43,.45),vec3(.055,.06,.07)+.16*smoothstep(-.030,-.040,D),ln),f);me=mix(me,.7*f*(1.-ln),h);emH=h*smoothstep(-.006,-.02,D);emD=h*f;}else{float f=smoothstep(.014,.008,D);lc=mix(vec3(.16,.004,.006)*(.8+.4*step(.5,fract(vO.y*60.))),vec3(.52,.018,.018),f);emT=h*(.25+.75*f);}base=mix(base,lc,h);ro=mix(ro,.05,h);}
   if(g>0.){see=mt==11?saloon(vO,eye,vK.x):cabin(vO,eye,vK.y,vK.x);seeK=g;base=mix(base,vec3(0.),g);ro=mix(ro,.035,g);me*=1.-g;}
