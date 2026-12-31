@@ -40,7 +40,7 @@ export function ground(id) {
     // what is wrong with a spot for something to be found at, or null
     wrong(x, z) {
       if (x < box[0] + 1 || x > box[1] - 1 || z < box[2] + 1 || z > box[3] - 1) return 'off this piece'; if (J.b.some((b) => b.q.some((q) => inside(q.p, x, z)))) return 'inside a building'; if (water(x, z)) return 'in water'; if (room(x, z) < .75) return `too tight (${room(x, z).toFixed(2)})`; if (onDeck(x, z)) return 'on a bridge';
-      for (const [a, b] of [[0, 0], [.7, 0], [-.7, 0], [0, .7], [0, -.7]]) if (road(x + a, z + b) > .06) return 'in a road'; const r = rail(x, z); if (r && r.d < 5) return 'on the railway'; if (!reach(x, z)) return 'cannot be walked to';
+      for (const [a, b] of [[0, 0], [.7, 0], [-.7, 0], [0, .7], [0, -.7]]) if (road(x + a, z + b) > .06) return 'in a road'; if (L.bays.some((b) => Math.hypot(b[0] - x, b[1] - z) < 4)) return 'in a parking space'; const r = rail(x, z); if (r && r.d < 5) return 'on the railway'; if (!reach(x, z)) return 'cannot be walked to';
       // not in somebody's garden or yard: near a building there has to be a public way close by, with nothing between; in open country it may lie further off
       const h = wall(x, z), w = way(x, z); if (h && h.d < 25) { if (!w || w.d > (h.d < 12 ? 9 : 16)) return `beside a building (${h.d.toFixed(0)} m) and ${w ? w.d.toFixed(0) + ' m' : 'far'} from a public way`; if (!clear(x, z, ...foot(x, z, w.s))) return 'walled off from the public way beside a building'; } return null; } };
 }
