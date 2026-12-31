@@ -127,5 +127,8 @@
 ],
 "known":[
 [2363,1350.7,2314,1378,"the wall between the White Hart's car park and Stockport Road, Lydgate"],
-[2349.5,1372.8,2331.5,1381.6,"the same road, church side: the wall runs on without a gap"]],
+[2349.5,1372.8,2331.5,1381.6,"the same road, church side: the wall runs on without a gap"],
+[579,-29,686,-50,"between Oldham Road and the railway, Uppermill to Greenfield: a wall beside the track, from someone local, 31 Dec 2026","track"],
+[695,-52,942,-86.5,"the same wall, on towards Greenfield","track"],
+[942,-86.5,1090,-79,"the same wall, to the junction","track"]],
 "apart":[[1552.7,374.5,5],[-1440,713,6],[-285,1500,6],[-300,2087,8],[-300,2121,6],[-300,2134,6],[2200,2457,6],[3198,2800,6]]}
