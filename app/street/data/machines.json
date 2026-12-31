@@ -1,0 +1,18 @@
+{
+ "about": "Where the narrowboat can be taken from and where the paraglider starts. at: metres on the map, and for a hill which way it faces.",
+ "moorings": [
+  {"id":"diggle","n":"Diggle, at the top of the locks","at":[-2150,440],"to":"down"},
+  {"id":"wool","n":"Dobcross, by the viaduct","at":[-560,560],"to":"down"},
+  {"id":"uppermill","n":"Uppermill, above Wade Lock","at":[120,90],"to":"down"},
+  {"id":"greenfield","n":"Greenfield, the long pound","at":[1400,-60],"to":"down"},
+  {"id":"george","n":"Royal George, between two locks","at":[2120,378],"to":"up"},
+  {"id":"bottom","n":"Below the last lock, on the way to Mossley","at":[2330,370],"to":"up"}
+ ],
+ "hills": [
+  {"id":"pots","n":"Pots and Pans","say":"over Uppermill and Greenfield","at":[-247,-1357,3.4]},
+  {"id":"wharmton","n":"Wharmton","say":"over Greenfield, from the west side","at":[1240,640,5.24]},
+  {"id":"highmoor","n":"High Moor","say":"over Delph, from near Grains Bar","at":[-500,3240,1.31]},
+  {"id":"diggle","n":"The moor above Diggle","say":"over Diggle and the canal","at":[-2680,-820,2.88]},
+  {"id":"quick","n":"Quick Edge","say":"over Lydgate and Grasscroft","at":[1700,1420,5.76]}
+ ]
+}
