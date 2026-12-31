@@ -1,5 +1,5 @@
 // Two days of the year when Saddleworth turns out: Whit Friday, with a band playing in every village that holds a contest, and Rushcart weekend, with the cart where last year's tour would have it.
-// Worked out for any year. Whit Friday is the Friday after Whit Sunday, which is seven weeks after Easter. Rushcart is the second weekend after 12 August (2014, 2019, 2022, 2023 and 2026 all agree).
+// Worked out for any year. Whit Friday is the Friday after Whit Sunday, which is seven weeks after Easter. Rushcart is the second weekend after 12 August (2019, 2022, 2023 and 2026 all agree).
 // Where they stand is in data/finds.json, under days: off the road, near the middle of each place, and not the true contest field. Fetched only on those days.
 import * as T from './lib/three.street.js';
 import { dress, still, sit, walk, pack, WEAR } from './folk.js';
