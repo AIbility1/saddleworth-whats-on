@@ -116,7 +116,7 @@ export async function makeLife(X) {
     if (traffic) { cars.eye(me.x, me.z); cars.begin(); traffic.moved(); traffic.frame(dt); if (traffic.push()) me.y = surf(me.x, me.z); cars.end(); } ppl.frame(t, dt);
     for (const A of acts.values()) { if (!A.g.visible) continue; const c = Math.cos(A.at.yaw), s = Math.sin(A.at.yaw); if (Math.hypot(A.at.x - me.x, A.at.z - me.z) > 90) continue; A.cast.forEach((q) => { const x = A.at.x + q.x * c + q.z * s, z = A.at.z - q.x * s + q.z * c; person(q.k, x, A.g.position.y, z, A.at.yaw + (q.yaw || 0), 1, q.pose(t)); });
       A.lamps.forEach((l, i) => l.material.color.setHSL((t * .35 + i * .16) % 1, .9, .55).multiplyScalar(1.5)); (A.notes || []).forEach((n, i) => { const f = (t * .22 + i / 5) % 1; n.position.set(Math.sin(i * 2.1 + f * 3) * .7, 1.9 + f * 1.5, .2 + Math.cos(i * 1.7) * .3); n.quaternion.copy(A.g.quaternion).invert().multiply(cam.quaternion); n.material.opacity = Math.sin(f * Math.PI) * .9; }); }
-    beasts.end(t, dt, day.hr > 7 && day.hr < 21 && !day.rain); folk.end(); }
+    beasts.end(t, dt, day.hr > 7 && day.hr < 21 && !day.rain); for (const f of life.extra) f(t); folk.end(); }
 
   // ---------- name signs that float by the doors
   const signs = $('signs'), label = (p) => { const b = document.createElement('button'); b.className = 'sign'; b.hidden = true; b.onclick = () => card(p.id); signs.append(b); p.el = b; }; places.forEach(label); let by = [], came = null; /* the place you came to see keeps its sign, whatever else is near */
@@ -161,6 +161,6 @@ export async function makeLife(X) {
   const crowd = new Map();
   function adopt(id, list, place, vg) { const L = Object.entries(list).filter(([k]) => V.has(k) && !byId.has(k)).map(([k, p]) => { const q = place(p); return { id: k, ...q, yaw: Math.atan2(q.n[0], q.n[1]), v: V.get(k), food: foodOf(k), st: { state: 'unknown', text: '' } }; }), E = ed ? ed.events.filter((ev) => vg.mine(ev, V, list)) : [];
     for (const p of L) { byId.set(p.id, p); places.push(p); label(p); if (vg.top[p.id]) TOP[p.id] = vg.top[p.id]; } shown = E; far = L; life.where = vg.name; return () => { for (const p of L) { byId.delete(p.id); places.splice(places.indexOf(p), 1); p.el.remove(); } shown = events; far = null; life.where = VG.name; switches(); }; }
-  const life = { adopt, menus, walk: (id, d) => { crowd.set(id, d); if (ppl) ppl.town(id, d); }, where: VG.name, town: null, wide, find: (id) => (byId.has(id) ? fresh(byId.get(id)) : null), listing: (id) => V.get(id), rain: 0, visit, time, frame, card, list, go, places, stateOf: (id) => (byId.get(id) || { st: {} }).st.state, get today() { return today; }, get on() { return on; }, acts, folk, beasts, get people() { return ppl; }, get traffic() { return traffic; }, get cars() { return cars; }, get day() { return day; } };
+  const life = { extra: new Set(), adopt, menus, walk: (id, d) => { crowd.set(id, d); if (ppl) ppl.town(id, d); }, where: VG.name, town: null, wide, find: (id) => (byId.has(id) ? fresh(byId.get(id)) : null), listing: (id) => V.get(id), rain: 0, visit, time, frame, card, list, go, places, stateOf: (id) => (byId.get(id) || { st: {} }).st.state, get today() { return today; }, get on() { return on; }, acts, folk, beasts, get people() { return ppl; }, get traffic() { return traffic; }, get cars() { return cars; }, get day() { return day; } };
   return life;
 }
