@@ -20,7 +20,7 @@
     "woolpack": { "name": "The Woolpack pitch", "place": "Dobcross", "src": ["strategy", "osm"], "note": "One adult football pitch." },
     "bishops": { "name": "Bishops Park", "place": "Grains Bar", "club": 1, "src": ["bishops", "osm"], "note": "Leased in 2026 to Saddleworth FC to bring back into use. The committee's plan marks this one of the two old pitches." },
     "strinesdale": { "name": "Co-op Academy Strinesdale", "place": "Austerlands", "src": ["strategy", "osm"], "note": "Waterhead Academy in the council's papers: one 60 by 40 m and one 28 by 17 m artificial pitch, and hard courts." },
-    "ashfield": { "name": "Ashfield Crescent", "place": "Springhead", "club": 1, "src": ["strategy", "osm"], "note": "One adult football pitch. The map calls it Springhead ARLFC; the council's papers put Springhead AFC here." },
+    "ashfield": { "name": "Ashfield Crescent", "place": "Springhead", "club": 1, "src": ["strategy", "osm"], "note": "One adult football pitch. The founder, 31 Dec 2026: \"springhead is for football\". The map calls it Springhead ARLFC; the council's papers put Springhead AFC here." },
     "mills": { "name": "Mills Recreation Ground", "place": "Lees", "src": ["strategy", "osm"], "note": "One youth 11-a-side pitch." },
     "lees-park": { "name": "Lees Park", "place": "Lees", "src": ["osm"] }
   },
