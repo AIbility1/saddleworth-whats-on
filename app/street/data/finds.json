@@ -71,7 +71,7 @@
 "games": [
 {"id":"game-bus","place":"uppermill","kind":"bus","n":"Meet the bus","at":[39.2,179.3],"ask":"Somebody’s aunt is on the next bus. Can you be at the stop to meet it?","say":"Get to the stop before the next bus does. It runs to its timetable, so cut it as fine as you dare.","go":"Follow the arrow to the stop."},
 {"id":"game-pies","place":"dobcross","kind":"round","n":"Hot pies","at":[-539,874.6],"to":[[-446.2,947],[-683.4,814.1],[-519,709.3],[-549.2,995.2]],"ask":"Four hot pies to go out round Dobcross. Will you take them?","say":"Four pies, four blue flags, any order. They are at their best straight from the oven.","go":"Four blue flags, any order. The clock starts when you do.","each":["Lovely, thanks.","Still steaming!","That will do me nicely."],"good":"Piping hot, every one.","slow":"The last one was stone cold, but he ate it.","par":160},
-{"id":"game-flock-diggle","place":"diggle","kind":"herd","n":"Round-up at Diggle","at":[-2420,382.6],"pen":[-2420,376],"par":60,"ask":"Five sheep are out at Diggle. Will you bring them in?","say":"Walk up behind the sheep and they will move off in front of you. Get all five into the ring of bales.","go":"Get behind them and walk them to the bales.","good":"As neat as any sheepdog.","slow":"They thought it was a nice walk."},
+{"id":"game-flock-diggle","place":"diggle","kind":"herd","n":"Round-up at Diggle","at":[-2294,501.6],"pen":[-2294,495],"par":60,"ask":"Five sheep are out at Diggle. Will you bring them in?","say":"Walk up behind the sheep and they will move off in front of you. Get all five into the ring of bales.","go":"Get behind them and walk them to the bales.","good":"As neat as any sheepdog.","slow":"They thought it was a nice walk."},
 {"id":"game-papers","place":"greenfield","kind":"round","n":"The paper round","at":[1166.5,-83.3],"to":[[1209,-232.1],[1117.6,-302.7],[1321.7,-253.5],[1248.6,3.1]],"ask":"The paper lad has slept in. Will you do his Greenfield round?","say":"Four papers, four blue flags, any order.","go":"Four blue flags, any order. The clock starts when you do.","each":["Through the letter box.","Behind the plant pot.","The dog has read that one already."],"good":"All out before the kettle boiled.","slow":"That is yesterday’s news by now.","par":155},
 {"id":"game-flasks","place":"dovestone","kind":"round","n":"Flasks for the walkers","at":[1150.2,-2842.4],"to":[[1169.4,-2749.9],[1072.4,-3099.4],[974.6,-3046.9],[1296.8,-3036.8]],"ask":"Four walkers have set off without their tea. Will you take their flasks?","say":"Four flasks, four blue flags up the Chew valley road and off it, any order.","go":"Four blue flags, any order. The clock starts when you do.","each":["Milk, no sugar. Perfect.","You are a lifesaver.","Is there a biscuit?"],"good":"Hot enough to need blowing on.","slow":"Lukewarm, but the view is good.","par":185},
 {"id":"game-flock-grasscroft","place":"grasscroft","kind":"herd","n":"Round-up at Grasscroft","at":[2088,816.6],"pen":[2088,810],"par":60,"ask":"Five sheep are loose behind Grasscroft. Will you bring them in?","say":"Walk up behind the sheep and they will move off in front of you. Get all five into the ring of bales.","go":"Get behind them and walk them to the bales.","good":"The farmer is impressed, and he never is.","slow":"All in, and only a bit muddy."},
@@ -113,22 +113,22 @@
 ],
 "days": {"whit": [
 {"place":"uppermill","at":[6,76],"yaw":2.86},
-{"place":"delph","at":[-1287,2120],"yaw":1.05},
+{"place":"delph","at":[-1290.6,2106.5],"yaw":1.65},
 {"place":"dobcross","at":[-489,843],"yaw":-0.62},
-{"place":"denshaw","at":[-3023,4507],"yaw":2.82},
-{"place":"diggle","at":[-2512,310],"yaw":-2.1},
-{"place":"greenfield","at":[1193,-49],"yaw":-2.21},
-{"place":"dovestone","n":"Friezland","at":[1820,278],"yaw":-2.98},
+{"place":"denshaw","at":[-3023.5,4508.9],"yaw":-1.46},
+{"place":"diggle","at":[-2510.3,309],"yaw":2.98},
+{"place":"greenfield","at":[1174,-81.9],"yaw":-1.01},
+{"place":"dovestone","n":"Friezland","at":[1820,280],"yaw":-2.98},
 {"place":"grotton","at":[2685,2142],"yaw":-2.07},
-{"place":"lydgate","at":[2394,1348],"yaw":3.11},
+{"place":"lydgate","at":[2395,1349.7],"yaw":2.51},
 {"place":"lees","n":"Lees and Springhead","at":[3196,3182],"yaw":2.04},
 {"place":"scouthead","n":"Scouthead and Austerlands","at":[1300,2252],"yaw":-0.71}
 ],
 "rush": {"saturday": [
 {"n":"Uppermill","from":9.75,"to":10.25,"at":[-8,82],"yaw":1.6},
-{"n":"Greenfield, by the King William","from":10.5,"to":11.75,"at":[1202,-812],"yaw":2.4},
+{"n":"Greenfield, by the King William","from":10.5,"to":11.75,"at":[1208.7,-837.1],"yaw":3},
 {"n":"Uppermill, in the park","from":12,"to":13.5,"at":[-8,82],"yaw":1.6},
-{"n":"Delph","from":14,"to":15.75,"at":[-1269,2196],"yaw":2.6},
+{"n":"Delph","from":14,"to":15.75,"at":[-1267.6,2197.4],"yaw":-0.58},
 {"n":"Dobcross, near the Swan","from":16,"to":16.6,"at":[-489,841],"yaw":-1.2},
 {"n":"Dobcross, by the Band Club","from":16.6,"to":17.4,"at":[-845,1262],"yaw":-1.6},
 {"n":"Dobcross, by the Navigation","from":17.5,"to":18.6,"at":[-811,516],"yaw":-1.6},
@@ -136,7 +136,7 @@
 ],
 "sunday": [
 {"n":"Uppermill","from":9.5,"to":10.4,"at":[-8,82],"yaw":1.6},
-{"n":"St Chad’s, by the Church Inn","from":10.75,"to":16,"at":[-1066,-590],"yaw":1.2}
+{"n":"St Chad’s, by the Church Inn","from":10.75,"to":16,"at":[-1066,-588],"yaw":0.6}
 ]}},
 "eggs": [
 {"card":"card-grains-bar-name","kind":"gate","at":[-650.1,4498.3],"yaw":-1.75},
