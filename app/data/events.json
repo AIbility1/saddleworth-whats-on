@@ -651,7 +651,7 @@
     },
     {
       "id": "walk-dove-stone",
-      "name": "Dove Stone Reservoir Circular",
+      "name": "Dovestone Reservoir Circular",
       "type": "Walk",
       "kind": "walk",
       "village": "Greenfield",
@@ -4730,11 +4730,11 @@
     {
       "id": "lunar-eclipse-2026",
       "business": "rspb-dove-stone",
-      "title": "Partial Lunar Eclipse — Copper Moon over Dove Stone",
+      "title": "Partial Lunar Eclipse — Copper Moon over Dovestone",
       "category": "community",
       "start": "2026-08-28",
       "time": "Early hours, before dawn",
-      "description": "A fortnight after the solar eclipse, the Earth’s shadow takes a deep bite out of the full moon in the small hours — most of the disc turning dusky copper as it sinks toward the western moors. Dove Stone’s dark skies are the best seat in the parish; no glasses needed for this one, just a flask.",
+      "description": "A fortnight after the solar eclipse, the Earth’s shadow takes a deep bite out of the full moon in the small hours — most of the disc turning dusky copper as it sinks toward the western moors. Dovestone’s dark skies are the best seat in the parish; no glasses needed for this one, just a flask.",
       "offer": "Free · bring a flask",
       "source": "https://en.wikipedia.org/wiki/August_2026_lunar_eclipse"
     },
@@ -5686,7 +5686,7 @@
       "categories": ["active", "community"],
       "start": "2027-07-30",
       "time": "Times to be announced",
-      "description": "The women’s Tour comes past Dove Stone and through Greenfield, Uppermill, Dobcross and Delph on its Leeds to Manchester opening stage. Expect road closures.",
+      "description": "The women’s Tour comes past Dovestone and through Greenfield, Uppermill, Dobcross and Delph on its Leeds to Manchester opening stage. Expect road closures.",
       "offer": "Free to watch",
       "source": "https://whatson.oldham.gov.uk/event/tour-de-france-femmes-avec-zwift/"
     },

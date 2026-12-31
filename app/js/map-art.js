@@ -496,7 +496,7 @@
     s += label(53.5388, -2.0435, 'Lydgate', 15);
     s += label(53.5455, -2.0595, 'Scouthead', 15);
     s += label(53.5888, -2.0505, 'Denshaw', 17);
-    s += label(53.5262, -1.9585, 'Dove Stone', 13);
+    s += label(53.5262, -1.9585, 'Dovestone', 13);
     s += label(53.589, -2.0125, 'Castleshaw', 12);
     s += label(53.5372, -2.01, 'Wharmton', 12);
     s += label(53.5772, -1.9885, 'Standedge', 13, -8);
