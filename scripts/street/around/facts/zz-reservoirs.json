@@ -1,0 +1,23 @@
+{
+ "about": "The reservoirs outside the first map: Yeoman Hey, Greenfield, Chew, Upper Castleshaw, Diggle, Brun Clough and Strinesdale. The file sorts last on purpose: files are numbered in order of name, and a new one earlier in the list would give hundreds of houses a different stone. What stands by the water is drawn in app/street/r/reservoirs.js.",
+ "buildings": {
+  "1381716017": {"gone":1,"n":"Yeoman Hey valve tower","src":"drawn in reservoirs.js; photographs: Yeoman Hey Reservoir, geograph 5037559 (Stephen McKay) and 4089577 (Peter McDermott), CC BY-SA 2.0"},
+  "946025573": {"gone":1,"n":"Greenfield valve tower","src":"drawn in reservoirs.js; photograph: geograph 7239661 (Anthony Parkes), CC BY-SA 2.0"},
+  "1390709584": {"gone":1,"n":"Upper Castleshaw valve tower","src":"drawn in reservoirs.js; the survey"},
+  "1390709587": {"gone":1,"n":"Upper Castleshaw valve house","src":"drawn in reservoirs.js; the survey"},
+  "1390709594": {"gone":1,"n":"Castleshaw valve house","src":"drawn in reservoirs.js; the survey"}
+ },
+ "facts": [
+  "Yeoman Hey: water 72.5, dam top 74.5, valve tower 4 m square with its roof at 77.9, footbridge at 74.3: Environment Agency survey, metres above the scene's nought. Square gritstone tower, stone band, low pale roof, grey steel lattice footbridge to the dam: photographs.",
+  "Greenfield: water 109.9, dam top 111.6, overflow basin at the south-west end 0.7 m below the water: survey. Grass dam with a stone parapet on the water side, green rails at the road end: photograph, geograph 1295286 (John Darch), CC BY-SA 2.0.",
+  "Chew: valve tower 6 m square on the edge of the dam, top 6 m above it: survey. Dark stone, pitched stone roof: photograph, geograph 2534858 (Michael Fox), CC BY-SA 2.0.",
+  "Upper Castleshaw: valve tower 5 m square, top 5 m above the water; valve house 4 to 5 m square below the dam, 6.7 m high: survey.",
+  "Brun Clough: banks faced with stone: photograph, geograph 8328309 (steven ruffles), CC BY-SA 2.0."
+ ],
+ "guesses": [
+  "How high the Greenfield tower stands (4 m above the water, like the others) and its footbridge: the survey does not show either.",
+  "What the Castleshaw tower and valve houses look like: stone, like the others.",
+  "The small windows and doors of every tower.",
+  "The stone beds of the overflow channels: where they run is mapped, what they are laid with is not."
+ ]
+}

@@ -11,6 +11,11 @@
     "west-1":       { "area": "west",       "dir": "r/west-1/",        "box": [300, 1250, 652, 1500] },
     "west-2":       { "area": "west",       "dir": "r/west-2/",        "box": [-300, 2200, 1500, 4000] },
     "west-3":       { "area": "west",       "dir": "r/west-3/",        "box": [2200, 4000, 1500, 2800] },
-    "west-4":       { "area": "west",       "dir": "r/west-4/",        "box": [2200, 4000, 2800, 4000] }
+    "west-4":       { "area": "west",       "dir": "r/west-4/",        "box": [2200, 4000, 2800, 4000] },
+    "reservoirs-1": { "area": "reservoirs", "dir": "r/reservoirs-1/", "box": [-1840, -200, -3500, -1800] },
+    "reservoirs-2": { "area": "reservoirs", "dir": "r/reservoirs-2/", "box": [500, 1820, -5960, -3400] },
+    "reservoirs-3": { "area": "reservoirs", "dir": "r/reservoirs-3/", "box": [-4300, -3600, 1500, 2700] },
+    "reservoirs-4": { "area": "reservoirs", "dir": "r/reservoirs-4/", "box": [-4500, -3200, -1100, 1500] },
+    "reservoirs-5": { "area": "reservoirs", "dir": "r/reservoirs-5/", "box": [300, 1700, 4000, 4320] }
   }
 }

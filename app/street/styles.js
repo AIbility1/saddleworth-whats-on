@@ -102,14 +102,23 @@ export const finish = (s, eye) => { const e = s.edge, c = s.cloud, SB = s.bands 
     ${s.grain ? `c+=(hs(gl_FragCoord.xy*.7)-.5)*${s.grain.toFixed(3)};` : ''}
     gl_FragColor=vec4(c,1.);}`; };
 
-// canals and reservoirs: one flat colour with short lighter strokes that drift
-export const pond = (m, s, U) => { const was = m.onBeforeCompile; m.roughness = 1; m.onBeforeCompile = (q, r) => { was(q, r); q.uniforms.uStE = U.uStE; q.fragmentShader = q.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uStE;').replace('#include <opaque_fragment>', `#include <opaque_fragment>{float wd=distance(cameraPosition,vW),sz=1.+floor(wd/45.);vec2 q=vW.xz/vec2(3.2*sz,.55*sz);float a=vn(vec3(q.x+uT*.05,uT*.10,q.y)),fw=fwidth(a)+.01;vec3 k=${lin(s.pal.water)}*mix(.86,1.,smoothstep(8.,60.,wd));k=mix(k,k*1.32+.02,smoothstep(.63-fw,.63+fw,a)*smoothstep(420.,120.,wd));k*=mix(vec3(1.),vec3(.96,.86,.86),0.);gl_FragColor=vec4(k/uStE.x,1.);}`); }; m.customProgramCacheKey = () => 'st-pond'; return m; };
+// Ponds, reservoirs and the canal. The ripples lie across the wind and run before it, more of them the harder it blows; on a still day the far bank stands
+// in the water upside down; low over it you see the sky, and towards the sun (or the moon) it glitters. SKY is how the day looks: dusk, night, cloud, dull
+const SKY = { value: { x: 0, y: 0, z: 0, w: 0 } };
+export const pond = (m, s, U) => { const was = m.onBeforeCompile, sky = s.sky || ['#4f9aa6', '#fbdc9f'], grey = s.grey || ['#8b9da6', '#d3d6cf'], dusk = s.dusk || sky; m.roughness = 1; m.onBeforeCompile = (q, r) => { was(q, r); q.uniforms.uStE = U.uStE; q.uniforms.uWind = U.uWind; q.uniforms.uSunD = U.uSunD; q.uniforms.uSky = SKY; q.fragmentShader = q.fragmentShader.replace('#include <common>', '#include <common>\nuniform vec3 uStE,uSunD;uniform vec4 uWind,uSky;').replace('#include <opaque_fragment>', `#include <opaque_fragment>{vec3 V=vW-cameraPosition;float wd=length(V),sz=1.+floor(wd/45.),bl=clamp(uWind.z/1.3,0.,1.),still=1.-smoothstep(.2,.75,bl);V/=max(wd,.01);
+  vec2 wx=normalize(uWind.xy+vec2(1e-4)),p=vW.xz-wx*uT*(.10+.35*bl),q=vec2(dot(p,vec2(-wx.y,wx.x))/3.2,dot(p,wx)/.55)/sz;float a=vn(vec3(q.x,uT*(.06+.10*bl),q.y)),fw=fwidth(a)+.01,th=mix(.70,.52,bl),near=smoothstep(420.,120.,wd),rip=smoothstep(th-fw,th+fw,a)*near;
+  vec3 k=${lin(s.pal.water)}*mix(.86,1.,smoothstep(8.,60.,wd));k=mix(k,k*1.32+.02,rip*(1.-.45*still));
+  vec3 R=normalize(vec3(V.x+wx.x*(a-.5)*.10,-V.y+.015,V.z+wx.y*(a-.5)*.10));float f=.10+.62*pow(1.-clamp(-V.y,0.,1.),4.);
+  vec3 up=mix(mix(${lin(sky[1])},${lin(sky[0])},smoothstep(.0,.42,R.y)),mix(${lin(grey[1])},${lin(grey[0])},smoothstep(.0,.5,R.y)),clamp(max(uSky.z*.8,uSky.w),0.,1.));up=mix(up,mix(${lin(dusk[1])},${lin(dusk[0])},smoothstep(.02,.45,R.y)),uSky.x*(1.-.7*uSky.z)*(1.-uSky.y));
+  float bank=(1.-smoothstep(.10,.17,R.y+(a-.5)*.05*(1.+2.*bl)))*(.35+.5*still);up=mix(up,${lin(s.pal.hill)}*.42,bank*smoothstep(25.,90.,wd));k=mix(k,up,f*(1.-.35*rip));
+  vec2 sd=normalize(uSunD.xz+vec2(1e-4));float g=vn(vec3(q.x*2.3,uT*(.5+.6*bl),q.y*1.7)),lane=smoothstep(mix(.992,.93,bl),1.,dot(normalize(R.xz),sd))*(1.-smoothstep(.10,.50,abs(R.y-uSunD.y))),gf=fwidth(g)+.02,gl=smoothstep(.80-.34*lane-gf,.80-.34*lane+gf,g)*lane*smoothstep(.0,.05,uSunD.y)*(1.-.92*max(uSky.z,uSky.w))*mix(1.,.45,uSky.y);
+  k=mix(k,mix(vec3(1.,.93,.74),vec3(1.,.72,.42),uSky.x*(1.-uSky.y)),gl*.8);gl_FragColor=vec4(k/uStE.x,1.);}`); }; m.customProgramCacheKey = () => 'st-pond'; return m; };
 
 // every piece of the map hands its trees in here as it arrives, and takes them away when it goes
 export function grove(P) { const G = { P, sets: new Set(), far: (F) => { for (const [k, c] of [['dark', P.soot], ['buff', P.buff], ['brick', P.brick], ['slate', P.slate], ['render', P.render]]) { const q = new T.Color(c); F[k] = [q.r, q.g, q.b].map((v) => v / 1.35); } }, add: (L) => { const q = { L, near: null, far: null }; G.sets.add(q); return () => { q.gone = true; }; } }; return G; }
 
 // the hour and the weather, from the very first picture
-export const mood = (E, tod, wx, rd, w) => { const st = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }, night = 1 - st(-10, -3, w.deg), dusk = 1 - st(1, 9, w.deg); E.set(rd.toneMappingExposure, 1 - .5 * night, night); if (tod) tod.set(dusk, night); if (wx) wx.set(w.over, w.dull, w.fall, 0); };
+export const mood = (E, tod, wx, rd, w) => { const st = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); }, night = 1 - st(-10, -3, w.deg), dusk = 1 - st(1, 9, w.deg); E.set(rd.toneMappingExposure, 1 - .5 * night, night); if (tod) tod.set(dusk, night); if (wx) wx.set(w.over, w.dull, w.fall, 0); Object.assign(SKY.value, { x: dusk, y: night, z: w.over || 0, w: w.dull || 0 }); };
 
 // trees as simple shapes in place of leaves on cards, and everything the look does without
 export function dress({ s, scene, U, rd, cam, inst, around, trees, grass, surf, me, tod, wx = null, glassMat }) {

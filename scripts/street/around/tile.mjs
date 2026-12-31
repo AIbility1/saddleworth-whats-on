@@ -4,7 +4,8 @@
 // OUT is where the finished files go. Left out, they are ./dl and ./out/TILE.
 import fs from 'node:fs'; import path from 'node:path';
 export const TILES = JSON.parse(fs.readFileSync(new URL('./tiles.json', import.meta.url)));
-const A = process.argv.slice(2).filter((a) => !a.startsWith('--')), name = A[0];
+// ALL in place of a tile is the box round every tile: for the scripts that look at the whole map at once (routes.mjs).
+const A = process.argv.slice(2).filter((a) => !a.startsWith('--')), ALL = Object.values(TILES.tiles).map((t) => t.box), name = A[0] === 'all' ? [Math.min(...ALL.map((b) => b[0])), Math.max(...ALL.map((b) => b[1])), Math.min(...ALL.map((b) => b[2])), Math.max(...ALL.map((b) => b[3]))].join() : A[0];
 if (!name || (!TILES.tiles[name] && !/^-?\d+(,-?\d+){3}$/.test(name))) { console.log('which tile? ' + Object.keys(TILES.tiles).join(', ') + ', or a box x0,x1,z0,z1'); process.exit(2); }
 export const TILE = name, DEF = TILES.tiles[name] || { area: 'test', dir: '', box: name.split(',').map(Number) }, AREA = DEF.area, HOME = name === 'home';
 export const DL = (A[1] || 'dl').split(',').map((d) => path.resolve(d)), OUT = path.resolve(A[2] || path.join('out', name.replace(/,/g, '_')));

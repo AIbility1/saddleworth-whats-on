@@ -1,4 +1,4 @@
-// The open country: what grows where, which field is which, the far hills, who may ride where, and the named routes.
+// The open country: what grows where, which field is which, the far hills, and who may ride where.
 // Called by around2.mjs. Needs far-map.json, far-buildings.json and dtm10-*.tif (data-raw) and routes-osm.json (routes-get.mjs) in the downloads.
 import fs from 'node:fs';import zlib from 'node:zlib';import {W as WY,N as ND,pts,scene} from './lib.mjs';import {toXY,EX} from './lidar.mjs';import {save as png} from './png.mjs';import {TILES,DL,M,OX0,OX1,OZ0,OZ1,NEXT,SEAMS,toSeg} from './tile.mjs';
 const want=(f,alt)=>{const L=[...DL.map(d=>d+'/'+f),new URL('../../../data-raw/'+(alt||f),import.meta.url).pathname.replace(/^\/(\w:)/,'$1')].find(p=>fs.existsSync(p));if(!L)throw new Error('missing download: '+f);return L};

@@ -1,0 +1,25 @@
+// The finished map read back from its own files (app/street/data), every piece as one ground: how high it is, where you can walk, where a car can go,
+// what is paved and where the bridges are. For the scripts that lay routes over it and walk them without a browser (routes.mjs, ../check/walk.mjs).
+// It leaves out what the page puts up as it runs: landmarks, posts, bins, and the hand-built centres of Lees and Delph.
+import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib';
+export const DATA = path.resolve(process.env.MAP_DATA || path.join(import.meta.dirname, '../../../app/street/data'));
+const read = (f) => JSON.parse(fs.readFileSync(path.join(DATA, f))), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), un = (f) => { const b = fs.readFileSync(path.join(DATA, f)); return b[0] === 31 ? zlib.gunzipSync(b) : b; };
+export const PIECES = [{ id: 'home', dir: '', box: [-1440, 1250, -1800, 652] }, ...read('r/tiles.json').tiles.map((t) => ({ id: t.id, dir: 'r/' + t.id + '/', box: t.box }))].filter((t) => fs.existsSync(path.join(DATA, t.dir + 'around.json')));
+const holds = (b, x, z) => x >= b[0] && x <= b[1] && z >= b[2] && z <= b[3];
+export function load(t) { if (t.A) return t; const A = t.A = read(t.dir + 'around.json'), z = un(t.dir + 'around.gz'), N = A.nx * A.nz, F = A.fx * A.fz, H = t.H = new Int32Array(N), q = new Int16Array(1);
+  for (let j = 0; j < A.nz; j++) for (let i = 0; i < A.nx; i++) { const k = j * A.nx + i; q[0] = z[k] | z[k + N] << 8; H[k] = q[0] + (i && j ? H[k - 1] + H[k - A.nx] - H[k - A.nx - 1] : i ? H[k - 1] : j ? H[k - A.nx] : 0); }
+  t.CL = z.subarray(N * 2, N * 2 + F); t.CR = z.subarray(N * 2 + F, N * 2 + 2 * F); t.PV = z.subarray(N * 2 + 2 * F, N * 2 + 3 * F);
+  t.decks = [...(A.decks || []), ...(A.ways || []).map(([, x, z, u, v]) => ({ k: 'way', w: 1.15, p: [x, core(WH, x, z, .01), z, u, core(WH, u, v, .01), v] }))].map((d) => { const p = []; for (let i = 0; i < d.p.length; i += 3) p.push(d.p.slice(i, i + 3)); const g = d.w + .6, X = p.map((v) => v[0]), Z = p.map((v) => v[2]); return { ...d, p, b: [Math.min(...X) - g, Math.max(...X) + g, Math.min(...Z) - g, Math.max(...Z) + g] }; }); return t; }
+let last = null; export const piece = (x, z) => { if (last && holds(last.box, x, z)) return last; const t = PIECES.find((p) => holds(p.box, x, z)); return t ? (last = load(t)) : null; };
+// the village model's own plan of where you can walk
+const D = read('street.json'), K = D.walk, SB = un('street.gz'), WH = new Int16Array(SB.buffer.slice(SB.byteOffset + K.o, SB.byteOffset + K.o + K.nx * K.ny * 2)), WC = SB.subarray(K.o + K.nx * K.ny * 2, K.o + K.nx * K.ny * 3), CORE = [K.x0, K.x0 + (K.nx - 1) * K.s, K.z0, K.z0 + (K.ny - 1) * K.s];
+export const inCore = (x, z, e = 0) => x > CORE[0] + e && x < CORE[1] - e && z > CORE[2] + e && z < CORE[3] - e;
+const four = (G, w, u, v, k = 1) => { const i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, c = j * w + i; return ((G[c] * (1 - a) + G[c + 1] * a) * (1 - b) + (G[c + w] * (1 - a) + G[c + w + 1] * a) * b) * k; };
+const core = (G, x, z, k) => four(G, K.nx, clamp((x - K.x0) / K.s, 0, K.nx - 1.001), clamp((z - K.z0) / K.s, 0, K.ny - 1.001), k);
+export const land = (x, z) => { if (inCore(x, z)) return core(WH, x, z, .01); const t = piece(x, z); if (!t) return null; const A = t.A; return four(t.H, A.nx, clamp((x - A.x0) / A.s, 0, A.nx - 1.001), clamp((z - A.z0) / A.s, 0, A.nz - 1.001), 1 / A.hs); };
+export const grid = (n, x, z) => { const t = piece(x, z); if (!t) return 0; const A = t.A; return four(t[n], A.fx, clamp(x - A.x0, 0, A.fx - 1.001), clamp(z - A.z0, 0, A.fz - 1.001)); };
+export const deck = (x, z) => { let best = null; for (const t of PIECES) { if (!holds([t.box[0] - 60, t.box[1] + 60, t.box[2] - 60, t.box[3] + 60], x, z)) continue; load(t); for (const d of t.decks) { if (!holds(d.b, x, z)) continue; for (let i = 1; i < d.p.length; i++) { const a = d.p[i - 1], b = d.p[i], ex = b[0] - a[0], ez = b[2] - a[2], L = ex * ex + ez * ez || 1, u = ((x - a[0]) * ex + (z - a[2]) * ez) / L; if (u < -.02 || u > 1.02) continue; const o = Math.abs((x - a[0]) * ez - (z - a[2]) * ex) / Math.sqrt(L); if (o > d.w) continue; if (!best || o < best.o) best = { d, o, in: d.w - o, y: a[1] + (b[1] - a[1]) * clamp(u, 0, 1) }; } } } return best; };
+// what you stand on and how much room there is, the same sums as in app/street/around.js. y: how high you are now, for whether you came over or under a bridge
+const over = (h, x, z, y) => h && y > h.y - 1.3 && (y > h.y - .8 || h.y - land(x, z) < 1.1);
+export const surf = (x, z, y) => { const h = deck(x, z); return over(h, x, z, y) ? h.y + .02 : inCore(x, z) ? core(WH, x, z, .01) : land(x, z) + .12 * Math.min(1, grid('PV', x, z) / 200); };
+export const room = (x, z, y) => { const h = deck(x, z), c = inCore(x, z, 5) ? core(WC, x, z, 1 / 255) : grid('CL', x, z) / 255; if (over(h, x, z, y)) return Math.max(h.y - land(x, z) < .5 && !inCore(x, z, 5) ? c : 0, clamp(h.in - (h.d.k === 's' ? .12 : .02), 0, 1)); return c; };
