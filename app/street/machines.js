@@ -2,10 +2,13 @@
 import * as TR from './tractor.js'; import * as BO from './boat.js'; import * as WI from './wing.js';
 const $ = (i) => document.getElementById(i), rest = (ms) => new Promise((ok) => setTimeout(ok, ms));
 export async function makeMachines(E) {
-  const { AR, me, ride, life, places, play, canvas, moved } = E, out = {}; let busy = false;
+  E.trees_ = E.trees; const { AR, me, ride, life, places, play, canvas, moved } = E, out = {}; let busy = false;
   // to a place, wherever it is on the map, facing the right way
   E.go = async (n, x, z, yaw) => { if (busy) return false; busy = true; try { if (AR.at(x, z) && Math.hypot(me.x - x, me.z - z) < 300) { ride.set('walk'); Object.assign(me, { x, z, yaw, vx: 0, vz: 0, pitch: 0 }); me.y = AR.surf(x, z); moved(); return true; } const p = AR.pieces.find((q) => x >= q.box[0] && x <= q.box[1] && z >= q.box[2] && z <= q.box[3]); return !!places() && !!p && await places().go({ id: 'go', n, tile: p.id, at: [x, z, yaw] }); } finally { busy = false; } };
   E.page = (title, say, L, act) => play.page(title, `<p class="kind">${say}</p>${L.map((q) => `<button class="town" data-k="${q[0]}"><b>${q[1]}</b><span>${q[2]}</span></button>`).join('')}`, (p) => { for (const b of p.querySelectorAll('[data-k]')) b.onclick = () => { play.shut(); canvas.focus(); act(b.dataset.k); }; });
+  // every tree there is, by 16 m squares: [x, foot, z, height]. The poster look keeps them in one place (styles.js); otherwise each piece has its own
+  const cells = new WeakMap(), sorted = (k, L) => { let m = cells.get(k); if (!m) { m = new Map(); for (const t of L()) { const c = Math.floor(t[0] / 16) * 8192 + Math.floor(t[2] / 16); (m.get(c) || m.set(c, []).get(c)).push(t); } cells.set(k, m); } return m; }, own = (t) => () => { const A = t.A.trees, L = []; for (let i = 0; i + 2 < A.length; i += 3) L.push([A[i], t.land(A[i], A[i + 1]), A[i + 1], A[i + 2]]); return L; };
+  E.trees = (x, z, r) => { const G = E.grove || (E.trees_ && E.trees_.grove), S = G ? [...G.sets].filter((q) => !q.gone).map((q) => sorted(q, () => q.L)) : AR.here.map((t) => sorted(t, own(t))), out = []; for (const m of S) for (let i = Math.floor((x - r) / 16); i <= (x + r) / 16; i++) for (let j = Math.floor((z - r) / 16); j <= (z + r) / 16; j++) for (const t of m.get(i * 8192 + j) || []) if (Math.hypot(t[0] - x, t[2] - z) < r) out.push(t); return out; };
   E.data = await fetch(new URL('data/machines.json', import.meta.url)).then((r) => r.json()); E.moored = () => AR.here.filter((t) => t.A.boat).map((t) => ({ x: t.A.boat[0], z: t.A.boat[1], yaw: t.A.boat[2], half: 7.6 }));
   const add = (k, m, make) => { const t = make(E); ride.more(k, m.SPEC, t); out[k] = t; const b = document.createElement('button'); b.dataset.ride = k; b.setAttribute('aria-pressed', 'false'); b.textContent = `${m.SPEC.icon} ${m.SPEC.name}`; $('rides').append(b); return t; };
   add('tractor', TR, TR.makeTractor); add('boat', BO, BO.makeBoat); add('wing', WI, WI.makeWing);
