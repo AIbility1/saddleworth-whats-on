@@ -79,7 +79,7 @@ export function plain(f, name, s, u = {}) {
 const g3 = (h) => lin(h);
 export const finish = (s, eye) => { const e = s.edge, c = s.cloud, SB = s.bands ? 'floor(pow(h,.55)*7.)/6.' : 'pow(min(1.,h*1.5),.6)'; return `${eye}uniform sampler2D tC,tA,tG;uniform vec2 uGx;uniform float uE,uT,uFog,uSee,uLite;uniform mat4 uCam;uniform vec2 uTod;uniform vec4 uWx;
   float hs(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
-  float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
+  float ns(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return mix(mix(hs(i),hs(i+vec2(1,0)),f.x),mix(hs(i+vec2(0,1)),hs(i+vec2(1,1)),f.x),f.y);}
   float fb(vec2 p){return ns(p)*.5+ns(p*2.1+3.)*.28+ns(p*4.3+7.)*.14+ns(p*8.7+1.)*.08;}
   ${s.grey ? `vec3 airC(){vec3 a=mix(${g3(s.haze[0])},${g3('#ccd1cf')},max(uWx.y,smoothstep(.0015,.006,uFog)));a=mix(a,mix(${g3(s.dusk[1])},${g3('#8f93a6')},uWx.y),uTod.x);return mix(a,vec3(.16,.19,.36),uTod.y);}` : ''}
   vec3 skyAt(vec3 d){float h=max(d.y,0.);vec3 k=mix(${g3(s.sky[1])},${g3(s.sky[0])},${s.bands ? 'floor(pow(h,.55)*7.)/6.' : 'pow(min(1.,h*1.5),.6)'});vec3 k0=k;float ca=0.,cu=0.;
