@@ -185,6 +185,8 @@ export function makeRides({ scene, cam, me, U, room: room0, surf: surf0, yc, ker
   const back = (x, z, a, far) => { const sa = Math.sin(a), ca = Math.cos(a); for (let d = far; d > 2.7; d -= .45) { const px = x + sa * d, pz = z + ca * d; let ok = true; for (let i = 0; ok && i < 4; i++) { const e = i & 1 ? -.4 : .4; ok = !crosses(ends[i][0], ends[i][1], px + ca * e, pz - sa * e); } if (ok) return d; } return 2.6; };
   // under a bridge the camera stays under it too
   const lid = (x, z, y) => { const o = beyond && beyond(), h = o && o.world && o.world.onDeck && o.world.onDeck(x, z); return h && h.y > y + 2.2 ? h.y - 1.1 : 1e9; };
+  // the speed that is shown is how fast you are really getting along the ground: against a wall that is nothing, however hard the engine pushes
+  let px_ = 0, pz_ = 0, pace = 0; const shows = (dt, av) => { const d = Math.hypot(me.x - px_, me.z - pz_) / Math.max(dt, .001); px_ = me.x; pz_ = me.z; pace = lerp(pace, Math.min(d, av), 1 - Math.exp(-9 * dt)); return Math.round(pace * 2.237); };
   // the car where it is now, and the camera behind it
   function follow(dt, f, k, brake) { const x = me.x, z = me.z, S = Math.sin(me.yaw), C = Math.cos(me.yaw), av = Math.abs(v), air = G && G.up ? 1 : 0; if (air || Math.abs(tip_) > .001) tip_ = lerp(tip_, air ? -slope * .8 : 0, 1 - Math.exp(-(air ? 3 : 5) * dt)); else tip_ = 0; const tilt = slope + tip_; spin = (spin + v * dt / .34) % 6.28318;
     const lamps = U.uLamp.value > .25 ? 1 : 0, yaw = me.yaw + slip; if (model.hero) model.hero.pose(x, me.y, z, yaw + Math.PI, slope + squat, lean, spin, brake, lamps, -steer * (.42 - .26 * k) - slip * .6);
@@ -197,7 +199,7 @@ export function makeRides({ scene, cam, me, U, room: room0, surf: surf0, yc, ker
     // how high: the nearer it is the higher, so that the whole car stays in the picture; over the slope the car is on, and never lower than well clear of its roof (1.2 m), whatever the drag, the hill, a dip or a flight does
     const px = x + sy * cd, pz = z + cz * cd, up = clamp((tall ? 2.75 : 2.1) + .25 * k - tip * 4, 1.75, 5) + (far - cd) * (tall ? .62 : .42) - Math.sin(tilt) * cd * .8 * Math.cos(cy - me.yaw); ch = fresh ? up : lerp(ch, up, 1 - Math.exp(-9 * dt)); const py = Math.max(me.y + 1.6, Math.min(Math.max(me.y + Math.max(ch, 1.6), surf(px, pz) + .9), lid(px, pz, me.y))), shake = Math.sin(U.uT.value * 47) * .006 * k * k; cam.position.set(px, py + shake, pz);
     const close = clamp((far - cd) / far, 0, 1), fore = (1.4 + 2.6 * k) * (1 - Math.min(1, .8 * Math.min(1, Math.max(0, Math.abs(turnBy(ca - me.yaw)) - .12) * 1.3) + close * 2.2)), /* from the side or from close by, it is the car that is looked at, not the road ahead of it */ ax = x - S * fore - px, az = z - C * fore - pz, ay = me.y + (tall ? .75 : 1) * (1 - close) + Math.sin(tilt) * 2 - py; cam.rotation.set(Math.atan2(ay, Math.hypot(ax, az)) + Math.max(0, tip) * .7, Math.atan2(-ax, -az), clamp(-lean * .35, -.02, .02), 'YXZ'); const fov = base + 11 * k * k; if (Math.abs(fov - cam.fov) > .05) { cam.fov = fov; cam.updateProjectionMatrix(); } fresh = false;
-    U.uHeadK.value = Math.min(1, U.uLamp.value / 2) * 30; U.uHead.value.set(x - S * 2.1, me.y + .6, z - C * 2.1); U.uHeadD.value.set(-S, -.075, -C).normalize(); const mph = Math.round(av * 2.237); if ($('mph').textContent !== String(mph)) $('mph').textContent = mph;
+    U.uHeadK.value = Math.min(1, U.uLamp.value / 2) * 30; U.uHead.value.set(x - S * 2.1, me.y + .6, z - C * 2.1); U.uHeadD.value.set(-S, -.075, -C).normalize(); const mph = shows(dt, av); if ($('mph').textContent !== String(mph)) $('mph').textContent = mph;
   }
   function step(dt, f, r) {
     if (X[kind]) { if (G && G.held) f = r = 0; v = X[kind].step(dt, f, r, model, behind); fresh = false; P.light(1); const mph = Math.round(Math.abs(v) * 2.237); if ($('mph').textContent !== String(mph)) $('mph').textContent = mph; return; }
@@ -217,7 +219,7 @@ export function makeRides({ scene, cam, me, U, room: room0, surf: surf0, yc, ker
     cam.position.set(x + c * R.side, me.y + R.eye + jig, z - s * R.side); cam.rotation.set(clamp(me.pitch + slope * .85, -1.2, 1.2), me.yaw + look, clamp(lean, -.3, .3) * .45, 'YXZ');
     // lamps come on with the street lights
     U.uHeadK.value = Math.min(1, U.uLamp.value / 2) * { scooter: 9, bike: 6 }[kind]; U.uHead.value.set(me.x - s * 1.1, me.y + .72, me.z - c * 1.1); U.uHeadD.value.set(-s, -.075, -c).normalize();
-    P.light(1); const mph = Math.round(av * 2.237); if (model.show) model.show(mph); if ($('mph').textContent !== String(mph)) $('mph').textContent = mph;
+    P.light(1); const mph = shows(dt, av); if (model.show) model.show(mph); if ($('mph').textContent !== String(mph)) $('mph').textContent = mph;
   }
   return { set, step, game: (g) => { G = g; }, more: (k, spec, impl) => { RIDES[k] = spec; X[k] = impl; }, /* the tractor, the boat and the wing bring their own way of moving */
     nudge: (dx, dz, to) => { const x = me.x + dx, z = me.z + dz; if (kind !== 'car' ? room(x, z) > .5 : road(x, z) >= .9) { me.x = x; me.z = z; } if (to !== undefined) v = to; }, // a bump from the side, or from behind
