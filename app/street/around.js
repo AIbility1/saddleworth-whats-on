@@ -46,7 +46,7 @@ export async function makeAround({ piece, world, rd, scene: stage, me, U, M, ski
   // ---------- bridges: what you stand on depends on whether you came over or under
   const DK = A.decks.map((d) => { const p = []; for (let i = 0; i < d.p.length; i += 3) p.push([d.p[i], d.p[i + 1], d.p[i + 2]]); const xs = p.map((q) => q[0]), zs = p.map((q) => q[2]), g = d.w + .6; return { ...d, p, b: [Math.min(...xs) - g, Math.max(...xs) + g, Math.min(...zs) - g, Math.max(...zs) + g] }; });
   world.decks.set(piece.id, DK); const { onDeck, clear } = world, block = (x, z, w, d, yaw = 0) => world.block(x, z, w, d, yaw, piece.id);
-  const isOver = (h, x, z) => h && me.y > h.y - 1.3 && (me.y > h.y - .8 || h.y - land(x, z) < 1.1);
+  const isOver = (h, x, z) => h && me.y > h.y - 1.3 && (me.y > h.y - .6 || h.y - land(x, z) < .6);
   let flights = null, paved = null; const pave = (f) => { paved = f; }, surf = (x, z) => { const h = onDeck(x, z); if (isOver(h, x, z)) return h.y + (h.d.w - h.d.r > 1 && h.o > h.d.r ? .13 : .02); if (core.onStreet(x, z) || inCore(x, z)) return core.surf(x, z); const f = flights && flights.height(x, z); if (f !== null && f !== undefined && f !== false) return f; return land(x, z) + .12 * (paved && paved(x, z) ? 1 : Math.min(1, grid(PV, x, z) / 200)); };
   // the village's own plan of where you can walk stops 9.5 m short of its two ends and the country's starts 5.5 m inside them: the few metres between take what both sides allow, followed along the street
   const inner = (x, z) => { const s = x < 0 ? -1 : 1, a = s < 0 ? CX0 + 10 : CX1 - 10; if ((x - a) * s <= 0) return core.room(x, z); const o = z - core.yc(x), b = a + s * 5.6; return Math.min(core.room(a, o + core.yc(a)), grid(CL, b, o + core.yc(b)) / 255); };
