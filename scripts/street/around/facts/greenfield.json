@@ -986,6 +986,8 @@
   }
  },
  "tags": {
+  "281097517": {"water":"canal","src":"the same water below Gas Work Lock"},
+  "281160886": {"water":"canal","src":"the map calls this water a river, but the canal's own line runs down the middle of it, from Division Lock to Gas Work Lock; the Tame is drawn beside it"},
   "85393214": {
    "highway": "path",
    "src": "guess: past the last house the survey shows no road surface or bridge at the river"
