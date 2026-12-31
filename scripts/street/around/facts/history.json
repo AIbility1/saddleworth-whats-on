@@ -310,7 +310,7 @@
   "look": "The valley floor near the stream, seen from the path",
   "kind": "history",
   "trail": "early",
-  "art": "sheep",
+  "art": "cattle",
   "sources": [
    "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2018/12/SHS-2018-Bulletin-Vol-48-No3.pdf",
    "http://www.discoveringbritain.org/content/discoveringbritain/walk%20booklets/Saddleworth%20walk%20-%20written%20guide.pdf",
@@ -921,7 +921,7 @@
   "look": "The stone of the memorial by the church gate",
   "kind": "history",
   "trail": "reservoirs",
-  "art": "memorial",
+  "art": "cross",
   "sources": [
    "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2018/12/SHS-2018-Bulletin-Vol-48-No3.pdf"
   ],
@@ -974,7 +974,7 @@
   "look": "The stone angel holding a flower",
   "kind": "history",
   "trail": "war",
-  "art": "memorial",
+  "art": "angel",
   "sources": [
    "https://saddind.co.uk/lost-memorial/",
    "https://en.wikipedia.org/wiki/Listed_buildings_in_Saddleworth_from_1800"
@@ -992,7 +992,7 @@
   "look": "The streets the nurse walked every day",
   "kind": "history",
   "trail": "war",
-  "art": "memorial",
+  "art": "cottage",
   "sources": [
    "https://saddind.co.uk/history-how-springhead-remembered-their-fallen-heroes/"
   ],
@@ -1009,7 +1009,7 @@
   "look": "The memorial beside the main road",
   "kind": "history",
   "trail": "war",
-  "art": "memorial",
+  "art": "column",
   "sources": [
    "https://saddind.co.uk/residents-invited-to-remembrance-tributes-at-saddleworths-oldest-great-war-memorial/",
    "https://www.oldham-chronicle.co.uk/news-features/139/main-news/157970/austerlands-remembers"
@@ -1044,7 +1044,7 @@
   "look": "The cricket ground by Chew Brook",
   "kind": "history",
   "trail": "war",
-  "art": "memorial",
+  "art": "bomb",
   "sources": [
    "https://saddind.co.uk/history-bombed/"
   ],
@@ -1114,7 +1114,7 @@
   "look": "The trees across the water, where it stood",
   "kind": "history",
   "trail": "war",
-  "art": "memorial",
+  "art": "castle",
   "sources": [
    "https://saddind.co.uk/gap-years-great-war-military-hospitals-in-saddleworth-remembered/",
    "https://saddind.co.uk/greenfield-a-brief-history/"
@@ -1168,7 +1168,7 @@
   "look": "The brook that filled 192 buckets",
   "kind": "history",
   "trail": "mills",
-  "art": "mill",
+  "art": "wheel",
   "sources": [
    "https://saddind.co.uk/diggle-a-brief-history-including-the-wheel/"
   ],
@@ -1275,7 +1275,7 @@
   "look": "The quiet water by the lock",
   "kind": "history",
   "trail": "mills",
-  "art": "memorial",
+  "art": "lock",
   "sources": [
    "https://saddind.co.uk/history-no-smoke/"
   ],
@@ -1441,7 +1441,7 @@
   "look": "Old Uppermill, where Shaw lived and worked",
   "kind": "history",
   "trail": "village life",
-  "art": "cottage",
+  "art": "bed",
   "sources": [
    "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2021/05/SHS-2017-Bulletin-Vol-47-No1-c.pdf",
    "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2024/01/SHS-Bulletin-Vol.-52-No.-3.pdf"
@@ -1533,7 +1533,7 @@
   "look": "The stone memorial in the square",
   "kind": "history",
   "trail": "village life",
-  "art": "memorial",
+  "art": "fountain",
   "sources": [
    "https://saddind.co.uk/dobcross-a-brief-history-and-love-story/"
   ],
@@ -1550,7 +1550,7 @@
   "look": "Platt Lane, on the way down to the river",
   "kind": "history",
   "trail": "village life",
-  "art": "mill",
+  "art": "swimmer",
   "sources": [
    "https://en.wikipedia.org/wiki/Henry_Taylor_(swimmer)",
    "https://saddind.co.uk/they-took-the-plunge-saddleworths-history-of-open-water-swimming/",
@@ -1587,7 +1587,7 @@
   "look": "Five roads that used to be a pitch",
   "kind": "history",
   "trail": "village life",
-  "art": "school",
+  "art": "road",
   "sources": [
    "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2022/09/Bulletin-Vol.-52-No.-2.pdf"
   ],
@@ -1677,7 +1677,7 @@
   "look": "The old toll house. It is a home now, so look from the road",
   "kind": "history",
   "trail": "village life",
-  "art": "bridge",
+  "art": "road",
   "sources": [
    "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2021/05/SHS-2019-Bulletin-Vol-49-No2e.pdf",
    "https://en.wikipedia.org/wiki/John_Metcalf_(civil_engineer)",
@@ -1732,7 +1732,7 @@
   "look": "The valley where his cottage once stood",
   "kind": "history",
   "trail": "village life",
-  "art": "memorial",
+  "art": "hat",
   "sources": [
    "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2021/05/Bulletin-Vol-49-No3-2019-v2.pdf"
   ],
@@ -1749,7 +1749,7 @@
   "look": "The streets where a very brave girl grew up",
   "kind": "history",
   "trail": "village life",
-  "art": "mill",
+  "art": "hands",
   "sources": [
    "https://en.wikipedia.org/wiki/Annie_Kenney",
    "https://saddind.co.uk/lees-a-brief-history/"
@@ -1807,7 +1807,7 @@
   "look": "The middle of Lees, on the way they may have marched",
   "kind": "history",
   "trail": "village life",
-  "art": "loom",
+  "art": "flag",
   "sources": [
    "https://en.wikipedia.org/wiki/Lees,_Greater_Manchester",
    "https://saddind.co.uk/lees-a-brief-history/",
@@ -1826,7 +1826,7 @@
   "look": "The hollow where first a mill, then the pool, once stood",
   "kind": "history",
   "trail": "village life",
-  "art": "spring",
+  "art": "lido",
   "sources": [
    "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2021/11/SHS-2021-Bulletin-Vol-51-No-3-digital-version.pdf",
    "https://en.wikipedia.org/wiki/Grotton"
@@ -1880,7 +1880,7 @@
   "look": "The memorial stone, and the windy ridge",
   "kind": "history",
   "trail": "village life",
-  "art": "memorial",
+  "art": "hands",
   "sources": [
    "https://saddind.co.uk/lydgates-role-in-history-recognised-with-memorial-stone/",
    "https://sourcebooks.web.fordham.edu/mod/1819bamford.asp"
