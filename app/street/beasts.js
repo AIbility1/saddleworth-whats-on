@@ -20,6 +20,8 @@ const KIND = {
 };
 const DOGS = [['#1b1917', '#0c0b0a'], ['#c7a16a', '#8a6638'], ['#5a3a22', '#2e1c10'], ['#e4ddcf', '#a58a66'], ['#8b8378', '#4a443d'], ['#6e4a30', '#3c2515']];
 
+export { beast, KIND }; // finds.js dresses lost sheep of the same shape
+
 export function makeBeasts({ scene, U, me, folk, touch, noise }) {
   let AR = null;
   const mx = new T.Matrix4(), qt = new T.Quaternion(), eu = new T.Euler(), v = new T.Vector3(), sc = new T.Vector3(), col = new T.Color(), K = {}; let ph = 0; void ph;
@@ -40,7 +42,7 @@ export function makeBeasts({ scene, U, me, folk, touch, noise }) {
   // ---------- sheep: they graze, walk a few steps, lift their heads
   const flock = []; let fr = 41; const F = () => (fr = (fr * 16807) % 2147483647) / 2147483647; const herd = (fields, own) => { for (const [x, z, r, n] of fields) for (let i = 0; i < n; i++) { const a = F() * TAU, d = Math.sqrt(F()) * r * .85, lamb = 0; flock.push({ own, hx: x, hz: z, r: r * .9, x: x + Math.cos(a) * d, z: z + Math.sin(a) * d, yaw: F() * TAU, s: F(), size: .92 + F() * .16 - lamb, t: F() * 20, go: 0, ph: 0, head: .8, c: ['#cfc6b2', '#c4baa4', '#d6cfbe', '#b9ae98'][Math.floor(F() * 4)] }); } };
   const cats = [];
-  return { flock, cats, outside(ar) { AR = ar; }, lose(t) { for (let i = flock.length; i--;) if (flock[i].own === t.id) flock.splice(i, 1); },
+  return { wool: () => mat('sheep'), flock, cats, outside(ar) { AR = ar; }, lose(t) { for (let i = flock.length; i--;) if (flock[i].own === t.id) flock.splice(i, 1); },
     add(t, fields) { herd(fields, t.id); if (!t.home || cats.length) return; const ar = t; // cats on garden walls, a street or so apart
       for (const w of ar.walls) { if (w.k !== 'w' || cats.length > 13) continue; const p = w.o[w.o.length >> 1]; if (Math.hypot(p[0], p[1] - 40) > 420 || Math.abs(Math.sin(p[0] * 12.9 + p[1] * 78.2)) > .3 || cats.some((c) => Math.hypot(c[0] - p[0], c[2] - p[1]) < 90) || !ar.A.b.some((b) => b.k === 'h' && b.q.some((q) => Math.hypot(q.p[0] - p[0], q.p[1] - p[1]) < 28))) continue; cats.push([p[0], p[2] + 1.24 - p[3], p[1], Math.atan2(p[4], p[5]), ['#2a2624', '#8a5a2c', '#6d675f', '#d8d0c2'][cats.length % 4]]); } }, dog: (R) => { const small = R() < .42; return { k: small ? 'terrier' : 'dog', c: DOGS[Math.floor(R() * DOGS.length)][0], size: small ? .9 + R() * .3 : .82 + R() * .3, s: R() }; },
     begin() { for (const o of Object.values(K)) o.m.count = 0; if (PR[0]) PR[0].count = 0; ln = 0; },

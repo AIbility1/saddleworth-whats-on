@@ -26,7 +26,7 @@ export function makeSound({ button, U, me, ride, surf, wet, near, yc }) {
   const step = () => { const w = wet(me.x, me.z), t = X.currentTime, grass = w.h > 0; if (grass) { tap(t, 1500, .11, .05, .5); tap(t + .02, 4200, .09, .035, .5); } else { tap(t, 260, .06, .20, 1.2); tap(t + .012, 1900, .035, .05, .8); } if (U.uWet.value > .7) tap(t + .02, 3000, .08, .03, .4); };
   button.onclick = () => { if (!X) build(); on = !on; X.resume(); button.setAttribute('aria-pressed', on); button.setAttribute('aria-label', 'Sound: ' + (on ? 'on' : 'off')); button.textContent = on ? '🔊' : '🔇'; glide(out.gain, on ? .9 : 0, .15); if (!on) setTimeout(() => { if (!on) X.suspend(); }, 700); };
   document.addEventListener('visibilitychange', () => { if (!X) return; if (document.hidden) X.suspend(); else if (on) X.resume(); });
-  return { get on() { return on; }, now: (s) => { S = s; }, frame: (t) => {
+  return { with(f) { if (on && X.state === 'running') f({ X, out, note, tap }); return on; }, /* for the finds: the same speaker, and only while the sound is on */ get on() { return on; }, now: (s) => { S = s; }, frame: (t) => {
     if (!on || X.state !== 'running') { fx = me.x; fz = me.z; return; } if (t > look) { look = t + .35; listen(); }
     const w = U.uWind.value.z, gust = .55 + .3 * Math.sin(t * .43) + .2 * Math.sin(t * 1.17 + 1) + .12 * Math.sin(t * 2.7), v = ride.riding ? Math.abs(ride.speed || 0) : 0, rush = clamp(v / 16, 0, 1), summer = U.uGrass.value.g > .88 ? 1 : .35;
     glide(N.low.g.gain, .10 * w * gust + rush * .10); glide(N.low.b.frequency, 200 + 260 * w * gust); glide(N.hiss.g.gain, .012 * w * w * gust + rush * .035); glide(N.leaf.g.gain, .008 * w * gust * summer); glide(N.rain.g.gain, S.rain * .05); glide(N.drip.g.gain, S.rain * .035);

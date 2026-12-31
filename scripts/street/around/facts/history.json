@@ -1,0 +1,2052 @@
+[
+ {
+  "id": "uppermill-name",
+  "place": "Uppermill",
+  "lat": 53.54762,
+  "lon": -2.00655,
+  "title": "Uppermill",
+  "when": "Its own council, 1894 to 1900",
+  "story": "Nobody has found an old paper that explains the name, but the likely answer is the plain one: this was the upper mill. Wool and cotton mills by the river made it grow, then the canal and railway did the rest. For six years, from 1894 to 1900, Uppermill even had a district council all of its own.",
+  "look": "The square, the river bridge and the canal just behind",
+  "kind": "village",
+  "trail": "village life",
+  "art": "mill",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Uppermill",
+   "https://saddind.co.uk/uppermill-a-brief-history/"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "greenfield-name",
+  "place": "Greenfield",
+  "lat": 53.53576,
+  "lon": -2.00549,
+  "title": "Greenfield",
+  "when": "A village only since the 1850s",
+  "story": "The name means what it says: a green field. In 1820 there was a farm, a mill and hardly anything else. Then more mills came, stone terraces followed, and after the 1850s people began to call the whole place Greenfield. Today it has the only main line railway station in all of Oldham borough.",
+  "look": "Rows of stone houses built for mill families",
+  "kind": "village",
+  "trail": "village life",
+  "art": "mill",
+  "sources": [
+   "https://saddind.co.uk/history-why-forty/",
+   "https://en.wikipedia.org/wiki/Greenfield,_Greater_Manchester",
+   "https://archive.org/details/cu31924028042988"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "diggle-name",
+  "place": "Diggle",
+  "lat": 53.56592,
+  "lon": -1.99753,
+  "title": "Diggle",
+  "when": "Written down in the 1200s",
+  "story": "Seven hundred years ago scribes wrote it Dighull. A local history says it is an old word for a valley, but a name expert in 1913 admitted that part of it beat him. The village is really three hamlets, Harrop Green, Diglea and Weakey, that grew together along one road.",
+  "look": "The long road that joins the old hamlets",
+  "kind": "village",
+  "trail": "village life",
+  "art": "hill",
+  "sources": [
+   "https://archive.org/details/cu31924028042988",
+   "https://saddind.co.uk/diggle-a-brief-history-including-the-wheel/"
+  ],
+  "sure": "disputed"
+ },
+ {
+  "id": "dobcross-name",
+  "place": "Dobcross",
+  "lat": 53.5564,
+  "lon": -2.01336,
+  "title": "Dobcross",
+  "when": "A parish since 1797",
+  "story": "One story says packhorses crossed the river here. Another says \"dob\" was a muddy pool, and that \"cross\" is a word brought by Norse settlers from over the Irish Sea. For a long time it was little more than a hamlet. In 1978 film cameras came to the square for Yanks, which came out in 1979.",
+  "look": "The square, with its old houses set at every angle",
+  "kind": "village",
+  "trail": "village life",
+  "art": "cottage",
+  "sources": [
+   "https://saddind.co.uk/dobcross-a-brief-history-and-love-story/",
+   "https://archive.org/details/cu31924028042988",
+   "https://en.wikipedia.org/wiki/Dobcross",
+   "https://en.wikipedia.org/wiki/Yanks"
+  ],
+  "sure": "disputed"
+ },
+ {
+  "id": "delph-name",
+  "place": "Delph",
+  "lat": 53.56783,
+  "lon": -2.02345,
+  "title": "Delph",
+  "when": "Quarry village on the Tame",
+  "story": "A \"delf\" was a quarry, a place where people delved. The quarries just north of here gave thin bakestones, flat stones for baking oatcakes and muffins over the fire. The hamlet grew around a river crossing, and then small mills arrived in the 1800s. The High Street would still look familiar to those mill workers.",
+  "look": "The bridge, the river and the old main street",
+  "kind": "village",
+  "trail": "village life",
+  "art": "quarry",
+  "sources": [
+   "https://saddind.co.uk/a-brief-history-of-delph-by-john-kirkbride/",
+   "https://archive.org/details/cu31924028042988",
+   "http://www.discoveringbritain.org/content/discoveringbritain/walk%20booklets/Saddleworth%20walk%20-%20written%20guide.pdf"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "denshaw-name",
+  "place": "Denshaw",
+  "lat": 53.59215,
+  "lon": -2.04,
+  "title": "Denshaw",
+  "when": "Written down by 1544",
+  "story": "A local history says the name is Norse. A name expert thought it meant \"the little wood in the valley\". Hunters and farmers were here long before the road builders, but the village you see grew up where five roads meet, beside a coaching inn. For years people did not call it Denshaw at all. They simply called it Junction.",
+  "look": "Five roads meeting at one spot",
+  "kind": "village",
+  "trail": "village life",
+  "art": "boundary",
+  "sources": [
+   "https://archive.org/details/cu31924028042988",
+   "https://saddind.co.uk/denshaw-a-brief-history/",
+   "https://www.genuki.org.uk/big/eng/YKS/WRY/Rochdale/SaddleworthHistory",
+   "https://en.wikipedia.org/wiki/Denshaw"
+  ],
+  "sure": "disputed"
+ },
+ {
+  "id": "scouthead-name",
+  "place": "Scouthead and Austerlands",
+  "lat": 53.5489,
+  "lon": -2.04567,
+  "title": "Scouthead",
+  "when": "Grew up from the 1790s",
+  "story": "In these hills a \"scout\" is a high jutting ridge, from an old Norse word for overhanging rock. The village sits about 900 feet up, strung along a road built in the 1790s, with a cotton mill to give people work. Stand here on a clear day and the city spreads out far below.",
+  "look": "One long street on top of a hill, with sky on both sides",
+  "kind": "village",
+  "trail": "village life",
+  "art": "hill",
+  "sources": [
+   "https://archive.org/details/cu31924028042988",
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2018/06/SHS-2018-Bulletin-Vol-48-No1e-1.pdf"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "austerlands-name",
+  "place": "Scouthead and Austerlands",
+  "lat": 53.54625,
+  "lon": -2.06306,
+  "title": "Austerlands",
+  "when": "Named by the 1700s",
+  "story": "It sounds like Austerlitz, the battle Napoleon won in 1805. But it cannot be named after that! The church books here were already calling it Osterlands in the 1700s. The first part is probably an old Norse word for east. The village grew along the turnpike road, on the very edge of Yorkshire.",
+  "look": "The mill chimney that marks the old edge of Yorkshire",
+  "kind": "village",
+  "trail": "village life",
+  "art": "mill",
+  "sources": [
+   "https://archive.org/details/cu31924028042988",
+   "https://en.wikipedia.org/wiki/Austerlands"
+  ],
+  "sure": "disputed"
+ },
+ {
+  "id": "springhead-name",
+  "place": "Springhead",
+  "lat": 53.53744,
+  "lon": -2.05803,
+  "title": "Springhead",
+  "when": "Its own council until 1937",
+  "story": "It takes its name from Springhead House, which had a spring of fresh water in its grounds. Cotton mills and rows of houses made it grow, until 4,834 people lived here in 1931. Springhead was so sure of itself that it ran its own council, separate from Saddleworth, until 1937.",
+  "look": "Main road terraces built in the mill years",
+  "kind": "village",
+  "trail": "village life",
+  "art": "spring",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Springhead,_Greater_Manchester",
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2018/06/SHS-2018-Bulletin-Vol-48-No1e-1.pdf"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "grotton-name",
+  "place": "Grotton",
+  "lat": 53.53731,
+  "lon": -2.0504,
+  "title": "Grotton",
+  "when": "Named by 1303",
+  "story": "A man called Robert de Grotton turns up in a court record of 1303, so the name is over 700 years old. What it means is not certain. For hundreds of years it was a few stone farms, with Grotton Hall up the hill. Then the 1930s brought rows of brick houses and a giant swimming pool.",
+  "look": "Brick houses from the 1930s beside old stone farms",
+  "kind": "village",
+  "trail": "village life",
+  "art": "cottage",
+  "sources": [
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2022/02/SHS-Bulletin-Vol.-51-No.-2-digital-copy.pdf",
+   "https://en.wikipedia.org/wiki/Grotton",
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2021/11/SHS-2021-Bulletin-Vol-51-No-3-digital-version.pdf",
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2016/04/vol39no2-2.pdf"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "lees-name",
+  "place": "Lees",
+  "lat": 53.53825,
+  "lon": -2.0734,
+  "title": "Lees",
+  "when": "From about 1200",
+  "story": "People often say Lees is named after John de Leghes, who served the local lord in the 1300s. But a deed of about 1200 already mentions Palden Lees, so perhaps he was named after the place. It was farms and home weavers. Then cotton arrived, and eleven mills. Lees was on the Lancashire side, one step from Yorkshire.",
+  "look": "The High Street, in what was once the Lancashire side",
+  "kind": "village",
+  "trail": "village life",
+  "art": "mill",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Lees,_Greater_Manchester",
+   "https://saddind.co.uk/lees-a-brief-history/",
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2016/04/vol39no2-2.pdf"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "grasscroft-name",
+  "place": "Grasscroft",
+  "lat": 53.53768,
+  "lon": -2.027,
+  "title": "Grasscroft",
+  "when": "A hillside of farms and weavers",
+  "story": "It sounds like just what it was, a croft of grass on a hillside, though we have not found anyone who has proved it. Farmers and cloth makers lived here long before the big houses. Its strangest claim to fame is up Summershades Lane, where families once came to see monkeys and a peacock.",
+  "look": "Old weavers' houses among the newer homes",
+  "kind": "village",
+  "trail": "village life",
+  "art": "hill",
+  "sources": [
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2020/12/SHS-2020-Bulletin-Vol-50-No1i.pdf",
+   "https://en.wikipedia.org/wiki/Listed_buildings_in_Saddleworth_to_1800",
+   "https://en.wikipedia.org/wiki/Grasscroft"
+  ],
+  "sure": "disputed"
+ },
+ {
+  "id": "grains-bar-name",
+  "place": "Grains Bar",
+  "lat": 53.57361,
+  "lon": -2.05972,
+  "title": "Grains Bar",
+  "when": "A toll gate by 1799",
+  "story": "Two old words in one name. A \"grain\" is a branch or a small moorland stream, from the Norse. The \"bar\" was a gate across the road. In 1799 the Grains Bar was one of five toll gates on the new road from Oldham to Ripponden, and travellers had to pay. Now you go through for nothing.",
+  "look": "The crossroads where the gate would have stood",
+  "kind": "village",
+  "trail": "village life",
+  "art": "boundary",
+  "sources": [
+   "https://archive.org/details/cu31924028042988",
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2019/02/SHS-2018-Bulletin-Vol-48-No4e.pdf"
+  ],
+  "sure": "sourced",
+  "egg": "A little toll gate swings open as you arrive."
+ },
+ {
+  "id": "dovestone-name",
+  "place": "Dovestone",
+  "lat": 53.5273,
+  "lon": -1.9811,
+  "title": "Dovestone",
+  "when": "A lake only since the 1960s",
+  "story": "This is not a village but a valley. The rocks on the skyline are called Great Dove Stone, and people still argue whether to say Dovestone or Dove Stones. There was a farm valley here before the water. Work on the lake finished in the late 1960s, so some grandparents remember walking where the boats sail.",
+  "look": "The dam, the water and the dark rocks above",
+  "kind": "village",
+  "trail": "reservoirs",
+  "art": "reservoir",
+  "sources": [
+   "https://saddind.co.uk/history-why-forty/",
+   "https://en.wikipedia.org/wiki/Dovestone_Reservoir",
+   "https://saddind.co.uk/greenfield-a-brief-history/"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "castleshaw-fort",
+  "place": "Castleshaw",
+  "lat": 53.5835,
+  "lon": -2.00322,
+  "title": "A fort in the hills",
+  "when": "About AD 79 to 125",
+  "story": "Roman soldiers built a fort here of turf and timber about AD 79, to guard the road from Chester to York. It was given up, then a smaller one was built on the same spot. That did not last long either. Diggers in 2026 found signs that travellers stopped here for food and rest.",
+  "look": "Low banks and ditches in the grass",
+  "kind": "history",
+  "trail": "early",
+  "art": "fort",
+  "sources": [
+   "https://www.oldham.gov.uk/info/200291/heritage/902/scheduled_monuments",
+   "https://saddind.co.uk/roman-discovery-in-saddleworth-shows-how-people-travelled/"
+  ],
+  "sure": "sourced",
+  "egg": "At dusk one lamp glows where the gate once stood."
+ },
+ {
+  "id": "castleshaw-flints",
+  "place": "Castleshaw",
+  "lat": 53.5833,
+  "lon": -2.0047,
+  "title": "Older than the Romans",
+  "when": "Up to 10,000 years ago",
+  "story": "While digging the Roman fort, people found something much older: more than forty pieces of worked flint. Some were made by hunters between 6,000 and 10,000 years ago. There were Bronze Age arrowheads too, and a pit of broken pots. The Romans were very far from being the first people to like this view.",
+  "look": "The view hunters had, right down the valley",
+  "kind": "history",
+  "trail": "early",
+  "art": "hill",
+  "sources": [
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2016/04/vol42no3-2.pdf"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "castleshaw-grange",
+  "place": "Castleshaw",
+  "lat": 53.57937,
+  "lon": -2.00909,
+  "title": "The monks' farm",
+  "when": "The 1200s",
+  "story": "Some ruined walls by Waters Clough turned out to be part of a building more than 70 metres long. Experts think monks from Roche Abbey, far away near Rotherham, began it about 750 years ago, as a farm for cattle. They may never have finished it. The monks are why this side of Saddleworth is called Friarmere.",
+  "look": "The valley floor near the stream, seen from the path",
+  "kind": "history",
+  "trail": "early",
+  "art": "sheep",
+  "sources": [
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2018/12/SHS-2018-Bulletin-Vol-48-No3.pdf",
+   "http://www.discoveringbritain.org/content/discoveringbritain/walk%20booklets/Saddleworth%20walk%20-%20written%20guide.pdf",
+   "https://archive.org/details/cu31924028042988"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "knott-hill-road",
+  "place": "Delph",
+  "lat": 53.56492,
+  "lon": -2.02866,
+  "title": "The Romans came this way",
+  "when": "About AD 79",
+  "story": "The Roman road from Manchester ran fairly easily for twelve miles. Then it met Saddleworth. From High Moor the builders could see both ways, so they changed direction there. The hard part came next: a stream valley, the steep side of Knott Hill, then on to the fort at Castleshaw. They managed it with simple tools and a good eye.",
+  "look": "The line up the valley towards Castleshaw",
+  "kind": "history",
+  "trail": "early",
+  "art": "hill",
+  "sources": [
+   "https://saddind.co.uk/dont-get-the-hump-its-a-roman-road/",
+   "https://www.oldham.gov.uk/info/200291/heritage/902/scheduled_monuments"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "bronze-age-barrow",
+  "place": "Dobcross",
+  "lat": 53.56187,
+  "lon": -2.03336,
+  "title": "The mound on the hill",
+  "when": "Bronze Age",
+  "story": "On a high point north-east of this lane is a low grassy mound, only knee high and about 18 metres across. It was made in the Bronze Age, probably as a burial place. Ammon Wrigley, a mill worker who loved history, dug a little in 1911 and found charcoal. Much of it is probably still untouched.",
+  "look": "The rise in the fields to the north-east. Look from the lane, it is farmland",
+  "kind": "history",
+  "trail": "early",
+  "art": "hill",
+  "sources": [
+   "https://www.oldham.gov.uk/info/200291/heritage/902/scheduled_monuments"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "denshaw-axe",
+  "place": "Denshaw",
+  "lat": 53.59067,
+  "lon": -2.0365,
+  "title": "An axe in the trench",
+  "when": "Found in 1932",
+  "story": "In 1932 workmen were digging a trench for a water pipe at Wall Green when a spade turned up a palstave. That is a bronze axe head, about three thousand years old. Flint tools have been found on the moor as well. People have been coming to Denshaw for a very long time.",
+  "look": "Any fresh hole in the road. You never know",
+  "kind": "history",
+  "trail": "early",
+  "art": "hill",
+  "sources": [
+   "https://saddind.co.uk/denshaw-a-brief-history/",
+   "https://en.wikipedia.org/wiki/Denshaw"
+  ],
+  "sure": "sourced",
+  "egg": "Something small and bronze glints by a trench."
+ },
+ {
+  "id": "saddleworth-chapel",
+  "place": "Uppermill",
+  "lat": 53.55429,
+  "lon": -1.9902,
+  "title": "The church on the hill",
+  "when": "Before 1211",
+  "story": "Why is the church up here and not in the village? Because it was here first. Before 1211 the lord of the manor did a deal: he could build a chapel, if Saddleworth went on paying its church dues to Rochdale. That bargain is the oldest writing about Saddleworth anyone has found.",
+  "look": "The tower, rebuilt in the 1840s with older stone",
+  "kind": "history",
+  "trail": "early",
+  "art": "church",
+  "sources": [
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2016/04/vol39no2-2.pdf",
+   "https://en.wikipedia.org/wiki/Listed_buildings_in_Saddleworth_from_1800"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "shadworth-lane",
+  "place": "Grasscroft",
+  "lat": 53.52845,
+  "lon": -2.0242,
+  "title": "A lane between counties",
+  "when": "Perhaps Saxon",
+  "story": "Shadworth Lane runs straight down from the moor to the river, and for centuries it was the edge of Yorkshire. Cheshire began on the other side. \"Shad\" may come from a Saxon word for dividing. One historian wonders if Saddleworth itself comes from the same word, and has nothing to do with saddles.",
+  "look": "The straight line of the lane going uphill",
+  "kind": "history",
+  "trail": "early",
+  "art": "boundary",
+  "sources": [
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2016/04/vol39no2-2.pdf"
+  ],
+  "sure": "disputed"
+ },
+ {
+  "id": "dovestone-ring",
+  "place": "Dovestone",
+  "lat": 53.532,
+  "lon": -1.9808,
+  "title": "Gold in the valley",
+  "when": "Viking age, found in 1914",
+  "story": "A Viking ring was found at Nutbottom, up this valley. Local people say it was in 1914. Did somebody lose it a thousand years ago, or was it left on purpose, as a gift to the gods? An expert came in 2015 to talk about that question. A gold ring from Saddleworth Moor is in the British Museum.",
+  "look": "Chew Brook, running down to the lake",
+  "kind": "history",
+  "trail": "early",
+  "art": "reservoir",
+  "sources": [
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2016/06/SHS-2015-Bulletin-Vol-45-No4-c.pdf",
+   "https://www.mylearning.org/stories/viking-ring/gold-ring-discovered-by-a-farmer",
+   "https://saddind.co.uk/greenfield-a-brief-history/"
+  ],
+  "sure": "sourced",
+  "egg": "A tiny gold sparkle under the water, once, then gone."
+ },
+ {
+  "id": "four-meres",
+  "place": "Lydgate",
+  "lat": 53.5374,
+  "lon": -2.04042,
+  "title": "Four quarters",
+  "when": "The Middle Ages to the 1800s",
+  "story": "Old Saddleworth was cut in four: Quickmere, Shawmere, Lordsmere and Friarmere. \"Mere\" here means a boundary, not a pond. One belonged to the lord of the manor, and Friarmere belonged to monks. The names are still there on some old milestones and boundary stones. See how many you can find.",
+  "look": "The boundary stone by the road",
+  "kind": "history",
+  "trail": "early",
+  "art": "boundary",
+  "sources": [
+   "https://www.oldham.gov.uk/homepage/1699/the_four_meres_footpath",
+   "https://archive.org/details/cu31924028042988",
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2016/04/vol39no2-2.pdf"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "why-a-canal",
+  "place": "Uppermill",
+  "lat": 53.54583,
+  "lon": -2.00843,
+  "title": "Why dig a canal?",
+  "when": "1793 to 1811",
+  "story": "Before the canal, loads crossed these hills on the backs of horses. In 1793 a group of men met at an inn in Huddersfield and planned a short cut through the Pennines. It needed 74 locks and one very long tunnel. They thought it would take five years. It took seventeen.",
+  "look": "Wade Lock, one of 32 on this side of the hill",
+  "kind": "history",
+  "trail": "canal",
+  "art": "lock",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Huddersfield_Narrow_Canal",
+   "https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/huddersfield-narrow-canal-and-standedge-tunnel",
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2018/06/SHS-2016-Bulletin-Vol-46-No4-c.pdf",
+   "http://www.discoveringbritain.org/content/discoveringbritain/walk%20booklets/Saddleworth%20walk%20-%20written%20guide.pdf",
+   "https://penninewaterways.co.uk/huddersfield/standedge1.htm"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "brownhill-limekilns",
+  "place": "Uppermill",
+  "lat": 53.55325,
+  "lon": -2.00815,
+  "title": "The lock with a wrong name",
+  "when": "From 1801",
+  "story": "The canal company built kilns here to burn limestone, and let them out in 1811. Then people forgot where they were. The first big map even called this \"Lane Kiln Lock\" by mistake. A local history detective hunted through old papers and found two sites. One is in the nature garden, behind the compost bins.",
+  "look": "Overgrown stonework in the nature garden by the canal",
+  "kind": "history",
+  "trail": "canal",
+  "art": "lock",
+  "sources": [
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2018/06/SHS-2016-Bulletin-Vol-46-No4-c.pdf"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "wool-road-warehouse",
+  "place": "Dobcross",
+  "lat": 53.556,
+  "lon": -2.0081,
+  "title": "End of the line, for now",
+  "when": "1799 to 1811",
+  "story": "By 1799 the canal had reached this side of the hill, but the tunnel was years from ready. So boats stopped here at Wool Road. Goods were unloaded and carried over the top to Marsden by horse. The building was falling down until local history volunteers saved it, post by post and beam by beam.",
+  "look": "The open warehouse beside the canal",
+  "kind": "history",
+  "trail": "canal",
+  "art": "boat",
+  "sources": [
+   "https://penninewaterways.co.uk/huddersfield/standedge3.htm",
+   "https://penninewaterways.co.uk/huddersfield/standedge1.htm",
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2020/09/SHS-2020-Bulletin-Vol.-50-No.-2.pdf"
+  ],
+  "sure": "sourced",
+  "egg": "A string of packhorse bells rings, faintly."
+ },
+ {
+  "id": "impossible-canal",
+  "place": "Diggle",
+  "lat": 53.56481,
+  "lon": -1.99703,
+  "title": "Mission impossible",
+  "when": "1944 to 2001",
+  "story": "The canal was closed in 1944. Parts were filled in, and the roof of the tunnel fell in places. In 1974 a group of canal lovers said they would open it again. People called it the \"impossible restoration\". They raised money, they argued, they dug. In May 2001, after 27 years, boats came through.",
+  "look": "Lock 31, mended in 1991",
+  "kind": "history",
+  "trail": "canal",
+  "art": "boat",
+  "sources": [
+   "https://www.subbrit.org.uk/sites/standedge-tunnel/",
+   "https://penninewaterways.co.uk/huddersfield/standedge1.htm",
+   "https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/huddersfield-narrow-canal-and-standedge-tunnel",
+   "https://en.wikipedia.org/wiki/Listed_buildings_in_Saddleworth_to_1800"
+  ],
+  "sure": "sourced",
+  "egg": "A narrowboat gives two cheerful toots."
+ },
+ {
+  "id": "royal-george-aqueduct",
+  "place": "Greenfield",
+  "lat": 53.53065,
+  "lon": -2.02969,
+  "title": "A river under a river",
+  "when": "1790s",
+  "story": "Here the canal walks over the River Tame on a bridge of stone. Water crosses water, and neither gets wet. There are five aqueducts along the canal. In the great floods of 1799 two of them were swept away and had to be built again, which cost money the company did not have.",
+  "look": "The river passing below the canal",
+  "kind": "history",
+  "trail": "canal",
+  "art": "bridge",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Huddersfield_Narrow_Canal",
+   "https://www.ice.org.uk/what-is-civil-engineering/infrastructure-projects/huddersfield-narrow-canal-and-standedge-tunnel"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "longest-tunnel",
+  "place": "Diggle",
+  "lat": 53.567944,
+  "lon": -1.992417,
+  "title": "Longest, highest, deepest",
+  "when": "1794 to 1811",
+  "story": "You are looking at the way into the longest, highest and deepest canal tunnel in Britain. It runs for more than three miles under the moor and comes out at Marsden. Men started it in 1794, digging from both ends. The two ends met on 9 June 1809, and it opened in 1811.",
+  "look": "The dark arch where the water goes in",
+  "kind": "history",
+  "trail": "tunnels",
+  "art": "tunnel",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Standedge_Tunnels",
+   "https://penninewaterways.co.uk/huddersfield/standedge1.htm"
+  ],
+  "sure": "sourced",
+  "egg": "Drip. Drip. A light bobs a long way inside."
+ },
+ {
+  "id": "legging",
+  "place": "Diggle",
+  "lat": 53.56782,
+  "lon": -1.99271,
+  "title": "Walking on the walls",
+  "when": "1811 to 1921",
+  "story": "The builders saved money by leaving out the towpath, so horses could not go in. Men called leggers lay on the boat and walked it along with their feet against the wall. An empty boat took about an hour and twenty minutes. A full one took three hours. They were paid about a shilling.",
+  "look": "Try it: lie down and picture three miles of wall",
+  "kind": "history",
+  "trail": "tunnels",
+  "art": "boat",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Standedge_Tunnels",
+   "https://penninewaterways.co.uk/huddersfield/standedge1.htm"
+  ],
+  "sure": "disputed"
+ },
+ {
+  "id": "boat-lane",
+  "place": "Diggle",
+  "lat": 53.56911,
+  "lon": -1.98967,
+  "title": "The horses' day out",
+  "when": "From 1811",
+  "story": "While the boatmen pushed their way through the dark, somebody led the boat horses over the top of the hill in the fresh air. This is the way they went, and it is still called Boat Lane. So if you ever wondered why a lane going up a moor is named after boats, now you know.",
+  "look": "The lane by the old Diggle Hotel, heading uphill",
+  "kind": "history",
+  "trail": "tunnels",
+  "art": "hill",
+  "sources": [
+   "https://saddind.co.uk/diggle-a-brief-history-including-the-wheel/",
+   "https://penninewaterways.co.uk/huddersfield/standedge1.htm"
+  ],
+  "sure": "sourced",
+  "egg": "Clip clop, somewhere up the lane."
+ },
+ {
+  "id": "tunnel-bends",
+  "place": "Diggle",
+  "lat": 53.56797,
+  "lon": -1.99244,
+  "title": "Mr Telford spots a problem",
+  "when": "1807",
+  "story": "The tunnel was being dug from both ends at once. The famous engineer Thomas Telford came to check and found that the two halves were going to miss each other. Imagine telling the boss! They put it right, but the tunnel still has bends in it today, where the diggers changed their minds.",
+  "look": "The blue plaque to Thomas Telford by the tunnel",
+  "kind": "history",
+  "trail": "tunnels",
+  "art": "tunnel",
+  "sources": [
+   "https://penninewaterways.co.uk/huddersfield/standedge1.htm",
+   "https://en.wikipedia.org/wiki/Standedge_Tunnels",
+   "https://saddind.co.uk/diggle-a-brief-history-including-the-wheel/",
+   "https://openplaques.org/people/7158"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "four-tunnels",
+  "place": "Diggle",
+  "lat": 53.5692,
+  "lon": -1.9913,
+  "title": "Four tunnels, one hill",
+  "when": "1811 to 1894",
+  "story": "There are four tunnels side by side under this moor: one for boats and three for trains. The first trains came through in 1849, and more tunnels opened in 1871 and 1894. Two are now silent. The last one still carries every train to Huddersfield. Little passages join them all, like the inside of an ant hill.",
+  "look": "Trains vanishing into the hill",
+  "kind": "history",
+  "trail": "tunnels",
+  "art": "train",
+  "sources": [
+   "https://www.subbrit.org.uk/sites/standedge-tunnel/",
+   "https://www.railengineer.co.uk/the-standedge-experience/",
+   "https://en.wikipedia.org/wiki/Standedge_Tunnels"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "first-boat",
+  "place": "Diggle",
+  "lat": 53.56581,
+  "lon": -1.9963,
+  "title": "Opening day",
+  "when": "4 April 1811",
+  "story": "On 4 April 1811 guests climbed into a boat at Diggle and set off into the dark. One hour and forty minutes later they came out at Marsden. When the first official boat, the Lively Lady, came through, church bells rang and a band played Rule Britannia. After 17 years, wouldn't you?",
+  "look": "The top lock, last stop before the tunnel",
+  "kind": "history",
+  "trail": "tunnels",
+  "art": "band",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Standedge_Tunnels",
+   "https://penninewaterways.co.uk/huddersfield/standedge1.htm"
+  ],
+  "sure": "sourced",
+  "egg": "A band strikes up a few bars, far away."
+ },
+ {
+  "id": "lydgate-tunnel",
+  "place": "Grotton",
+  "lat": 53.5358,
+  "lon": -2.0544,
+  "title": "The tunnel under Lydgate",
+  "when": "1856 to 1964",
+  "story": "To reach Oldham, the railway had to get through Lydgate hill. So it went under: 1,332 yards of brick tunnel, with a village on top. Trains ran from 1856. The last goods train went through in 1964, and then the ends were blocked. People still live, sleep and mow the lawn above it.",
+  "look": "The old track, now a path, running towards the hill",
+  "kind": "history",
+  "trail": "tunnels",
+  "art": "tunnel",
+  "sources": [
+   "https://saddind.co.uk/grotton-a-brief-history-featuring-a-tunnel-a-big-pub-and-a-lido/",
+   "https://en.wikipedia.org/wiki/Grotton_and_Springhead_railway_station"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "forty-row",
+  "place": "Dovestone",
+  "lat": 53.53174,
+  "lon": -1.98538,
+  "title": "Sixteen lodgers",
+  "when": "1907 to 1914",
+  "story": "Forty Row was built for mill families. When the navvies came to build Chew Reservoir, it was packed. One man, known as Singing Punch, had one room up and one room down. He shared it with six children and sixteen lodgers. Other navvies were called Chittering Dick, Lincoln Tom and Preston Punch.",
+  "look": "The long terrace on Bank Lane",
+  "kind": "history",
+  "trail": "navvies",
+  "art": "cottage",
+  "sources": [
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2016/04/vol44no1-2.pdf",
+   "https://saddind.co.uk/history-why-forty/"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "navvy-hymns",
+  "place": "Dovestone",
+  "lat": 53.53142,
+  "lon": -1.98658,
+  "title": "Hymns on a summer night",
+  "when": "About 1910",
+  "story": "The navvies had a mission room over an archway near here. On warm evenings they carried the harmonium outside, and men, wives and babies gathered round to sing. Many of the men could not read, so local women read them their letters from home and wrote their answers for them.",
+  "look": "The lane, with the hills rising all round",
+  "kind": "history",
+  "trail": "navvies",
+  "art": "navvy",
+  "sources": [
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2016/04/vol44no1-2.pdf"
+  ],
+  "sure": "sourced",
+  "egg": "A few notes of an old hymn on the evening air."
+ },
+ {
+  "id": "navvy-exhibition",
+  "place": "Castleshaw",
+  "lat": 53.5805,
+  "lon": -2.0115,
+  "title": "2,346 pieces",
+  "when": "February 1889",
+  "story": "When 400 navvies came to build the Castleshaw reservoirs, people were frightened of them. Then in 1889 the men put on their own Great Exhibition in an old mill. The star was a clock made of 2,346 pieces, cut with a pocket knife, with no nails and no glue. People thought again.",
+  "look": "The reservoir the clock makers dug",
+  "kind": "history",
+  "trail": "navvies",
+  "art": "navvy",
+  "sources": [
+   "https://saddind.co.uk/history-a-navvys-poem/"
+  ],
+  "sure": "sourced",
+  "egg": "A wooden clock ticks. Tick. Tick."
+ },
+ {
+  "id": "diggle-huts",
+  "place": "Diggle",
+  "lat": 53.56859,
+  "lon": -1.99356,
+  "title": "Diggle's big job",
+  "when": "1890 to 1894",
+  "story": "To dig the last railway tunnel, 1,800 men came to these hills. Many slept in old paper mills here at Diggle, and others in wooden huts at the far end. They used 25 million bricks, nearly all made close by. The first two were laid by the chief engineer's wife and his son, who was only ten.",
+  "look": "The open ground around the railway",
+  "kind": "history",
+  "trail": "navvies",
+  "art": "navvy",
+  "sources": [
+   "https://www.railengineer.co.uk/the-standedge-experience/"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "nine-men",
+  "place": "Diggle",
+  "lat": 53.5702,
+  "lon": -1.9895,
+  "title": "The nine men",
+  "when": "1846 to 1849",
+  "story": "Up to 1,953 navvies cut the first railway tunnel under this hill, in wet and darkness, from 36 places at once. Nine of them died before it was finished. The first trains came through in 1849. The books we read do not give their names. Take a quiet moment for them as the next train goes by.",
+  "look": "The tunnel mouths, seen from the road",
+  "kind": "history",
+  "trail": "navvies",
+  "art": "tunnel",
+  "sources": [
+   "https://www.railengineer.co.uk/the-standedge-experience/",
+   "https://en.wikipedia.org/wiki/Standedge_Tunnels"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "greenfield-1877",
+  "place": "Greenfield",
+  "lat": 53.53266,
+  "lon": -1.9992,
+  "title": "The wagons on the hill",
+  "when": "25 November 1877",
+  "story": "One Sunday men came to the new reservoir works above Greenfield to ask for jobs. They rode down on two wagons, which ran away on the slope and left the rails at a bend. Two men lost their lives and five were badly hurt. The inquiry was held here, at the Clarence Hotel.",
+  "look": "The Clarence, where the inquiry sat",
+  "kind": "history",
+  "trail": "navvies",
+  "art": "navvy",
+  "sources": [
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2016/04/vol44no4-2.pdf"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "weightlifter",
+  "place": "Denshaw",
+  "lat": 53.58968,
+  "lon": -2.04253,
+  "title": "The navvy's eleventh child",
+  "when": "1898 to 1920",
+  "story": "Samuel Baxter came to Denshaw to dig the reservoirs. His son Alfred, born in 1898, was number eleven of twelve children. Alfred started lifting weights at sixteen. After serving in the First World War he became British featherweight champion in 1920, and lifted for Britain at two Olympic Games.",
+  "look": "The road up to the reservoirs his father built",
+  "kind": "history",
+  "trail": "navvies",
+  "art": "navvy",
+  "sources": [
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2016/04/vol42no2-2.pdf"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "electric-night",
+  "place": "Greenfield",
+  "lat": 53.53678,
+  "lon": -2.00889,
+  "title": "Digging by electric light",
+  "when": "1882 to 1886",
+  "story": "This path was a railway. Men worked on it day and night, and after dark the works were lit by powerful electric lights. In the 1880s most people had never seen such a thing. At home they had candles and oil lamps. Imagine the glow across the valley. The line opened on 1 July 1886.",
+  "look": "The bridleway on the old railway line",
+  "kind": "history",
+  "trail": "navvies",
+  "art": "train",
+  "sources": [
+   "https://saddind.co.uk/tracing-the-tracks-the-hidden-railway-history-beneath-saddleworths-popular-path/"
+  ],
+  "sure": "sourced",
+  "egg": "At night, one bright white light over the path."
+ },
+ {
+  "id": "chew-tramway",
+  "place": "Dovestone",
+  "lat": 53.5256,
+  "lon": -1.97569,
+  "title": "The little railway to Chew",
+  "when": "1907 to 1914",
+  "story": "To build Chew Reservoir, high on the moor, they first built a railway. Small steam engines pulled wagons of clay for four miles from Mossley. At the steepest part a cable hauled the wagons 500 feet up the cliff. The peaty water was bad for the boilers, so clean water had to be piped in.",
+  "look": "The track up the valley towards the crags",
+  "kind": "history",
+  "trail": "reservoirs",
+  "art": "train",
+  "sources": [
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2016/04/vol44no1-2.pdf",
+   "https://saddind.co.uk/something-to-chew-over-days-when-tramway-ran-to-the-moors/",
+   "https://www.yorkshire.16mm.org.uk/2026/01/10/the-chew-tramway/"
+  ],
+  "sure": "sourced",
+  "egg": "A puff of steam high on the hillside."
+ },
+ {
+  "id": "chew-highest",
+  "place": "Dovestone",
+  "lat": 53.525,
+  "lon": -1.97236,
+  "title": "Highest in England",
+  "when": "1912 to 1971",
+  "story": "Walk on up this road and you reach Chew Reservoir, 1,600 feet above the sea. When it was finished in 1912 it was the highest in England, and it held the record for nearly sixty years. The first time they filled it, it leaked round the edges. It was early 1914 before it was full.",
+  "look": "The steep road climbing to the sky",
+  "kind": "history",
+  "trail": "reservoirs",
+  "art": "dam",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Chew_Reservoir",
+   "https://www.yorkshire.16mm.org.uk/2026/01/10/the-chew-tramway/"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "dovestone-dam",
+  "place": "Dovestone",
+  "lat": 53.53181,
+  "lon": -1.98074,
+  "title": "The valley under the water",
+  "when": "Finished in the late 1960s",
+  "story": "This is the biggest of four reservoirs above Greenfield. Mill owners complained that it would take their river away, so a tunnel was made in the hillside to carry water past. Under the lake are fields, old lanes and Jabez Bath, a pool where families used to picnic.",
+  "look": "The long dam and the water behind it",
+  "kind": "history",
+  "trail": "reservoirs",
+  "art": "reservoir",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Dovestone_Reservoir",
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2018/06/SHS-2016-Bulletin-Vol-46-No4-c.pdf",
+   "https://saddind.co.uk/greenfield-a-brief-history/"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "yeoman-hey-king",
+  "place": "Dovestone",
+  "lat": 53.53514,
+  "lon": -1.973,
+  "title": "A king comes to the dam",
+  "when": "1880 and 1981",
+  "story": "Up the valley is an older dam, Yeoman Hey. Books disagree about it: some say 1880, some the 1890s. Look for a carved stone in its wall. In 1981 the King of Tonga, from the other side of the world, came over for a royal wedding and called in to see the reservoirs.",
+  "look": "The path leading up the valley to the next dam",
+  "kind": "history",
+  "trail": "reservoirs",
+  "art": "dam",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Dovestone_Reservoir",
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2020/09/SHS-2020-Bulletin-Vol.-50-No.-2.pdf",
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2016/04/vol44no1-2.pdf"
+  ],
+  "sure": "disputed"
+ },
+ {
+  "id": "blessed-stone",
+  "place": "Dovestone",
+  "lat": 53.53641,
+  "lon": -1.97448,
+  "title": "The vicar and the big stone",
+  "when": "Late 1800s",
+  "story": "The stone for Yeoman Hey dam came from a quarry just below this picnic spot. One day the quarrymen cut out a block so huge that people thought it deserved a blessing from the vicar. Not many stones get that. We have not found out which one it was.",
+  "look": "The view down over the water",
+  "kind": "history",
+  "trail": "reservoirs",
+  "art": "quarry",
+  "sources": [
+   "https://saddind.co.uk/gone-but-not-forgotten-quarrying/"
+  ],
+  "sure": "sourced",
+  "egg": "One stone in the wall has a faint halo of sun."
+ },
+ {
+  "id": "dowry-castle",
+  "place": "Denshaw",
+  "lat": 53.59123,
+  "lon": -2.03843,
+  "title": "The house that moved",
+  "when": "1890 to 1920",
+  "story": "A fine house called Dowry Castle once stood on the moor road. Oldham bought it in 1890 to make way for reservoirs, and pulled it down. In 1920 the village needed stone for its war memorial. The town gave them the stones of Dowry Castle, and here they are.",
+  "look": "The stone of the memorial by the church gate",
+  "kind": "history",
+  "trail": "reservoirs",
+  "art": "memorial",
+  "sources": [
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2018/12/SHS-2018-Bulletin-Vol-48-No3.pdf"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "pots-and-pans",
+  "place": "Hills",
+  "lat": 53.54273,
+  "lon": -1.98611,
+  "title": "259 names",
+  "when": "6 October 1923",
+  "story": "After the First World War, Saddleworth argued. Some wanted a memorial, others something useful, such as a hospital. This tall stone was the answer. More than 5,000 people climbed up on a cold day in 1923 to see it unveiled. The panels are said to face the villages the men came from.",
+  "look": "Find the panel that faces your village",
+  "kind": "history",
+  "trail": "war",
+  "art": "memorial",
+  "sources": [
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2016/04/vol43no3-2.pdf",
+   "https://saddind.co.uk/greenfield-a-brief-history/",
+   "https://saddind.co.uk/history-how-springhead-remembered-their-fallen-heroes/"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "four-came",
+  "place": "Hills",
+  "lat": 53.54242,
+  "lon": -1.9861,
+  "title": "The year only four came",
+  "when": "11 November 1929",
+  "story": "Every November people walk up here to remember. In 1929 the wind was so fierce that only four people managed it, and the flowers were blown away. But four did come. In other years there has been rain, cold and more gales, and people have still climbed the hill.",
+  "look": "The path up from the valley, and how far it is",
+  "kind": "history",
+  "trail": "war",
+  "art": "memorial",
+  "sources": [
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2016/04/vol43no3-2.pdf"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "uppermill-angel",
+  "place": "Uppermill",
+  "lat": 53.54784,
+  "lon": -2.00669,
+  "title": "The angel in the square",
+  "when": "20 September 1919",
+  "story": "When the soldiers came home, Uppermill put an angel in the Square for one weekend. People laid so many flowers that it stayed for six weeks. This is not the same angel, though many think so. That one now watches over a young woman's grave at Saddleworth Church. A film of the day still survives.",
+  "look": "The stone angel holding a flower",
+  "kind": "history",
+  "trail": "war",
+  "art": "memorial",
+  "sources": [
+   "https://saddind.co.uk/lost-memorial/",
+   "https://en.wikipedia.org/wiki/Listed_buildings_in_Saddleworth_from_1800"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "springhead-nurse",
+  "place": "Springhead",
+  "lat": 53.53854,
+  "lon": -2.06096,
+  "title": "A nurse, not a statue",
+  "when": "1920s",
+  "story": "After the First World War, Springhead chose to remember its men in its own way. It paid for the schooling of children whose fathers had served, and bought a house for the district nurse. The names went on the hilltop memorial in 1951. They were added on the side facing away from home.",
+  "look": "The streets the nurse walked every day",
+  "kind": "history",
+  "trail": "war",
+  "art": "memorial",
+  "sources": [
+   "https://saddind.co.uk/history-how-springhead-remembered-their-fallen-heroes/"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "austerlands-memorial",
+  "place": "Scouthead and Austerlands",
+  "lat": 53.54628,
+  "lon": -2.0598,
+  "title": "The oldest memorial",
+  "when": "Unveiled 7 August 1920",
+  "story": "This is known as Saddleworth's oldest memorial of the Great War. It was unveiled on 7 August 1920, three years before the tall one on the hill. Neighbours still look after it, put up poppies along the road, and meet here every November. Small places lost people they had known all their lives.",
+  "look": "The memorial beside the main road",
+  "kind": "history",
+  "trail": "war",
+  "art": "memorial",
+  "sources": [
+   "https://saddind.co.uk/residents-invited-to-remembrance-tributes-at-saddleworths-oldest-great-war-memorial/",
+   "https://www.oldham-chronicle.co.uk/news-features/139/main-news/157970/austerlands-remembers"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "belgian-family",
+  "place": "Delph",
+  "lat": 53.56713,
+  "lon": -2.02319,
+  "title": "A family from Belgium",
+  "when": "1914 to 1915",
+  "story": "In the First World War thousands of families fled from Belgium. One family, a mother, a father and three small children, came to Delph in a taxi. They had left home five months before. The chapel people had found them a cottage and filled it with furniture. The youngest was two.",
+  "look": "The road into the village, seen by tired eyes",
+  "kind": "history",
+  "trail": "war",
+  "art": "cottage",
+  "sources": [
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2016/04/vol40no3-2.pdf"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "cricket-bomb",
+  "place": "Greenfield",
+  "lat": 53.53499,
+  "lon": -2.00657,
+  "title": "The bomb that did not go off",
+  "when": "16 February 1941",
+  "story": "On a snowy night a bomb fell on the cricket ground and did not explode. It missed the houses and sank deep in the wet earth. Families had to leave their homes while soldiers dug for three weeks, with pumps running night and day. At last they made it safe, and everyone could go home.",
+  "look": "The cricket ground by Chew Brook",
+  "kind": "history",
+  "trail": "war",
+  "art": "memorial",
+  "sources": [
+   "https://saddind.co.uk/history-bombed/"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "busy-bees",
+  "place": "Greenfield",
+  "lat": 53.5365,
+  "lon": -2.00428,
+  "title": "The Busy Bees",
+  "when": "1939 to 1945",
+  "story": "In 1939 some Greenfield women picked up their knitting needles and called themselves the Busy Bees. Within months there were 453 of them. By the end of the war they had made more than 17,000 socks and other woollen things, and raised £33,000. One single onion raised more than a pound.",
+  "look": "The lanes round Tunstead, where they met",
+  "kind": "history",
+  "trail": "war",
+  "art": "cottage",
+  "sources": [
+   "https://saddind.co.uk/the-busy-bees/"
+  ],
+  "sure": "sourced",
+  "egg": "One extra bee in the hedge."
+ },
+ {
+  "id": "headlamp-cowl",
+  "place": "Greenfield",
+  "lat": 53.53781,
+  "lon": -2.0096,
+  "title": "Driving in the dark",
+  "when": "From 1939",
+  "story": "In the war no lights could show at night, in case enemy planes saw them. But how do you drive a car with no lights? Vincent Hartley of Greenfield invented a hood for headlamps, and thousands were made here. His firm is still in the village. Today it is called Hartley Botanic.",
+  "look": "The Hartley Botanic works on Wellington Road",
+  "kind": "history",
+  "trail": "war",
+  "art": "mill",
+  "sources": [
+   "https://saddind.co.uk/blackout/"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "two-spitfires",
+  "place": "Uppermill",
+  "lat": 53.54716,
+  "lon": -2.007,
+  "title": "Saddleworth's Spitfires",
+  "when": "1940 to 1941",
+  "story": "In August 1940 Saddleworth set out to buy a Spitfire. The Home Guard played football to raise money, and ambulance crews, air raid wardens and many others joined in. They raised £5,099. The records show that at least two aircraft were paid for in Saddleworth's name. That is how a place of small villages did its bit.",
+  "look": "The centre of Uppermill, where the appeal was run",
+  "kind": "history",
+  "trail": "war",
+  "art": "aircraft",
+  "sources": [
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2020/12/SHS-2020-Bulletin-Vol-50-No-4.pdf",
+   "https://saddind.co.uk/the-busy-bees/"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "ashway-gap",
+  "place": "Dovestone",
+  "lat": 53.53311,
+  "lon": -1.97743,
+  "title": "The hospital by the lake",
+  "when": "1916 to 1919",
+  "story": "A grand house like a little castle stood across this valley. In the First World War it was a hospital for about sixty wounded soldiers. Local sisters Bunty and Ann Bradbury worked there without pay. In the next war Italian prisoners lived in it. Later it stood empty, and in time it was pulled down.",
+  "look": "The trees across the water, where it stood",
+  "kind": "history",
+  "trail": "war",
+  "art": "memorial",
+  "sources": [
+   "https://saddind.co.uk/gap-years-great-war-military-hospitals-in-saddleworth-remembered/",
+   "https://saddind.co.uk/greenfield-a-brief-history/"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "mosquito",
+  "place": "Dovestone",
+  "lat": 53.53527,
+  "lon": -1.97488,
+  "title": "Two airmen",
+  "when": "22 October 1944",
+  "story": "A Mosquito aircraft was flying home from a raid on Germany when an engine failed. Its radio went dead, and the two airmen were lost in low cloud. Their aircraft struck the high ground above here, and both men died. They rest in the same cemetery at Chester. Please leave anything you find up there.",
+  "look": "The dark edge of the moor above the lake",
+  "kind": "history",
+  "trail": "war",
+  "art": "aircraft",
+  "sources": [
+   "https://www.peakdistrictaircrashes.co.uk/crash_sites/peak-district/de-havilland-mosquito-pf395-dean-rocks/",
+   "https://www.yorkshire-aircraft.co.uk/aircraft/yorkshire/york44/pf395.html"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "higher-kinders",
+  "place": "Greenfield",
+  "lat": 53.5386,
+  "lon": -2.0016,
+  "title": "Follow the windows",
+  "when": "1750s to early 1800s",
+  "story": "Count the panes in a row. Long lines of windows mean weavers. Before there were big mills, families made cloth at home and needed all the daylight they could get for the loom. This group at Kinders is four storeys high in one part. It is among the finest left in Saddleworth.",
+  "look": "Rows of windows on the top floors. These are homes, so look from the lane",
+  "kind": "history",
+  "trail": "mills",
+  "art": "loom",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Listed_buildings_in_Saddleworth_from_1800",
+   "http://www.discoveringbritain.org/content/discoveringbritain/walk%20booklets/Saddleworth%20walk%20-%20written%20guide.pdf"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "blind-mans-wheel",
+  "place": "Diggle",
+  "lat": 53.57167,
+  "lon": -1.98509,
+  "title": "The blind man's wheel",
+  "when": "1847 to 1924",
+  "story": "Diggle Mill had a waterwheel almost 65 feet across, taller than four buses on top of each other. For most of its life only one was bigger, the Laxey wheel on the Isle of Man. Diggle's had 192 buckets for the water. William Broadbent, who owned it, was blind, so he never saw his giant wheel turn.",
+  "look": "The brook that filled 192 buckets",
+  "kind": "history",
+  "trail": "mills",
+  "art": "mill",
+  "sources": [
+   "https://saddind.co.uk/diggle-a-brief-history-including-the-wheel/"
+  ],
+  "sure": "sourced",
+  "egg": "A slow, heavy splash and creak from the trees."
+ },
+ {
+  "id": "loom-works",
+  "place": "Diggle",
+  "lat": 53.56136,
+  "lon": -2.00008,
+  "title": "Looms for the world",
+  "when": "1890",
+  "story": "This building with a clock tower was the office of Hutchinson and Hollingworth, who made the Dobcross loom for weaving cloth. The works had its own railway siding to send new looms away. It stands in Diggle, not Dobcross, but the loom kept the name. Perhaps nobody dared to tell it.",
+  "look": "The clock tower on the old office",
+  "kind": "history",
+  "trail": "mills",
+  "art": "loom",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Listed_buildings_in_Saddleworth_from_1800",
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2020/01/SHS-2019-Bulletin-Vol-49-No4i.pdf"
+  ],
+  "sure": "sourced",
+  "egg": "The clock strikes, just once."
+ },
+ {
+  "id": "walk-mill",
+  "place": "Dobcross",
+  "lat": 53.5593,
+  "lon": -2.0198,
+  "title": "Wool you walk on",
+  "when": "From the 1500s",
+  "story": "New woollen cloth is loose and has to be soaked and squashed until it is thick. Long ago people did it by treading on it with their feet, for hours. That was called walking. So the mill here was Walk Mill, and if you know anybody called Walker, now you know why.",
+  "look": "The river bank below the village",
+  "kind": "history",
+  "trail": "mills",
+  "art": "mill",
+  "sources": [
+   "https://saddind.co.uk/dobcross-a-brief-history-and-love-story/"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "clock-factory",
+  "place": "Dobcross",
+  "lat": 53.5575,
+  "lon": -2.02252,
+  "title": "The clock factory",
+  "when": "1920 to the 1980s",
+  "story": "Alfred Hirst mended watches, and dreamed of making his own. In 1920 his factory opened by the river near here. It had huge windows, an idea from his visits to America, and tennis courts for the workers. It made clocks, then radio parts, then gas meters. It was pulled down in the 1980s.",
+  "look": "The flat land beside the river",
+  "kind": "history",
+  "trail": "mills",
+  "art": "mill",
+  "sources": [
+   "https://saddind.co.uk/the-delph-clock-factory/"
+  ],
+  "sure": "sourced",
+  "egg": "For one second, a hundred clocks tick together."
+ },
+ {
+  "id": "bailey-mill",
+  "place": "Delph",
+  "lat": 53.56594,
+  "lon": -2.02208,
+  "title": "From Delph to New York",
+  "when": "1863 to 2016",
+  "story": "Two brothers who had been weavers since their teens built Bailey Mill. Raw wool went in, and finished cloth came out. After the Second World War three quarters of it went abroad, and some was sold in the most famous shops in New York. A great fire in 2016 ended the building, but not the story.",
+  "look": "The old mill site by the end of the railway path",
+  "kind": "history",
+  "trail": "mills",
+  "art": "mill",
+  "sources": [
+   "https://saddind.co.uk/a-brief-history-of-delph-by-john-kirkbride/"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "clough-lane-warehouse",
+  "place": "Grasscroft",
+  "lat": 53.53781,
+  "lon": -2.033,
+  "title": "A warehouse in disguise",
+  "when": "About the 1820s",
+  "story": "These homes were once a warehouse. Look for tall blocked doors high in the wall that lead to nothing but air. They were for hauling goods in from below. At the back, little stepped bridges cross to the upper floors, so nobody had to carry a heavy load up from the bottom.",
+  "look": "Doors halfway up a wall. People live here, so look from the lane",
+  "kind": "history",
+  "trail": "mills",
+  "art": "cottage",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Listed_buildings_in_Saddleworth_from_1800"
+  ],
+  "sure": "sourced",
+  "egg": "A sack swings from a rope and goes in at a high door."
+ },
+ {
+  "id": "royal-george",
+  "place": "Grasscroft",
+  "lat": 53.53377,
+  "lon": -2.02648,
+  "title": "The Royal George",
+  "when": "1864",
+  "story": "The mill here was known for its fine felt and cloth. In May 1864 its new chimney fell at midnight on the cottages below. Eleven people died, most of them from one family, and they rest in the churchyard at Friezland. The museum keeps the card printed in their memory. Remember them as you pass.",
+  "look": "The quiet water by the lock",
+  "kind": "history",
+  "trail": "mills",
+  "art": "memorial",
+  "sources": [
+   "https://saddind.co.uk/history-no-smoke/"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "leesbrook-mill",
+  "place": "Lees",
+  "lat": 53.53709,
+  "lon": -2.07834,
+  "title": "From cotton to cuddly toys",
+  "when": "1880s to now",
+  "story": "Eleven cotton mills once worked in Lees. Lees Brook Mill, built in the 1880s, is one of the survivors. The cotton has gone, but when a local writer looked in a few years ago the building was still busy. It was supplying soft toys. Somewhere, a teddy bear has had a very serious mill for a home.",
+  "look": "The big mill beside Lees Road",
+  "kind": "history",
+  "trail": "mills",
+  "art": "mill",
+  "sources": [
+   "https://saddind.co.uk/lees-a-brief-history/",
+   "https://en.wikipedia.org/wiki/Lees,_Greater_Manchester",
+   "https://historicengland.org.uk/listing/the-list/list-entry/1253536"
+  ],
+  "sure": "sourced",
+  "egg": "A teddy bear sits at an upstairs window."
+ },
+ {
+  "id": "uppermill-viaduct",
+  "place": "Uppermill",
+  "lat": 53.55293,
+  "lon": -2.0079,
+  "title": "Twenty-three arches",
+  "when": "1849",
+  "story": "The railway crosses the valley on 23 stone arches. Three are built at a slant, so that the canal can slip underneath. It is a clever bit of design, and a little unkind. The railway took the canal's trade, and the boats had to pass under it every day. Trains have used it since 1849.",
+  "look": "The slanting arches over the canal",
+  "kind": "history",
+  "trail": "railway",
+  "art": "viaduct",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Listed_buildings_in_Saddleworth_from_1800",
+   "https://saddind.co.uk/uppermill-a-brief-history/"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "delph-donkey",
+  "place": "Delph",
+  "lat": 53.564,
+  "lon": -2.02064,
+  "title": "The Delph Donkey",
+  "when": "1851 to 1955",
+  "story": "Everyone called the little train to Delph the Donkey. Did a donkey really pull the first one? People love to say so, but nobody has proved it. On the last night, 30 April 1955, over 500 people squeezed into four coaches. A crowd was waiting at Delph, and so was a real donkey.",
+  "look": "The path where the rails ran",
+  "kind": "history",
+  "trail": "railway",
+  "art": "train",
+  "sources": [
+   "https://saddind.co.uk/station-to-station-a-brief-and-slightly-irreverent-history-of-delph-station/",
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2021/05/Bulletin-Vol-49-No3-2019-v2.pdf"
+  ],
+  "sure": "disputed",
+  "egg": "A donkey in a paper party hat looks over the wall."
+ },
+ {
+  "id": "royal-train",
+  "place": "Dobcross",
+  "lat": 53.55426,
+  "lon": -2.01949,
+  "title": "The Queen Mother stops over",
+  "when": "21 June 1960",
+  "story": "Five years after the last passenger train, a very special one came up the branch line towards Delph. It was the Royal Train. The Queen Mother slept on board on her way between York and Chester. Only goods trains used the line by then, so it was a quiet spot for a good night's sleep.",
+  "look": "The old railway line by the river",
+  "kind": "history",
+  "trail": "railway",
+  "art": "train",
+  "sources": [
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2021/05/Bulletin-Vol-49-No3-2019-v2.pdf",
+   "https://saddind.co.uk/station-to-station-a-brief-and-slightly-irreverent-history-of-delph-station/"
+  ],
+  "sure": "sourced",
+  "egg": "At night, one lit carriage window on the old line."
+ },
+ {
+  "id": "dobcross-donkey",
+  "place": "Diggle",
+  "lat": 53.56148,
+  "lon": -1.99832,
+  "title": "The engine with portholes",
+  "when": "1932 to 1962",
+  "story": "The loom works had its own tiny steam engine, put together from the parts of two others. One part had been all the way to Singapore and back. It had round windows like a ship. The company named it Rocket. Everybody else called it the Dobcross Donkey. It worked here for thirty years.",
+  "look": "The old works beside the railway",
+  "kind": "history",
+  "trail": "railway",
+  "art": "train",
+  "sources": [
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2020/01/SHS-2019-Bulletin-Vol-49-No4i.pdf"
+  ],
+  "sure": "sourced",
+  "egg": "A round window goes by behind the wall. Toot."
+ },
+ {
+  "id": "lees-station",
+  "place": "Lees",
+  "lat": 53.5396,
+  "lon": -2.0693,
+  "title": "Thirty-nine trains a day",
+  "when": "1856 to 1955",
+  "story": "This quiet path was once a busy railway. By 1922 Lees had about 39 trains each way every day, a shed for the engines and a crane that could lift ten tons. The last passengers got off in 1955. Listen. Now it is mostly blackbirds and bicycle bells.",
+  "look": "The path where the platforms were",
+  "kind": "history",
+  "trail": "railway",
+  "art": "train",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Lees_railway_station"
+  ],
+  "sure": "sourced",
+  "egg": "A bicycle bell, then a very faint whistle."
+ },
+ {
+  "id": "stocks",
+  "place": "Uppermill",
+  "lat": 53.55406,
+  "lon": -1.99029,
+  "title": "Best behaviour, please",
+  "when": "1698 and 1824",
+  "story": "Outside the church are stocks dated 1698, where rule breakers had to sit with their feet locked in. The wooden parts are newer. Close by is a little stone garage from 1824. It was not for a car. It kept the hearse, the black carriage used for funerals.",
+  "look": "Carved stone posts, and a tiny house with two arches",
+  "kind": "history",
+  "trail": "village life",
+  "art": "church",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Listed_buildings_in_Saddleworth_to_1800",
+   "https://en.wikipedia.org/wiki/Listed_buildings_in_Saddleworth_from_1800"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "rushcart",
+  "place": "Uppermill",
+  "lat": 53.55375,
+  "lon": -1.99016,
+  "title": "Two tons of rushes",
+  "when": "Until the 1920s, and since 1975",
+  "story": "Church floors used to be bare earth, so once a year people brought fresh rushes to spread on them. They piled a cart 13 feet high and made a party of it. The custom faded away. Then in 1975 the Saddleworth Morris Men brought it back. About 150 dancers pull it, with one man on top.",
+  "look": "The steep lane they pull it up",
+  "kind": "history",
+  "trail": "village life",
+  "art": "rushcart",
+  "sources": [
+   "https://www.mysteriousbritain.co.uk/festivals/saddleworth-rushcart/",
+   "https://archive.org/details/saddleworthsuperstitionsandfolkcustoms"
+  ],
+  "sure": "sourced",
+  "egg": "A rush drifts down and lands on your shoulder."
+ },
+ {
+  "id": "kings-bed",
+  "place": "Uppermill",
+  "lat": 53.54855,
+  "lon": -2.00577,
+  "title": "The bed nobody agrees on",
+  "when": "1840s",
+  "story": "George Shaw of Uppermill loved old carved furniture. He also made new pieces and sold them as old, once to a duke. One huge bed linked to him has split the experts. Some say it was made for King Henry VII, and Shaw copied it. Others say Shaw made that one too. He would have loved the argument.",
+  "look": "Old Uppermill, where Shaw lived and worked",
+  "kind": "history",
+  "trail": "village life",
+  "art": "cottage",
+  "sources": [
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2021/05/SHS-2017-Bulletin-Vol-47-No1-c.pdf",
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2024/01/SHS-Bulletin-Vol.-52-No.-3.pdf"
+  ],
+  "sure": "disputed",
+  "egg": "A small gold crown in a shop window."
+ },
+ {
+  "id": "whit-friday",
+  "place": "Uppermill",
+  "lat": 53.54749,
+  "lon": -2.00647,
+  "title": "The greatest free show",
+  "when": "Since 6 June 1884",
+  "story": "On Whit Friday in 1884, bands held contests at Uppermill and Mossley on the same day. Nobody planned a famous festival, but that is what it became. Now, once a year, brass bands hurry from village to village and play for a judge who cannot see them. Thousands of people turn out to listen.",
+  "look": "The road that fills with brass bands once a year",
+  "kind": "history",
+  "trail": "village life",
+  "art": "band",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Whit_Friday",
+   "https://saddind.co.uk/denshaw-a-brief-history/"
+  ],
+  "sure": "sourced",
+  "egg": "A tuba pokes out from round a corner. Oompah."
+ },
+ {
+  "id": "delph-bridge",
+  "place": "Delph",
+  "lat": 53.56832,
+  "lon": -2.02384,
+  "title": "Mend that bridge!",
+  "when": "1740 to 1758",
+  "story": "This was a ford, where travellers splashed across. One house had a high window where a light was shown to guide them. In 1740 people begged for a proper bridge. By 1758 the old one was in ruins, and Saddleworth was told to mend it or pay a £100 fine. This one came later.",
+  "look": "The stone arch, and the river where the ford was",
+  "kind": "history",
+  "trail": "village life",
+  "art": "bridge",
+  "sources": [
+   "http://www.discoveringbritain.org/content/discoveringbritain/walk%20booklets/Saddleworth%20walk%20-%20written%20guide.pdf"
+  ],
+  "sure": "sourced",
+  "egg": "A lamp in a high window at dusk."
+ },
+ {
+  "id": "star-cinema",
+  "place": "Delph",
+  "lat": 53.5672,
+  "lon": -2.0233,
+  "title": "The cinema in a cellar",
+  "when": "1915 to about 1922",
+  "story": "Delph had its own cinema, the Star Picture Palace, in a basement tea room. Films were shown in parts, so you had to come back next week to see if the heroine escaped. In 1921 the police raided it. The film was the kind that catches fire, and the owner was fined £1.",
+  "look": "The car park across from the Millgate theatre",
+  "kind": "history",
+  "trail": "village life",
+  "art": "cottage",
+  "sources": [
+   "https://saddind.co.uk/the-star-picture-palace-delph/"
+  ],
+  "sure": "sourced",
+  "egg": "Flickering light from a cellar window. To be continued."
+ },
+ {
+  "id": "heights-chapel",
+  "place": "Delph",
+  "lat": 53.57817,
+  "lon": -2.02805,
+  "title": "The chapel on the Heights",
+  "when": "1765",
+  "story": "Farm families up here had a long walk to church, so in 1765 they got one of their own. It stands in the wind with the hills all round it. In 1970 it stopped being used as a parish church, but a national trust for old churches keeps it safe. The new church is down in Delph.",
+  "look": "The plain stone chapel and its little bell",
+  "kind": "history",
+  "trail": "village life",
+  "art": "church",
+  "sources": [
+   "https://en.wikipedia.org/wiki/St_Thomas%27_Church,_Friarmere",
+   "https://en.wikipedia.org/wiki/Listed_buildings_in_Saddleworth_to_1800"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "clean-water-doctor",
+  "place": "Dobcross",
+  "lat": 53.5565,
+  "lon": -2.01345,
+  "title": "The doctor and the drink",
+  "when": "1900",
+  "story": "Dr Ramsden looked after Saddleworth's health for 25 years, and fought for clean drinking water. When he died in 1900 the people gave him the perfect thank you: a memorial with a fountain in it. The builder who came to make it met a girl from the pub, and they married.",
+  "look": "The stone memorial in the square",
+  "kind": "history",
+  "trail": "village life",
+  "art": "memorial",
+  "sources": [
+   "https://saddind.co.uk/dobcross-a-brief-history-and-love-story/"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "champion-swimmer",
+  "place": "Dobcross",
+  "lat": 53.55947,
+  "lon": -2.02018,
+  "title": "A champion in the mill pond",
+  "when": "1921 and 1922",
+  "story": "Henry Taylor won three gold medals at the 1908 Olympics. No British athlete won more at one Games for the next hundred years. In the 1920s he kept a pub in Dobcross and swam at galas in the mill pond on Platt Lane. In 1922 he planned to keep swimming right through one.",
+  "look": "Platt Lane, on the way down to the river",
+  "kind": "history",
+  "trail": "village life",
+  "art": "mill",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Henry_Taylor_(swimmer)",
+   "https://saddind.co.uk/they-took-the-plunge-saddleworths-history-of-open-water-swimming/",
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2016/04/vol39no3-2.pdf"
+  ],
+  "sure": "sourced",
+  "egg": "Three gold ripples spread across the water."
+ },
+ {
+  "id": "unlucky-innkeeper",
+  "place": "Denshaw",
+  "lat": 53.59231,
+  "lon": -2.04019,
+  "title": "The unlucky innkeeper",
+  "when": "1805 to 1807",
+  "story": "James Milnes had a bright idea: build a big inn where the new roads meet. He borrowed the money and built it. Then in December 1806, before he had opened, the money ran out. He did not give up. By summer 1807 the doors were open. He soon had to sell, but he stayed on as landlord for years.",
+  "look": "The Junction Inn, still open two centuries later",
+  "kind": "history",
+  "trail": "village life",
+  "art": "pub",
+  "sources": [
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2024/01/SHS-Bulletin-Vol.-52-No.-3.pdf"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "football-road",
+  "place": "Denshaw",
+  "lat": 53.59178,
+  "lon": -2.03955,
+  "title": "Goalposts not needed",
+  "when": "1950s",
+  "story": "In the 1950s there was so little traffic in Denshaw that children played football on the main road junction. A man who grew up here remembers it as one huge playground, hardly ever stopped by a car. Try to picture that as you wait to cross. And please do not try it now!",
+  "look": "Five roads that used to be a pitch",
+  "kind": "history",
+  "trail": "village life",
+  "art": "school",
+  "sources": [
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2022/09/Bulletin-Vol.-52-No.-2.pdf"
+  ],
+  "sure": "sourced",
+  "egg": "A leather ball rolls out, stops, and rolls back."
+ },
+ {
+  "id": "denshaw-hermit",
+  "place": "Denshaw",
+  "lat": 53.59191,
+  "lon": -2.0386,
+  "title": "The man with 1,880 books",
+  "when": "About 1813 to 1888",
+  "story": "Joe o'th' Ragstones lived all alone in a farmhouse on Denshaw Moor. He came from a well-off family, but had no chair, no table and a bed of hay. What he did have was books. After he died in 1888 they counted about 1,880 of them, in piles on the floor.",
+  "look": "The moor to the north, where his cottage stood",
+  "kind": "history",
+  "trail": "village life",
+  "art": "cottage",
+  "sources": [
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2016/04/vol40no4-2.pdf"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "bishop-park",
+  "place": "Grains Bar",
+  "lat": 53.56931,
+  "lon": -2.05033,
+  "title": "Four counties at once",
+  "when": "1927",
+  "story": "This stone marks the highest point of old Oldham, 1,233 feet up. A local family gave the land so that everyone could enjoy the air. You can see four counties, they say, and even Wales on a very clear day. Below you there used to be farms, a quarry and a coal pit.",
+  "look": "Turn right round and count the hills",
+  "kind": "history",
+  "trail": "village life",
+  "art": "hill",
+  "sources": [
+   "https://www.oldham.gov.uk/info/200275/parks/677/bishop_park",
+   "https://www.parksandgardens.org/places/bishop-park"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "snow-sledge",
+  "place": "Grains Bar",
+  "lat": 53.57304,
+  "lon": -2.05707,
+  "title": "Where the plough stopped",
+  "when": "1950s",
+  "story": "In deep snow the Oldham plough came up as far as Grains Bar and then turned round, because Oldham ended here. Denshaw could be cut off for days. So a villager harnessed a farm horse to a sledge, met the supplies at the boundary, and took them home. BBC radio interviewed him as Denshaw's hero.",
+  "look": "The road over to Denshaw",
+  "kind": "history",
+  "trail": "village life",
+  "art": "boundary",
+  "sources": [
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2022/09/Bulletin-Vol.-52-No.-2.pdf"
+  ],
+  "sure": "sourced",
+  "egg": "In snow, sledge tracks lead off towards Denshaw."
+ },
+ {
+  "id": "medlock-source",
+  "place": "Grains Bar",
+  "lat": 53.56993,
+  "lon": -2.053,
+  "title": "A river is born",
+  "when": "As old as the hills",
+  "story": "Somewhere under this grass a trickle starts. It becomes the River Medlock, runs past Oldham and ends up in Manchester. From here down to Waterhead that little stream was the edge of Yorkshire. In places you could have jumped from one county into another without a run-up.",
+  "look": "Wet grass, rushes, and a dip in the ground",
+  "kind": "history",
+  "trail": "village life",
+  "art": "spring",
+  "sources": [
+   "https://www.parksandgardens.org/places/bishop-park",
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2016/04/vol39no2-2.pdf"
+  ],
+  "sure": "sourced",
+  "egg": "Put your ear down: a small trickle."
+ },
+ {
+  "id": "blind-jack",
+  "place": "Scouthead and Austerlands",
+  "lat": 53.54672,
+  "lon": -2.0624,
+  "title": "The road of Blind Jack",
+  "when": "1759 to 1760",
+  "story": "John Metcalf lost his sight when he was six. It did not stop him. \"Blind Jack of Knaresborough\" played the fiddle, once beat a colonel's coach from London to Harrogate on foot, and became a famous road builder. This was his road, the first turnpike from Austerlands to Wakefield. The old toll house is here.",
+  "look": "The old toll house. It is a home now, so look from the road",
+  "kind": "history",
+  "trail": "village life",
+  "art": "bridge",
+  "sources": [
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2021/05/SHS-2019-Bulletin-Vol-49-No2e.pdf",
+   "https://en.wikipedia.org/wiki/John_Metcalf_(civil_engineer)",
+   "https://en.wikipedia.org/wiki/Listed_buildings_in_Saddleworth_to_1800",
+   "https://saddind.co.uk/milestone-for-austerlands-as-new-boundary-sign-unveiled/"
+  ],
+  "sure": "sourced",
+  "egg": "A few merry notes on a fiddle."
+ },
+ {
+  "id": "lost-milestone",
+  "place": "Scouthead and Austerlands",
+  "lat": 53.54634,
+  "lon": -2.064,
+  "title": "The unluckiest milestone",
+  "when": "About 1760 to 2018",
+  "story": "The old milestone here was lost for years, until it turned up in a stone wall in 1971. In 2007 a car knocked it to bits. The bits were put away safely, and then they were lost as well. This is a new copy, and it has been put on the other side of the road.",
+  "look": "The stone below the chimney: Manchester 10, Huddersfield 15",
+  "kind": "history",
+  "trail": "village life",
+  "art": "boundary",
+  "sources": [
+   "https://saddind.co.uk/milestone-for-austerlands-as-new-boundary-sign-unveiled/"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "quarry-winter",
+  "place": "Scouthead and Austerlands",
+  "lat": 53.55339,
+  "lon": -2.05,
+  "title": "Eleven days' work",
+  "when": "Winter 1879",
+  "story": "Most of Saddleworth is built from its own hills. The quarrymen at High Moor worked in the open in all weathers. In the bitter winter of 1879 they could work only eleven days out of thirteen weeks. No work meant no pay. Every wall you see passed through somebody's cold hands.",
+  "look": "Stone walls, stone roofs, stone everything",
+  "kind": "history",
+  "trail": "village life",
+  "art": "quarry",
+  "sources": [
+   "https://saddind.co.uk/gone-but-not-forgotten-quarrying/"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "peterloo-hat",
+  "place": "Strinesdale",
+  "lat": 53.554,
+  "lon": -2.06886,
+  "title": "Bread and cheese in his hat",
+  "when": "16 August 1819",
+  "story": "John Brierley, a cotton spinner from this valley, went to Manchester with a great crowd who wanted a fair vote. He was carrying his bread and cheese in his hat. Soldiers on horses rode into the people, and some were killed. A sword cut through John's hat, and the bread and cheese saved his life.",
+  "look": "The valley where his cottage once stood",
+  "kind": "history",
+  "trail": "village life",
+  "art": "memorial",
+  "sources": [
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2021/05/Bulletin-Vol-49-No3-2019-v2.pdf"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "annie-kenney",
+  "place": "Springhead",
+  "lat": 53.53804,
+  "lon": -2.05719,
+  "title": "Votes for women!",
+  "when": "1879 to 1905",
+  "story": "Annie Kenney was born in Springhead. At ten she was working half days in a cotton mill, where she lost a finger. In 1905 she stood up at a big meeting in Manchester and asked if the government would give women the vote. She was arrested and sent to prison. She did not stop asking.",
+  "look": "The streets where a very brave girl grew up",
+  "kind": "history",
+  "trail": "village life",
+  "art": "mill",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Annie_Kenney",
+   "https://saddind.co.uk/lees-a-brief-history/"
+  ],
+  "sure": "sourced",
+  "egg": "A sash of purple, white and green on a railing."
+ },
+ {
+  "id": "county-end",
+  "place": "Springhead",
+  "lat": 53.53762,
+  "lon": -2.0686,
+  "title": "One foot in each",
+  "when": "Until 1974",
+  "story": "This spot is called County End, and it means it. One side of the line was Lancashire and the other was Yorkshire. You could live in one and buy your bread in the other. The river Medlock was the border further north, but here somebody just had to draw a line.",
+  "look": "The bus stop with a boundary in its name",
+  "kind": "history",
+  "trail": "village life",
+  "art": "boundary",
+  "sources": [
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2016/04/vol39no2-2.pdf",
+   "https://en.wikipedia.org/wiki/Springhead,_Greater_Manchester",
+   "https://en.wikipedia.org/wiki/Lees,_Greater_Manchester"
+  ],
+  "sure": "sourced",
+  "egg": "A red rose on one side, a white rose on the other."
+ },
+ {
+  "id": "lees-spa",
+  "place": "Lees",
+  "lat": 53.5342,
+  "lon": -2.07695,
+  "title": "Sixty thousand visitors",
+  "when": "August 1821",
+  "story": "A spring with iron in the water was found at Lees, and drinking it became the fashion. It was put in bottles and sold round the country. In August 1821, 60,000 people are said to have come. Lees dreamed of being a new Harrogate, but it got cotton mills instead. Look for Spa Lane.",
+  "look": "The street names: Spa Lane and Spring Lane",
+  "kind": "history",
+  "trail": "village life",
+  "art": "spring",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Lees,_Greater_Manchester",
+   "https://saddind.co.uk/lees-a-brief-history/"
+  ],
+  "sure": "sourced",
+  "egg": "A glass of rusty water on a wall. No thank you."
+ },
+ {
+  "id": "lees-black-flag",
+  "place": "Lees",
+  "lat": 53.53756,
+  "lon": -2.07061,
+  "title": "The weavers' flag",
+  "when": "August 1819",
+  "story": "In the week before the great meeting at Peterloo, the weavers of Lees marched through the village with a big black flag. It called for equal representation, which means a fair say in Parliament. One worried neighbour wrote to the government about them. Most of what they asked for is what we have today.",
+  "look": "The middle of Lees, on the way they may have marched",
+  "kind": "history",
+  "trail": "village life",
+  "art": "loom",
+  "sources": [
+   "https://en.wikipedia.org/wiki/Lees,_Greater_Manchester",
+   "https://saddind.co.uk/lees-a-brief-history/",
+   "https://en.wikipedia.org/wiki/Lees"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "grotton-lido",
+  "place": "Grotton",
+  "lat": 53.53845,
+  "lon": -2.05419,
+  "title": "Seaside in Grotton",
+  "when": "1935 to 1939",
+  "story": "In 1935 Grotton opened a swimming pool so big that people believed it was the largest open-air one in the country. The water was warmed to 24 degrees. There was a high diving board, a water chute and a band. But summers here are short, and it closed in 1939. The flats called Lido House keep the name.",
+  "look": "The hollow where first a mill, then the pool, once stood",
+  "kind": "history",
+  "trail": "village life",
+  "art": "spring",
+  "sources": [
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2021/11/SHS-2021-Bulletin-Vol-51-No-3-digital-version.pdf",
+   "https://en.wikipedia.org/wiki/Grotton"
+  ],
+  "sure": "sourced",
+  "egg": "One splash, one shriek of laughter, and a dance tune."
+ },
+ {
+  "id": "lawton-fold",
+  "place": "Grotton",
+  "lat": 53.53771,
+  "lon": -2.0538,
+  "title": "A date over the door",
+  "when": "1677",
+  "story": "Up the lane from here is Lawton Fold, a huddle of old houses round a yard. The Lawtons were there by 1580, and a stone over a door says 1677. That is before there was a cotton mill, a canal or a good road. In 1748 it was sold to help pay the minister at Hey.",
+  "look": "The lane climbing north. The houses are private, so look from the road",
+  "kind": "history",
+  "trail": "village life",
+  "art": "cottage",
+  "sources": [
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2022/02/SHS-Bulletin-Vol.-51-No.-2-digital-copy.pdf"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "summershades",
+  "place": "Grasscroft",
+  "lat": 53.54071,
+  "lon": -2.03317,
+  "title": "Monkeys on the hill",
+  "when": "1890s to the 1950s",
+  "story": "Up this lane was a pleasure garden. It had swings, a bowling green, a museum, monkeys, a peacock and a band for dancing on Saturday nights. In one season 10,000 people came, and the tea rooms could seat 500. Houses stand here now. As far as we know, the monkeys have moved out.",
+  "look": "The lane that keeps the name",
+  "kind": "history",
+  "trail": "village life",
+  "art": "band",
+  "sources": [
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2020/12/SHS-2020-Bulletin-Vol-50-No1i.pdf"
+  ],
+  "sure": "sourced",
+  "egg": "A peacock on a garden wall. Something chatters behind it."
+ },
+ {
+  "id": "lydgate-vote",
+  "place": "Lydgate",
+  "lat": 53.53549,
+  "lon": -2.0422,
+  "title": "Hands up, ladies",
+  "when": "4 May 1818",
+  "story": "At a reformers' meeting on this windy ridge in 1818, Samuel Bamford said the women there should vote too, with a show of hands, just like the men. There was plenty of laughter, but up went their hands. It may be the first time that happened. Women began voting for Parliament a hundred years later.",
+  "look": "The memorial stone, and the windy ridge",
+  "kind": "history",
+  "trail": "village life",
+  "art": "memorial",
+  "sources": [
+   "https://saddind.co.uk/lydgates-role-in-history-recognised-with-memorial-stone/",
+   "https://sourcebooks.web.fordham.edu/mod/1819bamford.asp"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "white-hart",
+  "place": "Lydgate",
+  "lat": 53.53616,
+  "lon": -2.041,
+  "title": "One building, five jobs",
+  "when": "1788",
+  "story": "A landowner called John Buckley built the White Hart in 1788. Since then it has been an inn, a school, a weaver's cottage and a police station with real cells. In the Second World War it was a lookout post too. So you could learn your letters, get arrested and have dinner, all at one address.",
+  "look": "The inn at the top of the hill",
+  "kind": "history",
+  "trail": "village life",
+  "art": "pub",
+  "sources": [
+   "https://saddind.co.uk/white-hart-regulars-recreate-historic-pub-photograph-80-years-on/"
+  ],
+  "sure": "sourced"
+ },
+ {
+  "id": "footpath-fight",
+  "place": "Hills",
+  "lat": 53.54364,
+  "lon": -1.97938,
+  "title": "The fight for the footpath",
+  "when": "1894",
+  "story": "Landowners who kept grouse once blocked the old path over this hill. In 1894 a group of Saddleworth people walked it anyway, and there was a scuffle with the gamekeepers. The arguing lasted for years. If you are enjoying your walk today, you might give those stubborn walkers a wave.",
+  "look": "The open hill, and nobody telling you to go home",
+  "kind": "history",
+  "trail": "village life",
+  "art": "hill",
+  "sources": [
+   "https://www.saddleworth-historical-society.org.uk/wp-content/uploads/2020/12/SHS-2020-Bulletin-Vol-50-No-4.pdf"
+  ],
+  "sure": "sourced",
+  "egg": "A sign reading KEEP OUT falls over by itself."
+ },
+ {
+  "id": "alphin-alderman",
+  "place": "Dovestone",
+  "lat": 53.53244,
+  "lon": -1.985,
+  "title": "The two giants",
+  "when": "A very old story",
+  "story": "This is a legend. The hills Alphin and Alderman were giants who both loved Rimmon, who lived by the stream. She chose Alphin. Alderman was so cross that he threw rocks across the valley, and Alphin threw them back. Alderman won the fight, but he did not win Rimmon. The rocks are still lying there.",
+  "look": "Alderman on one side, Alphin on the other",
+  "kind": "legend",
+  "trail": "legend",
+  "art": "giant",
+  "sources": [
+   "https://archive.org/details/saddleworthsuperstitionsandfolkcustoms",
+   "https://saddind.co.uk/greenfield-a-brief-history/"
+  ],
+  "sure": "sourced",
+  "egg": "A low rumble, and a pebble rolls down the hill."
+ },
+ {
+  "id": "fairy-holes",
+  "place": "Hills",
+  "lat": 53.53852,
+  "lon": -1.9851,
+  "title": "The Fairy Holes",
+  "when": "A story from 1909",
+  "story": "This is a legend. There is a deep crack in the rocks of Alderman called the Fairy Holes. Ammon Wrigley, who wrote the old tales down, had a look and was not impressed. It must have been a fairy slum, he said. No tidy fairy would live in a place so dirty.",
+  "look": "The rocky top of Alderman, from the path",
+  "kind": "legend",
+  "trail": "legend",
+  "art": "hill",
+  "sources": [
+   "https://archive.org/details/saddleworthsuperstitionsandfolkcustoms"
+  ],
+  "sure": "sourced",
+  "egg": "A tiny feather duster on a rock."
+ },
+ {
+  "id": "fairies-and-band",
+  "place": "Castleshaw",
+  "lat": 53.5824,
+  "lon": -2.00414,
+  "title": "The band and the fairies",
+  "when": "A story from 1909",
+  "story": "This is a legend. On summer nights people came to the Roman camp to hear the fairies ring their little bells. In the end they got bored and started a brass band. The fairies could not stand the big drum. They packed up and left Castleshaw for good.",
+  "look": "The old camp, at bell-ringing time",
+  "kind": "legend",
+  "trail": "legend",
+  "art": "band",
+  "sources": [
+   "https://archive.org/details/saddleworthsuperstitionsandfolkcustoms"
+  ],
+  "sure": "sourced",
+  "egg": "Tiny bells. Then BOOM, a big drum. Then nothing."
+ },
+ {
+  "id": "grains-devil",
+  "place": "Grains Bar",
+  "lat": 53.5725,
+  "lon": -2.0595,
+  "title": "The Grains Devil",
+  "when": "An old comic rhyme",
+  "story": "This is a legend, told in a rhyme that people used to recite for a laugh. The devil was on his way to Oldham when he stopped above Grains Bar. In a barn he found some lads gambling. They looked up, saw his teeth, and ran for home so fast that nobody finished the game.",
+  "look": "A lonely barn on the hill",
+  "kind": "legend",
+  "trail": "legend",
+  "art": "hill",
+  "sources": [
+   "https://archive.org/details/saddleworthsuperstitionsandfolkcustoms"
+  ],
+  "sure": "sourced",
+  "egg": "A pair of dice still rolling, and no one there."
+ },
+ {
+  "id": "knarr-hob",
+  "place": "Delph",
+  "lat": 53.57811,
+  "lon": -2.03027,
+  "title": "A boggart like a woolsack",
+  "when": "A story from 1909",
+  "story": "This is a legend. A boggart called the Knarr Hob haunted these lanes. He was round like a sack of wool, as wide as the road, with great red eyes, and he rolled along behind you. He could not cross running water. So people let the streams run over the lane, on purpose.",
+  "look": "Any stream crossing the road. You are safe on this side",
+  "kind": "legend",
+  "trail": "legend",
+  "art": "hill",
+  "sources": [
+   "https://archive.org/details/saddleworthsuperstitionsandfolkcustoms"
+  ],
+  "sure": "sourced",
+  "egg": "Two red eyes in the dark lane. They blink and go."
+ },
+ {
+  "id": "old-delph-will",
+  "place": "Delph",
+  "lat": 53.56909,
+  "lon": -2.0242,
+  "title": "Seven parsons for one ghost",
+  "when": "A story from 1909",
+  "story": "This is a legend. Old Delph Will was a boggart who rattled the oak trees on still nights. When he was gone, the village gave him a proper funeral at the foot of Cobbler's Hill, with seven parsons to make sure he stayed down. They planted a sycamore on top, just in case.",
+  "look": "A big tree with a suspicious rustle",
+  "kind": "legend",
+  "trail": "legend",
+  "art": "hill",
+  "sources": [
+   "https://archive.org/details/saddleworthsuperstitionsandfolkcustoms"
+  ],
+  "sure": "sourced",
+  "egg": "On a still night, one tree shakes all by itself."
+ },
+ {
+  "id": "dowry-fairies",
+  "place": "Denshaw",
+  "lat": 53.59271,
+  "lon": -2.039,
+  "title": "Gold under the mound",
+  "when": "A story from 1909",
+  "story": "This is a legend. Up the road towards Buckstones is a round hill called Dowry Castle. Put your ear to it at Easter, they said, and you would hear fairies dancing round a chest of gold. One man believed it and dug. He got very hot, used some bad words, and found nothing but stones.",
+  "look": "The Buckstones road, going up on to the moor",
+  "kind": "legend",
+  "trail": "legend",
+  "art": "hill",
+  "sources": [
+   "https://archive.org/details/saddleworthsuperstitionsandfolkcustoms"
+  ],
+  "sure": "sourced",
+  "egg": "Very faint dance music, coming from the ground."
+ }
+]
