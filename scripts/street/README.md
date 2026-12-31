@@ -94,6 +94,14 @@ Things in a tile's files, for whoever draws them: a building, tree, lamp, post, 
 - `check/pitch.mjs` (seconds) finds anything in the way of one, and `check/kick.mjs` (about a minute) kicks 9,000 balls on them, both from the files alone. `check/ball.mjs ADDRESS PIECE` does it in the page, on the ground, goals and ball that are really drawn.
 - In the page: `pitches.js` draws them as you come near, `flight.js` is how a ball moves, and `ball.js` is the ball, the kick, the scores and the challenges. All three are fetched after the first picture, the ball only near a pitch.
 
+### Golf, tennis, bowls, cricket and skating (`around/games.mjs`, `around/game-facts.json`)
+
+- `node scripts/street/around/games.mjs MAP.json SPORTS.json` takes two OpenStreetMap downloads (everything tagged `golf=*` round the two courses and the range; bowling greens, cricket grounds and nets, and the skate park) and writes `app/street/data/games.json`. With no files, as `build.mjs` runs it, it only mows the fairways and the range in a tile that has just been built.
+- `game-facts.json` holds the names, what the club's card and the newspapers say, and where each fact came from. To add a green or a ground, add a line with its OpenStreetMap way.
+- In the page: `sports.js` puts up flags, tees, bays, nets and ramps near you and offers Play; each game is a file of its own (`golf.js` with `golfball.js`, `tennis.js`, `bowls.js`, `cricket.js`, `skate.js`), fetched when somebody plays it. `sportkit.js` is what they share with the ball.
+- **Guesses:** the ramps at the skate park, how the bays look, how wide a fairway is where the map has none, and that a cricket pitch lies along the map's x.
+- `check/games.mjs` (a minute, no browser) goes round every hole on the real ground, bowls on every green, and works through the scoring. `check/sport.mjs ADDRESS golf` plays them in the page by the buttons.
+
 ### Walls beside the roads (`around/walls.mjs`, `around/roadsides.json`)
 
 - OpenStreetMap has a wall, hedge or fence on only part of the roadside: 1 to 7% of it in Grasscroft, Lydgate, Springhead and Lees, 18 to 34% in most of the rest. `around2.mjs` lays the mapped ones first, then `walls.mjs` goes along both sides of every road, a metre at a time, and adds what is missing. A mapped wall that the pavement was drawn over moves to the back of the pavement, 1.3 m at most.
