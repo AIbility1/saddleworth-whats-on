@@ -104,6 +104,7 @@ export function makeTransport({ X, AR, cars, folk, people, touch, road, dir = 'd
   return { api, bodies, trains, keep, push, clear() { for (const c of live.values()) clearing(c); }, frame, draw, rails, layRails,
     // minutes to the next bus at a stop of traffic.js's, for the people waiting there
     due(x, z) { const s = near(x, z, 3), n = s && next(s.code, 1)[0]; return n && n.wait < 3600 ? n.wait / 60 : null; },
-    // the map's clock, whole minutes. It is told again now and then without having moved; a bus is only put somewhere else when the clock has really been changed
-    time(d) { const on = d.date, key = on + '|' + d.hr; off = !!d.closed; if (!on || key === told) return; told = key; const s = d.hr * 3600; if (date) { const lag = now() - (day0(on) + s); if (lag > -20 && lag < 95) return; } date = on; sec = s; fresh = true; } };
+    // the map's clock, whole minutes. It is told again now and then without having moved, and on a slow phone this clock falls behind it. A bus is only put somewhere else when the clock has really been changed (a quarter of
+    // an hour is the least you can move it): when it has only drifted, the buses near you hurry or wait, and sort() puts right the ones you cannot see
+    time(d) { const on = d.date, key = on + '|' + d.hr; off = !!d.closed; if (!on || key === told) return; told = key; const s = d.hr * 3600; if (date) { const lag = now() - (day0(on) + s); if (lag > -20 && lag < 95) return; if (Math.abs(lag) < 600) { date = on; sec = s; beat = 0; return; } } date = on; sec = s; fresh = true; } };
 }
