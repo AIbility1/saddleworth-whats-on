@@ -27,7 +27,7 @@ const LOOKS = `#menu-b, #menu { display: none; } ${GAME} #place { visibility: hi
   body:is(.sport, .dared, .balled) :is(#game, #dare, #pitch) { top: ${TOP()} !important; }
   body.balled #pitch { visibility: visible; } body.balled #kick { right: ${SIDE}; bottom: ${FOOT(52)}; } body.balled #drop { right: ${SIDE}; bottom: ${FOOT(138)}; min-width: 104px; }
   body.dared #dare button { width: auto; padding: 0 14px; border-radius: 12px; background: #f6e3d8; }
-  body:has(#cheer.on) #cry { top: ${TOP(66)}; } /* two things said at once: one over the other */
+  body:has(#cheer.on) #cry, body.balled #cry { top: ${TOP(66)}; } /* two things said at once are one over the other, and nothing said lies over the hoop */
   body.sport.board #cry { top: ${TOP(70)}; }
   body #race-hud { left: ${L()}; transform: none; gap: 10px; padding-right: 14px; } body #race-x { top: ${TOP(11)}; } #race-x [data-a=again], #race-x .w { display: none; } #race-x .q { display: inline; }
   body.sailing #sail-w { left: ${L()}; top: ${TOP()}; transform: none; } body.sailing #sail-b { left: auto; right: ${R()}; top: ${TOP(6)}; bottom: auto; transform: none; padding: 0 16px; font-size: 15px; }
