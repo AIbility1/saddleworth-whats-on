@@ -36,19 +36,20 @@ const LOOKS = `#menu-b, #menu { display: none; } ${GAME} #place { visibility: hi
 
 export function makeMenu({ canvas, play = () => null }) {
   const st = document.createElement('style'); st.textContent = LOOKS; document.head.append(st);
-  const B = $('menu-b'), M = $('menu'), dot = B.querySelector('i'); let seen = null, looked = false;
+  const B = $('menu-b'), M = $('menu'), dot = B.querySelector('i'); let seen = null, looked = false, had = '';
   const kept = () => { const p = play(); return p ? p.get('got', []).length + p.get('won', []).length : null; };
   const shut = (back) => { if (M.hidden) return; M.hidden = true; B.setAttribute('aria-expanded', false); if (back) back.focus({ preventScroll: true }); };
   // the lines: [the button it presses, or what it does, a small picture, the words, a number]
   const press = (id) => () => $(id).click(), about = () => { const n = $('whatson').querySelector('b'), on = $('sound').getAttribute('aria-pressed') === 'true'; return [['whatson', press('whatson'), '📅', 'What’s on', n && n.textContent], ['goto-b', press('goto-b'), '📍', 'Go to'], ['walks-b', press('walks-b'), '🥾', 'Routes'], ['play-b', press('play-b'), '🏆', 'Finds'], ['sound', press('sound'), on ? '🔊' : '🔇', on ? 'Sound is on' : 'Sound is off'], ['help', press('help'), '❔', 'About and help']].filter(([id]) => !$(id) ? false : !$(id).hidden); };
   const games = () => { const p = play(); const at = (l) => (ORDER.indexOf(l.id) + 1) || 99; return p && p.lines ? p.lines.filter((l) => l.start && l.id !== 'routes').sort((a, b) => at(a) - at(b)).map((l) => [l.id, () => p.begin(l.id), l.icon, l.name]) : []; };
-  function open() { looked = true; seen = kept(); dot.hidden = true; $('when').hidden = true; for (const c of document.querySelectorAll('.side')) if (!c.hidden) { const x = c.querySelector('.x'); if (x) x.click(); }
-    const A = about(), G = games(), all = [...A, ...G], row = ([id, , icon, name, n], i) => `<button data-i="${i}" data-for="${esc(id)}"><i aria-hidden="true">${esc(icon)}</i><span>${esc(name)}</span>${n ? `<b>${esc(n)}</b>` : ''}</button>`, w = $('wx');
-    M.innerHTML = `<div>${A.map(row).join('')}</div>${G.length ? `<h2>Things to do</h2><div>${G.map((r, i) => row(r, i + A.length)).join('')}</div>` : ''}${w.hidden || !w.textContent ? '' : `<p>Weather: ${esc(w.textContent)}</p>`}`; for (const b of M.querySelectorAll('button')) b.onclick = () => { shut(canvas); all[b.dataset.i][1](); };
-    M.hidden = false; M.scrollTop = 0; B.setAttribute('aria-expanded', true); }
+  function open() { looked = true; seen = kept(); dot.hidden = true; $('when').hidden = true; for (const c of document.querySelectorAll('.side')) if (!c.hidden) { const x = c.querySelector('.x'); if (x) x.click(); } had = ''; fill(); M.hidden = false; M.scrollTop = 0; B.setAttribute('aria-expanded', true); }
+  // what is in it now. The map goes on arriving after the first picture, so an open Menu is filled again when a line has come since
+  function fill() { const A = about(), G = games(), all = [...A, ...G], now = all.map(([id, , , name, n]) => [id, name, n || ''].join()).join('|') + $('wx').textContent; if (now === had) return; had = now; const at = M.contains(document.activeElement) ? document.activeElement.dataset.for : null, top = M.scrollTop, row = ([id, , icon, name, n], i) => `<button data-i="${i}" data-for="${esc(id)}"><i aria-hidden="true">${esc(icon)}</i><span>${esc(name)}</span>${n ? `<b>${esc(n)}</b>` : ''}</button>`, w = $('wx');
+    M.innerHTML = `<div>${A.map(row).join('')}</div>${G.length ? `<h2>Things to do</h2><div>${G.map((r, i) => row(r, i + A.length)).join('')}</div>` : ''}${w.hidden || !w.textContent ? '' : `<p>Weather: ${esc(w.textContent)}</p>`}`; for (const b of M.querySelectorAll('button')) b.onclick = () => { shut(canvas); all[b.dataset.i][1](); }; M.scrollTop = top; if (at) { const b = M.querySelector(`[data-for="${at}"]`); if (b) b.focus({ preventScroll: true }); } }
   B.onclick = (e) => { if (!M.hidden) return shut(canvas); open(); if (e.detail === 0) M.querySelector('button').focus(); /* opened from a keyboard */ };
   addEventListener('pointerdown', (e) => { if (!M.hidden && !M.contains(e.target) && !B.contains(e.target)) shut(); }, true); addEventListener('keydown', (e) => { if (e.code === 'Escape') shut(B); });
   // a dot when there is something you have not looked at: what is on today, or a new find
+  setInterval(() => { if (!M.hidden) fill(); }, 700);
   setInterval(() => { const n = kept(); if (seen === null) seen = n; if (M.hidden) dot.hidden = !((!looked && $('whatson').querySelector('b')) || (n !== null && n > seen)); }, 2500);
   return { open, shut, get lines() { return [...about(), ...games()].map((r) => r[0]); } };
 }
