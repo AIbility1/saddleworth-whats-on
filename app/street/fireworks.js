@@ -19,7 +19,7 @@ export function busy({ year, month, day, hour, minute, second = 0 }, deg) {
 
 // Where they are let off from: x, z, and the height of the ground. Open ground a good way from any house, road, water or railway, in every village; found and proved by scripts/street/check/fireworks.mjs.
 export const SITES = [
-  [-10, 85, -0.8], [95, -615, 64.8], [480, -160, -4.7], [-710, -20, 27.6], [480, 470, 112.6], // uppermill
+  [-10, 85, -0.8], [95, -615, 64.8], [480, -160, -4.7], [-710, -20, 27.6], [480, 470, 112.6], [60, 260, 38.3], [-290, 50, 7.3], // uppermill
   [-430, 822, 32.2], [-1025, 1137, 122.1], [-430, 1382, 35.5], [-885, 365, 27.1], [-815, 752, 63.4], // dobcross
   [-2540, 625, 53.6], [-1875, 30, 72.9], [-1770, 870, 63.7], [-2575, -40, 44.4], [-2085, 450, 38.9], // diggle
   [1315, -405, -6.2], [305, -720, 72.5], [585, 260, 80.7], [1040, -1315, 29.3], [1980, -1105, 75.5], // greenfield
@@ -65,7 +65,7 @@ export function makeFireworks({ T, scene, cam, U, now, parts, sun, sound, touch 
         wide*=(.22+.78*position.x)*(1.-smoothstep(.45,1.,on));
         ${calm ? 'wide*=smoothstep(0.,.5,t);vC=col;' : 'vC=mix(vec3(1.,.93,.78),col,smoothstep(.0,.16,t+(1.-position.x)*.1));'}vC*=mix(1.,.62,smoothstep(.35,1.,on));}
       vec4 P=viewMatrix*vec4(p,1.),Q=viewMatrix*vec4(q,1.);float z=-P.z;if(z<2.)return;vec4 cp=projectionMatrix*P,cq=projectionMatrix*Q;vec2 along=(cq.xy/cq.w-cp.xy/cp.w)*uSize;float l=length(along);along=l>1e-5?along/l:vec2(0.,1.);
-      float dots=wide*projectionMatrix[1][1]*uSize.y*.5/z;dots=max(dots,wide>.01?.62*smoothstep(.01,.12,wide):0.);if(dots<=0.)return;
+      float dots=wide*projectionMatrix[1][1]*uSize.y*.5/z;dots=max(dots,wide>.01?.85*smoothstep(.01,.12,wide):0.);if(dots<=0.)return;
       cp.xy+=vec2(-along.y,along.x)*position.y*dots*2./uSize*cp.w;gl_Position=cp;vC=mix(vC,vec3(.09,.12,.25),1.-exp(-pow(z*max(uHaze*.8,.00018),1.4)));}`,
     // the finish draws its own sky wherever nothing stands, and tints whatever does for the night. A light has neither done to it: the low last number says so
     fragmentShader: 'varying vec3 vC;uniform float uOpen;void main(){gl_FragColor=vec4(vC/uOpen,.02);}' });
