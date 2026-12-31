@@ -3,6 +3,7 @@
 //
 // What the other parts use:
 //   play.add({ id, icon, name, note(), start() })   a line in the panel; the same id again replaces it
+//   play.drop(id)                               takes a line away again
 //   play.toast(text, { label, go })                 a short message; they wait their turn, and wait while a card is open. With the second part it has one button
 //   play.get(key, fallback), play.set(key, value)   progress, kept as one entry (swo-play)
 //   play.unlock(id), play.has(id)                   something won for good; unlock says whether it is new
@@ -45,5 +46,5 @@ export function makePlay({ canvas }) {
   let queue = [], busy = false; const next = () => { if (!queue.length) { busy = false; return; } busy = true; if (document.body.classList.contains('carded')) { setTimeout(next, 400); return; } const [t, act] = queue.shift(); C.textContent = t; C.classList.toggle('ask', !!act); let over = false; const end = () => { if (over) return; over = true; C.classList.remove('on', 'ask'); setTimeout(next, 420); }; if (act) { const b = document.createElement('button'); b.textContent = act.label; b.onclick = () => { end(); act.go(); }; C.append(b); } C.classList.add('on'); setTimeout(end, Math.min(9500, 2200 + t.length * 55 + (act ? 3500 : 0))); };
   const toast = (t, act) => { t = String(t); if (queue.some((q) => q[0] === t) || (C.classList.contains('on') && C.textContent.startsWith(t))) return; queue.push([t, act]); if (queue.length > 4) queue.splice(0, queue.length - 4); if (!busy) next(); };
 
-  return { toast, get, set, has, unlock(id) { if (has(id)) return false; set('won', [...won(), id]); return true; }, page, shut, add(l) { lines.set(l.id, l); B.hidden = false; if (!P.hidden && home) menu(); } };
+  return { toast, get, set, has, unlock(id) { if (has(id)) return false; set('won', [...won(), id]); return true; }, page, shut, drop(id) { if (lines.delete(id) && !P.hidden && home) menu(); }, add(l) { lines.set(l.id, l); B.hidden = false; if (!P.hidden && home) menu(); } };
 }
