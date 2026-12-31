@@ -4,7 +4,7 @@ import * as T from './lib/three.street.js';
 import { ball } from './tippler.js';
 const A = [2235, -2015], B = [70, -2155], clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 export function makeGiants({ scene, me, surf }) {
-  const mat = new T.MeshBasicMaterial({ color: 0x1b2230, transparent: true, opacity: 0, fog: false, depthWrite: false }), G = new T.Group(); G.visible = false; scene.add(G);
+  const mat = new T.MeshBasicMaterial({ color: 0x1b2230, transparent: true, opacity: 0, fog: false }), G = new T.Group(); G.visible = false; scene.add(G);
   const put = (g, to, x, y, z) => { const o = new T.Mesh(g, mat); o.position.set(x, y, z); o.frustumCulled = false; to.add(o); return o; };
   const giant = (at) => { const o = new T.Group(); put(ball(1, 15, 24, 11, 16), o, 0, 52, 0); put(ball(1, 9, 11, 9, 14), o, 0, 84, 1); for (const s of [-1, 1]) { put(ball(1, 7, 22, 7, 12), o, s * 8, 20, 0); put(ball(1, 5.5, 6, 5.5, 10), o, s * 14, 66, 0); } const arm = new T.Group(); arm.position.set(15, 66, 0); o.add(arm); put(ball(1, 5, 21, 5, 12), arm, 0, -17, 0); put(ball(1, 5.5, 5.5, 5.5, 10), arm, 0, -38, 0); const other = put(ball(1, 5, 21, 5, 12), o, -20, 50, 3); other.rotation.z = -.25; o.position.set(at[0], 0, at[1]); o.userData.arm = arm; G.add(o); return o; };
   const L = [giant(A), giant(B)]; L[0].rotation.y = Math.atan2(B[0] - A[0], B[1] - A[1]); L[1].rotation.y = Math.atan2(A[0] - B[0], A[1] - B[1]); const rock = put(ball(1, 9, 8, 8.5, 10), G, 0, 0, 0); let ys = null, faded = 0;
