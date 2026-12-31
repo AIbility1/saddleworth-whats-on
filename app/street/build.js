@@ -3,11 +3,12 @@ import * as T from './lib/three.street.js';
 export const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
 export const hash = (a, b = 0) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
 const ONES = [1, 1, 1, 1];
+const ONES2 = [[0, 0], [1, 0], [1, 1], [0, 1]];
 export class Build {
   constructor() { this.p = []; this.n = []; this.u = []; this.a = []; this.i = []; this.c = null; }
   v(x, y, z, nx, ny, nz, u, v, ao = 1, tag = 0, lit = 0, lamp = 0) { this.p.push(x, y, z); this.n.push(nx * 127, ny * 127, nz * 127, 0); this.u.push(u, v); this.a.push(ao * 255, tag ? 255 : 0, lit, lamp * 255); if (this.c) this.c.push(...this.tint); return this.p.length / 3 - 1; }
   // four corners in order round the edge, facing n
-  quad(A, B, C, D, n, uv, o = {}) {
+  quad(A, B, C, D, n, uv = ONES2, o = {}) {
     const ao = o.ao || ONES, tag = o.tag ? 255 : 0, lit = o.lit || 0, lamp = (o.lamp || 0) * 255, l = Math.sqrt(n[0] * n[0] + n[1] * n[1] + n[2] * n[2]) || 1, x = n[0] / l, y = n[1] / l, z = n[2] / l, p = this.p, k = p.length / 3, m = this.n, t = this.a, w = this.u, a = x * 127, b = y * 127, c = z * 127; // written out plainly: a house is some hundreds of these
     p.push(A[0], A[1], A[2], B[0], B[1], B[2], C[0], C[1], C[2], D[0], D[1], D[2]); m.push(a, b, c, 0, a, b, c, 0, a, b, c, 0, a, b, c, 0); w.push(uv[0][0], uv[0][1], uv[1][0], uv[1][1], uv[2][0], uv[2][1], uv[3][0], uv[3][1]); t.push(ao[0] * 255, tag, lit, lamp, ao[1] * 255, tag, lit, lamp, ao[2] * 255, tag, lit, lamp, ao[3] * 255, tag, lit, lamp); if (this.c) for (let i = 0; i < 4; i++) this.c.push(...this.tint);
     const e0 = B[0] - A[0], e1 = B[1] - A[1], e2 = B[2] - A[2], f0 = D[0] - A[0], f1 = D[1] - A[1], f2 = D[2] - A[2], g0 = C[0] - A[0], g1 = C[1] - A[1], g2 = C[2] - A[2], turn = (e1 * g2 - e2 * g1 + g1 * f2 - g2 * f1) * x + (e2 * g0 - e0 * g2 + g2 * f0 - g0 * f2) * y + (e0 * g1 - e1 * g0 + g0 * f1 - g1 * f0) * z; if (turn >= 0) this.i.push(k, k + 1, k + 2, k, k + 2, k + 3); else this.i.push(k, k + 2, k + 1, k, k + 3, k + 2);

@@ -171,6 +171,19 @@ Only our own lettering and simple marks go on signs: no brewery's or maker's bad
 Credit: © OpenStreetMap contributors (ODbL); Department for Transport road traffic statistics and TfGM timetables (Open Government Licence v3.0); Environment Agency lidar (Open Government Licence v3.0).
 
 
+### Races, stunt jumps, the tractor, the narrowboat and the paraglider (`race.js`, `jumps.js`, `rivals.js`, `machines.js`)
+
+All of it is fetched after the first picture, and none of it is drawn or counted unless you are near it or using it.
+
+- **Courses** are in `app/street/data/race.json` and are worked out by `node scripts/street/courses.mjs` from the points typed at its top: it finds the way along the map's own roads, and the start, gates and closed side roads. Run it again if roads change. Medal times are kept: gold is what the test driver takes, plus 7 per cent.
+- **Ramps** are in the same file, one line each: where, which way, how long and high. A new one needs open ground to run up, fly over and land on; `check/ramps.mjs` tells you.
+- **Closing roads:** `traffic.shut(on)` takes the moving and the parked cars off a stretch and `traffic.open()` brings them back out of sight; `people.shut` does the same for people on the carriageway.
+- **Rivals** follow the course line at a share of the test driver's own time (`LEVELS` in `rivals.js`).
+- **The tractor** goes wherever there is room for it: tracks, open gates and fields, but not gardens or pitches. **The narrowboat** floats on the `canal` lengths in `around.json` and works the `locks` there; where the map leaves a gap under a road or over the river, `boat.js` joins the two ends. **The paraglider** lands by itself where `open()` says the ground is clear. Moorings and hills are in `app/street/data/machines.json`.
+- **The camera** behind the car, the tractor, the boat and the paraglider is never lower than their roof plus 40 cm, however it is dragged, and comes back by itself. `behind()` in `rides.js` is the shared one.
+
+Each has a check that uses it by itself: `check/race.mjs`, `ramps.mjs`, `camera.mjs`, `tractor.mjs`, `boat.mjs` and `wing.mjs` (what to type is at the top of each). The tractor, the narrowboat and the paraglider also have one each that needs no browser and covers the whole map: `check/plough.mjs all`, `check/sail.mjs all` and `check/fly.mjs all 6`. The narrowboat is switched off in `machines.js` until its view is right; add `&boat` to the address to have it, for `check/boat.mjs` too.
+
 ### What they look like (`scripts/street/movers/`, `app/street/data/movers/`)
 
 Two pairs of small files, fetched once the street is up: `cars.gz` and `cars.webp`, `folk.gz` and `folk.webp`. `moverpack.js` opens them. Both are made in Blender:
