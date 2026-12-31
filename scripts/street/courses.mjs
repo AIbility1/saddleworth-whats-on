@@ -11,7 +11,7 @@ const COURSES = [
   { id: 'lees', n: 'Grotton, Lees and Springhead', ride: 'car', at: 'Grotton', via: [[2558, 1934], [2799, 2347], [2663, 2552], [2309, 2760], [2389, 3024], [2640, 3171], [2915, 3170], [3230, 3198], [3179, 3007], [2890, 2578]] },
   { id: 'scouthead', n: 'Scouthead Sprint', ride: 'car', at: 'Austerlands', via: [[2174, 3230], [2008, 2977], [1255, 2264]] },
   { id: 'delph', n: 'Uppermill to Delph and Back', ride: 'car', at: 'Uppermill', via: [[-206, 92], [-483, 451], [-1217, 2088], [-1052, 1800], [-539, 874], [-483, 451], [-206, 92]] },
-  { id: 'donkey', n: 'Delph Donkey by Bike', ride: 'bike', at: 'Dobcross', via: [[-285, 538], [-700, 1813]] },
+  { id: 'donkey', n: 'Delph Donkey by Bike', ride: 'bike', at: 'Delph', via: [[-86, 1202], [-700, 1813]] },
 ];
 const only = process.argv.slice(2);
 
