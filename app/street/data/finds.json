@@ -92,7 +92,7 @@
 {"id":"view-square","place":"dobcross","n":"The Swan","hint":"The square on the hill, with the Swan across the road","at":[-524.3,884.3],"to":[-561,892]},
 {"id":"view-tunnel","place":"diggle","n":"Standedge","hint":"Where the canal goes into the hill","at":[-2333.5,401.1],"to":[-2372,390]},
 {"id":"view-railway","place":"greenfield","n":"The Railway","hint":"The pub on Shaw Hall Bank Road","at":[1183,-67],"to":[1160.4,-100]},
-{"id":"view-dam","place":"dovestone","n":"Dove Stone dam","hint":"From the footbridge on the dam, along the water","at":[688.8,-2347.4],"to":[708,-2382.5]},
+{"id":"view-dam","place":"dovestone","n":"Dovestone dam","hint":"From the footbridge on the dam, along the water","at":[688.8,-2347.4],"to":[708,-2382.5]},
 {"id":"view-water","place":"dovestone","n":"Across the water","hint":"The reservoir, from where the road meets it","at":[1140,-2835],"to":[1116,-2803]},
 {"id":"view-obelisk","place":"hills","n":"The obelisk","hint":"The war memorial on Pots and Pans","at":[-159.4,-1393],"to":[-168,-1417]},
 {"id":"view-down","place":"hills","n":"All of it","hint":"From beside the obelisk, back down over the villages","at":[-180.5,-1443.7],"to":[0,0]},

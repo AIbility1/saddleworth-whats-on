@@ -1,4 +1,4 @@
-// Sailing on Dove Stone: a dinghy at the sailing club's slipway. The map's own wind moves it. Left and right steer, the sails trim themselves, and pushing
+// Sailing on Dovestone: a dinghy at the sailing club's slipway. The map's own wind moves it. Left and right steer, the sails trim themselves, and pushing
 // forward paddles, so there is always a way home. She heels but cannot go over, the shore turns her away, and you can step ashore anywhere there is ground to stand on.
 import * as T from './lib/three.street.js';
 import { Build } from './build.js';
@@ -48,7 +48,7 @@ export async function makeSail({ scene, cam, me, U, AR, ride, go, play, touch, m
   const leave = () => { on = false; if (who) who.drop(); who = null; document.body.classList.remove('sailing'); D.hidden = B.hidden = true; v = heel = 0; };
   const bank = () => { let best = null; if (lake) for (let r = 2; r < 26 && !best; r += 1) for (let k = 0; k < 24; k++) { const a = k * Math.PI / 12, x = at.x + Math.sin(a) * r, z = at.z + Math.cos(a) * r; if (shore(x, z)[0] > -.8) continue; const y = AR.land(x, z); if (y < lake.y + .1 || y > lake.y + 5) continue; me.y = y; if (room(x, z) >= .45) { best = [x, z]; break; } } return best || ASHORE; };
   function ashore() { leave(); const [x, z] = bank(); Object.assign(me, { x, z, yaw: Math.atan2(-(at.x - x), -(at.z - z)), pitch: 0, vx: 0, vz: 0 }); me.y = AR.land(x, z); me.y = surf(x, z); moved(); if (!play.get('sailed', 0)) play.set('sailed', Date.now()); }
-  play.add({ id: 'sail', icon: '⛵', name: 'Sail on Dove Stone', note: () => (play.get('sailed', 0) ? 'You have been out' : 'A dinghy at the sailing club'), start: async () => { await visit(); } });
+  play.add({ id: 'sail', icon: '⛵', name: 'Sail on Dovestone', note: () => (play.get('sailed', 0) ? 'You have been out' : 'A dinghy at the sailing club'), start: async () => { await visit(); } });
   async function visit() { const [x, z, y] = ASHORE; ride.set('walk'); if (Math.hypot(me.x - x, me.z - z) > 220 || !lake) { if (go && !(await go({ id: 'sail', n: 'Dovestone Sailing Club', tile: PIECE, at: [x, z, y] }))) { play.toast('That part of the map would not load. Try again in a moment.'); return false; } } { if (lake && !on) moor(); const [u, w] = lake ? bank() : [x, z]; /* on the bank beside her, looking at her */ Object.assign(me, { x: u, z: w, yaw: lake ? Math.atan2(u - at.x, w - at.z) : y, pitch: -.1, vx: 0, vz: 0 }); me.y = AR.land(u, w); me.y = surf(u, w); } moved(); return true; }
 
   // ---------- under way. f: forward and back, r: right
