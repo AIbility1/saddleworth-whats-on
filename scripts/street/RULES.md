@@ -32,6 +32,11 @@ These hold everywhere: every village, road and path, now and as the map grows. M
 17. **Lanes and main roads have the walls they have in life.** Dry stone or mortared gritstone on field edges, low walls with a way in before older houses, a retaining wall wherever ground is held up. They come from the map, then the height survey, then a guess; where the survey sees a line and cannot say what it is, a photograph decides (`around/walls.mjs`).
 18. **A wall never stands in a road, a pavement, a gateway, a path or a bus stop, or across a door,** and one that meets a pavement stands at its back in one even line.
 
+## Pitches
+21. **A pitch is where the real one is, and nothing stands on it. (checked)** Its lines are a true rectangle on the ground as it lies, its goals and posts stand on the goal lines and face in, and no tree, wall, fence, bench, road or building is inside the lines (`check/pitch.mjs`). One whose exact place is not known is not drawn.
+22. **A ball goes through nothing and hits nobody. (checked)** The ground, posts, nets, walls and houses stop it, people step clear, and it always comes home (`check/kick.mjs`, `check/ball.mjs`).
+23. **A game is played where it is really played, and leaves nothing behind. (checked)** Every hole can be finished from its own tee, a green or court that is not on the map is not offered, and Stop puts the walker, the view and the buttons back (`check/games.mjs`, `check/sport.mjs`).
+
 ## Before it is published
 19. The checker finds nothing new. Whatever it does find is fixed, or written in `check/known.json` with the reason.
 20. It is looked at from eye level and from above, on a phone size too, at each kind of place that changed, by someone who did not build it.

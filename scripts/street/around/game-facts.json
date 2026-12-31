@@ -1,0 +1,38 @@
+{
+  "about": "Golf, tennis, bowls, cricket and skating: what the map (OpenStreetMap) does not say, and where each fact is from. Read by games.mjs. Lengths of holes are in yards, as the cards give them.",
+  "sources": {
+    "card": "Saddleworth Golf Club, scorecard, saddleworthgolfclub.org.uk/scorecard (read 31 Dec 2026): names, yellow tee yards, par and stroke index",
+    "chronicle2013": "Oldham Chronicle 2013: nine holes, 89 to 119 yards, council land let to a golf firm",
+    "chronicle2015": "Oldham Chronicle 2015, 'Golfers driving forward': driving range on the old cricket pitch, two blocks of twelve bays along the north-west side, hitting away from Grains Road",
+    "council": "oldham.gov.uk, Bishop Park: driving range of 200 yards",
+    "osm": "OpenStreetMap, read 31 Dec 2026: greens, pins, hole lines with their numbers, bunkers, ponds, the range's outline and its shed, bowling greens, cricket nets, the skate park"
+  },
+  "golf": [
+    { "id": "grains-bar", "name": "Bishops Park pitch and putt", "place": "Grains Bar", "way": 153206551, "all": 3, "from": ["osm", "chronicle2013"] },
+    { "id": "saddleworth", "name": "Saddleworth Golf Club", "place": "Uppermill", "way": 54446610, "from": ["osm", "card"], "holes": [
+      ["The Road", 501, 5, 9], ["Shelf", 149, 3, 15], ["Ladcastle Field", 402, 4, 1], ["Pots and Pans", 275, 4, 17], ["Mackenzie's Green", 148, 3, 13], ["Hudson's Hollow", 381, 4, 3], ["Summit", 321, 4, 5], ["Gate Posts", 383, 4, 7], ["Colt Hill", 327, 4, 11],
+      ["The Bowl", 138, 3, 16], ["Hawtree", 307, 4, 14], ["Dog-Leg", 454, 4, 2], ["Wharmton", 328, 4, 4], ["Aliss's Choice", 473, 5, 18], ["The Pond", 156, 3, 8], ["Thro' The Gap", 310, 4, 10], ["Tight'n", 342, 4, 6], ["Mountain Ash", 456, 5, 12]] }
+  ],
+  "range": [{ "id": "grains-range", "name": "Driving range", "place": "Grains Bar", "way": 1545958263, "shed": [-477.5, 4403], "bays": 12, "yards": 200, "from": ["osm", "council", "chronicle2015"] }],
+  "tennis": [{ "name": "Churchill", "near": [708, -202], "id": "churchill-tennis", "place": "Uppermill" }, { "name": "Tame Valley Tennis and Squash Club", "near": [1325, -472], "id": "tame-valley", "place": "Greenfield" }, { "name": "Saddleworth Cricket, Bowling and Tennis Club", "near": [2320, 187], "id": "saddleworth-tennis", "place": "Greenfield" }, { "name": "The court by the cricket ground", "near": [-1305, 1503], "id": "delph-tennis", "place": "Delph" }],
+  "bowls": [
+    { "way": 518105311, "id": "uppermill-bowls", "name": "Uppermill bowling green", "place": "Uppermill" },
+    { "way": 316892215, "id": "friezland-bowls", "name": "Friezland bowling green", "place": "Greenfield" },
+    { "way": 518004226, "id": "friezland-bowls-2", "name": "Friezland second green", "place": "Greenfield" },
+    { "way": 517999117, "id": "saddleworth-bowls", "name": "Saddleworth Cricket, Bowling and Tennis Club", "place": "Greenfield", "from": "camra.org.uk: Calf Lane, Friezland" },
+    { "way": 912939648, "id": "diggle-bowls", "name": "Diggle bowling green", "place": "Diggle", "sure": "the map gives no name" },
+    { "way": 361071173, "id": "dobcross-bowls", "name": "Dobcross bowling green", "place": "Dobcross", "sure": "the map gives no name" },
+    { "way": 727338521, "id": "delph-bowls", "name": "Delph and Dobcross bowling green", "place": "Delph" },
+    { "way": 436511181, "id": "springhead-bowls", "name": "Springhead Liberal green", "place": "Springhead" }
+  ],
+  "cricket": [
+    { "way": 27170635, "nets": 1227398663, "id": "uppermill-cricket", "name": "Uppermill Cricket Club", "place": "Uppermill" },
+    { "way": 82287233, "nets": 1268239170, "id": "greenfield-cricket", "name": "Greenfield Cricket Club", "place": "Greenfield" },
+    { "way": 85392386, "nets": 1227759744, "id": "saddleworth-cricket", "name": "Saddleworth Cricket, Bowling and Tennis Club", "place": "Greenfield" },
+    { "way": 1062963895, "id": "delph-cricket", "name": "Delph and Dobcross Cricket Club", "place": "Delph" },
+    { "node": 3629392640, "way": 478410573, "id": "friarmere-cricket", "name": "Friarmere Cricket Club", "place": "Denshaw" },
+    { "way": 250700236, "id": "springhead-cricket", "name": "Springhead cricket ground", "place": "Springhead" },
+    { "way": 250700238, "id": "austerlands-cricket", "name": "Austerlands Cricket Club", "place": "Austerlands" }
+  ],
+  "skate": [{ "way": 936301983, "id": "churchill-skate", "name": "Churchill skate park", "place": "Uppermill", "sure": "concrete, lit and its outline from the map; the ramps on it are a guess" }]
+}
