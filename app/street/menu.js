@@ -14,12 +14,13 @@ const LOOKS = `#menu-b, #menu { display: none; } ${GAME} #place { visibility: hi
   #menu button { display: flex; align-items: center; gap: 9px; min-width: 0; min-height: 50px; padding: 5px 10px; border: 0; border-radius: 11px; background: #f7f1e7; font-weight: 600; font-size: 15px; line-height: 1.2; text-align: left; touch-action: manipulation; } #menu button:active { background: #f6e3d8; } #menu button i { flex: none; width: 22px; font-style: normal; font-size: 18px; text-align: center; } #menu button b { margin-left: auto; min-width: 24px; padding: 0 6px; border-radius: 99px; background: var(--accent); color: #fff; font-size: 13px; line-height: 24px; text-align: center; }
   body:has(#menu:not([hidden])) :is(#ride, #rides, #run, #kick, #game, #sail-b, #speed, #stick, #way, #race-go, #cheer, #cry, #tips, #place) { visibility: hidden; }
   #way { top: ${TOP(52)}; } #tips, body.riding #tips { top: ${TOP(52)}; bottom: auto; max-width: calc(100vw - 32px); } body:has(#way:not([hidden])) #tips { top: ${TOP(110)}; } #cheer.on ~ #tips { visibility: hidden; }
+  #place, body.riding #place { top: ${TOP(54)}; font-size: 19px; padding: 7px 18px; } body:has(#place.on) #tips { visibility: hidden; } /* a name, up out of the way of what you are looking at */
   /* one thing to do where you stand: over Ride */
   body.gamed:not(.sport) #game { left: auto; right: ${SIDE}; top: auto !important; bottom: ${FOOT(192)}; transform: none; min-height: 0; padding: 0; border-radius: 99px; } body.gamed:not(.sport) #game div { display: none; } body.gamed:not(.sport) #game button { min-width: 104px; height: 60px; padding: 0 20px; border-radius: 99px; background: none; font-size: 15px; font-weight: 700; white-space: pre; } body.gamed:not(.sport) #game button::after { content: attr(data-more); } body:not(.sport):has(#kick:not([hidden])) #game { visibility: hidden; }
   body:not(.sailing) #sail-b { left: auto; right: ${SIDE}; bottom: ${FOOT(192)}; transform: none; height: 60px; border-radius: 99px; font-size: 15px; }
-  #pitch { visibility: hidden; }
+  #pitch { visibility: hidden; } #pitch:has(button[hidden]) { padding-right: 14px; }
   /* driving or riding: the Menu, the speed, and one button to change or get off */
-  body.riding :is(#head, #clock, #when) { display: none; } body.riding #menu-b { left: ${L()}; } body.riding #place { top: ${TOP(56)}; font-size: 22px; padding: 8px 20px; }
+  body.riding :is(#head, #clock, #when) { display: none; } body.riding #menu-b { left: ${L()}; } 
   body #race-go { top: ${TOP(52)}; }
   /* playing: its own card at the top, and its own buttons */
   ${GAME} :is(#head, #menu-b, #menu, #clock, #when, #way, #tips, #ride, #rides, #race-go, .sign), body:is(.sport, .racing, .sailing, .balled) #stop-t, ${GAME}:not(.balled) :is(#kick, #drop), body:is(.sailing, .dared, .balled) :is(#game, #run) { display: none !important; }
@@ -29,7 +30,7 @@ const LOOKS = `#menu-b, #menu { display: none; } ${GAME} #place { visibility: hi
   body #race-hud { left: ${L()}; transform: none; gap: 10px; padding-right: 14px; } body #race-x { top: ${TOP(11)}; } #race-x [data-a=again], #race-x .w { display: none; } #race-x .q { display: inline; }
   body.sailing #sail-w { left: ${L()}; top: ${TOP()}; transform: none; } body.sailing #sail-b { left: auto; right: ${R()}; top: ${TOP(6)}; bottom: auto; transform: none; padding: 0 16px; font-size: 15px; }
 }
-@media (max-height: 430px) and (pointer: coarse) { #menu { width: min(640px, calc(100vw - 24px)); } #menu div { grid-template-columns: repeat(4, 1fr); } #menu button { font-size: 14px; padding: 4px 8px; } #tips, body.riding #tips, body:has(#way:not([hidden])) #tips { top: ${TOP()}; max-width: min(calc(100vw - 390px), 440px); } body #race-go { top: ${TOP()}; max-width: calc(100vw - 380px); } body.gamed:not(.sport) #game, body:not(.sailing) #sail-b { right: calc(142px + env(safe-area-inset-right)); bottom: ${FOOT(56)}; } }`;
+@media (max-height: 430px) and (pointer: coarse) { #menu { width: min(640px, calc(100vw - 24px)); } #menu div { grid-template-columns: repeat(4, 1fr); } #menu button { font-size: 14px; padding: 4px 8px; } #tips, body.riding #tips, body:has(#way:not([hidden])) #tips { top: ${TOP()}; max-width: min(calc(100vw - 390px), 440px); } #place, body.riding #place { top: ${TOP(2)}; } body #race-go { top: ${TOP()}; max-width: calc(100vw - 380px); } body.gamed:not(.sport) #game, body:not(.sailing) #sail-b { right: calc(142px + env(safe-area-inset-right)); bottom: ${FOOT(56)}; } }`;
 
 export function makeMenu({ canvas, play = () => null }) {
   const st = document.createElement('style'); st.textContent = LOOKS; document.head.append(st);
