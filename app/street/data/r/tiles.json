@@ -8,5 +8,10 @@
     { "id": "west-1", "area": "west", "box": [300, 1250, 652, 1500] },
     { "id": "west-2", "area": "west", "box": [-300, 2200, 1500, 4000] },
     { "id": "west-3", "area": "west", "box": [2200, 4000, 1500, 2800] },
-    { "id": "west-4", "area": "west", "box": [2200, 4000, 2800, 4000] }
+    { "id": "west-4", "area": "west", "box": [2200, 4000, 2800, 4000] },
+    { "id": "reservoirs-1", "area": "reservoirs", "box": [-1840, -200, -3500, -1800] },
+    { "id": "reservoirs-2", "area": "reservoirs", "box": [500, 1820, -5960, -3400] },
+    { "id": "reservoirs-3", "area": "reservoirs", "box": [-4300, -3600, 1500, 2700] },
+    { "id": "reservoirs-4", "area": "reservoirs", "box": [-4500, -3200, -1100, 1500] },
+    { "id": "reservoirs-5", "area": "reservoirs", "box": [300, 1700, 4000, 4320] }
   ] }
