@@ -1,0 +1,20 @@
+// The pub passport: a stamp for getting to the door of a pub while it is open, with what is on there that day from the site's own listings.
+// A pub that has shut for good, or for now, is left out. One that is only shut at this hour says when it opens. Fetched when a pub is first asked about.
+import { esc } from './play.js';
+const get = (f) => fetch(f).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+export async function makePassport({ play, life, me, places, dir, where, blip }) {
+  // Lees and Delph are only joined to the rest when you go there, so their doors are read from their own lists
+  const [A, B] = await Promise.all([get(dir + 'lees/places.json'), get(dir + 'delph/places.json')]), seen = new Map();
+  const isPub = (v) => v && (/^pub$/i.test(v.type || '') || v.kind === 'pub') && !/closed (until|for)|temporarily closed|permanently/i.test([v.hours, v.status, v.note].filter((s) => typeof s === 'string').join(' '));
+  for (const p of [...life.places, ...life.wide]) if (isPub(p.v) && p.d) seen.set(p.id, { id: p.id, n: p.v.name, at: [p.d[0] + p.n[0] * 1.5, p.d[1] + p.n[1] * 1.5] });
+  for (const L of [A, B]) for (const [id, p] of Object.entries(L || {})) { const v = life.listing(id); if (!seen.has(id) && isPub(v) && Array.isArray(p.d) && Array.isArray(p.n)) seen.set(id, { id, n: v.name, at: [p.d[0] + p.n[0] * 1.5, p.d[1] + p.n[1] * 1.5] }); }
+  const L = [...seen.values()].map((p) => ({ ...p, place: places.map((v) => [Math.hypot((v.mid ? v.mid[0] : v.x) - p.at[0], (v.mid ? v.mid[1] : v.z) - p.at[1]), v]).sort((a, b) => a[0] - b[0])[0][1].id })).sort((a, b) => a.n.localeCompare(b.n));
+  const got = () => { const l = play.get('pubs', []); return Array.isArray(l) ? l : []; }, count = () => L.filter((p) => got().includes(p.id)).length, on = (q) => (q && q.today ? q.today.map((o) => [o.ev.title, o.ev.time].filter(Boolean).join(', ')) : []);
+  let told = null;
+  function frame() { let n = null, d = 7; for (const p of L) { const e = Math.hypot(p.at[0] - me.x, p.at[1] - me.z); if (e < d) { d = e; n = p; } } if (!n) { told = null; return; } if (told === n.id || got().includes(n.id)) return; told = n.id;
+    const q = life.find(n.id), st = q ? q.st : { state: 'unknown', text: '' }; if (st.state === 'closed') return play.toast(`${n.n} is shut just now${st.text ? ` (${st.text.charAt(0).toLowerCase() + st.text.slice(1)})` : ''}. Come back when it is open for your stamp.`);
+    play.set('pubs', [...got(), n.id]); blip([[523, 0], [784, .1]]); const T = on(q), k = count(); play.toast(`Stamped: ${n.n}. ${T.length ? `On today: ${T[0]}. ` : ''}${k === L.length ? 'That is every pub on the map!' : `${k} of ${L.length} pubs.`}`); if (k === L.length) play.unlock('full-passport'); }
+  function open() { const G = got(), near = L.filter((p) => !G.includes(p.id)).map((p) => [Math.hypot(p.at[0] - me.x, p.at[1] - me.z), p]).sort((a, b) => a[0] - b[0])[0], k = count();
+    play.page('Pub passport', `<div class="bar" role="img" aria-label="${k} of ${L.length} stamped"><i style="width:${L.length ? Math.round(k / L.length * 100) : 0}%"></i></div><p class="kind">Get to the door of a pub while it is open and you get its stamp. No drinking needed.</p>${near ? `<p>The nearest one without a stamp is ${esc(near[1].n)}, ${esc(where(near[1]))}.</p>` : '<p>Every pub on the map is stamped.</p>'}${places.filter((v) => L.some((p) => p.place === v.id)).map((v) => { const M = L.filter((p) => p.place === v.id); return `<details><summary><b>${esc(v.n)}</b> ${M.filter((p) => G.includes(p.id)).length} of ${M.length}</summary>${M.map((p) => { const q = life.find(p.id), T = on(q); return `<div class="row${G.includes(p.id) ? '' : ' no'}"><b>${G.includes(p.id) ? '✓ ' : ''}${esc(p.n)}</b><small>${esc([q && q.st.text, T.length ? 'On today: ' + T.join('; ') : ''].filter(Boolean).join('. ') || 'Opening hours not known')}</small></div>`; }).join('')}</details>`; }).join('')}<p class="fine">Opening times and what is on come from the Saddleworth Live listings.</p>`); }
+  return { list: L, frame, open, note: () => `${count()} of ${L.length}` };
+}

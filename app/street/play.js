@@ -3,7 +3,7 @@
 //
 // What the other parts use:
 //   play.add({ id, icon, name, note(), start() })   a line in the panel; the same id again replaces it
-//   play.toast(text)                                a short message; they wait their turn, and wait while a card is open
+//   play.toast(text, { label, go })                 a short message; they wait their turn, and wait while a card is open. With the second part it has one button
 //   play.get(key, fallback), play.set(key, value)   progress, kept as one entry (swo-play)
 //   play.unlock(id), play.has(id)                   something won for good; unlock says whether it is new
 //   play.page(title, html, ready)                   a page of its own in the panel, with a way back to the list; ready(panel) is called once it is up
@@ -12,9 +12,9 @@ export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '
 
 const LOOKS = `#play-b { right: 12px; top: calc(116px + env(safe-area-inset-top)); height: 44px; min-width: 44px; padding: 0 12px; font-weight: 600; white-space: nowrap; touch-action: manipulation; } #play-b[aria-expanded=true] { background: #f6e3d8; }
 @media (max-width: 384px) { #play-b { padding: 0; } #play-b span { display: none; } } @media (max-width: 340px) { #play-b { top: calc(224px + env(safe-area-inset-top)); } }
-#cheer { left: 50%; top: max(36%, calc(176px + env(safe-area-inset-top))); transform: translateX(-50%); width: max-content; max-width: min(340px, calc(100vw - 32px)); padding: 11px 18px; font-size: 15px; font-weight: 600; text-align: center; text-wrap: balance; pointer-events: none; opacity: 0; transition: opacity .35s; z-index: 2; } #cheer.on { opacity: 1; } @media (prefers-reduced-motion: reduce) { #cheer { transition: none; } }
+#cheer { left: 50%; top: max(36%, calc(176px + env(safe-area-inset-top))); transform: translateX(-50%); width: max-content; max-width: min(340px, calc(100vw - 32px)); padding: 11px 18px; font-size: 15px; font-weight: 600; text-align: center; text-wrap: balance; pointer-events: none; opacity: 0; transition: opacity .35s; z-index: 2; } #cheer.on { opacity: 1; } #cheer button { display: block; min-height: 44px; margin: 6px auto -4px; padding: 0 20px; border: 0; border-radius: 99px; background: var(--accent); color: #fff; font-weight: 600; } #cheer.on.ask { pointer-events: auto; } @media (prefers-reduced-motion: reduce) { #cheer { transition: none; } }
 #play .town i { font-style: normal; margin-right: 9px; } #play .back { min-height: 44px; margin: -8px 0 2px -4px; padding: 0 12px 0 4px; border: 0; background: none; font-weight: 600; color: #a5431f; } #play .go { min-height: 44px; margin: 8px 0; padding: 0 20px; border: 0; border-radius: 99px; background: var(--accent); color: #fff; font-weight: 600; }
-#play .bar { height: 8px; margin: 8px 0 12px; border-radius: 99px; background: #ece4d8; overflow: hidden; } #play .bar i { display: block; height: 100%; background: var(--accent); } #play .row { padding: 9px 0; border-top: 1px solid #ece4d8; } #play .row b, #play .row small { display: block; } #play .row small { color: var(--soft); font-size: 13px; } #play .row.no b { font-weight: 500; color: var(--soft); }`;
+#play .bar { height: 8px; margin: 8px 0 12px; border-radius: 99px; background: #ece4d8; overflow: hidden; } #play .bar i { display: block; height: 100%; background: var(--accent); } #play .dab { display: inline-block; width: 16px; height: 16px; margin-right: 8px; border: 1px solid #b9ae98; border-radius: 50%; vertical-align: -2px; } #play details { border-top: 1px solid #ece4d8; } #play summary { min-height: 44px; line-height: 44px; cursor: pointer; } #play .row { padding: 9px 0; border-top: 1px solid #ece4d8; } #play .row b, #play .row small { display: block; } #play .row small { color: var(--soft); font-size: 13px; } #play .row.no b { font-weight: 500; color: var(--soft); }`;
 
 export function makePlay({ canvas }) {
   // ---------- progress. Private browsing may refuse to keep it, or to read it: it then lasts as long as the page does
@@ -42,8 +42,8 @@ export function makePlay({ canvas }) {
   for (const i of ['whatson', 'walks-b', 'goto-b', 'signs']) $(i).addEventListener('click', hush, true); addEventListener('keydown', (e) => { if (e.code === 'Escape') shut(); });
 
   // ---------- messages, one at a time, and none over a card somebody is reading
-  let queue = [], busy = false; const next = () => { if (!queue.length) { busy = false; return; } busy = true; if (document.body.classList.contains('carded')) { setTimeout(next, 400); return; } const t = queue.shift(); C.textContent = t; C.classList.add('on'); setTimeout(() => { C.classList.remove('on'); setTimeout(next, 420); }, Math.min(9000, 2200 + t.length * 55)); };
-  const toast = (t) => { t = String(t); if (queue.includes(t) || (C.classList.contains('on') && C.textContent === t)) return; queue.push(t); if (queue.length > 4) queue.splice(0, queue.length - 4); if (!busy) next(); };
+  let queue = [], busy = false; const next = () => { if (!queue.length) { busy = false; return; } busy = true; if (document.body.classList.contains('carded')) { setTimeout(next, 400); return; } const [t, act] = queue.shift(); C.textContent = t; C.classList.toggle('ask', !!act); let over = false; const end = () => { if (over) return; over = true; C.classList.remove('on', 'ask'); setTimeout(next, 420); }; if (act) { const b = document.createElement('button'); b.textContent = act.label; b.onclick = () => { end(); act.go(); }; C.append(b); } C.classList.add('on'); setTimeout(end, Math.min(9500, 2200 + t.length * 55 + (act ? 3500 : 0))); };
+  const toast = (t, act) => { t = String(t); if (queue.some((q) => q[0] === t) || (C.classList.contains('on') && C.textContent.startsWith(t))) return; queue.push([t, act]); if (queue.length > 4) queue.splice(0, queue.length - 4); if (!busy) next(); };
 
   return { toast, get, set, has, unlock(id) { if (has(id)) return false; set('won', [...won(), id]); return true; }, page, shut, add(l) { lines.set(l.id, l); B.hidden = false; if (!P.hidden && home) menu(); } };
 }
