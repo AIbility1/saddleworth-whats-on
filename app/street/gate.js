@@ -35,6 +35,8 @@ export function makeGate({ rd, scene, cam, targets }) {
     // leave out what is not ready to be mirrored; gives back the way to put it back
     half() { if (!half.size) return null; const L = []; for (const m of half) if (m.visible) { m.visible = false; L.push(m); } return () => { for (const m of L) m.visible = true; }; },
     idle: () => new Promise((ok) => { calls.push(ok); setTimeout(ok, 20000); }),
+    // is all of this let in, and known here at all?
+    ready(g) { for (const o of fresh) for (let q = o; q; q = q.parent) if (q === g) return false; let ok = true; g.traverse((m) => { if ((m.isMesh || m.isPoints || m.isLine || m.isSprite) && !m.layers.mask) ok = false; }); return ok; },
     // how many things within r metres are still being got ready
     near(x, z, r) { let n = fresh.length; for (const h of shut) if (!h.m.userData.off && h.m.parent && off(h.m, x, z) < r) n++; return n; },
     // what is closest is got ready first
