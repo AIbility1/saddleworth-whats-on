@@ -11,7 +11,7 @@
   html, body { margin: 0; height: 100%; overflow: hidden; background: #22262c; font: 15px/1.45 system-ui, "Segoe UI", sans-serif; color: var(--ink); overscroll-behavior: none; }
   canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab; outline: none; } canvas.drag { cursor: grabbing; }
   button { font: inherit; color: inherit; cursor: pointer; } .panel { position: fixed; background: var(--paper); border: 0; border-radius: 14px; box-shadow: 0 4px 18px rgba(0, 0, 0, .28); }
-  #head { left: max(12px, env(safe-area-inset-left)); top: max(12px, env(safe-area-inset-top)); height: 44px; padding: 0 14px; display: flex; align-items: center; font-weight: 700; } #head { color: inherit; text-decoration: none; } #head i { color: var(--accent); font-style: normal; margin-left: 4px; }
+  #head { left: max(12px, env(safe-area-inset-left)); top: max(12px, env(safe-area-inset-top)); height: 44px; padding: 0 14px; display: flex; align-items: center; font-weight: 700; } #head { color: inherit; text-decoration: none; } #head i { color: var(--accent); font-style: normal; }
   #help { right: 12px; top: max(12px, env(safe-area-inset-top)); width: 44px; height: 44px; font-weight: 700; } #clock { right: 64px; top: max(12px, env(safe-area-inset-top)); height: 44px; padding: 0 14px; white-space: nowrap; } #clock b { color: var(--accent); }
   #when { right: 12px; top: calc(64px + env(safe-area-inset-top)); width: min(320px, calc(100vw - 24px)); padding: 14px 16px; } #when label { display: flex; justify-content: space-between; font-weight: 600; } #when span { color: var(--soft); font-weight: 400; } #wx-by { margin: 8px 0 0; font-size: 12px; text-align: center; } #wx-by a { color: var(--soft); display: inline-block; padding: 6px; } #when input { width: 100%; height: 36px; margin: 0 0 6px; accent-color: var(--accent); } #now { width: 100%; min-height: 44px; border: 0; border-radius: 99px; background: var(--accent); color: #fff; font-weight: 600; }
   #tips { left: 50%; bottom: 22px; transform: translateX(-50%); padding: 9px 16px; font-size: 14px; white-space: nowrap; transition: opacity .5s; } #tips.off { opacity: 0; pointer-events: none; }
@@ -48,13 +48,15 @@
 <body>
 <canvas id="c" tabindex="0" aria-label="Uppermill High Street in 3D. Use the arrow keys to walk."></canvas>
 <div id="signs"></div>
-<a id="head" class="panel" href="../" aria-label="Back to the Saddleworth Live map">‹&nbsp;Saddleworth <i>Live</i></a>
+<a id="head" class="panel" href="../" aria-label="Back to the Saddleworth Live map">‹<span>&nbsp;Saddleworth <i>Live</i></span></a>
+<button id="menu-b" class="panel" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M2 4h14M2 9h14M2 14h14"/></svg>Menu<i hidden></i></button>
 <button id="whatson" class="panel">What’s on</button>
 <button id="clock" class="panel" aria-label="Change the time or the day"></button>
 <button id="help" class="panel" aria-label="About this map">?</button>
 <div id="wx" class="panel" hidden></div>
 <div id="when" class="panel" hidden><label for="hour">Time <span id="hourL"></span></label><input id="hour" type="range" min="0" max="23.75" step=".25"><label for="day">Day <span id="dayL"></span></label><input id="day" type="range" min="1" max="365" step="1"><button id="now">Back to now</button><p id="wx-by"><a href="https://open-meteo.com/" target="_blank" rel="noopener">Weather data by Open-Meteo.com</a></p></div>
 <div id="tips" class="panel"></div>
+<nav id="menu" class="panel" aria-label="Menu" hidden></nav>
 <button id="sound" class="panel" aria-pressed="false" aria-label="Sound: off">🔇</button>
 <button id="walks-b" class="panel" aria-expanded="false" aria-controls="walks" hidden>🥾 Routes</button>
 <button id="goto-b" class="panel" aria-expanded="false" aria-controls="goto" hidden>📍 Go to</button>

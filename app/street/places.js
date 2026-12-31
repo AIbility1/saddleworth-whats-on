@@ -37,7 +37,7 @@ export async function makePlaces({ dir, scene, me, U, AR, ride, touch, canvas, m
   B.hidden = false; B.onclick = () => { if (!P.hidden) return shut(); for (const i of ['card', 'events', 'walks']) $(i).hidden = true; $('walks-b').setAttribute('aria-expanded', false); list(); P.hidden = false; P.scrollTop = 0; B.setAttribute('aria-expanded', true); document.body.classList.add('carded'); };
   for (const i of ['whatson', 'walks-b']) $(i).addEventListener('click', () => { P.hidden = true; B.setAttribute('aria-expanded', false); }, true); addEventListener('keydown', (e) => { if (e.code === 'Escape') shut(); });
   // ---------- the name as you arrive
-  let inside = null, begun = false, timer = 0; const hello = (n) => { const e = $('place'); e.textContent = n; e.hidden = false; requestAnimationFrame(() => e.classList.add('on')); clearTimeout(timer); timer = setTimeout(() => e.classList.remove('on'), 4200); };
+  let inside = null, begun = false, timer = 0; const hello = (n) => { if (!/^[A-Z]/.test(n)) return; /* a place has a name; a bare word is not one */ const e = $('place'); e.textContent = n; e.hidden = false; requestAnimationFrame(() => e.classList.add('on')); clearTimeout(timer); timer = setTimeout(() => e.classList.remove('on'), 4200); };
   const arrive = () => { let b = null; for (const v of V) { const d = Math.hypot(me.x - v.x, me.z - v.z) / v.r; if (d < (inside === v.id ? 1.25 : 1) && (!b || d < b[0])) b = [d, v]; } const id = b ? b[1].id : null, first = !begun; begun = true; if (id === inside) return; inside = id; if (life) life.town = b ? b[1] : null; if (id && !first) hello(b[1].n); };
 
   // on a slow line you can still get to the edge before the next piece does: say so, and carry on when it is here
