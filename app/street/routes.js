@@ -6,11 +6,11 @@ import { Build } from './build.js';
 const $ = (i) => document.getElementById(i), WHO = { walk: 'on foot', bike: 'by bike', horse: 'on horseback' }, esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const far = (m) => (m < 950 ? Math.round(m / 10) * 10 + ' m' : (m / 1000).toFixed(1) + ' km'), miles = (m) => (m / 1609.34).toFixed(1) + ' miles', clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 // what play.js gives, in small, for when it is not here
-const standIn = () => { let D = {}; try { D = JSON.parse(localStorage.getItem('swo-play')) || {}; } catch { /* private browsing */ } return { add() {}, get: (k, f) => (k in D ? D[k] : f), set(k, v) { D[k] = v; try { localStorage.setItem('swo-play', JSON.stringify(D)); } catch { /* private browsing */ } }, toast(t) { const e = $('tips'); e.textContent = t; e.classList.remove('off'); clearTimeout(this.t); this.t = setTimeout(() => e.classList.add('off'), 6000); } }; };
+export const standIn = () => { let D = {}; try { D = JSON.parse(localStorage.getItem('swo-play')) || {}; } catch { /* private browsing */ } return { add() {}, get: (k, f) => (k in D ? D[k] : f), set(k, v) { D[k] = v; try { localStorage.setItem('swo-play', JSON.stringify(D)); } catch { /* private browsing */ } }, toast(t) { const e = $('tips'); e.textContent = t; e.classList.remove('off'); clearTimeout(this.t); this.t = setTimeout(() => e.classList.add('off'), 6000); } }; };
 
 // go: brings in the country round a place, with the cover down (places.js). play: the saved progress and the messages (play.js), if it is there
 export async function makeRoutes({ dir, scene, me, U, AR, ride, touch, canvas, moved, go, play }) {
-  play ||= standIn(); const D = await fetch(dir + 'routes.json').then((r) => { if (!r.ok) throw Error(r.status); return r.json(); });
+  play = (await play) || standIn(); const D = await fetch(dir + 'routes.json').then((r) => { if (!r.ok) throw Error(r.status); return r.json(); });
   const tileOf = (x, z) => AR.pieces.find((p) => x >= p.box[0] && x <= p.box[1] && z >= p.box[2] && z <= p.box[3]);
   for (const r of D.routes) { const n = r.n_ = r.p.length / 2; r.at = [0]; r.h = r.h.map((v) => v / 10); for (let i = 1; i < n; i++) r.at.push(r.at[i - 1] + Math.hypot(r.p[i * 2] - r.p[i * 2 - 2], r.p[i * 2 + 1] - r.p[i * 2 - 1])); }
   let on = null, back = false, was = '', beat = 0, pos = 0, went = 0, over = false; const done = () => play.get('routes', {});
