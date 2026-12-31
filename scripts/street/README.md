@@ -86,6 +86,13 @@ For a quick trial, give a box in place of a name: `node build.mjs 0,400,700,1000
 
 Things in a tile's files, for whoever draws them: a building, tree, lamp, post, stop, gate or bay is in one tile only, the one its middle is in. Roads, kerbs, walls, rails and canal are cut exactly on the edge. `roads` have the map's way `id`. `water` is ponds and reservoirs as level sheets (`y`, outline, triangles), with their bed 1.5 m down. `cover` says where its own first dot is (`x0`, `z0`). You can walk from tile to tile, so ground with no tile loaded must count as closed; only the outside of them all is shut.
 
+### Sports pitches (`around/pitches.mjs`, `around/pitch-facts.json`)
+
+- `node scripts/street/around/pitches.mjs` turns every pitch on the map into one true rectangle and writes `app/street/data/pitches.json`, which the page draws and plays on. `build.mjs` runs it after a tile; on its own it takes seconds, needs no downloads, and changes nothing the second time.
+- `pitch-facts.json` says what the outline alone does not: the name of the ground, the size of the playing area and its goals, which are club grounds, and where each fact came from. To add a pitch the map lacks, add a line with a `rect`; to leave one out, a line with a `skip` and why. Never add one whose exact place is not known.
+- It also puts right what stands in the way in the tile's own files: trees within a metre of the lines go, a yard painted over grass goes back to grass, and `level` makes the ground even where a field is newer than the height survey.
+- `check/pitch.mjs` looks at every one of them, and `check/kick.mjs` plays on them.
+
 ### Walls beside the roads (`around/walls.mjs`, `around/roadsides.json`)
 
 - OpenStreetMap has a wall, hedge or fence on only part of the roadside: 1 to 7% of it in Grasscroft, Lydgate, Springhead and Lees, 18 to 34% in most of the rest. `around2.mjs` lays the mapped ones first, then `walls.mjs` goes along both sides of every road, a metre at a time, and adds what is missing. A mapped wall that the pavement was drawn over moves to the back of the pavement, 1.3 m at most.
