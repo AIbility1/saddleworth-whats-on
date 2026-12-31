@@ -22,6 +22,7 @@ Not modelled by hand: anything outside the centre. The country round it is built
 ## What the viewer does (app/street)
 
 - `street.js`: the scene, walking, date, time and light.
+- `menu.js`: on a phone, the one Menu and what may be on the screen with it. The old buttons keep their ids and are out of sight; each line presses one, and every `play.add()` gets a line by itself. Nothing new goes on the phone's screen. While something is played the body has `sport`, `racing`, `sailing`, `dared` or `balled` (a ball in hand or at your feet), and everything but that game's card and buttons goes.
 - `hours.js`: opening hours, usual and dated ("26 Dec closed"), read from the listings; `node scripts/street/test-hours.mjs` checks it.
 - `life.js`: open and closed signs, menus, chalkboards, people and events. It reads the site's own `venues.json`, `events.json` and `food.json`, so a listing change shows up here without a rebuild. Its menu order and hours rules copy `app/js/app.js`: change both together. One-day events, like the Santa Dash, only show on their own date.
 - `look.js`: how light becomes a picture. The camera curve is used on every screen. Computers also get soft shade in corners and under things, a slight glow and faint grain. Add `?fine=1` or `?fine=0` to the address to force those on or off. It also draws the leaves on hedges and baskets.
