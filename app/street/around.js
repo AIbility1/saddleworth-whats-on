@@ -10,10 +10,11 @@ import { pond } from './styles.js';
 import { makeSteps } from './steps.js';
 import { byteAt, colourAt, fetchSheets } from './sheets.js';
 import { PANES, ROOM, houseStuff, makeHouses, sortHouses, unshade } from './houses.js';
+import { canalEdges, inside } from './canal.js';
 
 // How far below the surveyed water the canal is drawn. The survey has the water only a hand or two under the grass, which from the towpath reads as a flooded
-// lawn. The banks, bridges, locks and towpath have to stay where they are, so the water goes down: with this the stone walls stand 60 to 90 cm out of it.
-export const SINK = .35;
+// lawn. The banks, bridges, locks and towpath have to stay where they are, so the water goes down: with this the stone walls stand 80 cm to a metre out of it along a pool, and more below a lock.
+export const SINK = .5;
 const LISTS = ['b', 'lines', 'trees', 'lamps', 'decks', 'rails', 'canal', 'water', 'locks', 'stops', 'kerbs', 'give', 'bits', 'pitch', 'gates', 'roads', 'ride', 'take', 'ways', 'rocks'];
 // One piece of country. `world` (world.js) holds what the pieces share and answers for the ground beyond this one's edge; `piece` says
 // which this is: { id, dir, home, area }. Everything drawn hangs on one group, so that the whole piece can be taken away again.
@@ -39,21 +40,8 @@ export async function makeAround({ piece, world, rd, scene: stage, me, U, M, ski
   const gridIn = (n, x, z) => { const G = SH[n], u = clamp(x - X0, 0, FX - 1.001), v = clamp(z - Z0, 0, FZ - 1.001), i = u | 0, j = v | 0, a = u - i, b = v - j, p = byteAt(G, i, j), q = byteAt(G, i + 1, j), r = byteAt(G, i, j + 1), s = byteAt(G, i + 1, j + 1); return (p * (1 - a) + q * a) * (1 - b) + (r * (1 - a) + s * a) * b; };
   // past the edge the next piece answers, if it is here
   const land = (x, z) => { if (mine(x, z)) return landIn(x, z); const t = world.at(x, z); return t ? t.landIn(x, z) : landIn(x, z); }, grid = (G, x, z) => { if (mine(x, z)) return gridIn(G, x, z); const t = world.at(x, z); return t ? t.gridIn(G, x, z) : gridIn(G, x, z); };
-  // The canal's edge, worked out before the ground is drawn. Each point: where, which way the bank lies, how high the top of the wall is, and whether it is dressed with
-  // coping (the towpath's side, by a lock, in the village and at the tunnel's end) or a rough wall with the turf grown over it, as the photographs of the far bank show.
-  // The ground is then brought up to the wall's top, so that no ditch is left behind it: the survey's two-metre grid runs down to the water before it gets there.
-  const inside = (c, x, z) => { const p = c.p; let o = false; for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) if ((p[i + 1] > z) !== (p[j + 1] > z) && x < (p[j] - p[i]) * (z - p[i + 1]) / (p[j + 1] - p[i + 1]) + p[i]) o = !o; return o; };
   const made = (x, z) => { if (!mine(x, z)) return 0; const i = clamp(Math.round(x - X0), 0, FX - 1), j = clamp(Math.round(z - Z0), 0, FZ - 1), a = colourAt(SH.G[0], i, j); return Math.max(a & 255, a >> 8 & 255, a >> 16 & 255, colourAt(SH.G[1], i, j) & 255) > 127 ? 1 : 0; };
-  { const up = new Map(); for (const c of A.canal) { const P = []; for (let i = 0; i < c.p.length; i += 2) P.push([c.p[i], c.p[i + 1]]); const M = P.length; let s = 0; for (let i = 0, j = M - 1; i < M; j = i++) s += P[j][0] * P[i][1] - P[i][0] * P[j][1]; const sg = s > 0 ? 1 : -1, E = [], from = [];
-    P.forEach((a, i) => { from[i] = E.length; const b = P[(i + 1) % M], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < .05) return; const nx = (b[1] - a[1]) / l * sg, nz = -(b[0] - a[0]) / l * sg, dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l, n = Math.max(1, Math.round(l / 3));
-      for (let k = 0; k < n; k++) { const x = lerp(a[0], b[0], k / n), z = lerp(a[1], b[1], k / n); let y = 0, path = 0; for (const o of [-6, -3, 0, 3, 6]) { const u = x + dx * o + nx * .9, v = z + dz * o + nz * .9; y += clamp(inCore(u, v) ? core.surf(u, v) : land(u, v), c.y + SINK + .28, c.y + SINK + 1) / 5; } for (const o of [-3, 0, 3]) for (const d of [1, 2, 3, 4]) path += made(x + dx * o + nx * d, z + dz * o + nz * d);
-        const by = path > 1 || inCore(x, z, -12) || x < -2225 || A.locks.some((q) => Math.min(Math.hypot(q.a[0] - x, q.a[1] - z), Math.hypot(q.b[0] - x, q.b[1] - z)) < 24); E.push([x, z, nx, nz, y, by ? 1 : 0]); } });
-    const m = E.length, N0 = E.map((e) => [e[2], e[3]]); if (m > 14) { for (let t = 0; t < 14; t++) { const y = E.map((e) => e[4]); E.forEach((e, i) => { e[4] = (y[(i + m - 1) % m] + 2 * y[i] + y[(i + 1) % m]) / 4; }); } for (let t = 0; t < 2; t++) { const w = E.map((e) => e[5]); E.forEach((e, i) => { let n = 0; for (let k = -3; k <= 3; k++) n += w[(i + k + m) % m]; e[5] = n > 3 ? 1 : 0; }); } }
-    E.forEach((e, i) => { const a = N0[(i + m - 1) % m], b = N0[i], x = a[0] + b[0], z = a[1] + b[1], l = x * x + z * z; if (l > .5) { e[2] = x * 2 / l; e[3] = z * 2 / l; } }); c.E = E; c.from = from; c.sg = sg;
-    if (c.l || m < 8) continue; for (let n = 0; n < m; n++) { const e = E[n], q = E[(n + 1) % m], l = Math.hypot(q[0] - e[0], q[1] - e[1]); if (l > 4.5) continue; for (const t of [0, .5]) { const x = lerp(e[0], q[0], t), z = lerp(e[1], q[1], t), y = lerp(e[4], q[4], t) + (e[5] ? 0 : .06); if (A.canal.some((o) => o !== c && inside(o, x + e[2] * .8, z + e[3] * .8))) continue;
-      for (let j = Math.ceil((z - 2.9 - Z0) / S); j <= (z + 2.9 - Z0) / S; j++) for (let i = Math.ceil((x - 2.9 - X0) / S); i <= (x + 2.9 - X0) / S; i++) { if (i < 0 || j < 0 || i >= GX || j >= GZ) continue; const gx = X0 + i * S, gz = Z0 + j * S, d = Math.hypot(gx - x, gz - z), out = (gx - x) * e[2] + (gz - z) * e[3]; if (d > 2.9 || out > 1.7 || inCore(gx, gz)) continue; const k = j * GX + i, w = up.get(k); if (!w || d < w[0]) up.set(k, [d, y, out]); } } } }
-    for (const [k, [, y, out]] of up) { const v = Math.round(y / HS); H[k] = out < .2 ? v : Math.max(H[k], v); } }
-
+  canalEdges(A, { H, sink: SINK, made, inCore, land: landIn, core: (x, z) => core.surf(x, z) }); // canal.js: the stone edge, and the ground brought level with it
 
   // ---------- bridges: what you stand on depends on whether you came over or under
   const DK = A.decks.map((d) => { const p = []; for (let i = 0; i < d.p.length; i += 3) p.push([d.p[i], d.p[i + 1], d.p[i + 2]]); const xs = p.map((q) => q[0]), zs = p.map((q) => q[2]), g = d.w + .6; return { ...d, p, b: [Math.min(...xs) - g, Math.max(...xs) + g, Math.min(...zs) - g, Math.max(...zs) + g] }; });
@@ -229,7 +217,7 @@ export async function makeAround({ piece, world, rd, scene: stage, me, U, M, ski
   for (const c of A.canal) { await rest(); const P = vecs(c.p); if (!c.l && c.t.length < 12) continue; low.flat(P, c.t, () => c.y, [0, 1, 0]); const { E, from, sg } = c;
     P.forEach((a, i) => { const b = P[(i + 1) % P.length], l0 = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l0 < .05) return; const nx = (b[1] - a[1]) / l0 * sg, nz = -(b[0] - a[0]) / l0 * sg, n = Math.max(1, Math.round(l0 / 3));
       for (let k = 0; k < n; k++) { const p = E[from[i] + k], q = E[(from[i] + k + 1) % E.length], m = [(p[0] + q[0]) / 2, (p[1] + q[1]) / 2]; if (!inBox(...m, 1)) continue; const next = A.canal.find((o) => o !== c && inside(o, m[0] + nx * .8, m[1] + nz * .8)); // where another length of water carries on, there is no bank
-        let ya = p[4], yb = q[4]; if (next) { if (next.y <= c.y + .05) continue; ya = yb = next.y - .3; } else if (c.l) { const lk = A.locks.find((o) => Math.hypot((o.a[0] + o.b[0]) / 2 - m[0], (o.a[1] + o.b[1]) / 2 - m[1]) < 30); ya = yb = lk ? Math.max(c.y + .4, lk.hi + SINK + .34) : Math.max(ya, yb); }
+        let ya = p[4], yb = q[4]; if (next) { if (next.y <= c.y + .05) continue; ya = yb = next.y - .3; }
         const l = l0 / n, u = k * l, y0 = c.y - .5, wet1 = c.y + .16, D = get('dark'), R = get('kerb'), O = (e, d, y) => [e[0] + e[2] * d, y, e[1] + e[3] * d], course = (d, lo, hi, ao) => D.quad(O(p, d, lo), O(q, d, lo), O(q, d, hi), O(p, d, hi), [-nx, 0, -nz], [[u, lo], [u + l, lo], [u + l, hi], [u, hi]], { ao });
         // up to a hand above the water the stone is wet and dark
         if (Math.min(ya, yb) > wet1 + .05) { course(0, y0, wet1, [.22, .22, .42, .42]); D.quad(O(p, 0, wet1), O(q, 0, wet1), O(q, 0, yb), O(p, 0, ya), [-nx, 0, -nz], [[u, wet1], [u + l, wet1], [u + l, yb], [u, ya]], { ao: [.62, .62, 1, 1] }); } else D.quad(O(p, 0, y0), O(q, 0, y0), O(q, 0, yb), O(p, 0, ya), [-nx, 0, -nz], [[u, y0], [u + l, y0], [u + l, yb], [u, ya]], { ao: [.3, .3, .6, .6] });
