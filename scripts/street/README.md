@@ -91,7 +91,8 @@ Things in a tile's files, for whoever draws them: a building, tree, lamp, post, 
 - `node scripts/street/around/pitches.mjs` turns every pitch on the map into one true rectangle and writes `app/street/data/pitches.json`, which the page draws and plays on. `build.mjs` runs it after a tile; on its own it takes seconds, needs no downloads, and changes nothing the second time.
 - `pitch-facts.json` says what the outline alone does not: the name of the ground, the size of the playing area and its goals, which are club grounds, and where each fact came from. To add a pitch the map lacks, add a line with a `rect`; to leave one out, a line with a `skip` and why. Never add one whose exact place is not known.
 - It also puts right what stands in the way in the tile's own files: trees within a metre of the lines go, a yard painted over grass goes back to grass, and `level` makes the ground even where a field is newer than the height survey.
-- `check/pitch.mjs` looks at every one of them, and `check/kick.mjs` plays on them.
+- `check/pitch.mjs` (seconds) finds anything in the way of one, and `check/kick.mjs` (about a minute) kicks 9,000 balls on them, both from the files alone. `check/ball.mjs ADDRESS PIECE` does it in the page, on the ground, goals and ball that are really drawn.
+- In the page: `pitches.js` draws them as you come near, `flight.js` is how a ball moves, and `ball.js` is the ball, the kick, the scores and the challenges. All three are fetched after the first picture, the ball only near a pitch.
 
 ### Walls beside the roads (`around/walls.mjs`, `around/roadsides.json`)
 
