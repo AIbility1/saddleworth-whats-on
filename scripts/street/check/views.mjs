@@ -4,10 +4,10 @@
 // A view of something has the thing in it (to). For one marked far, a look over the country, only the way out has to be clear.
 import { ground, PIECES, json } from './ground.mjs';
 const V = json('finds.json').views, places = json('r/villages.json').villages, HOME = [-1440, 1250, -1800, 652], G = new Map(), of = (x, z) => { const p = PIECES.find((q) => { const b = q.box || HOME; return x >= b[0] && x < b[1] && z >= b[2] && z < b[3]; }); if (!p) return null; if (!G.has(p.id)) G.set(p.id, ground(p.id)); return G.get(p.id); };
-const EYE = 1.65, bad = [], ids = new Set();
-// how high whatever is solid at a spot stands: the land, a wall of a building up to its eaves, a tree
-const solid = (x, z, ax, az) => { const g = of(x, z); if (!g) return null; const land = g.land(x, z); let top = land, what = 'the land'; const w = g.wall(x, z); if (w && w.d < .6) { const q = w.o.q.find((k) => k.e > top && Math.hypot(k.p[0] - x, k.p[1] - z) < 90); if (q) { top = q.e; what = 'a building'; } }
-  const T = g.J.trees; for (let i = 0; i < T.length; i += 3) { if (Math.abs(T[i] - x) > 2 || Math.abs(T[i + 1] - z) > 2) continue; const h = T[i + 2] > 40 ? T[i + 2] / 10 : T[i + 2]; if (Math.hypot(T[i] - x, T[i + 1] - z) < Math.min(2, h * .22) && land + h > top) { top = land + h; what = 'a tree'; } } return { top, what, land, ax, az }; };
+const POSTS = json('r/signs.json', { posts: [] }).posts, EYE = 1.65, bad = [], ids = new Set();
+// how high whatever is solid at a spot stands: the land, a wall of a building up to its eaves, a tree, a signpost
+const solid = (x, z) => { const g = of(x, z); if (!g) return null; const land = g.land(x, z); let top = land, what = 'the land'; const w = g.wall(x, z); if (w && w.d < .6) { const q = w.o.q.find((k) => k.e > top && Math.hypot(k.p[0] - x, k.p[1] - z) < 90); if (q) { top = q.e; what = 'a building'; } }
+  const T = g.J.trees; for (let i = 0; i < T.length; i += 3) { if (Math.abs(T[i] - x) > 3.5 || Math.abs(T[i + 1] - z) > 3.5) continue; const h = T[i + 2] > 40 ? T[i + 2] / 10 : T[i + 2]; if (Math.hypot(T[i] - x, T[i + 1] - z) < Math.min(3.5, h * .32) && land + h > top) { top = land + h; what = 'a tree'; } } for (const q of POSTS) if (Math.hypot(q[0] - x, q[1] - z) < 1.4) { top = Math.max(top, land + 2.8); what = 'a signpost'; } return { top, what }; };
 // what is wrong with taking v from where it is taken from
 const faults = (v) => { const L = [], say = (s) => L.push(s), [x, z] = v.at, [tx, tz] = v.to, g = of(x, z); if (!g) return ['not in the map']; const wrong = g.wrong(x, z); if (wrong) return [wrong]; const eye = g.land(x, z) + EYE, d = Math.hypot(tx - x, tz - z), yaw = Math.atan2(tx - x, tz - z);
   // right in front: a fan as wide as a phone held upright, six metres out, at the height of the eye
