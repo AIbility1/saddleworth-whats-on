@@ -13,7 +13,7 @@ export function strength(n, { hour, minute = 0, second = 0 }, deg, { over = 0, f
   let k = 0; for (const [at, half, good] of spells(n)) k = Math.max(k, good * ss(half, half * .45, Math.abs(t - at))); if (n.great) k = Math.max(k, .45 * ss(21.3, 21.8, t) * ss(24.9, 24.3, t)); // a great one never quite goes out between its spells
   return k * ss(DARK[0], DARK[1], deg) * ss(.55, .25, over) * (fall > 0 ? 0 : 1); }
 
-export function makeAurora({ T, cam, axis, post, now, night, parts, info, lamp }) {
+export function makeAurora({ T, U, cam, axis, post, now, night, parts, info, lamp }) {
   const [dv, nv] = axis, calm = matchMedia('(prefers-reduced-motion: reduce)').matches, A = 48, B = 20, P = [], Q = [], I = [];
   // a dome of sky: how far round from north (east is positive) and how far up, both in radians, at every corner
   for (let j = 0; j <= B; j++) for (let i = 0; i <= A; i++) { const a = (i / A * 2 - 1) * Math.PI, h = -.02 + (Math.PI / 2 + .02) * j / B, e = Math.sin(a) * Math.cos(h), n = Math.cos(a) * Math.cos(h); P.push(e * dv[0] + n * dv[1], Math.sin(h), e * nv[0] + n * nv[1]); Q.push(a, h); if (i < A && j < B) { const o = j * (A + 1) + i; I.push(o, o + 1, o + A + 1, o + 1, o + A + 2, o + A + 1); } }
@@ -49,6 +49,6 @@ export function makeAurora({ T, cam, axis, post, now, night, parts, info, lamp }
   const lamps = () => { let v = 0; const { x, z } = cam.position; for (let i = 0; i < 9; i++) v = Math.max(v, lamp(x + (i % 3 - 1) * 11, z + (Math.floor(i / 3) - 1) * 11)); return Math.min(1, v * 1.6); };
   return { u, mesh, scene, get k() { return k; }, get want() { return want; }, get clock() { return clock; }, set clock(v) { clock = v; }, draw(rd) { const t = performance.now() / 1000, dt = Math.min(.1, Math.max(0, t - was)); was = t; clock += dt * (calm ? .25 : 1);
     if (t - checked > 1 || Math.abs(now() - last) > 6e4) { const ms = now(), jump = checked < 0 || Math.abs(ms - last) > 6e4, p = parts(ms); last = ms; checked = t; n = night(p); const i = info(); want = strength(n, { ...p, second: ms / 1000 % 60 }, i.deg, i) * lerp(1, .42, jump ? (lit = lamps()) : (lit = lerp(lit, lamps(), .35))); if (jump) k = want; if (n) { u.uGreat.value = n.great ? 1 : 0; u.uRed.value = .25 + .75 * r(n.seed, 9); u.uAt.value = n.seed % 997 / 10; } }
-    k = lerp(k, want, 1 - Math.exp(-dt / 4)); if (k < .004) return; u.uK.value = k; u.uNow.value = clock;
+    k = lerp(k, want, 1 - Math.exp(-dt / 4)); if (U.uNorth) U.uNorth.value.set(dv[1], nv[1], k < .004 ? 0 : k, n && n.great ? 1 : .4 * u.uRed.value); /* water gives them back */ if (k < .004) return; u.uK.value = k; u.uNow.value = clock;
     const clear = rd.autoClear, auto = rd.info.autoReset, sh = rd.shadowMap.needsUpdate; rd.autoClear = rd.info.autoReset = rd.shadowMap.needsUpdate = false; rd.setRenderTarget(null); rd.render(scene, cam); rd.autoClear = clear; rd.info.autoReset = auto; rd.shadowMap.needsUpdate = sh; } };
 }
