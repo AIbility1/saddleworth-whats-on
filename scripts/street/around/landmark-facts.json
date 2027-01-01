@@ -1,0 +1,9 @@
+{
+  "about": "What is known about the things that stand up off the hills, for ../skyline.mjs, which draws them from far away. Only what is in here with a sourced height is made plain to see from across the valley; the rest is drawn by its own piece of the map when you are near, as before. kind: mast, memorial or spire, as skyline.mjs finds them on the map; at: where the map has it (x, z), within 5 m. height: m in metres, and src, an address, or the word guess. keep: why one with a guessed height is shown all the same. A landmark is named here only once somebody has looked for its source, found or not.",
+  "landmarks": [
+    { "n": "Wharmton mast", "kind": "mast", "at": [1115.1, 470.5], "height": { "m": 41, "src": "https://tv-aerials-co-uk.pages.dev/transmitters/saddleworth/" }, "note": "The Saddleworth television relay. Not the operator's own figure. That it is a lattice is a guess." },
+    { "n": "Pots and Pans", "kind": "memorial", "at": [-167.8, -1417.2], "height": { "m": 8.9, "src": "guess" }, "keep": "The war memorial: that it stands there, and that it is an obelisk, is sourced (https://historicengland.org.uk/listing/the-list/list-entry/1163991). Drawn no taller than the one in the map.", "note": "A newspaper of 1923 is said to call it 50 feet high (https://paperspast.natlib.govt.nz/newspapers/ESD19231210.2.91); not read or checked yet." },
+    { "n": "St Mary's, Greenfield", "kind": "spire", "at": [1154.9, -1291.2], "height": { "m": 29.5, "src": "guess" }, "note": "The survey is empty there (facts/greenfield.json)." },
+    { "n": "Christ Church, Friezland", "kind": "spire", "at": [1820.1, 327.4], "height": { "m": 32.3, "src": "guess" }, "note": "The listing (https://historicengland.org.uk/listing/the-list/list-entry/1356701) has the spire and not its height." }
+  ]
+}
