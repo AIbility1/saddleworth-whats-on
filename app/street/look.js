@@ -2,6 +2,11 @@
 // a little glow round what is bright, the faintest grain) are for computers only, because a phone cannot spare the time.
 import * as T from './lib/three.street.js';
 
+// For rain, snow and smoke: whatever is thin, near, and drawn over the picture a little at a time. The picture's fourth number says what each dot is (a lit window, a landmark: styles.js, skyline.js), so they
+// mix their colour into what is behind and leave that number as it was, or a far mast would lose its mark and go white behind every drop. Over bare sky, where it is 0, they still put their own.
+// Three's own numbers for: colour mixed as usual, and the larger of the two for the fourth. The cut-down library does not name them
+export const OVER = { transparent: true, depthWrite: false, blending: 5, blendEquation: 100, blendSrc: 204, blendDst: 205, blendEquationAlpha: 104 };
+
 // a camera's curve: straight through the middle, a gentle foot, and a long soft shoulder so skies and lamps never clip.
 // part of the curve runs on brightness alone, so strong light stays its own colour instead of turning orange
 const CURVE = `
