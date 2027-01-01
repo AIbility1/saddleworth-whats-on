@@ -31,12 +31,12 @@ export function makeAurora({ T, U, cam, axis, post, now, night, parts, info, lam
     float cloud(vec3 v){vec2 p=v.xz/(max(v.y,0.)+.16);p=mat2(.8,.6,-.6,.8)*(p*.9+.9*vec2(ns(p*.6+3.),ns(p*.6+11.)));float n=ns(p)*.5+ns(p*2.1+3.)*.28+ns(p*4.3+7.)*.14+ns(p*8.7+1.)*.08,th=mix(.60,.36,uWx.x);return max(smoothstep(.0025,.013,uFog),mix(.32,1.,smoothstep(.03,.35,uWx.x))*min(1.,1.1*smoothstep(th,th+.07,n)*smoothstep(.015,.10,v.y)));}
     // one curtain: where its foot is, how tall its rays stand, and what is seen of it here. x: along it, h: height in the sky. Gives light in rgb
     vec3 curtain(float x,float h,float foot,float tall,float s,float red){float y=uAt+s*13.;
-      foot+=.050*(n1(x*1.7+y+uNow*.016)-.5)+.014*sin(x*6.+y+uNow*.045);if(h<foot-.03)return vec3(0.);
-      float ray=n1(x*13.+y+uNow*.060)*.55+n1(x*31.+y*3.-uNow*.085)*.45,lit=.35+.65*smoothstep(.25,.75,n1(x*2.1+y*2.-uNow*.035));
-      float crest=n1(x*5.+y-uNow*.04),up=(h-foot)/(tall*(.55+.38*crest+.16*ray+.16*lit)),e=fwidth(h)*1.5;if(up>1.)return vec3(0.);
-      vec3 c=mix(vec3(.47,.84,.58),vec3(.28,.68,.53),smoothstep(.16,.24,up));c=mix(c,mix(vec3(.24,.56,.54),vec3(.74,.40,.54),red),smoothstep(.42,.52,up));c=mix(c,mix(vec3(.16,.40,.48),vec3(.55,.20,.38),red),smoothstep(.70,.80,up));
-      float a=mix(1.,.66,smoothstep(.16,.24,up));a=mix(a,.44,smoothstep(.42,.52,up));a=mix(a,.24,smoothstep(.70,.80,up));a*=1.-smoothstep(.90,1.,up);
-      return c*a*lit*(.42+.58*smoothstep(.25,.70,ray))*smoothstep(-.016-e,.016,h-foot);}
+      x+=.16*(n1(x*3.1+y+uNow*.020)-.5)+.05*(n1(x*8.3+y*2.-uNow*.031)-.5); /* folds: the rays bunch where the curtain turns */ foot+=.085*(n1(x*1.7+y+uNow*.016)-.5)+.020*sin(x*6.+y+uNow*.045);if(h<foot-.03)return vec3(0.);
+      float ray=n1(x*11.+y+uNow*.050)*.30+n1(x*27.+y*3.-uNow*.080)*.29+n1(x*58.+y*5.+uNow*.110)*.24+n1(x*109.+y*7.-uNow*.150)*.17,lit=.35+.65*smoothstep(.25,.75,n1(x*2.1+y*2.-uNow*.035));
+      float crest=n1(x*5.+y-uNow*.04),up=(h-foot)/(tall*(.46+.36*crest+.34*ray+.14*lit)),e=fwidth(h)*1.5;if(up>1.)return vec3(0.);
+      vec3 c=mix(vec3(.47,.84,.58),vec3(.28,.68,.53),smoothstep(.08,.32,up));c=mix(c,mix(vec3(.24,.56,.54),vec3(.74,.40,.54),red),smoothstep(.32,.62,up));c=mix(c,mix(vec3(.16,.40,.48),vec3(.55,.20,.38),red),smoothstep(.60,.90,up));
+      float a=mix(1.,.66,smoothstep(.06,.30,up));a=mix(a,.40,smoothstep(.30,.62,up));a=mix(a,.18,smoothstep(.58,.88,up));a*=1.-smoothstep(.72,1.,up);
+      return c*a*lit*(.40+.60*smoothstep(.30,.70,ray))*smoothstep(-.016-e,.016,h-foot);}
     vec3 over(vec3 a,vec3 b){return a+b*(1.-a);}
     void main(){gl_FragColor=vec4(0.);if(texture2D(tD,gl_FragCoord.xy*uPx).r<=.999999)return;
       float a=q.x+.16,h=q.y;vec3 c=vec3(0.);float side=smoothstep(1.35,.45,abs(a));
@@ -44,8 +44,8 @@ export function makeAurora({ T, U, cam, axis, post, now, night, parts, info, lam
       else{ // a great one: curtain over curtain, and overhead the rays draw together at a point a little south of straight up
         vec3 v=normalize(d);vec2 e=vec2(dot(v.xz,vec2(${dv[0].toFixed(5)},${nv[0].toFixed(5)})),dot(v.xz,vec2(${dv[1].toFixed(5)},${nv[1].toFixed(5)})));vec2 k=vec2(e.x,e.y*.927+v.y*.375);float rim=acos(clamp(v.y*.927-e.y*.375,-1.,1.)),ph=atan(k.x,k.y),wide=smoothstep(2.3,1.1,abs(a));
         c=curtain(a,h,.17-.05*a*a,.62,1.,1.)*wide;c=over(c,curtain(ph*1.1+.4,h,.40-.07*a*a,.72,2.,1.)*.80*wide);c=over(c,curtain(ph*1.3+2.,h,.74-.10*a*a,.70,3.,1.)*.62*wide);
-        float x=ph/6.28319,ray=rn(x*22.+uNow*.03,22.)*.5+rn(x*57.-uNow*.05,57.)*.5,far=rim/(.38+.62*ray),crown=(1.-smoothstep(.85,1.05,far))*smoothstep(.02,.16,rim);vec3 w=mix(vec3(.46,.82,.62),vec3(.74,.38,.52),smoothstep(.16,.26,rim));w=mix(w,vec3(.52,.19,.38),smoothstep(.50,.62,far));
-        c=over(c,w*crown*(.30+.45*smoothstep(.3,.7,ray)));c=over(c,vec3(.30,.16,.28)*.35*smoothstep(1.9,.5,rim));}
+        float x=ph/6.28319,ray=rn(x*22.+uNow*.03,22.)*.28+rn(x*57.-uNow*.05,57.)*.30+rn(x*131.+uNow*.07,131.)*.24+rn(x*277.-uNow*.09,277.)*.18,far=rim/(.30+.75*ray),crown=(1.-smoothstep(.35,1.05,far))*smoothstep(.02,.16,rim);vec3 w=mix(vec3(.46,.82,.62),vec3(.74,.38,.52),smoothstep(.16,.26,rim));w=mix(w,vec3(.52,.19,.38),smoothstep(.40,.80,far));
+        c=over(c,w*crown*(.22+.58*smoothstep(.32,.68,ray)));c=over(c,vec3(.30,.16,.28)*.35*smoothstep(1.9,.5,rim));}
       if(c.r+c.g+c.b<.004)return;gl_FragColor=vec4(c*uK*smoothstep(.0,.10,h)*(1.-cloud(normalize(d))),1.);}` });
   const mesh = new T.Mesh(g, m), scene = new T.Scene(); mesh.frustumCulled = false; scene.add(mesh); scene.matrixWorldAutoUpdate = false;
   let clock = 0, was = 0, checked = -9, want = 0, k = 0, last = 0, lit = 0, n = null;
