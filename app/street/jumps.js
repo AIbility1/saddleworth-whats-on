@@ -11,9 +11,10 @@ export const medal = (r, d) => (!r.medal || !d ? -1 : d >= r.medal[0] ? 0 : d >=
 const place = (r, x, z) => { const s = Math.sin(r.yaw), c = Math.cos(r.yaw), dx = x - r.x, dz = z - r.z; return [-(dx * s + dz * c), dx * c - dz * s]; };
 
 export function makeJumps({ scene, AR, me, U, ride, touch, list, landed, back, splash = () => {} }) {
-  const R = list.map((r) => ({ ...r })), REACH = touch ? 170 : 320; const DASH = { turn: 1.1, grip: 17, rad: .9, help: 2.2, scrub: .1, scrape: .2 }; let race = null, near = [], act = null, on = null, up = null, scan = 0, lost = 0;
+  const R = list.map((r) => ({ ...r })), REACH = touch ? 170 : 320; const DASH = { turn: 1.1, grip: 17, rad: .9, help: 2.2, scrub: .25, scrape: .2, full: .9 }; let race = null, near = [], act = null, on = null, up = null, scan = 0, lost = 0;
   const g = {
     held: false, fence: null,
+    // how long a jump is: the speed you carry to the lip, and nothing in the air. Steering costs speed (DASH.scrub, more than in a race), and from DASH.full out the stick is flat out, so that how hard it is pressed is not the skill (rides.js). Medals are worked out from these: after a change, scripts/street/jumps.mjs
     // on a run-up and pointing up it the car is driven as in a race: with the everyday help a thumb held over was taken for a turn into a side road, in the middle of a field, and the car braked and swung off. Somebody only driving by on the road keeps the help
     get sport() { return race || (dash && !up && act && act.gap && ride.kind === 'car' ? DASH : null); }, set sport(v) { race = v; }, wish: 0, scraped: 0, get up() { if (left()) quit(); return !!up; }, get on() { return on; },
     // the foot of the ramp and the top of it, on the ground as it lies
@@ -25,7 +26,7 @@ export function makeJumps({ scene, AR, me, U, ride, touch, list, landed, back, s
   };
   const free = (x, z) => AR.room(x, z);
   // the run-up draws in to the foot of the ramp between two lines of boards, so that a thumb a little off the line is led on to it and does not hit the corner; the half width of it at the foot, and how much wider with each metre back
-  const KERB = .12 /* and a board along each side of the ramp turns the wheels back: how far askew you can leave it */, FUNNEL = .12, BOARDS = 26, MOUTH = (r) => r.w / 2 + .35;
+  const KERB = .06 /* and a board along each side of the ramp turns the wheels back: how far askew you can leave it */, FUNNEL = .12, BOARDS = 26, MOUTH = (r) => r.w / 2 + .35;
   // how far inside the open ground round a ramp a place is; on the ramp itself, how far from its side
   function strip(r, x, z) { const far = lane && r === act && Math.hypot(x - me.x, z - me.z) > 5; /* seen from further back the ramp is a little wider than it is: the car looks for a way straight on, and lifts off when it finds none (rides.js) */ const [u, v] = place(r, x, z), e = Math.min(r.gap ? Math.min(u > r.len ? r.wide + 4 : r.wide, (far ? 4.1 : MOUTH(r)) + Math.max(0, -u, u - r.len) * (u > 0 ? .25 : FUNNEL)) - Math.abs(v) : r.wide - Math.abs(v), u + r.run, r.len + r.land - u); if (e <= 0) return 0; if (lane && r === act && !(far && r.gap) && u > 0 && u < r.len + 1.5) return Math.max(0, Math.min(2.5, r.w / 2 - Math.abs(v) + .35)); if (r.gap && u > r.len && u < r.len + r.gap[1]) return lane && r === act ? Math.min(2.5, e) : 0; /* the way is open over it in the air, and for nobody on the ground */ const c = lane && r === act ? g.room(x, z, free(x, z)) : free(x, z); return Math.min(2.5, e, c > .97 ? 2.5 : c); }
   const height = (r, u) => { const t = u / r.len; return lerp(r.y0, r.y1, t) + r.h * (t <= 1 ? Math.max(0, t) ** BEND : 1 + BEND * (t - 1)); }, tilt = (r, u) => Math.atan2(r.y1 - r.y0 + r.h * BEND * clamp(u / r.len, 0, 1) ** (BEND - 1), r.len);
