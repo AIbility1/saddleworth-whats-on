@@ -3,8 +3,11 @@ import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:z
 import { openBrowser, rest } from './browser.mjs'; import { PHONE, ROWS } from './conditions.mjs';
 const INPAGE = fs.readFileSync(fileURLToPath(new URL('./inpage.js', import.meta.url)), 'utf8'), MB = (n) => +(n / 1e6).toFixed(2);
 
-export async function openStreet({ site, tree, row, most, extra = '' }) {
-  const R = ROWS[row], B = await openBrowser({ phone: PHONE, most }), files = new Map(), faults = [];
+// a street that does not open leaves no browser behind
+export async function openStreet({ most, ...what }) { const B = await openBrowser({ phone: PHONE, most }); try { return await arrive(B, what); } catch (e) { await B.close(); throw e; } }
+
+async function arrive(B, { site, tree, row, extra = '' }) {
+  const R = ROWS[row], files = new Map(), faults = [];
   B.hear((method, p) => {
     if (method === 'Network.requestWillBeSent' && /^https?:/.test(p.request.url)) files.set(p.requestId, { url: p.request.url, bytes: 0 });
     if (method === 'Network.loadingFinished' && files.has(p.requestId)) Object.assign(files.get(p.requestId), { bytes: p.encodedDataLength, done: Date.now() });
