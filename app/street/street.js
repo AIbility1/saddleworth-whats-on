@@ -123,7 +123,7 @@ const unpack = (b) => { const h = new Uint8Array(b, 0, 2); return h[0] === 0x1f 
           ${grd ? WETLAND : ''}
           ${grd ? WETSETT : ''}
           ${tar || flag ? WET(flag) : ''}`)
-        .replace('#include <normal_fragment_maps>', `${WHITE({ tar, flag, grd, slate })}
+        .replace('#include <normal_fragment_maps>', `${WHITE({ tar: tar || name === 'lane' || name === 'yard', flag, grd, slate })}
 vec3 nFlat=normal;\n${name === 'leafy' ? 'normal=normalize(normal+vec3(lfN*1.5,0.));\n' : ''}${mp.tex ? 'vec3 mapN=vec3((texture2DGradEXT(normalMap,vNormalMapUv+pO,gx,gy).xy*2.-1.)*normalScale,0.);mapN.z=sqrt(max(.05,1.-dot(mapN.xy,mapN.xy)));normal=normalize(tbn*mapN);' : '#include <normal_fragment_maps>'}\n${tar || flag ? `normal=normalize(mix(normal,nFlat,max(wPool*.95,wetK*.45)));${RIPPLE}` : ''}${grd ? 'normal=normalize(mix(normal,nFlat,clamp(wGr+wWat+wSe,0.,1.)));if(wWat>.3){vec3 wp=vec3(vW.x*2.2+uT*.55,uT*.35,vW.z*2.2);vec3 wn=vec3(vn(wp)-.5,0.,vn(wp+17.)-.5)*.22*.6+vec3(vn(wp*3.1)-.5,0.,vn(wp*3.1+5.)-.5)*.16;normal=normalize(normal+(viewMatrix*vec4(wn,0.)).xyz*wWat*.38);}if(wSe>.3){normal=normalize(normal+(viewMatrix*vec4(-sG.x,0.,-sG.y,0.)).xyz*wSe);}' : ''}`)
         .replace('#include <aomap_fragment>', `
           reflectedLight.indirectSpecular*=mix(uShn,1.,smoothstep(.12,.45,roughnessFactor)); // a wet road or a pane still mirrors the whole sky on a grey day
@@ -185,7 +185,7 @@ vec3 nFlat=normal;\n${name === 'leafy' ? 'normal=normalize(normal+vec3(lfN*1.5,0
     const isX = (p.month === 11 && p.day >= 24) || p.month === 12 || (p.month === 1 && p.day <= 6); xmas.forEach((o) => { o.visible = isX; o.userData.off = !isX; }); U.uXmas.value = isX ? (dusk > .02 ? .25 + .75 * dusk : .14) * (hr >= 1 && hr < 6 ? 0 : 1) : 0;
     glow.led?.color.setRGB(1, .9, .76).multiplyScalar(.08 + dusk * 7); glow.warm?.color.setRGB(1, .62, .3).multiplyScalar(U.uPub.value * 3.2); glow.shop?.color.setRGB(1, .93, .82).multiplyScalar(.15 + U.uShop.value * 2.4); glow.star?.color.setRGB(1, .97, .9).multiplyScalar(.35 + U.uXmas.value * 3);
     const leaf = clamp(Math.min(ss(98, 142, doy), 1 - ss(290, 326, doy)), 0, 1), au = ss(262, 300, doy), sp = 1 - ss(115, 165, doy); trees.season(leaf, lerp(lerp(.205, .32, sp), .66, au), lerp(lerp(.245, .39, sp), .33, au), lerp(.085, .075, au));
-    U.uGrass.value.setRGB(lerp(.80, 1.0, win), lerp(.95, .80, win), lerp(.75, .82, win)); U.uWet.value = v.wet; U.uPool.value = v.pool; U.uSnow.value = v.lying; U.uTyres.value = v.tyres; U.uFrost.value = v.frost;
+    U.uGrass.value.setRGB(lerp(.80, 1.0, win), lerp(.95, .80, win), lerp(.75, .82, win)); U.uWet.value = v.wet; U.uPool.value = v.pool; U.uSnow.value = v.lying; U.uTyres.value = Math.min(.4, v.tyres); /* however hard it snows, a road is never as white as its verges */ U.uFrost.value = v.frost;
     if (wx) wx.show(w, S.cl.map((q) => q * 1.1 + .05 + dusk * .10), !live || Math.abs(ms - (info.ms || 0)) > 12e4); if (life) life.rain = w && w.raining ? w.fall : 0; U.uAir.value.setRGB(...S.cl); if (SO) SO.now({ hr, doy, deg, rain: w && w.raining ? w.fall : 0 });
     $('wx').hidden = !w; if (w) $('wx').textContent = `${Math.round(w.temp)}°, ${w.name.toLowerCase()}`;
     info = { over: v.over, dull: ss(.5, .9, v.over) * (1 - ss(.12, .45, v.sunny)), fall: v.fall || 0, ms, deg: +deg.toFixed(1), hid: +S.hid.toFixed(2), doy, hr: +hr.toFixed(2), xmas: isX, leaf: +leaf.toFixed(2), sun: +S.sun.toFixed(2), sky: v.name }; if (AR) AR.clock(info.hr);
