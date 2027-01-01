@@ -7,6 +7,13 @@ export const PULL = 10.5, BEND = 1.5; // metres a second, each second, downwards
 
 // a ramp: x, z the middle of its foot, yaw the way you ride up it, len, w, h (its rise over the ground at the lip); run and land the open ground kept clear before and after it, wide the half width of that
 // one with something to clear has also over: what it is, in words; gap: how far past the lip that begins and ends, walls and banks with it: coming down in there is a miss; wet: [from, to, height] the water in it; medal: metres for gold and silver, bronze for getting over
+// RULE: the number of the rule that decides how long a jump is. Put it up by one whenever the same go would no longer reach as far: the car on the run-up (DASH and KERB below, rides.js), PULL, BEND. If only one jump changes (its ramp, its gap), put up remade for that one in jump-picks.json instead. New medals alone change neither.
+// A best is saved as [metres, height, rule, ...bests under other rules, each as it was]. Only one made under today's rule is ever compared, counted or given a medal; another is an "old ramp" until the first landing under today's. Rule 1 is the first these jumps are published with, so no visitor has a best on any of them without a number.
+// The record also holds the twelve ramps there were before them, [metres, height] under ids no longer used: left alone, and there for the old code if it ever comes back.
+export const RULE = 1, ruleOf = (r) => RULE + (r.remade || 0);
+const kept = (all, r) => { const b = all && all[r.id]; return Array.isArray(b) ? [b.slice(0, 3), ...b.slice(3)].filter((q) => Array.isArray(q) && q[0] > 0) : []; };
+export const bestOf = (all, r) => kept(all, r).find((b) => b[2] === ruleOf(r)), oldBest = (all, r) => (bestOf(all, r) ? undefined : kept(all, r)[0]);
+export const withBest = (all, r, d, h) => { const was = bestOf(all, r) || [0, 0]; return { ...(all && typeof all === 'object' && !Array.isArray(all) ? all : {}), [r.id]: [Math.max(d, was[0]), Math.max(h, was[1] || 0), ruleOf(r), ...kept(all, r).filter((b) => b[2] !== ruleOf(r))] }; };
 export const medal = (r, d) => (!r.medal || !d ? -1 : d >= r.medal[0] ? 0 : d >= r.medal[1] ? 1 : 2);
 const place = (r, x, z) => { const s = Math.sin(r.yaw), c = Math.cos(r.yaw), dx = x - r.x, dz = z - r.z; return [-(dx * s + dz * c), dx * c - dz * s]; };
 
