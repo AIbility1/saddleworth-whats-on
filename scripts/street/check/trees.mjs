@@ -63,24 +63,24 @@ for (const [what, K_] of [['trunks standing in a', TRUNK.map((k) => 'trunk in ' 
 const few = process.env.ALL ? hits.filter((r) => score(r) > 0) : hits.slice(0, 20); console.log(`\nthe worst ${few.length}`); few.forEach((r, i) => console.log(`${pad(i + 1, 3)}. ${say(r)}`));
 console.log(`\neach kind: lowest leaf and reach, in heights of the tree: ${LEAF.map((q, i) => `${['round', 'spreading', 'tall', 'fir'][i]} ${q.low.toFixed(2)} and ${q.wide.toFixed(2)}`).join(', ')}; bare: ${BARE.slice(0, 3).map((q) => q.low.toFixed(2) + ' and ' + q.wide.toFixed(2)).join(', ')}; trunk ${STEM}`);
 
-// The counts on 1 January 2027, once plant.mjs had moved the country's trunks out of the walls. Before it there were 2455 in walls, 237 in fences and 12 in setts. The crowns are still to be done. No trunk stands in a parking bay or comes up through the tarmac of a car park: 143 and 443 did. Lower a figure when its trees are mended; never raise one without a reason beside it. In the order of KEYS
+// The counts on 1 January 2027, once plant.mjs had moved the country's trunks out of the walls. Before it there were 2455 in walls, 237 in fences and 12 in setts. The crowns are still to be done. No trunk stands in a parking bay or comes up through the tarmac of a car park: 143 and 443 did, before the car parks were put right (carparks.json). Lower a figure when its trees are mended; never raise one without a reason beside it. In the order of KEYS
 // The page gives each tree its shape and its turn by its place in the list, so building the map again changes those of every tree after the first new one, and a few counts elsewhere go up or down by one or two: look with ALL=1, then record again. plant.mjs, which moves trees and takes a few out, leaves the rest as they were
 const RECORDED = {
-  "Delph": [0, 0, 0, 0, 0, 0, 0, 0, 0, 368, 21, 104, 8, 23, 101, 1, 10, 5, 11],
-  "Greenfield": [0, 0, 0, 0, 0, 0, 0, 0, 0, 305, 12, 123, 14, 33, 68, 1, 20, 4, 3],
-  "Dovestone": [0, 0, 0, 0, 0, 0, 0, 0, 0, 97, 3, 27, 10, 1, 22, 0, 0, 6, 2],
-  "Dobcross": [0, 0, 0, 0, 0, 0, 0, 0, 0, 346, 9, 98, 11, 22, 117, 1, 13, 4, 4],
-  "Grasscroft": [0, 0, 0, 0, 0, 0, 0, 0, 0, 141, 9, 173, 6, 15, 17, 1, 36, 3, 1],
-  "Austerlands": [0, 0, 0, 0, 0, 0, 0, 0, 0, 81, 11, 125, 7, 12, 24, 0, 22, 4, 3],
-  "Lees": [0, 0, 0, 0, 0, 0, 0, 0, 0, 88, 8, 108, 15, 11, 17, 1, 16, 7, 1],
-  "Uppermill": [6, 0, 2, 0, 1, 1, 2, 0, 0, 215, 19, 80, 15, 40, 49, 1, 25, 8, 13], // the walls, building, road, lane and pavement here are the village's own trees, for the next job. Crown in a lane was 17: two trees, at 154.1,304.7 and 282,204.4, that stepped out of a wall
-  "Denshaw": [0, 0, 0, 0, 0, 0, 0, 0, 0, 119, 13, 45, 4, 12, 39, 1, 7, 2, 3],
-  "Grotton": [0, 0, 0, 0, 0, 0, 0, 0, 0, 60, 5, 74, 2, 14, 15, 0, 14, 1, 1],
-  "Diggle": [0, 0, 0, 0, 0, 0, 0, 0, 0, 72, 3, 62, 6, 15, 23, 0, 12, 3, 1], // crown in a house was 14: one tree, at -1927,662.5, that stepped out of a wall
-  "Springhead": [0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 4, 57, 5, 10, 6, 0, 8, 3, 1],
+  "Delph": [0, 0, 0, 0, 0, 0, 0, 0, 0, 366, 20, 104, 1, 23, 100, 1, 10, 0, 11],
+  "Greenfield": [0, 0, 0, 0, 0, 0, 0, 0, 0, 303, 12, 123, 4, 34, 68, 1, 20, 0, 3], // Crown in a house was 33: one tree, at 1225.3,-916.2, that stepped off a car park
+  "Dovestone": [0, 0, 0, 0, 0, 0, 0, 0, 0, 97, 3, 27, 1, 1, 22, 0, 0, 1, 2],
+  "Dobcross": [0, 0, 0, 0, 0, 0, 0, 0, 0, 346, 7, 97, 2, 22, 117, 1, 13, 0, 4],
+  "Grasscroft": [0, 0, 0, 0, 0, 0, 0, 0, 0, 141, 9, 173, 1, 15, 17, 1, 36, 0, 1],
+  "Austerlands": [0, 0, 0, 0, 0, 0, 0, 0, 0, 81, 9, 125, 2, 12, 24, 0, 23, 1, 3], // Bare boughs in a pavement were 22: one tree, at 1947.4,2544.1, that stepped off a car park
+  "Lees": [0, 0, 0, 0, 0, 0, 0, 0, 0, 89, 7, 106, 3, 11, 17, 1, 15, 0, 1], // Crown in a road was 88: one tree, at 3311.5,2914.1, that stepped off a car park
+  "Uppermill": [6, 0, 2, 0, 1, 1, 2, 0, 1, 213, 18, 80, 7, 40, 49, 1, 25, 2, 13], // the walls, building, road, lane and pavement here are the village's own trees, for the next job. Crown in a lane was 17: two trees, at 154.1,304.7 and 282,204.4, that stepped out of a wall. Its one trunk in a car park, at -79,-77.5, is the village's own too
+  "Denshaw": [0, 0, 0, 0, 0, 0, 0, 0, 0, 119, 13, 46, 3, 12, 39, 1, 7, 2, 3], // Crown in a pavement was 45: one tree, at -3067.2,4488.4, that stepped off a car park
+  "Grotton": [0, 0, 0, 0, 0, 0, 0, 0, 0, 60, 5, 74, 1, 14, 15, 0, 14, 0, 1],
+  "Diggle": [0, 0, 0, 0, 0, 0, 0, 0, 0, 71, 3, 60, 5, 15, 22, 0, 11, 2, 1], // crown in a house was 14: one tree, at -1927,662.5, that stepped out of a wall
+  "Springhead": [0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 4, 57, 0, 10, 6, 0, 8, 0, 1],
   "Castleshaw Reservoir": [0, 0, 0, 0, 0, 0, 0, 0, 0, 60, 3, 20, 0, 2, 21, 0, 2, 0, 1],
-  "Scouthead": [0, 0, 0, 0, 0, 0, 0, 0, 0, 92, 5, 19, 3, 5, 32, 0, 3, 3, 0],
-  "Lydgate": [0, 0, 0, 0, 0, 0, 0, 0, 0, 67, 4, 48, 3, 9, 12, 0, 6, 1, 2],
+  "Scouthead": [0, 0, 0, 0, 0, 0, 0, 0, 0, 92, 5, 19, 2, 5, 32, 0, 3, 1, 0],
+  "Lydgate": [0, 0, 0, 0, 0, 0, 0, 0, 0, 67, 4, 48, 2, 9, 12, 0, 6, 0, 2],
 };
 if (process.env.RECORD) { console.log('\nconst RECORDED = {\n' + Object.entries(figures).map(([v, c]) => `  ${JSON.stringify(v)}: [${KEYS.map((k) => c[k]).join(', ')}],`).join('\n') + '\n};'); process.exit(); }
 const up = []; for (const [v, c] of Object.entries(figures)) KEYS.forEach((k, i) => { const was = (RECORDED[v] || [])[i] || 0; if (c[k] > was) up.push(`${v}: ${k} ${was} before, ${c[k]} now`); });

@@ -97,6 +97,12 @@ Things in a tile's files, for whoever draws them: a building, tree, lamp, post, 
 - `check/pitch.mjs` (seconds) finds anything in the way of one, and `check/kick.mjs` (about a minute) kicks 9,000 balls on them, both from the files alone. `check/ball.mjs ADDRESS PIECE` does it in the page, on the ground, goals and ball that are really drawn.
 - In the page: `pitches.js` draws them as you come near, `flight.js` is how a ball moves, and `ball.js` is the ball, the kick, the scores and the challenges. A football or a rugby ball is kicked; a basketball is picked up, carried, dropped or shot (hold for power), and stays where it was left. All three are fetched after the first picture, the ball only near a pitch.
 
+### Where the trees stand (`around/plant.mjs`, `around/treerules.mjs`, `around/carparks.mjs`)
+
+- `node scripts/street/around/plant.mjs` (two or three minutes, `--try` writes nothing) moves every trunk out of a wall, fence, building, road or sett, and off the tarmac of a car park: at the edge on to the verge, further in into a bed of its own ground, where the bays it touches go. `build.mjs` runs it last. It changes nothing the second time. A tree it has taken out is gone from the file: to try other figures, start from the trees as the tile was built.
+- The figures are in `treerules.mjs`, which `check/trees.mjs` reads too. `carparks.json` is the outline of every car park, baked from the map by `node carparks.mjs all DOWNLOADS`.
+- **Guesses:** a tree over 10 m may move 3 m and not 2; what the survey saw under 4 m high, more than 2 m inside a car park, is taken for a van and not a tree; a bed is 3.2 m across, and trees within 8 m of each other share one.
+
 ### Golf, tennis, bowls, cricket and skating (`around/games.mjs`, `around/game-facts.json`)
 
 - `node scripts/street/around/games.mjs MAP.json SPORTS.json` takes two OpenStreetMap downloads (everything tagged `golf=*` round the two courses and the range; bowling greens, cricket grounds and nets, and the skate park) and writes `app/street/data/games.json`. With no files, as `build.mjs` runs it, it only mows the fairways and the range in a tile that has just been built.
