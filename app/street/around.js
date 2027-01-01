@@ -10,7 +10,7 @@ import { pond } from './styles.js';
 import { makeSteps } from './steps.js';
 import { byteAt, colourAt, fetchSheets, repaint } from './sheets.js';
 import { PANES, ROOM, houseStuff, makeHouses, sortHouses, unshade } from './houses.js';
-import { canalEdges, inside, bridgeAt } from './canal.js';
+import { canalEdges, inside, bridgeAt, headroom } from './canal.js';
 
 // How far below the surveyed water the canal is drawn. The survey has the water only a hand or two under the grass, which from the towpath reads as a flooded
 // lawn. The banks, bridges, locks and towpath have to stay where they are, so the water goes down: with this the stone walls stand 80 cm to a metre out of it along a pool, and more below a lock.
@@ -41,7 +41,7 @@ export async function makeAround({ piece, world, rd, scene: stage, me, U, M, ski
   // past the edge the next piece answers, if it is here
   const land = (x, z) => { if (mine(x, z)) return landIn(x, z); const t = world.at(x, z); return t ? t.landIn(x, z) : landIn(x, z); }, grid = (G, x, z) => { if (mine(x, z)) return gridIn(G, x, z); const t = world.at(x, z); return t ? t.gridIn(G, x, z) : gridIn(G, x, z); };
   const made = (x, z) => { if (!mine(x, z)) return 0; const i = clamp(Math.round(x - X0), 0, FX - 1), j = clamp(Math.round(z - Z0), 0, FZ - 1), a = colourAt(SH.G[0], i, j); return Math.max(a & 255, a >> 8 & 255, a >> 16 & 255, colourAt(SH.G[1], i, j) & 255) > 127 ? 1 : 0; };
-  canalEdges(A, { H, sink: SINK, made, inCore, land: landIn, core: (x, z) => core.surf(x, z) }); // canal.js: the stone edge, and the ground brought level with it
+  canalEdges(A, { H, sink: SINK, made, inCore, land: landIn, core: (x, z) => core.surf(x, z) }); headroom(A, landIn); // canal.js: the stone edge, and the ground brought level with it
   // a tree that the height survey saw where the aqueduct is stands beside it, on the higher bank (moved, not taken out: a tree's kind goes by its place in the list)
   for (const c of A.canal) if (c.k === 'q') { const [ax, az, bx, bz, cx, cz] = c.p, w = Math.hypot(cx - bx, cz - bz), nx = (cx - bx) / w, nz = (cz - bz) / w, L = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / L, uz = (bz - az) / L; for (let i = 0; i < A.trees.length; i += 3) { const x = A.trees[i] - ax, z = A.trees[i + 1] - az, o = x * nx + z * nz, u = x * ux + z * uz; if (o < -1.2 || o > w + 1.2 || u < -2 || u > L + 1) continue; A.trees[i] += nx * (w + 3.5 - o); A.trees[i + 1] += nz * (w + 3.5 - o); } }
   // a stream that goes under the canal goes under its banks as well, and comes out beyond them: it was painted over the towpath
