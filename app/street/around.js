@@ -10,7 +10,7 @@ import { pond } from './styles.js';
 import { makeSteps } from './steps.js';
 import { byteAt, colourAt, fetchSheets, repaint } from './sheets.js';
 import { PANES, ROOM, houseStuff, makeHouses, sortHouses, unshade } from './houses.js';
-import { canalEdges, inside, BORE, headroom } from './canal.js';
+import { canalEdges, inside, BORE, bore, headroom } from './canal.js';
 
 // How far below the surveyed water the canal is drawn. The survey has the water only a hand or two under the grass, which from the towpath reads as a flooded
 // lawn. The banks, bridges, locks and towpath have to stay where they are, so the water goes down: with this the stone walls stand 80 cm to a metre out of it along a pool, and more below a lock.
@@ -256,6 +256,7 @@ export async function makeAround({ piece, world, rd, scene: stage, me, U, M, ski
     block(ax + ux * (L - 1) / 2 + nx * wl / 2, az + uz * (L - 1) / 2 + nz * wl / 2, L - 1, 3, Math.atan2(-uz, ux)); /* nobody walks into the stone */ const U = []; for (let u = 0; u < mid - half; u += 1.5) U.push(u); for (let k = 0; k <= 16; k++) U.push(mid - half * Math.cos(k / 16 * Math.PI)); for (let u = mid + half + 1.5; u < L; u += 1.5) U.push(u); U.push(L); const o0 = -.33, o1 = wl + .33;
     for (let k = 1; k < U.length; k++) { const a = U[k - 1], b = U[k], open = Math.abs((a + b) / 2 - mid) < half, ya = open ? under(a) : foot(a), yb = open ? under(b) : foot(b); for (const [o, s] of [[o0, -1], [o1, 1]]) D.quad(at(a, o, ya), at(b, o, yb), at(b, o, top), at(a, o, top), [nx * s, 0, nz * s], [[a, ya], [b, yb], [b, top], [a, top]]); if (open) { const da = yb - ya; D.quad(at(a, o0, ya), at(b, o0, yb), at(b, o1, yb), at(a, o1, ya), [ux * da, -(b - a), uz * da], [[a, 0], [b, 0], [b, o1], [a, o1]], { ao: [.6, .6, .6, .6] }); } }
     for (const [u, s] of [[mid - half, 1], [mid + half, -1]]) D.quad(at(u, o0, foot(u)), at(u, o1, foot(u)), at(u, o1, low), at(u, o0, low), [ux * s, 0, uz * s], [[0, 0], [o1, 0], [o1, 1], [0, 1]], { ao: [.6, .6, .7, .7] }); }
+  for (const q of A.tunnels) bore(q, get('dark'), get('kerb'), low, land); // the tunnel under the High Street, and its mouths
   // Moorgate Street's bridge: an arch across the water and its bank walls, a ring of dressed stone on either face, and the parapets
   if (home && A.vault) { const V = A.vault, D = get('dark'), K = get('kerb'), N = 16, arc = (s, k) => { const [p, q] = V.ends(s), e = (p + q) / 2 - (q - p) / 2 * Math.cos(k / N * Math.PI); return [e, k % N ? V.under(e, s) : V.spring]; }, low = V.y - .6, n = V.n;
     for (const g of [-1, 1]) { const s = V.w * g, [e0, e1] = V.ends(s), F = [n[0] * g, 0, n[2] * g], face = (a, b, ya, yb, o = s, f = F) => D.quad(V.at(a, o, ya), V.at(b, o, yb), V.at(b, o, V.deck(b) + 1.05), V.at(a, o, V.deck(a) + 1.05), f, [[a, ya], [b, yb], [b, V.deck(b) + 1.05], [a, V.deck(a) + 1.05]]);
