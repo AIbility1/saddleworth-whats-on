@@ -18,6 +18,8 @@ export function makeGate({ rd, scene, cam, targets }) {
   // the first use of a program asks the graphics card what is in it, which waits for the card each time: done here one by one, or twenty new ones in one picture stop everything for a second or two
   const met = new WeakSet(), meet = async (L, ms) => { let t = performance.now(); for (const p of L) { if (met.has(p)) continue; met.add(p); p.getUniforms(); p.getAttributes(); if (performance.now() - t > ms) { await new Promise((ok) => setTimeout(ok, 12)); t = performance.now(); } } };
   const made = async (L) => { while (!L.every((p) => p.isReady())) await new Promise((ok) => setTimeout(ok, 40)); await meet(L, 4); };
+  const mine = (m) => { const L = []; for (const q of [].concat(m.material)) { const P = rd.properties.get(q).programs; if (!P) return [...rd.info.programs]; L.push(...P.values()); } return L; }; // the programs one thing is drawn with
+  const under = (m, g) => { for (let q = m; q; q = q.parent) if (q === g) return true; return false; };
   return {
     // the first picture: only what is in it is made ready, and all else waits its turn, soonest first what shares its materials with something seen
     async first(seen, bold, then, tell) { const K = new Map(), was = rd.getRenderTarget(); for (const m of seen) if (!K.has(kind(m))) K.set(kind(m), m); const L = [...K.values()]; const plain = L.filter((m) => [].concat(m.material).every(bold)); for (const [t, S] of [[targets[0], plain], [targets[1], L]]) ready1({ traverse: (f) => S.forEach(f), traverseVisible() {} }, t); rd.setRenderTarget(was);
@@ -25,10 +27,10 @@ export function makeGate({ rd, scene, cam, targets }) {
       await meet(P, 60); full = then; for (const [n, m] of K) { const e = { m, L: [], done: true, half: !plain.includes(m) }; kinds.set(n, e); if (e.half) todo.push(e); else e.m = null; } for (const o of [...scene.children]) if (!o.isLight && !o.isCamera) hold(o); },
     frame() { // before each picture
       if (fresh.length) { for (const o of fresh) hold(o); fresh = []; }
-      for (const t0 = performance.now(); todo.length && busy < 6 && performance.now() - t0 < 6;) { const E = todo.splice(0, 1), was = rd.getRenderTarget(), few = { traverse: (f) => E.forEach((e) => f(e.m)), traverseVisible() {} }; busy++; // the lights are the scene's own
+      for (const t0 = performance.now(); todo.length && (busy < 6 || todo[0].now) && performance.now() - t0 < 6;) { const E = todo.splice(0, 1), was = rd.getRenderTarget(), few = { traverse: (f) => E.forEach((e) => f(e.m)), traverseVisible() {} }; busy++; // the lights are the scene's own
         for (const t of targets) ready1(few, t); rd.setRenderTarget(was);
-        const all = made([...rd.info.programs]); // three's own waiting looks only at the last program of a material, and there is one for each target
-        Promise.race([all, new Promise((ok) => setTimeout(ok, 45000))]).catch((e) => console.error('gate', e)).then(() => { busy--; for (const e of E) { e.done = true; if (e.half) { e.half = false; const n = kind(e.m); for (const m of half) if (kind(m) === n) half.delete(m); if (!half.size && full) { full(); full = null; } } ready.push(...e.L); e.L = []; e.m = null; } }); }
+        const all = made(E.flatMap((e) => mine(e.m))); // three's own waiting looks only at the last program of a material, and there is one for each target. Its own and nobody else's: waiting for all there were kept what was near behind what was over the hill, 10 to 30 seconds on a busy computer
+        Promise.race([all, new Promise((ok) => setTimeout(ok, 45000))]).catch((e) => console.error('gate', e)).then(() => { busy--; for (const e of E) { e.done = true; if (e.half) { e.half = false; const n = kind(e.m); for (const m of half) if (kind(m) === n) half.delete(m); if (!half.size && full) { full(); full = null; } } if (e.now) ready.unshift(...e.L); else ready.push(...e.L); e.L = []; e.m = null; } }); }
       for (let room = 3e6; ready.length && room > 0;) { const h = ready.shift(); room -= bytes(h.m); show(h); } // about 3 MB at once
       if (!busy && !todo.length && !ready.length && calls.length) { for (const f of calls) f(); calls = []; } },
     all() { fresh = []; todo = []; ready = []; for (const h of [...shut]) show(h); for (const e of kinds.values()) { e.done = true; e.half = false; e.L = []; } half.clear(); }, // for the tests and for jumps: everything, now
@@ -37,6 +39,10 @@ export function makeGate({ rd, scene, cam, targets }) {
     idle: () => new Promise((ok) => { calls.push(ok); setTimeout(ok, 20000); }),
     // is all of this let in, and known here at all?
     ready(g) { for (const o of fresh) for (let q = o; q; q = q.parent) if (q === g) return false; let ok = true; g.traverse((m) => { if ((m.isMesh || m.isPoints || m.isLine || m.isSprite) && !m.layers.mask) ok = false; }); return ok; },
+    // somebody is waiting for this, or soon will be: it goes before everything else, and does not wait for a free place
+    soon(g) { for (const o of fresh) hold(o); fresh = []; const A = todo.filter((e) => e.L.some((h) => under(h.m, g))); if (!A.length) return; for (const e of A) e.now = true; todo = [...A, ...todo.filter((e) => !A.includes(e))]; },
+    // and has waited long enough: it is let in as it is
+    let(g) { this.soon(g); for (const h of [...shut]) if (under(h.m, g)) show(h); },
     // how many things within r metres are still being got ready
     near(x, z, r) { let n = fresh.length; for (const h of shut) if (!h.m.userData.off && h.m.parent && off(h.m, x, z) < r) n++; return n; },
     // what is closest is got ready first
