@@ -2,7 +2,7 @@
 // Worked out for any year. Whit Friday is the Friday after Whit Sunday, which is seven weeks after Easter. Rushcart is the second weekend after 12 August (2019, 2022, 2023 and 2026 all agree).
 // Where they stand is in data/finds.json, under days: off the road, near the middle of each place, and not the true contest field. Fetched only on those days.
 import * as T from './lib/three.street.js';
-import { dress, still, sit, walk, pack, WEAR } from './folk.js';
+import { dress, still, sit, walk, pack, WEAR, hold, EDGE } from './folk.js';
 import { lathe, ball, tube } from './tippler.js';
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), DAY = 864e5, TAU = Math.PI * 2;
 export function easter(y) { const a = y % 19, b = Math.floor(y / 100), c = y % 100, d = Math.floor(b / 4), e = b % 4, f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3), h = (19 * a + b - d - g + 15) % 30, i = Math.floor(c / 4), k = c % 4, l = (32 + 2 * e + 2 * i - h - k) % 7, m = Math.floor((a + 11 * h + 22 * l) / 451), n = h + l - 7 * m + 114; return Date.UTC(y, Math.floor(n / 31) - 1, n % 31 + 1); }
@@ -21,10 +21,10 @@ export function makeDays(kit, D) {
   // ---------- the band: nine players in a half circle and somebody to beat time
   const JACKET = { uppermill: '#2f5d8a', delph: '#7a1f2b', dobcross: '#1f3f6d', denshaw: '#5a3a78', diggle: '#1f6a4a', greenfield: '#2f7a45', grotton: '#8a2a2a', lydgate: '#6d2f5a', lees: '#a5431f', scouthead: '#c06a1f', dovestone: '#1f6f78' }, ROW = ['cornet', 'soprano', 'flugel', 'horn', 'baritone', 'eflat', 'euphonium', 'trombone', 'drum'];
   // how far in front of the player each is held, and how high
-  const HOLD = { level: [.62, 1.47, .72], up: [.30, 1.30, .72], slide: [.34, 1.62, .8], drum: [.46, 1.06, .9] }, KINDS = { cornet: 'level', soprano: 'level', flugel: 'level', trombone: 'slide', drum: 'drum' };
+  const HOLD = { level: [.62, 1.47, .72], up: [.345, 1.30, .72], slide: [.38, 1.62, .8], drum: [.60, 1.06, .9] }, KINDS = { cornet: 'level', soprano: 'level', flugel: 'level', trombone: 'slide', drum: 'drum' };
   const spotOf = (i) => { const a = (i - 4) * .36; return [Math.sin(a) * 3.2, 3.2 - Math.cos(a) * 3.2, -a * .8]; }; let band = null, players = null;
   const horns = (w, up) => { if (band && band.at === w) return band; if (band) { scene.remove(band); band.geometry.dispose(); } const L = ROW.map((k, i) => { const [x, z, yaw] = spotOf(i), h = KINDS[k] || 'up', [f, y, s] = HOLD[h], g = join(MAKE[k]()); g.scale(s, s, s); return [g, x + Math.sin(yaw) * f, y + up(x, z), z + Math.cos(yaw) * f, yaw - Math.PI / 2]; }); band = many(gather(L), paint, 1); band.count = 1; band.at = w; return band; };
-  const POSE = { level: [-1.15, .12, -1.25, -.35], up: [-.75, .16, -1.35, -.35], slide: [-1.25, .10, -1.15, -.3], drum: [-.85, .35, -.7, -.1] };
+  const POSE = { level: [-1.15, .12, -1.25, -.35], up: [-.75, .16, -1.35, -.35], slide: [-1.25, .10, -1.15, -.3], drum: [-.95, .42, -.45, -.1] };
   function play9(w, t) { const [X, Z] = w.at, Y = surf(X, Z), c = Math.cos(w.yaw), s = Math.sin(w.yaw), up = (x, z) => { const y = surf(X + x * c + z * s, Z - x * s + z * c); return Number.isFinite(y) ? clamp(y - Y, -.8, .8) : 0; }, m = horns(w, up); m.visible = true; put(m, 0, X, Y, Z, w.yaw, 0, 1, '#ffffff'); m.instanceMatrix.needsUpdate = m.instanceColor.needsUpdate = true;
     if (!players || players.id !== w.place) { const J = JACKET[w.place] || '#7a1f2b'; players = { id: w.place, L: [...ROW.map(() => suit(J, '#17181d')), suit('#17181d', '#17181d')] }; }
     ROW.forEach((k, i) => { const [x, z, yaw] = spotOf(i), b = POSE[KINDS[k] || 'up'], sway = Math.sin(t * 3.4 + i) * .02, hit = k === 'drum' ? Math.max(0, Math.sin(t * 5.4)) * .5 : 0; person(players.L[i], X + x * c + z * s, Y + up(x, z), Z - x * s + z * c, w.yaw + yaw, { ll: [0, .02], rl: [0, .02], la: [b[0], b[1], b[2], b[3]], ra: [b[0] - hit * .3, b[1] + hit, b[2] + (k === 'trombone' ? Math.sin(t * 2.7) * .4 : 0), -b[3]], lean: sway, look: 0, nod: 0 }); });
@@ -49,8 +49,8 @@ export function makeDays(kit, D) {
     if (d < 16 && !play.has('rushcart')) { play.unlock('rushcart'); play.toast('The Rushcart: rushes stacked thirteen feet high, once brought to strew on the church floor, and a man on top to keep it steady.'); }
     cart.visible = hats.visible = true; put(cart, 0, X, Y, Z, s.yaw, 0, 1, '#ffffff'); cart.instanceMatrix.needsUpdate = cart.instanceColor.needsUpdate = true;
     return () => { let k = 0; const one = (l, x, y, z, yaw, p) => { let [u, w2] = at(x, z); [u, w2] = aside(u, w2); person(l, u, y, w2, s.yaw + yaw, p); const up = l.h * 1.76 + (p.lift || 0) - .10; put(hats, k++, u, y + up, w2, s.yaw + yaw, 0, 1, '#ffffff'); };
-      one(team[0], 0, Y + 3.27, .1, 0, { ...sit(t, .4), ra: [-2.6 + Math.sin(t * 3) * .25, .3, -.3], la: [-.6, .5, -.5] });
-      for (let i = 0; i < 6; i++) { const x = i % 2 ? .95 : -.95, z = 2.7 + Math.floor(i / 2) * 1.6, [u, w2] = at(x, z); one(team[1 + i], x, surf(u, w2), z, 0, { ...still(t, i * .16), la: [-.55, .1, -.9, -.1], ra: [-.55, .1, -.9, .1] }); }
+      one(team[0], 0, Y + 3.315, .32, 0, { ...sit(t, .4), ll: [-1.22, .55, 0], rl: [-1.16, .5, 0], ra: [-2.6 + Math.sin(t * 3) * .25, .3, -.3], la: [-.6, .5, -.5] });
+      for (let i = 0; i < 6; i++) { const x = i % 2 ? .95 : -.95, z = 2.2 + Math.floor(i / 2) * 1.6, [u, w2] = at(x, z), y = surf(u, w2), l = team[1 + i], p = { ...still(t, i * .16), la: [-.1, .1, -1.1], ra: [-.1, .1, -1.1] }; for (const e of [1, -1]) hold(p, e, [e * .19, clamp(Y + .975 - y, .7, 1.25) / l.h, .40 / l.h], EDGE); /* behind the bar, with both hands on it */ one(l, x, y, z, 0, p); }
       // eight of them dance, four facing four: a step and a hop, and the sticks meet on the fourth beat
       for (let i = 0; i < 8; i++) { const side = i % 2 ? 1 : -1, bar = t * .42, near = .5 - .5 * Math.cos(bar * TAU), x = -4.4 + side * (1.35 - near * .55), z = .2 + Math.floor(i / 2) * 1.35, [u, w2] = at(x, z), y = surf(u, w2), hop = Math.abs(Math.sin(t * 5.3 + (i % 4) * .05)); one(team[7 + i], x, y + hop * .10, z, side > 0 ? -Math.PI / 2 : Math.PI / 2, { ...walk(t * 1.32 + i * .02, 1.1), la: [-.5 - hop * .5, .25, -.8], ra: [-1.9 - near * .5, .1, -.6], lift: 0 }); }
       hats.count = k; hats.instanceMatrix.needsUpdate = hats.instanceColor.needsUpdate = true; }; }
