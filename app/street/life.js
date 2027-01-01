@@ -5,6 +5,7 @@ import { makePeople } from './people.js';
 import { makeBeasts } from './beasts.js';
 import { makeCars } from './cars.js';
 import { makeTraffic } from './traffic.js';
+import { SPOKEN } from './joints.js';
 import { clock, parseHours, status } from './hours.js';
 export { parseHours, status };
 const $ = (i) => document.getElementById(i), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t;
@@ -87,7 +88,7 @@ export async function makeLife(X) {
   function chalk(b, head, lines, foot) { const key = head + lines.join() + foot; if (b.key === key) return; b.key = key; const q = b.c.getContext('2d'); q.fillStyle = '#20231f'; q.fillRect(0, 0, 384, 600); q.strokeStyle = '#d9b36a'; q.lineWidth = 5; q.strokeRect(14, 14, 356, 572); q.textAlign = 'center'; q.fillStyle = '#ffd98a'; q.font = 'bold 40px Georgia, serif'; let y = 72; for (const l of wrap(q, head, 330, 2)) { q.fillText(l, 192, y); y += 44; } y += 10; for (const [i, s] of lines.entries()) { q.fillStyle = i % 2 ? '#e9e4d6' : '#ffffff'; q.font = '27px Georgia, serif'; for (const l of wrap(q, s, 320, 2)) { if (y > 520) break; q.fillText(l, 192, y); y += 33; } y += 16; } q.fillStyle = '#ffd98a'; q.font = 'italic 25px Georgia, serif'; q.fillText(foot, 192, 562); b.tx.needsUpdate = true; }
   // a free bit of ground outside a door
   function spotBy(p, along, out0, need) { const t = [p.n[1], -p.n[0]]; for (let o = out0; o < out0 + 9; o += .4) for (const s of [0, .8, -.8, 1.6, -1.6, 2.4, -2.4]) { const x = p.d[0] + p.n[0] * o + t[0] * (along + s), z = p.d[1] + p.n[1] * o + t[1] * (along + s); if (room(x, z) < need) continue; const q = z - yc(x), kb = kerbs(x); if (q > kb[0] - .4 && q < kb[1] + .32) continue; return [x, z]; } return null; }
-  const stand = (p, side, al) => { { const s = [al, al * 2, al * 2.8, -al * 2, -al * 2.8].map((k) => spotBy(p, k, .9, .5)).find((q) => q && !boards.some((b) => Math.hypot(b.g.position.x - q[0], b.g.position.z - q[1]) < 1.1)); if (!s) return; const b = board(p, side); b.g.position.set(s[0], surf(s[0], s[1]), s[1]); b.g.rotation.y = p.yaw; } };
+  const stand = (p, side, al) => { { const s = [al, al * 2, al * 2.8, -al * 2, -al * 2.8, -al, al * 3.6, -al * 3.6].map((k) => spotBy(p, k, .9, .5)).find((q) => q && !SPOKEN.some(([x, z, r]) => Math.hypot(x - q[0], z - q[1]) < r) && !boards.some((b) => Math.hypot(b.g.position.x - q[0], b.g.position.z - q[1]) < 1.1)); if (!s) return; const b = board(p, side); b.g.position.set(s[0], surf(s[0], s[1]), s[1]); b.g.rotation.y = p.yaw; } };
   for (const p of places) { p.yaw = Math.atan2(p.n[0], p.n[1]); stand(p, 'event', 1.5); }
   const dishesOf = (p) => (p.food ? p.food.dishes.filter((d) => !/^(Sides|Sauces|Children|Bread)$/.test(d.section || '')) : []);
 
