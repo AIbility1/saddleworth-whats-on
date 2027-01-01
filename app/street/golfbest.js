@@ -12,5 +12,11 @@ export const withHole = (saved, course, n, s) => { const d = plain(saved), holes
 export const withRound = (saved, course, round) => { const d = plain(saved), was = bestRound(d, course); return was && was.s <= round.s ? d : { ...d, rounds: { ...plain(d.rounds), [course]: round } }; };
 // whether a hole has been finished on this phone yet, in the game as it is now
 export const begun = (saved) => Object.values(plain(plain(saved).holes)).some((c) => Object.values(plain(c)).some(shots));
+// a best, and the ground it was made on
+const withGround = (r) => `${r.s}${typeof r.ground === 'string' ? `, ${r.ground}` : ''}`;
 // what is said of a course, or nothing
-export const told = (saved, course) => { const r = bestRound(saved, course), old = plain(plain(saved).best)[course]; return r ? `best ${r.s}${typeof r.ground === 'string' ? `, ${r.ground}` : ''}` : shots(old) ? `old game: best ${old}` : ''; };
+export const told = (saved, course) => { const r = bestRound(saved, course), old = plain(plain(saved).best)[course]; return r ? `best ${withGround(r)}` : shots(old) ? `old game: best ${old}` : ''; };
+// so many shots against par
+export const over = (n) => (n === 0 ? 'level par' : n > 0 ? `${n} over` : `${-n} under`);
+// what the card at the end of a round says over its table, in two lines short enough for a phone: the round against par; the ground, and the round against the best there was before it (bestRound, or null)
+export const ended = (was, { s, ground }, par) => [`${s} shots, ${over(s - par)}${s === par ? '' : ' par'}`, `${ground[0].toUpperCase()}${ground.slice(1)} ground · ${!was ? 'your best, the one to beat' : s < was.s ? `your best yet (was ${withGround(was)})` : s === was.s ? `equals your best (${withGround(was)})` : `your best is ${withGround(was)}`}`];
