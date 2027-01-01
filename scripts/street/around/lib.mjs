@@ -12,7 +12,7 @@ const near = (b) => { let a = [1e9, -1e9, 1e9, -1e9]; for (const [la, lo] of [[b
 for (const f of osmFiles()) { const b = bounds(f); if (b && !near(b)) continue; for (const e of JSON.parse(fs.readFileSync(f)).elements) { const M = { node: N, way: W, relation: R }[e.type], old = M.get(e.id); if (!old || (e.version || 0) > (old.version || 0)) M.set(e.id, e); } }
 // ---- what we know better than the map (see README): the files of every area are read, so two tiles that touch are told the same
 export const FACTS = { buildings: new Map(), zones: [], roads: new Map(), poles: {} };
-const dir = new URL('./facts/', import.meta.url), list = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /^[a-z][\w-]*\.json$/.test(f) && f !== 'homes.json').sort() : [], drop = (id) => { W.delete(+id); if (N.has(+id)) N.get(+id).tags = {}; };
+const dir = new URL('./facts/', import.meta.url), list = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /^[a-z][\w-]*\.json$/.test(f) && f !== 'homes.json' && f !== 'history.json')/* the cards: no facts for the map, and a file more here renumbers the houses added after it */.sort() : [], drop = (id) => { W.delete(+id); if (N.has(+id)) N.get(+id).tags = {}; };
 list.forEach((f, a) => { const F = JSON.parse(fs.readFileSync(new URL(f, dir)));
   for (const [id, t] of Object.entries(F.tags || {})) { const w = W.get(+id) || N.get(+id); if (!w) continue; w.tags = { ...(w.tags || {}) }; for (const [k, v] of Object.entries(t)) if (k !== 'src' && k !== 'note') { if (v === null) delete w.tags[k]; else w.tags[k] = String(v); } }
   for (const id of F.skip || []) drop(id);
