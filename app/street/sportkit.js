@@ -1,7 +1,7 @@
 // What the ball and all the other games share: messages, progress, sounds, the big button for the thumb, the bar that shows power and timing, a line of dots,
 // a figure for whoever is on the other side, and keeping balls off people. Fetched with the first pitch, green or tee you come near.
 import * as T from './lib/three.street.js';
-import { dress, pack, reach } from './folk.js';
+import { dress, pack, reach, GRIP } from './folk.js';
 export const $ = (i) => document.getElementById(i), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), D = Math.PI / 180, wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
 // ---------- messages, progress and sound: the game's own (play.js) when it is there, and a plain stand-in when it is not
@@ -69,7 +69,7 @@ let ST = null; export function sticks() { if (ST) return ST; const el = $('stick
 // ---------- somebody to play against or bowl at you: drawn as the map's own people are (folk.js), dressed for the game, stood where the game says. kit is the colour of the top and of the legs. yaw 0 looks to +z, as the map's people do
 export function figure(k = 3, kit = null, bare = false) { const life = (window.STREET || {}).life, stand = () => ({ ll: [0, 0, 0], rl: [0, 0, 0], la: [0, .1, -.2], ra: [0, .1, -.2], lean: 0, lift: 0 }), look = { ...dress(chance(k * 7919 + 11), { temp: bare ? 22 : 15 }, 'runner'), h: 1, girth: 1, ...(kit ? { coat: pack(kit[0]), legs: pack(kit[1]) } : {}) }, A = { at: { x: 0, z: 0, yaw: 0 }, g: new T.Group(), lamps: [], notes: [], game: true }, id = 'game ' + k + Math.random(); let now = stand(); A.cast = { forEach() { const p = A.g.position, m = window.STREET.me; life.folk.person(look, p.x, p.y, p.z, A.g.yaw, now, Math.hypot(p.x - m.x, p.z - m.z)); life.folk.shadow(p.x, p.y, p.z, A.g.yaw, 1.75, .001); } }; /* life.js draws whoever is in its acts by asking each to draw itself */ if (life) life.acts.set(id, A);
   const arm = (x, y, z, s) => { const P = reach(now, x, y, z, s), c = Math.cos(A.g.yaw), q = Math.sin(A.g.yaw); return new T.Vector3(A.at.x + P[0] * c + P[2] * q, A.g.position.y + P[1], A.at.z - P[0] * q + P[2] * c); };
-  return { set(x, y, z, yaw, pose) { now = pose || now; A.g.yaw = yaw; A.at.x = x; A.at.z = z; A.g.position.set(x, y, z); A.g.visible = true; }, hand: (s = -1) => [arm(.235, .845, .035, s), arm(.215, .98, .03, s)], hide() { A.g.visible = false; }, drop() { if (life) life.acts.delete(id); } }; } // hand: the palm, and the wrist above it: a bat or a racket points from the second to the first
+  return { set(x, y, z, yaw, pose) { now = pose || now; A.g.yaw = yaw; A.at.x = x; A.at.z = z; A.g.position.set(x, y, z); A.g.visible = true; }, hand: (s = -1) => [arm(...GRIP, s), arm(GRIP[0], GRIP[1] + .078, GRIP[2] - .104, s)], hide() { A.g.visible = false; }, drop() { if (life) life.acts.delete(id); } }; } // hand: the inside of the palm, and the heel of it: a racket lies across the hand from the second to the first
 
 // ---------- looking after a ball: the eye turns to it, and narrows as it goes away so it can still be seen. Nothing here moves the walker
 export function watch(cam) { let look = null, fov = 0; const v = new T.Vector3(); return { free() { look = null; if (fov) { cam.fov = fov; cam.updateProjectionMatrix(); fov = 0; } },
