@@ -25,10 +25,10 @@ export function makeAurora({ T, U, cam, axis, post, now, night, parts, info, lam
     float hs(float n){n=fract(n*.1031);n*=n+33.33;n*=n+n;return fract(n);}
     float n1(float x){float i=floor(x),f=x-i;f=f*f*(3.-2.*f);return mix(hs(i+100.),hs(i+101.),f);}
     float rn(float x,float p){float i=floor(x),f=x-i;f=f*f*(3.-2.*f);return mix(hs(mod(i,p)+7.),hs(mod(i+1.,p)+7.),f);}
-    // the cloud that hangs in front of them: the same sums as the sky's own in styles.js (skyAt), which has to be followed here if it changes
+    // the cloud that hangs in front of them: the same sums as the sky's own in styles.js (skyAt), which has to be followed here if it changes. That sky keeps a bank of cloud due north on the clearest night, so then it is thin and they shine through it
     float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
     float ns(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
-    float cloud(vec3 v){vec2 p=v.xz/(max(v.y,0.)+.16);p=mat2(.8,.6,-.6,.8)*(p*.9+.9*vec2(ns(p*.6+3.),ns(p*.6+11.)));float n=ns(p)*.5+ns(p*2.1+3.)*.28+ns(p*4.3+7.)*.14+ns(p*8.7+1.)*.08,th=mix(.60,.36,uWx.x);return max(smoothstep(.0025,.013,uFog),min(1.,1.1*smoothstep(th,th+.07,n)*smoothstep(.015,.10,v.y)));}
+    float cloud(vec3 v){vec2 p=v.xz/(max(v.y,0.)+.16);p=mat2(.8,.6,-.6,.8)*(p*.9+.9*vec2(ns(p*.6+3.),ns(p*.6+11.)));float n=ns(p)*.5+ns(p*2.1+3.)*.28+ns(p*4.3+7.)*.14+ns(p*8.7+1.)*.08,th=mix(.60,.36,uWx.x);return max(smoothstep(.0025,.013,uFog),mix(.32,1.,smoothstep(.03,.35,uWx.x))*min(1.,1.1*smoothstep(th,th+.07,n)*smoothstep(.015,.10,v.y)));}
     // one curtain: where its foot is, how tall its rays stand, and what is seen of it here. x: along it, h: height in the sky. Gives light in rgb
     vec3 curtain(float x,float h,float foot,float tall,float s,float red){float y=uAt+s*13.;
       foot+=.050*(n1(x*1.7+y+uNow*.016)-.5)+.014*sin(x*6.+y+uNow*.045);if(h<foot-.03)return vec3(0.);
