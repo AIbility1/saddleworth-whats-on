@@ -24,7 +24,7 @@ vec3 sky(vec3 r){return mix(uLo,uHi,smoothstep(-.12,.2,r.y));}
 void main(){vec3 V=normalize(cameraPosition-vP),N=normalize(vN);float c=clamp(dot(N,V),0.,1.),f=pow(1.-c,2.1);
 if(vB.y>0.){float h=N.y*.5+.5;float q=sin(N.x*9.+vB.x*50.)*.08+sin(N.z*11.)*.07;if(h+q>1.05-vB.y*1.15)discard;}
 float t=uT*.35+vB.x*30.,sw=sin(N.x*3.1+t+sin(N.y*4.+t*.7)*1.1)*.5+sin(N.z*4.3-t*.8+N.y*2.)*.35,th=1.15+.75*(-N.y)+.28*sw;
-vec3 film=.5+.5*cos(6.2832*(th*(1.25+.9*f)+vec3(0.,.33,.67)));film=mix(vec3(1.),film*1.35,.74);
+vec3 film=.5+.5*cos(6.2832*(th*(1.25+.9*f)+vec3(0.,.33,.67)));film=mix(vec3(1.),film*1.3,.60);
 vec3 N2=2.*c*V-N,r1=reflect(-V,N),r2=reflect(-V,N2);
 float band=smoothstep(.02,.55,f),al=.05+.80*band*(.6+.4*smoothstep(1.,.75,f));
 vec3 col=(sky(r1)*.75+sky(r2)*.35)*film*al*uDay;
