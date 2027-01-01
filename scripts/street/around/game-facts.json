@@ -39,9 +39,10 @@
   "fishing": [
     {"id":"ward-lane","name":"Ward Lane","place":"Diggle","at":[-1836.6,468.7],"facing":[-0.06,-1],"water":"diggle","cast":5.2,"sure":"just below Ward Lane bridge, where the council’s stretch begins"},
     {"id":"wool-road","name":"Wool Road","place":"Dobcross","at":[-647.8,605.4],"facing":[-0.08,1],"water":"canal","cast":5.8,"sure":"the wide water by the viaduct"},
+    {"id":"uppermill-tame","name":"River Tame","place":"Uppermill","at":[-14.9,169.7],"facing":[-0.61,-0.79],"water":"river","cast":5.2,"sure":"the bank between the towpath and the river, open ground, upstream of the fish kill of August 2026; below Delph, where the surveys counted most trout, the map has no river surface yet, only a painted line"},
     {"id":"hall-lock","name":"Below Hall Lock","place":"Greenfield","at":[991.3,-179.1],"facing":[0.17,-0.99],"water":"canal","cast":6.4,"sure":"the long pound"},
-    {"id":"friezland","name":"The long pound","place":"Friezland","at":[1768.8,138.5],"facing":[-0.63,0.77],"water":"friezland","cast":5.8,"sure":"inside the council’s stretch; no source names its fish, so only what is given both above and below"},
-    {"id":"gas-work","name":"Below Gas Work Lock","place":"On the way to Mossley","at":[2864.7,154.8],"facing":[-0.25,-0.97],"water":"mossley","cast":5.6,"sure":"inside the council’s stretch; fish from old match reports at Mossley"},
+    {"id":"friezland","name":"The long pound","place":"Friezland","at":[1768.8,138.5],"facing":[-0.63,0.77],"water":"canal","cast":5.8,"sure":"inside the council’s stretch; the fish are the canal’s own, carp among them"},
+    {"id":"gas-work","name":"Below Gas Work Lock","place":"On the way to Mossley","at":[2864.7,154.8],"facing":[-0.25,-0.97],"water":"canal","cast":5.6,"sure":"inside the council’s stretch; the fish are the canal’s own"},
     {"id":"tanners-dam","name":"Tanners Dam","place":"Greenfield","at":[1290.9,-1578.2],"facing":[0.64,-0.77],"water":"tanners","cast":6.4,"sure":"the lake is the one 180 m south of the mill, taken from where the mill stands; Diggle Angling Club, members only"}
   ]
 }
