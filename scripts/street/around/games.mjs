@@ -20,6 +20,7 @@ for (const c of F.range) out.range.push({ id: c.id, n: c.name, p: c.place, edge:
 for (const c of F.bowls) { const P = c.level || way(c.way), m = mid(P); let r = 1e9; P.forEach((p, i) => { const q = P[(i + 1) % P.length], ex = q[0] - p[0], ez = q[1] - p[1]; r = Math.min(r, Math.abs((m[0] - p[0]) * ez - (m[1] - p[1]) * ex) / Math.hypot(ex, ez)); }); out.bowls.push({ id: c.id, n: c.name, p: c.place, x: r1(m[0]), z: r1(m[1]), r: r1(r), edge: flat(P) }); }
 for (const c of F.cricket) { const m = mid(way(c.way)), q = { id: c.id, n: c.name, p: c.place, x: r1(m[0]), z: r1(m[1]) }; if (c.nets) q.nets = box(way(c.nets)); out.cricket.push(q); }
 for (const c of F.skate) out.skate.push({ id: c.id, n: c.name, p: c.place, ...box(way(c.way)), edge: flat(way(c.way)) });
+out.chess = F.chess.map((c) => ({ id: c.id, n: c.name, p: c.place, x: c.at[0], z: c.at[1], f: c.facing })); // after the rest, which are read from the map
 fs.writeFileSync(path.join(data, 'games.json'), JSON.stringify(out).replace(/\{"(id|n)":/g, '\n{"$1":') + '\n'); console.log('games.json', fs.statSync(path.join(data, 'games.json')).size, 'bytes'); for (const k of ['bowls', 'cricket', 'skate']) for (const q of out[k]) console.log(k, q.id, q.x, q.z, q.r || '', q.nets ? JSON.stringify(q.nets) : '');
 right();
 
