@@ -14,21 +14,21 @@
       ["The Bowl", 138, 3, 16], ["Hawtree", 307, 4, 14], ["Dog-Leg", 454, 4, 2], ["Wharmton", 328, 4, 4], ["Aliss's Choice", 473, 5, 18], ["The Pond", 156, 3, 8], ["Thro' The Gap", 310, 4, 10], ["Tight'n", 342, 4, 6], ["Mountain Ash", 456, 5, 12]] }
   ],
   "range": [{ "id": "grains-range", "name": "Driving range", "place": "Grains Bar", "way": 1545958263, "shed": [-477.5, 4403], "bays": 12, "yards": 200, "from": ["osm", "council", "chronicle2015"] }],
-  "tennis": [{ "name": "Churchill", "near": [708, -202], "id": "churchill-tennis", "place": "Uppermill" }, { "name": "Tame Valley Tennis and Squash Club", "near": [1325, -472], "id": "tame-valley", "place": "Greenfield" }, { "name": "Saddleworth Cricket, Bowling and Tennis Club", "near": [2320, 187], "id": "saddleworth-tennis", "place": "Greenfield" }, { "name": "The court by the cricket ground", "near": [-1305, 1503], "id": "delph-tennis", "place": "Delph" }],
+  "tennis": [{ "name": "Churchill", "near": [708, -202], "id": "churchill-tennis", "place": "Uppermill" }, { "name": "Tame Valley Tennis and Squash Club", "near": [1325, -472], "id": "tame-valley", "place": "Greenfield" }, { "name": "Saddleworth Cricket, Bowling & Tennis Club", "near": [2320, 187], "id": "saddleworth-tennis", "place": "Greenfield" }, { "name": "The court by the cricket ground", "near": [-1305, 1503], "id": "delph-tennis", "place": "Delph" }],
   "bowls": [
-    { "way": 518105311, "id": "uppermill-bowls", "name": "Uppermill bowling green", "place": "Uppermill" },
-    { "way": 316892215, "id": "friezland-bowls", "name": "Friezland bowling green", "place": "Greenfield" },
-    { "way": 518004226, "id": "friezland-bowls-2", "name": "Friezland second green", "place": "Greenfield" },
-    { "way": 517999117, "id": "saddleworth-bowls", "name": "Saddleworth Cricket, Bowling and Tennis Club", "place": "Greenfield", "from": "camra.org.uk: Calf Lane, Friezland" },
-    { "way": 912939648, "id": "diggle-bowls", "name": "Diggle bowling green", "place": "Diggle", "sure": "the map gives no name" },
-    { "way": 361071173, "id": "dobcross-bowls", "name": "Dobcross bowling green", "place": "Dobcross", "sure": "the map gives no name" },
-    { "way": 727338521, "id": "delph-bowls", "name": "Delph and Dobcross bowling green", "place": "Delph" },
-    { "way": 436511181, "id": "springhead-bowls", "name": "Springhead Liberal green", "place": "Springhead" }
+    { "way": 518105311, "id": "uppermill-bowls", "name": "Uppermill Bowling Club", "place": "Uppermill", "from": "saddind.co.uk/tag/bowling" },
+    { "way": 316892215, "id": "friezland-bowls", "name": "Friezland Bowling Club", "place": "Greenfield", "from": "saddind.co.uk/tag/bowling" },
+    { "way": 518004226, "id": "friezland-bowls-2", "name": "Friezland Bowling Club, second green", "place": "Greenfield" },
+    { "way": 517999117, "id": "saddleworth-bowls", "name": "Saddleworth Cricket, Bowling & Tennis Club", "place": "Greenfield", "from": "the club's own pages, clubspark.lta.org.uk/SaddleworthCricketBowlingTennisClub; Calf Lane" },
+    { "way": 912939648, "id": "diggle-bowls", "name": "Diggle Bowling Club", "place": "Diggle", "from": "oldham-chronicle.co.uk 51441: at Ward Lane" },
+    { "way": 361071173, "id": "dobcross-bowls", "name": "Dobcross Bowling Club", "place": "Dobcross", "level": [[-498.3, 1008.3], [-524, 1008.3], [-524, 982.5], [-520.5, 981.3], [-507.1, 981.5], [-495, 982.5], [-495.6, 992]], "why": "the map's outline laps over the bank: a metre down it on the east, half a metre up it on the west. This is the part the height survey has level", "from": "saddind.co.uk/tag/bowling; the green is at Dobcross Band Club, Platt Lane" },
+    { "way": 727338521, "id": "delph-bowls", "name": "Delph Bowling Club", "place": "Delph", "from": "saddind.co.uk/tag/bowling; the green is at Delph & Dobcross Cricket & Bowling Club" },
+    { "way": 436511181, "id": "springhead-bowls", "name": "Springhead Sports & Social Club", "place": "Springhead", "from": "camra.org.uk/pubs/152623: the old Liberal Club, with a crown green" }
   ],
   "cricket": [
     { "way": 27170635, "nets": 1227398663, "id": "uppermill-cricket", "name": "Uppermill Cricket Club", "place": "Uppermill" },
     { "way": 82287233, "nets": 1268239170, "id": "greenfield-cricket", "name": "Greenfield Cricket Club", "place": "Greenfield" },
-    { "way": 85392386, "nets": 1227759744, "id": "saddleworth-cricket", "name": "Saddleworth Cricket, Bowling and Tennis Club", "place": "Greenfield" },
+    { "way": 85392386, "nets": 1227759744, "id": "saddleworth-cricket", "name": "Saddleworth Cricket, Bowling & Tennis Club", "place": "Greenfield" },
     { "way": 1062963895, "id": "delph-cricket", "name": "Delph and Dobcross Cricket Club", "place": "Delph" },
     { "node": 3629392640, "way": 478410573, "id": "friarmere-cricket", "name": "Friarmere Cricket Club", "place": "Denshaw" },
     { "way": 250700236, "id": "springhead-cricket", "name": "Springhead cricket ground", "place": "Springhead" },
