@@ -28,7 +28,7 @@ Not modelled by hand: anything outside the centre. The country round it is built
 - `look.js`: how light becomes a picture. The camera curve is used on every screen. Computers also get soft shade in corners and under things, a slight glow and faint grain. Add `?fine=1` or `?fine=0` to the address to force those on or off. It also draws the leaves on hedges and baskets.
 - `weather.js`: fetches the weather from Open-Meteo and draws rain and snow: three days back and a week ahead from the forecast, and earlier days from their record of past forecasts, asked for only when somebody picks one. Other dates, or no internet, get an ordinary sky for the time of year and no weather label.
 - `climate.js`: the sums. Sun and moon positions, how much sunlight the record says got through, how wet the ground still is, frost, lying snow, mist, and the words on the label. No drawing, so `node scripts/street/test-climate.mjs` can check it against real days.
-- `sky.js`: sky colours, three heights of cloud, the moon, sunlight and moonlight, exposure through the day. `stars.js`: the bright stars in their real places. `air.js`: haze, fog, mist and passing cloud shadows, shared by everything drawn. `damp.js`: what wet, frost and snow do to the ground.
+- `sky.js`: sky colours, three heights of cloud, the moon, sunlight and moonlight, exposure through the day. `stars.js`, `heavens.js`, `moon.js`: the night sky (see "The night sky"). `air.js`: haze, fog, mist and passing cloud shadows, shared by everything drawn. `damp.js`: what wet, frost and snow do to the ground.
 
 Weather, for anyone changing the street:
 
@@ -260,6 +260,15 @@ Built one at a time from facts, in place of the general rule for houses. Heights
 Sources: British Listed Buildings and Historic England list entries 1162501, 1067427, 1356384, 1163181, 1356716, 1467726; the listed-building points at planning.data.gov.uk (Open Government Licence v3.0); Wikipedia, "Listed buildings in Saddleworth"; Geograph photographs 3421140, 2670482, 2433032, 2669873, 483904, 5789799, 2379231, 3541445, 2366848, 8268119, 3841029, 948649, 268972, 5970427, 2670539, 2670537 and 6275726 (CC BY-SA 2.0), for reference only.
 
 `tidy.js` takes up pavement, kerbs and yellow lines that the model left lying across a side road. It goes by the ground plan, so a stray one is mended by painting that spot as road in `ground1.png`.
+
+## The night sky (`stars.js`, `heavens.js`, `moon.js`, `data/stars.gz`)
+
+- **Stars:** the 1,609 real ones down to magnitude 5.25 that rise over Saddleworth, with their own brightness and colour, 8 KB, fetched the first time it gets dark. `node scripts/street/stars.mjs hygdata_v41.csv` packs them from the HYG star database 4.1 (<https://www.astronexus.com/projects/hyg>, CC BY-SA 4.0: credited in Help, and our packed file is open under the same licence). The Yale Bright Star Catalogue was not used: NASA's page about it says its copyright is unsettled.
+- **How many show:** to magnitude 5.4 on a dark moor, 3.9 under street lamps or a full moon, none through cloud. The three numbers are at the top of `stars.js`. The lamps are the map's own, read where you stand.
+- **Planets:** Venus, Mars, Jupiter and Saturn, worked out in `heavens.js` from JPL's rounded orbits (<https://ssd.jpl.nasa.gov/planets/approx_pos.html>).
+- **The Milky Way** is made up in its detail and true in its place. It shows only on a clear night with no moon, away from lamps.
+- **The moon** is drawn 1.7 degrees across, a little over three times life. At true size it is five dots wide on a phone. Its place, phase, tilt and dark seas are true.
+- `node scripts/street/check/stars.mjs` sets the moon, four stars and the planets against the United States Naval Observatory's almanac at seven moments of 2027, in under a second. Run it after touching any of these files.
 
 ## The look: railway poster
 

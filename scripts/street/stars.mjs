@@ -1,0 +1,12 @@
+// Packs the real stars for app/street/stars.js: every star that rises over Saddleworth, down to about the faintest the eye sees from a dark moor.
+//   node scripts/street/stars.mjs hygdata_v41.csv      writes app/street/data/stars.gz
+// From the HYG star database 4.1 (astronexus.com, CC BY-SA 4.0), which draws on the Hipparcos satellite's measurements. The packed file is open under the same licence.
+// Places are moved on from the year 2000 to 2027: the sky slides a third of a degree in that time. Brightest first, so the page can stop early.
+// Six runs of bytes, one byte a star in each: hours (low, high), height above the equator (low, high), brightness, colour.
+import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib';
+const FAINT = 5.25, LOWEST = -35, R = Math.PI / 180, rows = fs.readFileSync(process.argv[2], 'utf8').split(/\r?\n/), cut = (l) => (l.match(/("[^"]*"|[^,]*)(,|$)/g) || []).map((v) => v.replace(/,$/, '').replace(/"/g, '')), head = cut(rows[0]), at = Object.fromEntries(head.map((h, i) => [h, i]));
+const T = .27, zeta = 2306.2181 * T / 3600 * R, z = 2306.2181 * T / 3600 * R, th = 2004.3109 * T / 3600 * R; // precession, 27 years of it
+const S = []; for (const l of rows.slice(1)) { const v = cut(l), mag = +v[at.mag]; if (!v[at.mag] || mag > FAINT || mag < -2) continue; let ra = +v[at.ra] * 15 * R, de = +v[at.dec] * R; de += +v[at.pmdec] * 27 / 36e5 * R; ra += +v[at.pmra] * 27 / 36e5 * R / Math.cos(de);
+  const A = Math.cos(de) * Math.sin(ra + zeta), B = Math.cos(th) * Math.cos(de) * Math.cos(ra + zeta) - Math.sin(th) * Math.sin(de), C = Math.sin(th) * Math.cos(de) * Math.cos(ra + zeta) + Math.cos(th) * Math.sin(de); ra = Math.atan2(A, B) + z; de = Math.asin(C); if (de < LOWEST * R) continue; S.push([((ra / R / 360) % 1 + 1) % 1, de / R, mag, +v[at.ci] || 0]); }
+S.sort((a, b) => a[2] - b[2]); const n = S.length, O = Buffer.alloc(n * 6); S.forEach(([a, d, m, c], i) => { const x = Math.round(a * 65535), y = Math.round((d + 90) / 180 * 65535); [x & 255, x >> 8, y & 255, y >> 8, Math.round((m + 2) * 32), Math.round(Math.min(1, Math.max(0, (c + .3) / 2.1)) * 255)].forEach((b, k) => { O[k * n + i] = b; }); });
+const gz = zlib.gzipSync(O, { level: 9 }); fs.writeFileSync(path.join(import.meta.dirname, '../../app/street/data/stars.gz'), gz); console.log(`${n} stars, ${O.length} bytes, ${gz.length} packed; brightest ${S[0][2]}, faintest ${S[n - 1][2]}`);
