@@ -1,5 +1,5 @@
 // Does every tree stand where a tree can?   node scripts/street/check/trees.mjs   (the whole map, no browser, about a minute)
-// Counts, by village, the trunks standing in a wall, a fence, a building, setts, a yard, a road or a pavement, and the crowns that hang into a road below the top of a bus, over a parking bay below the top of a van, or through a wall or a building.
+// Counts, by village, the trunks standing in a wall, a fence, a building, setts, a yard, a road, a pavement, a parking bay or the tarmac of a car park, and the crowns that hang into a road below the top of a bus, over a parking bay below the top of a van, or through a wall or a building.
 // The trees are the ones a visitor gets: the page's own lines that lay and shape them are cut out of around.js and styles.js and run here. If those lines change their opening words the check stops and says so, and never goes on with an old copy.
 // Some things are shown and never fail, because they are no fault by themselves (1 January 2027): a trunk in a yard, for the height survey saw the tree and "yard" is only paint laid over a whole plot; a crown that leans through a wall, as thorns do here; a trunk with less than .3 m of air between it and a wall, for trees here do grow against walls; and a crown less than .3 m into a road, a lane, a pavement or a bay. The trees of KNOWN stand in a pavement because the map has them there.
 // Fails if any other count is above RECORDED, at the foot of this file. ALL=1 lists every one and not only the worst 20; RECORD=1 prints the counts to put there; AT=x,z[,r] says all about the trees round one spot.
@@ -30,7 +30,7 @@ const thin = (g) => { const P = g.attributes.position.array, at = new Map(), pts
 const LEAF = shape.crowns.map(thin), BARE = [...shape.twigs.map(thin), LEAF[3]]; if (Math.abs(thin(shape.trunk).wide - STEM) > .0005) throw new Error(`the page's trunk is now ${thin(shape.trunk).wide} of a tree's height through, not ${STEM}: put it right in treerules.mjs`);
 
 // ---------- what a tree can stand in or reach into: ../around/treerules.mjs has it, for the one that moves the trees to read too
-const CELL = 8, { HOUSE, WALL, ROAD, BAY, nb, K, pic, px, high, drive, street, inHouse, standsIn } = survey();
+const CELL = 8, { HOUSE, WALL, ROAD, BAY, nb, K, pic, px, high, drive, street, inHouse, standsIn, parkAt } = survey();
 // squares of the map, CELL metres across, with any road or pavement in them: a tree in the middle of a wood or a field is passed over at once
 const X9 = Math.min(...PIECES.map((p) => p.box[0])) - 64, Z9 = Math.min(...PIECES.map((p) => p.box[2])) - 64, W9 = Math.ceil((Math.max(...PIECES.map((p) => p.box[1])) + 64 - X9) / CELL), HARD = new Uint8Array(W9 * Math.ceil((Math.max(...PIECES.map((p) => p.box[3])) + 64 - Z9) / CELL)), cell9 = (x, z) => Math.floor((z - Z9) / CELL) * W9 + Math.floor((x - X9) / CELL);
 for (const { A, CR, PV } of PIECES) for (let j = 0, k = 0; j < A.fz; j++) for (let i = 0; i < A.fx; i++, k++) if (CR[k] || PV[k]) HARD[cell9(A.x0 + i, A.z0 + j)] = 1; for (let x = D.path[0][0]; x < 262; x += CELL / 2) for (let z = K.z0; z < 200; z += CELL / 2) HARD[cell9(x, z)] = 1;
@@ -38,7 +38,7 @@ const hard = (x, z, r) => { r += 1.5; /* the plans are read between their dots *
 const V = json('r/villages.json').villages, village = (x, z) => V.reduce((b, v) => { const d = Math.hypot(v.x - x, v.z - z); return !b || d < b.d ? { d, n: v.n } : b; }, null).n;
 
 // ---------- every tree
-const TRUNK = ['wall', 'fence', 'building', 'setts', 'road', 'lane or drive', 'pavement', 'bay'], CROWN = ['road', 'lane or drive', 'pavement', 'bay', 'building'], KEYS = [...TRUNK.map((k) => 'trunk in ' + k), ...CROWN.map((k) => 'crown in ' + k), ...CROWN.map((k) => 'bare boughs in ' + k)], SHOWN = ['trunk in yard', 'trunk by a wall', 'crown in wall', 'crown at an edge', 'bare boughs in wall', 'bare boughs at an edge'], count = {}, hits = [], about = (process.env.AT || '').split(',').map(Number);
+const TRUNK = ['wall', 'fence', 'building', 'setts', 'road', 'lane or drive', 'pavement', 'bay', 'car park'], CROWN = ['road', 'lane or drive', 'pavement', 'bay', 'building'], KEYS = [...TRUNK.map((k) => 'trunk in ' + k), ...CROWN.map((k) => 'crown in ' + k), ...CROWN.map((k) => 'bare boughs in ' + k)], SHOWN = ['trunk in yard', 'trunk by a wall', 'crown in wall', 'crown at an edge', 'bare boughs in wall', 'bare boughs at an edge'], count = {}, hits = [], about = (process.env.AT || '').split(',').map(Number);
 const P = new Float64Array(3 * Math.max(...[...LEAF, ...BARE].map((q) => q.pts.length))), cross = (a, b, w) => { const ex = P[b] - P[a], ez = P[b + 2] - P[a + 2], dx = w.c - w.a, dz = w.d - w.b, det = ex * dz - ez * dx; if (Math.abs(det) < 1e-9) return null; const t = ((w.a - P[a]) * dz - (w.b - P[a + 2]) * dx) / det, s = ((w.a - P[a]) * ez - (w.b - P[a + 2]) * ex) / det; return t >= 0 && t <= 1 && s >= 0 && s <= 1 ? P[a + 1] + (P[b + 1] - P[a + 1]) * t : null; };
 function reach(t, S_, E) { const [x0, y0, z0] = t, out = {}, hit = (k, by, n, up) => { const o = out[k] ||= { by: -1, up: 99 }; if (by > o.by) { o.by = by; o.n = n; } if (up < o.up) o.up = up; }, R = S_.wide * t[3] * t[5], floor = E[5] * S_.low + E[13], homes = HOUSE.near(x0, z0, R), bays = BAY.near(x0, z0, R + 2), walls = WALL.near(x0, z0, R).filter((w) => w.top > floor && segD(x0, z0, w.a, w.b, w.c, w.d) < R), by = hard(x0, z0, R); if (!by && !homes.length && !bays.length && !walls.length) return out;
   // the matrix only turns the shape about its stem and stretches it, so the lowest point of the one is the lowest of the other
@@ -50,12 +50,12 @@ function reach(t, S_, E) { const [x0, y0, z0] = t, out = {}, hit = (k, by, n, up
   for (const w of walls) for (const [a, b] of S_.ends) { const y = cross(a * 3, b * 3, w); if (y !== null && y > w.low && y < w.top) hit('wall', w.top - y, w.k); }
   return out; }
 for (const { t, own } of ALL) { const [x, y, z, h, , w] = t, k = shape.kind(t), E = shape.mat4(t).elements.slice(), v = village(x, z), rec = { x: +x.toFixed(1), z: +z.toFixed(1), h, k, own, v, n: [] }, c = count[v] ||= Object.fromEntries(['trees', ...KEYS, ...SHOWN].map((q) => [q, 0])), add = (q, by, n, up) => { c[q]++; rec.n.push([q, by, n, up]); }; c.trees++; const r = STEM * h * w;
-  for (const q of ['wall', 'fence']) { const W = WALL.near(x, z, 1).filter((o) => o.k === q && segD(x, z, o.a, o.b, o.c, o.d) < r + o.half && o.top > y); if (W.length) add('trunk in ' + q, r + .2); } if (!rec.n.length && WALL.near(x, z, 1).some((o) => segD(x, z, o.a, o.b, o.c, o.d) < r + o.half + AIR - .005 && o.top > y)) c['trunk by a wall']++; if (inHouse(x, z)) add('trunk in building', 1); if (BAY.near(x, z, r).some((b) => { const dx = x - b.x, dz = z - b.z; return Math.hypot(Math.max(0, Math.abs(dx * b.c - dz * b.s) - .97), Math.max(0, Math.abs(dx * b.s + dz * b.c) - 2.55)) < r; })) add('trunk in bay', 1); const on = standsIn(x, z); if (on && !(on === 'pavement' && known(x, z))) add('trunk in ' + on, 1, on === 'road' ? street(x, z).n : undefined);
+  for (const q of ['wall', 'fence']) { const W = WALL.near(x, z, 1).filter((o) => o.k === q && segD(x, z, o.a, o.b, o.c, o.d) < r + o.half && o.top > y); if (W.length) add('trunk in ' + q, r + .2); } if (!rec.n.length && WALL.near(x, z, 1).some((o) => segD(x, z, o.a, o.b, o.c, o.d) < r + o.half + AIR - .005 && o.top > y)) c['trunk by a wall']++; if (inHouse(x, z)) add('trunk in building', 1); if (BAY.near(x, z, r).some((b) => { const dx = x - b.x, dz = z - b.z; return Math.hypot(Math.max(0, Math.abs(dx * b.c - dz * b.s) - .97), Math.max(0, Math.abs(dx * b.s + dz * b.c) - 2.55)) < r; })) add('trunk in bay', 1); const on = standsIn(x, z); if (on === 'yard' && parkAt(x, z)) add('trunk in car park', 1); else if (on && !(on === 'pavement' && known(x, z))) add('trunk in ' + on, 1, on === 'road' ? street(x, z).n : undefined);
   for (const [name, Q] of [['crown in ', LEAF], ['bare boughs in ', BARE]]) for (const [q, o] of Object.entries(reach(t, Q[k], E))) if (o.by >= DEEP || q === 'wall') add(name + q, o.by, o.n, o.up); else c[name.replace('in ', 'at an edge')]++; if (rec.n.length) hits.push(rec); if (about.length > 1 && Math.hypot(x - about[0], z - about[1]) < (about[2] || 10)) console.log(JSON.stringify(rec)); }
 
 // ---------- what came of it
 // the worst first: a trunk where traffic or people go, then how much of a bus, a van or a house a crown goes through, in metres
-const WORTH = { 'trunk in road': 6, 'trunk in building': 6, 'trunk in lane or drive': 4, 'trunk in wall': 2, 'trunk in fence': 2, 'trunk in setts': 2, 'trunk in pavement': 2, 'trunk in bay': 2 }, score = (r) => r.n.reduce((s, [k, by]) => s + (WORTH[k] || (/^crown in (road|bay|building)/.test(k) ? by * 2 : /^crown/.test(k) ? by * .5 : 0)), 0), say = (r) => `${r.v}, x ${r.x}, z ${r.z}: ${r.own ? "the village's own, " : ''}${(+r.h).toFixed(1)} m ${['tree', 'tree', 'tree', 'fir'][r.k]}; ${r.n.filter(([k]) => !/^bare/.test(k)).map(([k, by, n, up]) => k + (n && n !== 'wall' ? ` (${n})` : '') + (/^crown/.test(k) ? ` by ${by.toFixed(1)} m` : '') + (up < 9 ? `, ${up.toFixed(1)} m up` : '')).join('; ')}`;
+const WORTH = { 'trunk in road': 6, 'trunk in building': 6, 'trunk in lane or drive': 4, 'trunk in wall': 2, 'trunk in fence': 2, 'trunk in setts': 2, 'trunk in pavement': 2, 'trunk in bay': 2, 'trunk in car park': 1 }, score = (r) => r.n.reduce((s, [k, by]) => s + (WORTH[k] || (/^crown in (road|bay|building)/.test(k) ? by * 2 : /^crown/.test(k) ? by * .5 : 0)), 0), say = (r) => `${r.v}, x ${r.x}, z ${r.z}: ${r.own ? "the village's own, " : ''}${(+r.h).toFixed(1)} m ${['tree', 'tree', 'tree', 'fir'][r.k]}; ${r.n.filter(([k]) => !/^bare/.test(k)).map(([k, by, n, up]) => k + (n && n !== 'wall' ? ` (${n})` : '') + (/^crown/.test(k) ? ` by ${by.toFixed(1)} m` : '') + (up < 9 ? `, ${up.toFixed(1)} m up` : '')).join('; ')}`;
 const figures = Object.fromEntries(Object.entries(count).sort((a, b) => b[1].trees - a[1].trees)); hits.sort((a, b) => score(b) - score(a)); const sum = (k) => Object.values(count).reduce((s, c) => s + c[k], 0), pad = (s, n) => String(s).padStart(n);
 console.log(`${ALL.length} trees drawn, ${OWN} of them Uppermill's own; ${dropped} more the page leaves out, against a house or on a bridge. Crowns clear a bus at ${BUS} m, a van at ${VAN} m, a head at ${HEAD} m`);
 for (const [what, K_] of [['trunks standing in a', TRUNK.map((k) => 'trunk in ' + k)], ['crowns in leaf reaching into a', CROWN.map((k) => 'crown in ' + k)], ['bare boughs, as in winter, reaching into a', CROWN.map((k) => 'bare boughs in ' + k)], ['shown, never fails', SHOWN]]) { console.log(`\n${what.padEnd(22)}${K_.map((k) => pad(K_ === SHOWN ? k.replace('boughs ', '') : k.replace(/^.* in /, ''), K_ === SHOWN ? 18 : 14)).join('')}`); for (const [v, c] of Object.entries(figures)) console.log(v.padEnd(22) + K_.map((k) => pad(c[k], K_ === SHOWN ? 18 : 14)).join('')); console.log('the whole map'.padEnd(22) + K_.map((k) => pad(sum(k), K_ === SHOWN ? 18 : 14)).join('')); }
@@ -63,24 +63,24 @@ for (const [what, K_] of [['trunks standing in a', TRUNK.map((k) => 'trunk in ' 
 const few = process.env.ALL ? hits.filter((r) => score(r) > 0) : hits.slice(0, 20); console.log(`\nthe worst ${few.length}`); few.forEach((r, i) => console.log(`${pad(i + 1, 3)}. ${say(r)}`));
 console.log(`\neach kind: lowest leaf and reach, in heights of the tree: ${LEAF.map((q, i) => `${['round', 'spreading', 'tall', 'fir'][i]} ${q.low.toFixed(2)} and ${q.wide.toFixed(2)}`).join(', ')}; bare: ${BARE.slice(0, 3).map((q) => q.low.toFixed(2) + ' and ' + q.wide.toFixed(2)).join(', ')}; trunk ${STEM}`);
 
-// The counts on 1 January 2027, once plant.mjs had moved the country's trunks out of the walls. Before it there were 2455 in walls, 237 in fences and 12 in setts. The crowns are still to be done. Lower a figure when its trees are mended; never raise one without a reason beside it. In the order of KEYS
+// The counts on 1 January 2027, once plant.mjs had moved the country's trunks out of the walls. Before it there were 2455 in walls, 237 in fences and 12 in setts. The crowns are still to be done. No trunk stands in a parking bay or comes up through the tarmac of a car park: 143 and 443 did. Lower a figure when its trees are mended; never raise one without a reason beside it. In the order of KEYS
 // The page gives each tree its shape and its turn by its place in the list, so building the map again changes those of every tree after the first new one, and a few counts elsewhere go up or down by one or two: look with ALL=1, then record again. plant.mjs, which moves trees and takes a few out, leaves the rest as they were
 const RECORDED = {
-  "Delph": [0, 0, 0, 0, 0, 0, 0, 11, 368, 21, 104, 8, 23, 101, 1, 10, 5, 11],
-  "Greenfield": [0, 0, 0, 0, 0, 0, 0, 10, 305, 12, 123, 14, 33, 68, 1, 20, 4, 3],
-  "Dovestone": [0, 0, 0, 0, 0, 0, 0, 10, 97, 3, 27, 10, 1, 22, 0, 0, 6, 2],
-  "Dobcross": [0, 0, 0, 0, 0, 0, 0, 33, 346, 9, 98, 11, 22, 117, 1, 13, 4, 4],
-  "Grasscroft": [0, 0, 0, 0, 0, 0, 0, 17, 141, 9, 173, 6, 15, 17, 1, 36, 3, 1],
-  "Austerlands": [0, 0, 0, 0, 0, 0, 0, 9, 81, 11, 125, 7, 12, 24, 0, 22, 4, 3],
-  "Lees": [0, 0, 0, 0, 0, 0, 0, 16, 88, 8, 108, 15, 11, 17, 1, 16, 7, 1],
-  "Uppermill": [6, 0, 2, 0, 1, 1, 2, 18, 215, 19, 80, 15, 40, 49, 1, 25, 8, 13], // the walls, building, road, lane and pavement here are the village's own trees, for the next job. Crown in a lane was 17: two trees, at 154.1,304.7 and 282,204.4, that stepped out of a wall
-  "Denshaw": [0, 0, 0, 0, 0, 0, 0, 2, 119, 13, 45, 4, 12, 39, 1, 7, 2, 3],
-  "Grotton": [0, 0, 0, 0, 0, 0, 0, 5, 60, 5, 74, 2, 14, 15, 0, 14, 1, 1],
-  "Diggle": [0, 0, 0, 0, 0, 0, 0, 1, 72, 3, 62, 6, 15, 23, 0, 12, 3, 1], // crown in a house was 14: one tree, at -1927,662.5, that stepped out of a wall
-  "Springhead": [0, 0, 0, 0, 0, 0, 0, 7, 32, 4, 57, 5, 10, 6, 0, 8, 3, 1],
-  "Castleshaw Reservoir": [0, 0, 0, 0, 0, 0, 0, 0, 60, 3, 20, 0, 2, 21, 0, 2, 0, 1],
-  "Scouthead": [0, 0, 0, 0, 0, 0, 0, 4, 92, 5, 19, 3, 5, 32, 0, 3, 3, 0],
-  "Lydgate": [0, 0, 0, 0, 0, 0, 0, 0, 67, 4, 48, 3, 9, 12, 0, 6, 1, 2],
+  "Delph": [0, 0, 0, 0, 0, 0, 0, 0, 0, 368, 21, 104, 8, 23, 101, 1, 10, 5, 11],
+  "Greenfield": [0, 0, 0, 0, 0, 0, 0, 0, 0, 305, 12, 123, 14, 33, 68, 1, 20, 4, 3],
+  "Dovestone": [0, 0, 0, 0, 0, 0, 0, 0, 0, 97, 3, 27, 10, 1, 22, 0, 0, 6, 2],
+  "Dobcross": [0, 0, 0, 0, 0, 0, 0, 0, 0, 346, 9, 98, 11, 22, 117, 1, 13, 4, 4],
+  "Grasscroft": [0, 0, 0, 0, 0, 0, 0, 0, 0, 141, 9, 173, 6, 15, 17, 1, 36, 3, 1],
+  "Austerlands": [0, 0, 0, 0, 0, 0, 0, 0, 0, 81, 11, 125, 7, 12, 24, 0, 22, 4, 3],
+  "Lees": [0, 0, 0, 0, 0, 0, 0, 0, 0, 88, 8, 108, 15, 11, 17, 1, 16, 7, 1],
+  "Uppermill": [6, 0, 2, 0, 1, 1, 2, 0, 0, 215, 19, 80, 15, 40, 49, 1, 25, 8, 13], // the walls, building, road, lane and pavement here are the village's own trees, for the next job. Crown in a lane was 17: two trees, at 154.1,304.7 and 282,204.4, that stepped out of a wall
+  "Denshaw": [0, 0, 0, 0, 0, 0, 0, 0, 0, 119, 13, 45, 4, 12, 39, 1, 7, 2, 3],
+  "Grotton": [0, 0, 0, 0, 0, 0, 0, 0, 0, 60, 5, 74, 2, 14, 15, 0, 14, 1, 1],
+  "Diggle": [0, 0, 0, 0, 0, 0, 0, 0, 0, 72, 3, 62, 6, 15, 23, 0, 12, 3, 1], // crown in a house was 14: one tree, at -1927,662.5, that stepped out of a wall
+  "Springhead": [0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 4, 57, 5, 10, 6, 0, 8, 3, 1],
+  "Castleshaw Reservoir": [0, 0, 0, 0, 0, 0, 0, 0, 0, 60, 3, 20, 0, 2, 21, 0, 2, 0, 1],
+  "Scouthead": [0, 0, 0, 0, 0, 0, 0, 0, 0, 92, 5, 19, 3, 5, 32, 0, 3, 3, 0],
+  "Lydgate": [0, 0, 0, 0, 0, 0, 0, 0, 0, 67, 4, 48, 3, 9, 12, 0, 6, 1, 2],
 };
 if (process.env.RECORD) { console.log('\nconst RECORDED = {\n' + Object.entries(figures).map(([v, c]) => `  ${JSON.stringify(v)}: [${KEYS.map((k) => c[k]).join(', ')}],`).join('\n') + '\n};'); process.exit(); }
 const up = []; for (const [v, c] of Object.entries(figures)) KEYS.forEach((k, i) => { const was = (RECORDED[v] || [])[i] || 0; if (c[k] > was) up.push(`${v}: ${k} ${was} before, ${c[k]} now`); });
