@@ -30,6 +30,29 @@ export class Build {
   geo() { const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(this.p), 3)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(this.n), 4, true)); g.setAttribute('uv', new T.BufferAttribute(new Float32Array(this.u), 2)); g.setAttribute('aA', new T.BufferAttribute(new Uint8Array(this.a), 4, true)); if (this.c) g.setAttribute('color', new T.BufferAttribute(new Uint8Array(this.c), 4, true)); g.setIndex(this.p.length / 3 > 65535 ? new T.BufferAttribute(new Uint32Array(this.i), 1) : new T.BufferAttribute(new Uint16Array(this.i), 1)); g.computeBoundingSphere(); return g; }
   mesh(m, cast = true) { const o = new T.Mesh(this.geo(), m); o.castShadow = cast; o.receiveShadow = true; o.matrixAutoUpdate = false; return o; }
 }
+// ---------- many things in one draw. Every draw costs a phone about the same, however little is in it
+// several shapes as one, with only the corners they use. L: [shape, number of its paint] each; the number goes in the fourth part of aB, which nothing else uses. `marks` is kept between calls that take stretches of the same shapes.
+// whole is the one that is drawn. Each share is one of them still by itself: the same corners, and its own part of the whole's list, so that what is cut from a share is gone from the whole
+export function gather(L, marks = new Map()) {
+  let most = 0; for (const [g] of L) most += g.index.count; const I = new Uint32Array(most), from = new Uint32Array(most), runs = []; let k = 0, w = 0;
+  for (const [g, paint] of L) { const ix = g.index.array, P = g.attributes.position, k0 = k, w0 = w; let q = marks.get(P); if (!q) marks.set(P, q = new Int32Array(P.count));
+    for (let i = 0; i < ix.length; i += 3) { if (ix[i + 1] === ix[i] && ix[i + 2] === ix[i]) continue; /* cut away */ for (let j = 0; j < 3; j++) { const v = ix[i + j]; let u = q[v] - 1; if (u < k0 || u >= k || from[u] !== v) { u = k++; from[u] = v; q[v] = u + 1; } I[w++] = u; } }
+    runs.push({ g, paint, k0, k1: k, w0, w1: w }); }
+  const whole = new T.BufferGeometry(); for (const [n, a] of Object.entries(L[0][0].attributes)) { const s = a.itemSize, B = new a.array.constructor(k * s); for (const { g, paint, k0, k1 } of runs) { const C = g.attributes[n].array; for (let i = k0; i < k1; i++) for (let c = 0; c < s; c++) B[i * s + c] = C[from[i] * s + c]; if (n === 'aB' && paint !== undefined) for (let i = k0; i < k1; i++) B[i * 4 + 3] = paint; } whole.setAttribute(n, new T.BufferAttribute(B, s, a.normalized)); }
+  const all = k < 65536 ? new Uint16Array(I.subarray(0, w)) : I.slice(0, w), index = new T.BufferAttribute(all, 1); whole.setIndex(index); whole.computeBoundingSphere();
+  return { whole, shares: runs.map(({ w0, w1 }) => { const g = new T.BufferGeometry(), own = new T.BufferAttribute(all.subarray(w0, w1), 1); for (const [n, a] of Object.entries(whole.attributes)) g.setAttribute(n, a); Object.defineProperty(own, 'needsUpdate', { set(v) { index.needsUpdate = v; } }); g.setIndex(own); g.boundingSphere = whole.boundingSphere; return g; }) };
+}
+// Which paints can go into one draw: those whose programs read the same, word for word, but for one colour and the number that tells their edges apart (styles.js). Nobody keeps a list: a paint that is given a program
+// of its own drops out by itself. L: [name, paint] each; `again` makes a fresh one like the named. Gives, for each name that has company, the paint they share and its own number in it
+const TINT = /diffuseColor\.rgb=vec3\(([\d.]+),([\d.]+),([\d.]+)\);/, EDGE = /fract\((\d\.\d+)\+dot\(/, FIRST = 'vec4 diffuseColor = vec4( diffuse, opacity );';
+export function alike(L, again) {
+  const sets = new Map(), to = new Map(), shared = (f) => (TINT.test(f) ? f.replace(TINT, 'diffuseColor.rgb=vPaint.rgb;') : f.replace(FIRST, 'vec4 diffuseColor=vec4(vPaint.rgb,opacity);')).replace(EDGE, 'fract(vPaint.a+dot(').replace('void main() {', 'varying vec4 vPaint;\nvoid main() {');
+  for (const [n, m] of L) { const s = { uniforms: {}, vertexShader: T.ShaderChunk.meshphysical_vert, fragmentShader: T.ShaderChunk.meshphysical_frag }; m.onBeforeCompile(s); const f = s.fragmentShader, c = f.match(TINT), e = f.match(EDGE), k = [shared(f), m.metalness, m.side, !!m.map, m.polygonOffset, m.alphaToCoverage].join('|'); if (!sets.has(k)) sets.set(k, []); sets.get(k).push([n, new T.Vector4(...(c ? c.slice(1, 4).map(Number) : m.color.toArray()), e ? +e[1] : 0)]); }
+  for (const S of sets.values()) { if (S.length < 2) continue; const mat = again(S[0][0]), own = mat.onBeforeCompile, key = mat.customProgramCacheKey(); mat.customProgramCacheKey = () => key + '-shared' + S.length;
+    mat.onBeforeCompile = (s) => { own.call(mat, s); s.uniforms.uPaint = { value: S.map((q) => q[1]) }; s.vertexShader = s.vertexShader.replace('void main() {', `uniform vec4 uPaint[${S.length}];varying vec4 vPaint;\nvoid main() {\nvPaint=uPaint[int(aB.a*255.+.5)];`); s.fragmentShader = shared(s.fragmentShader); };
+    S.forEach(([n], no) => to.set(n, { mat, no })); }
+  return to;
+}
 // corners of a flat shape as triangles
 export function ears(P) { const n = P.length, ix = [...P.keys()], o = [], cr = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); let s = 0; for (let i = 0, j = n - 1; i < n; j = i++) s += P[j][0] * P[i][1] - P[i][0] * P[j][1]; if (s < 0) ix.reverse(); let g = 0;
   while (ix.length > 3 && g++ < n * n) { let cut = false; for (let i = 0; i < ix.length; i++) { const A = ix[(i + ix.length - 1) % ix.length], B = ix[i], C = ix[(i + 1) % ix.length], a = P[A], b = P[B], c = P[C]; if (cr(a, b, c) <= 1e-9) continue; if (ix.some((k) => k !== A && k !== B && k !== C && cr(a, b, P[k]) >= 0 && cr(b, c, P[k]) >= 0 && cr(c, a, P[k]) >= 0)) continue; o.push(A, B, C); ix.splice(i, 1); cut = true; break; } if (!cut) ix.splice(0, 1); }
