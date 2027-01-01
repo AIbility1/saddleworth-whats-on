@@ -3,7 +3,7 @@
 // Come near and you hear its part, through the page's own sound. Find all four and the whole tune plays once; after that it is a line in the Finds page.
 import * as T from './lib/three.street.js';
 import { ball } from './tippler.js';
-import { dress, still, pack, WEAR } from './folk.js'; import { SOLID } from './joints.js';
+import { dress, still, pack, WEAR } from './folk.js'; import { GO_ROUND } from './joints.js';
 import { mix, PARTS, BPM, LONG } from './fourparts.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = (u) => u * u * (3 - 2 * u), NAMES = { strum: 'the strum', bass: 'the bass line', offbeat: 'the offbeat', cornet: 'the cornet' };
 // the busker: by day, in the dry, and gone by five, when the evening’s own music starts next door. At other times there is only the banner and the board
@@ -69,7 +69,7 @@ export function musicKinds(kit, { part, glow }, { leg, loop }) {
       const big = BODY.map(([x, y]) => [x * 1.10, y * 1.12]), neck = (z0, z1, c) => [box(.50, .13, z1 - z0), c, [.44, 0, (z0 + z1) / 2]], lie = [-Math.PI / 2, 0, 0], box_ = move([...slab(big, 0, .09, '#8c1f2b', '#26211e'), neck(0, .088, '#26211e'), [box(.46, .09, .004), '#8c1f2b', [.44, 0, .091]], ...slab(big.map(([x, y]) => [x * .9, y * .86]), .09, .092, '#b3303c', '#b3303c')], [0, 0, 0], lie), lid = move([...slab(big, 0, .035, '#b3303c', '#26211e'), neck(0, .034, '#26211e'), [box(.46, .09, .004), '#b3303c', [.44, 0, .036]]], [0, .09, -.22], [-.30, 0, 0]).map(([g, c]) => [g.translate(0, .21, 0), c]);
       const coins = Array.from({ length: 13 }, (_, i) => [lathe([[0, .005], [.016, .005], [.016, 0]], 1, 1, 10, 3), i % 3 ? '#d8a02c' : CR, [-.20 + (i * 37 % 13) / 13 * .32, .094, -.08 + (i * 23 % 11) / 11 * .17]]), cased = part(o, [...box_, ...lid, ...coins, [box(.13, .003, .065), '#5f9a8a', [-.06, .097, .03], [0, .5, 0]]]);
       const guitar = part(o, [...move(acoustic(), HOLD.at, HOLD.turn, HOLD.size), [tube(HOLD.strap, 7, 44), '#4a2f1c']]);
-      for (const [x, z, r] of [[0, 0, .30], [-.40, .60, .24], [-.08, .60, .22], [.26, .60, .16], [.58, .08, .18], [.96, .08, .18], [1.38, -.36, .10], [1.79, -.36, .14]]) { const c = Math.cos(o.yaw), s = Math.sin(o.yaw); SOLID.push([o.at[0] + x * c + z * s, o.at[1] - x * s + z * c, r]); } // he, his open case, the board and the banner’s feet: passers-by go round them
+      for (const [x, z, r] of [[0, 0, .30], [-.40, .60, .24], [-.08, .60, .22], [.26, .60, .16], [.58, .08, .18], [.96, .08, .18], [1.38, -.36, .10], [1.79, -.36, .14]]) { const c = Math.cos(o.yaw), s = Math.sin(o.yaw); GO_ROUND.push([o.at[0] + x * c + z * s, o.at[1] - x * s + z * c, r]); } // he, his open case, the board and the banner’s feet: passers-by go round them
       const who = Object.assign(dress(() => .42, { temp: 14 }, 'x'), { she: false, old: false, child: false, sport: false, girth: 1, seed: .42, h: 1, coat: pack('#7a3440'), legs: pack('#2b3a55'), hair: pack('#5b3a1e'), skin: pack('#d6ac92'), shoe: pack('#3a2415'), acc: pack('#3f5b4a'), wear: WEAR.cap }); let on = null, pose = null;
       if (life.extra) life.extra.add(() => { if (!pose) return; const [x, z] = o.at, d = Math.hypot(x - me.x, z - me.z); if (d > 84) return; life.folk.person(who, x, o.y, z, o.yaw, pose, d); life.folk.shadow(x, o.y, z, o.yaw, 1.76, .001); });
       o.here = () => !!on; return (t, d) => { const want = o.force ?? busking(life.day, info()); if (on === null || (on !== want && (!watched(...o.at) || o.force !== undefined))) on = want;
