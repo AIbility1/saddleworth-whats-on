@@ -1,0 +1,17 @@
+{"about":"The stunt jumps over something: the hand-kept part. x, z the middle of the foot of the ramp, yaw the way up it, for: the old ramps it took the place of. scripts/street/jumps.mjs measures the rest into app/street/data/race.json.","jumps":[
+{"id":"cut","n":"Clear the Cut","at":"Diggle, below the Standedge tunnel","over":"the canal","x":-2147.7,"z":439.2,"yaw":1.745,"for":["ridge"]},
+{"id":"tame","n":"Tame Leap","at":"Well-i-Hole Road, Greenfield","over":"the Tame","x":1945.1,"z":103.2,"yaw":4.189},
+{"id":"rails","n":"Mind the Gap","at":"Midge Hill, towards Mossley","over":"the railway","x":2832.9,"z":483.5,"yaw":0.873,"dry":1,"h":3},
+{"id":"ducking","n":"Dark Lane Ducking","at":"Dark Lane, above Delph","over":"the pond","x":-1536.8,"z":2747.6,"yaw":5.585,"for":["dark"]},
+{"id":"works","n":"Waterworks Leap","at":"Waterworks Road, Castleshaw","over":"the pond","x":-2904.7,"z":1911.9,"yaw":0.698,"for":["castle"]},
+{"id":"bradbury","n":"Bradburys Splash","at":"Greenfield, below Dovestone","over":"the pond","x":1097,"z":-2331,"yaw":3.491},
+{"id":"carrhead","n":"Carr Head Clear","at":"Above Diggle, off Huddersfield Road","over":"the pond","x":-3002.7,"z":884.4,"yaw":2.094,"for":["harrop"]},
+{"id":"roughhey","n":"Rough Hey Hurdle","at":"Rough Hey Lane, Denshaw","over":"the lane","x":-3166.5,"z":4298.1,"yaw":4.538,"for":["rough"]},
+{"id":"slackgate","n":"Slack Gate Sling","at":"Slack Gate Lane, between Denshaw and Delph","over":"the lane","x":-2409,"z":3677.8,"yaw":1.745,"for":["slack"]},
+{"id":"shiloh","n":"Shiloh Soar","at":"Shiloh Lane, near Grains Bar","over":"the lane","x":185.5,"z":3266.5,"yaw":1.047,"for":["highlee"]},
+{"id":"quickedge","n":"Quickedge Quickstep","at":"Quickedge Road, Lydgate","over":"the lane","x":2847.3,"z":1237.3,"yaw":1.047,"for":["quick"]},
+{"id":"lanehead","n":"Lane Head Lift-off","at":"Lane Head Road, above Springhead","over":"the lane","x":3638.5,"z":2152.2,"yaw":3.142,"for":["brown"]},
+{"id":"thornley","n":"Thornley Thriller","at":"Thornley Lane, above Lees","over":"the lane","x":3397.2,"z":2162.3,"yaw":1.396,"for":["silver"]},
+{"id":"woodbrook","n":"Wood Brook Wallop","at":"Wood Brook Lane, between Lydgate and Scouthead","over":"the lane","x":1934.9,"z":1807.3,"yaw":5.585,"for":["earn"]},
+{"id":"ryefields","n":"Ryefields Rocket","at":"Higher Ryefields Lane, Uppermill","over":"the lane","x":-831.8,"z":189.7,"yaw":1.396,"for":["lad"]}
+]}
