@@ -22,9 +22,9 @@ export async function makePlaces({ dir, scene, me, U, AR, ride, touch, canvas, m
       if (!v.at) { const s = AR.nearestRoad(p[0], p[1]); if (s) { me.x = s[0]; me.z = s[1]; const q = along(me.x, me.z); if (q !== null) me.yaw = q; } }
       me.y = AR.surf(me.x, me.z); if (at && life) life.visit(at); moved(); say('Walls, trees and houses near you…', .88); for (let i = 0; i < 300 && AR.waiting() < 60; i++) await wait(50); say('Getting the graphics ready…', .93); if (ready) await ready((n, f) => say(`Getting the graphics ready: ${n} to go`, .93 + .05 * f)); inside = v.id; if (life) life.town = V.find((q) => q.id === v.id); hello(v.n); return true;
     } finally { AR.hurry(false); cover(false); going = false; } }
-  // straight to one listed place, wherever it stands
+  // straight to one village by its id, or to one listed place wherever it stands; an id that is neither goes nowhere
   const HOME = {}; for (const c of ['lees', 'delph']) get(dir + c + '/places.json').then((L) => { for (const k of Object.keys(L || {})) HOME[k] = c; });
-  const to = async (id) => { const p = life.find(id), v = p && p.wide ? before(V, { ...p, v: p.town }) : V.find((q) => q.id === (HOME[id] || 'uppermill')); return v ? go(v, id) : false; };
+  const to = async (id) => { const town = V.find((q) => q.id === id); if (town) return go(town); const p = life.find(id), v = p && p.wide ? before(V, { ...p, v: p.town }) : V.find((q) => q.id === (HOME[id] || (p && 'uppermill'))); return v ? go(v, id) : false; };
   // along the road, whichever way is the clearer view
   const along = (x, z) => { let b = null; for (let a = 0; a < 6.283; a += .131) { let n = 0; while (n < 60 && AR.car(x - Math.sin(a) * n, z - Math.cos(a) * n) > .9) n += 2; if (!b || n > b[0]) b = [n, a]; } return b && b[0] > 6 ? b[1] : null; };
   // ---------- the list
