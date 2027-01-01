@@ -2,6 +2,8 @@
 //   node snow.mjs [piece]      SHOW=n lists more than 15 places. Exit code 1 if a road is hidden anywhere.
 // The sums are the page's own: the snow lines of the shaders are read out of damp.js, styles.js and around.js and worked out here, so a change to them is tested as it stands.
 // Two days of deep snow: one when traffic has cleared the tarmac, and one when it is still coming down. A spot counts as hidden when its middle is more than half white, with everything round it wholly so.
+//   DAY=falling node snow.mjs    the second day. On 1 January 2027 it found 121 m in 31 short places, 50 to 61 parts white in a hundred, so it ends with exit code 1.
+//   Three were looked at on screen that day (Kinders Lane, Den Lane, Church Road): each is a plain grey road between white verges, so nothing was changed. Much more than that, or much whiter, is a fault.
 import fs from 'node:fs'; import path from 'node:path'; import zlib from 'node:zlib'; import { png } from '../around/png.mjs'; import { open } from '../../../app/street/pack.js'; import { WHITE } from '../../../app/street/damp.js';
 const APP = path.join(import.meta.dirname, '../../../app/street'), DATA = path.join(APP, 'data'), text = (f) => fs.readFileSync(path.join(APP, f), 'utf8'), json = (f, or) => (fs.existsSync(path.join(DATA, f)) ? JSON.parse(fs.readFileSync(path.join(DATA, f))) : or), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), only = process.argv[2];
 const smoothstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); }, mix = (a, b, t) => a + (b - a) * t, cut = (s, a, b) => { const i = s.indexOf(a); if (i < 0) throw Error('not found in the shader: ' + a); const j = s.indexOf(b, i + a.length); return s.slice(i + a.length, j); };
