@@ -147,6 +147,8 @@ The villages on the "Go to" list are typed into `app/street/data/r/villages.json
 
 The rules every part of this world must keep are in `RULES.md`; `node scripts/street/check/world.mjs` tests them (start the preview first). Run it before anything is published.
 
+`node scripts/street/check/joined.mjs` (half a minute, no browser) puts the three village models together with the page's own lines and proves two things about what shares a draw: nothing the country cuts or takes stays on the screen, and shapes that lie in one plane are still drawn in the order of their paints. Run it after a change to a village model, a paint, or `build.js`.
+
 What is real and what is a guess:
 
 - **From the map:** roads, paths, canal, locks, railway, walls, fences, hedges, buildings and their heights, trees, bus stops, litter and grit bins, electricity poles, speed limits, street names, stiles and gates, rock edges, the line of every named route and who may use it.
