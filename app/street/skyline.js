@@ -9,7 +9,7 @@ export const FROM = [130, 190], CODE = 8; // where it takes over, in metres; and
 const COLOUR = { steel: '#565c66', grit: '#5d5348', slate: '#3f4a57' }, FAINT = .62; // the faintest a dot of it may be
 
 // in the finish, before the haze. Against the ground a dot of it is seen through to what stands beside it, and takes the haze as that does; against the sky, which is not painted yet, both wait
-export const THROUGH = `float mk=step(${CODE - .1},m.a)*step(m.a,${CODE + 1.1}),solid=mix(1.,m.a-${CODE}.,mk),hz=-z*mix(1.,mix(1.,.18,smoothstep(250.,700.,-z)),mk);if(mk>.5){vec2 so=vec2(uPx.x*5.,0.);vec4 sa=textureLod(tC,p+so,0.),sb=textureLod(tC,p-so,0.);float ga=step(textureLod(tD,p+so,0.).r,.999999)*step(sa.a,7.),gb=step(textureLod(tD,p-so,0.).r,.999999)*step(sb.a,7.);if(ga+gb>0.){c=mix((sa.rgb*ga+sb.rgb*gb)/(ga+gb)*uE,c,solid);solid=1.;hz=-z;}}`;
+export const THROUGH = `float mk=step(${CODE - .1},m.a)*step(m.a,${CODE + 1.1}),solid=mix(1.,m.a-${CODE}.,mk),hz=-z*mix(1.,mix(1.,.18,smoothstep(250.,700.,-z)),mk);if(mk>.5){vec2 so=vec2(uPx.x*5.,0.);vec4 sa=textureLod(tC,p+so,0.),sb=textureLod(tC,p-so,0.);vec2 sd=vec2(textureLod(tD,p+so,0.).r,textureLod(tD,p-so,0.).r),sz=step(sd,vec2(.999999))*step(-uP.w/(sd*2.-1.+uP.z),vec2(z*.5))/* ground near it, and not a chimney by you */;float ga=sz.x*step(sa.a,7.),gb=sz.y*step(sb.a,7.);if(ga+gb>0.){c=mix((sa.rgb*ga+sb.rgb*gb)/(ga+gb)*uE,c,solid);solid=1.;hz=-z;}}`;
 
 export function makeSkyline({ scene, rd, U }) {
   const least = { value: 1 }, api = { mesh: null, frame: () => { least.value = rd.getPixelRatio() >= 1.3 ? 2 : 1; } };
