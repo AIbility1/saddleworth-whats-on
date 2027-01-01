@@ -175,6 +175,6 @@
 "nods": [
 {"id":"nod-bubbles","place":"uppermill","kind":"bubbles","at":[38,49],"n":"Bubbles in the park","line":"On a dry day with not much wind, somebody brings a bucket and a great big loop to the grass in Uppermill.","hint":"In the park at Uppermill, some dry days"},
 {"id":"nod-glasses","place":"uppermill","kind":"glasses","at":[12,3.2],"n":"The glasses on the sill","says":"Some people are part of a place, and stay part of it. This is for somebody who kept the glasses moving round here.","hint":"Outside a pub in Uppermill, and plainest of an evening"},
-{"id":"nod-chess","place":"greenfield","kind":"chess","at":[1174,-78.8],"n":"A game won at the Railway","line":"You won a game of chess at the table outside. The real club meets there on Monday nights, all standards welcome.","hint":"At a table outside a pub in Greenfield"}
+{"id":"nod-chess","place":"greenfield","kind":"chess","at":[1174.3,-78.8],"n":"A game won at the Railway","line":"You won a game of chess at the table outside. The real club meets there on Monday nights, all standards welcome.","hint":"At a table outside a pub in Greenfield"}
 ]
 }

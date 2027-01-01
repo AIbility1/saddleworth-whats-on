@@ -3,7 +3,7 @@
 import * as T from './lib/three.street.js';
 import { figure, play } from './sportkit.js';
 export const Q = .056, TOP = .745, SEAT = .62; // a square, the height of the table, and how far from the middle each sits
-export const WHO = [{ n: 'somebody still learning', l: 'easy', k: 21, kit: ['#b0702a', '#22304a'] }, { n: 'a regular', l: 'medium', k: 12, kit: ['#3f6b4a', '#3a3a3c'] }, { n: 'the best in the club', l: 'hard', k: 5, kit: ['#4b2f3a', '#26282c'] }];
+export const WHO = [{ n: 'somebody still learning', l: 'easy', k: 2, kit: ['#b0702a', '#22304a'] }, { n: 'a regular', l: 'medium', k: 28, kit: ['#3f6b4a', '#3a3a3c'] }, { n: 'the best in the club', l: 'hard', k: 4, kit: ['#4b2f3a', '#26282c'] }];
 export const club = (d) => !!d && d.dow === 1 && d.hr >= 19 && d.hr < 22, kept = () => { const d = play().get('chess', {}) || {}; return { ...d, best: { ...d.best } }; };
 const START = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR', IVORY = new T.Color('#ffefcd'), EBONY = new T.Color('#33251f'), v = new T.Vector3(), m4 = new T.Matrix4(), q0 = new T.Quaternion(), one = new T.Vector3(1, 1, 1);
 
