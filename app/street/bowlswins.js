@@ -1,7 +1,7 @@
 // What is kept of a win at bowls: the best for each green at each level, and the words the page has for it. No drawing and no page: bowls.js adds to it, sports.js tells it, and the check reads it alone.
 // wins[green][level] = { us, them, n: the level's name, pace: the grass it was won on, seed: the game, so that it can be told and played again }.
 // best and rank are from before the greens had to be read (1 January 2027), when the bar showed the answer. They stay in the save as they are: told until there is a new win on that green, never written to, and never set against a new one.
-const plain = (o) => (o && typeof o === 'object' && !Array.isArray(o) ? o : {}), whole = (w) => !!w && Number.isFinite(w.us) && Number.isFinite(w.them) && !!w.n;
+export const plain = (o) => (o && typeof o === 'object' && !Array.isArray(o) ? o : {}); const whole = (w) => !!w && Number.isFinite(w.us) && Number.isFinite(w.them) && !!w.n;
 // the save with this win in it, or null if the one already there stands: fewer against you is better, then more for you, and the first of two alike stays
 export function won(saved, green, level, win) { const d = plain(saved), wins = plain(d.wins), here = plain(wins[green]), was = here[level]; if (whole(was) && (was.them < win.them || (was.them === win.them && was.us >= win.us))) return null; return { ...d, wins: { ...wins, [green]: { ...here, [level]: win } } }; }
 // what is said of a green: the best at the highest level won there
