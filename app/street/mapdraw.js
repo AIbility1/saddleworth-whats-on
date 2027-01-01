@@ -26,7 +26,7 @@ export function paint(g, M, w, t, m, px) {
   const real = [11, 9, 7, 4], least = [3.4, 2.6, 1.7, 1], K = [3, 2, 1, 0].filter((k) => k < 3 || s > .16).map((k) => [k, M.roads.filter((r) => r.k === k && hit(r.p, 40)).map((r) => r.p), Math.max(least[k], real[k] * s)]), rim = Math.max(.9, Math.min(2.2, s * 1.6)); for (const [, L, wide] of K) draw(L, HUE.side, wide + rim * 2); for (const [k, L, wide] of K) draw(L, [HUE.main, '#fbd489', HUE.road, HUE.lane][k], wide);
   draw(M.rails, HUE.rail, Math.max(1.6, s * 3)); if (s > .3) draw(M.rails, '#f4efe4', Math.max(.8, s * 1.4), [s * 8, s * 8]);
   // a pale wash over what lies beyond the 3D map: you cannot go there. The pieces are holes in it
-  trace(M.land, true); g.moveTo(-9, -9); g.lineTo(-9, px + 9); g.lineTo(px + 9, px + 9); g.lineTo(px + 9, -9); /* the other way round from theirs */ g.closePath(); g.fillStyle = HUE.beyond; g.globalAlpha = .66; g.fill('nonzero'); g.globalAlpha = 1;
+  trace(M.land, true); g.moveTo(-9, -9); g.lineTo(-9, px + 9); g.lineTo(px + 9, px + 9); g.lineTo(px + 9, -9); /* the other way round from theirs */ g.closePath(); g.fillStyle = HUE.beyond; g.globalAlpha = .8; g.fill('nonzero'); g.globalAlpha = 1;
 }
 
 // the squares, kept: size dots a side, at so many metres a dot. The newest wanted are painted first and the longest unused let go
