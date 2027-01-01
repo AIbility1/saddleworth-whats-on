@@ -11,15 +11,17 @@ export const busking = (d, w) => !!d && !d.rain && !d.snow && d.hr >= 10 && d.hr
 
 // ---------- what is heard: one part near each, or the whole tune
 let player = null; export const tune = (kit) => (player ||= makePlayer(kit));
-function makePlayer({ sound }) {
+function makePlayer({ sound, me }) {
   const kept = new Map(), live = new Map(); let all = null, asked = 0, busy = 0; const rest = async () => { if (performance.now() - busy > 8) { await new Promise((ok) => setTimeout(ok, 0)); busy = performance.now(); } };
   const made = (kinds, o) => { const k = kinds.join() + JSON.stringify(o || {}); if (!kept.has(k)) kept.set(k, mix(kinds, { ...o, rest })); return kept.get(k); };
   const play = (m, loop, vol) => { let out = null; sound.with(({ X, out: to }) => { const s = X.createBufferSource(), g = X.createGain(), b = X.createBuffer(2, m.L.length, m.rate); b.getChannelData(0).set(m.L); b.getChannelData(1).set(m.R); s.buffer = b; s.loop = loop; g.gain.value = vol; s.connect(g).connect(to); s.start(); out = { s, g, X, at: X.currentTime, stop(t = .25) { g.gain.cancelScheduledValues(X.currentTime); g.gain.setTargetAtTime(0, X.currentTime, t / 3); s.stop(X.currentTime + t); } }; }); return out; };
   const api = {
     // called at every picture for each part that has a place: d is how far off it is, reach how far it carries. once: the first bars, one time for each visit, or else round and round
-    near(k, d, reach, loud, once = false) { let e = live.get(k); const want = d < reach && sound.on && !all; if (!e) { if (!want) return null; live.set(k, e = { a: null, wait: false, done: false }); } if (once && d > reach * 1.8) e.done = false;
+    near(k, d, reach, loud, once = false) { let e = live.get(k); const want = d < reach && sound.on && !all && !me.aloft; if (!e) { if (!want) return null; live.set(k, e = { a: null, wait: false, done: false }); } e.fresh = true; if (once && d > reach * 1.8) e.done = false;
       if (!want) { if (e.a) { e.a.stop(.5); e.a = null; } return null; } if (!e.a && !e.wait && !(once && e.done)) { e.wait = true; made([k], once ? { bars: 4 } : { round: true }).then((m) => { e.wait = false; if (!e.want || all) return; e.a = play(m, !once, 0); if (!e.a) return; if (once) { e.done = true; const a = e.a; a.s.onended = () => { if (e.a === a) e.a = null; }; } }); }
       e.want = want; if (e.a) e.a.g.gain.setTargetAtTime(loud * (1 - d / reach) ** 1.1, e.a.X.currentTime, .15); return e.a ? e.a.X.currentTime - e.a.at : null; },
+    // after all of them: whatever was not asked for in this picture has been left behind, by a ride or by Go to, and stops
+    tend() { for (const [k, e] of live) { if (!e.fresh) api.quiet(k); e.fresh = false; } },
     quiet(k) { const e = live.get(k); if (e) { e.want = false; if (e.a) { e.a.stop(.5); e.a = null; } } },
     // all four together, once. Says whether it could: not with the sound off
     async whole(ended) { if (!sound.on) return false; api.stop(); const n = ++asked, m = await made(Object.keys(PARTS)); if (n !== asked || !sound.on) return false; for (const k of live.keys()) api.quiet(k); all = play(m, false, 1); if (!all) return false; const a = all; a.s.onended = () => { if (all === a) all = null; if (ended) ended(); }; return true; },

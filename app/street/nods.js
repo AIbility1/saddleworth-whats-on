@@ -4,7 +4,7 @@
 import * as T from './lib/three.street.js';
 import { ball } from './tippler.js';
 import { makeEggs } from './eggs.js';
-import { musicKinds, joined } from './music.js';
+import { musicKinds, joined, tune } from './music.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = (u) => u * u * (3 - 2 * u), H = (i, k = 0) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
 // dusk: the sun going down or just gone, never the morning. The tree at Heights keeps to it
 export const dusk = (w) => !!w && w.hr > 12 && w.deg < 4 && w.deg > -9;
@@ -73,5 +73,5 @@ export function makeNods(kit, L) {
   if (cam) { const K = document.getElementById('c'), v = new T.Vector3(); let down = null; K.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; }); K.addEventListener('pointerup', (e) => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 8 || busy()) return; for (const o of L) { const d = far(o); if (!o.tap || d > 9) continue; at(o, v).project(cam); if (v.z > 1) continue; const m = innerHeight / 2 * cam.projectionMatrix.elements[5] / Math.max(1, d); if (Math.hypot(e.clientX - (v.x + 1) / 2 * innerWidth, e.clientY - (1 - v.y) / 2 * innerHeight) < Math.max(36, m * .6)) { o.tap(); find(o); return; } } }); }
   // from a long way out at Churchill: any football there will do
   addEventListener('swo-goal', (e) => { const o = L.find((q) => q.kind === 'football'), d = e.detail || {}; if (o && d.id === o.pitch && d.k === 'foot' && d.far >= o.far) find(o); });
-  return Object.assign(api, { frame(t) { E.frame(t); if (me.aloft) return; for (const o of L) if (o.kind !== 'football' && Number.isFinite(o.y) && far(o) < (o.near || 3.2) + (ride && ride.riding ? 2.3 : 0) && (!o.there || o.there()) && !seen().includes(o.id)) { find(o); break; } } });
+  return Object.assign(api, { frame(t) { E.frame(t); tune(kit).tend(); if (me.aloft) return; for (const o of L) if (o.kind !== 'football' && Number.isFinite(o.y) && far(o) < (o.near || 3.2) + (ride && ride.riding ? 2.3 : 0) && (!o.there || o.there()) && !seen().includes(o.id)) { find(o); break; } } });
 }
