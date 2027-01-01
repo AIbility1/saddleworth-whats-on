@@ -6,6 +6,6 @@ const SHOWN = {
   riddles: false, // the gentleman in the park who asks where the band left its things (finds.js). The clues on the band's own page are not part of this and stay
   boat: false,    // the narrowboat on the canal (boat.js; asked for in machines.js)
   bowls: false,   // crown green bowls (bowls.js; asked for in sports.js). The greens are still there to look at
-  cricket: false, // batting in the nets or the middle (cricket.js; asked for in sports.js). The nets and the squares are still there
+  cricket: true,  // on since 1 January 2027: batting in the nets all year, and out in the middle from mid April to the end of September (cricket.js; asked for in sports.js)
 };
 export const shown = (id) => SHOWN[id] === true || asked.includes(id);
