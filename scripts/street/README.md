@@ -101,7 +101,7 @@ Things in a tile's files, for whoever draws them: a building, tree, lamp, post, 
 - `game-facts.json` holds the names, what the club's card and the newspapers say, and where each fact came from. To add a green or a ground, add a line with its OpenStreetMap way.
 - In the page: `sports.js` puts up flags, tees, bays, nets and ramps near you and offers Play; each game is a file of its own (`golf.js` with `golfball.js`, `tennis.js`, `bowls.js`, `cricket.js`, `skate.js` with `park.js`), fetched when somebody plays it. `sportkit.js` is what they share with the ball, and makes the shapes the cut-down three.js lacks. Leaving a game puts you back where you pressed Play.
 - **Guesses:** where the quarter pipe, bank, jump box and rail stand at the skate park and how big they are (a founder says those are what is there), how the bays look, how wide a fairway is where the map has none, and that a cricket pitch lies along the map's x.
-- `check/games.mjs` (a minute, no browser) goes round every hole on the real ground, bowls on every green, and works through the scoring. `check/sport.mjs ADDRESS golf` plays them in the page by the buttons.
+- `check/games.mjs` (a minute, no browser) goes round every hole on the real ground, bowls on every green, and works through the scoring. For bowls it also has a careful, an ordinary and a careless player play the page's own game thirty times at each level: on Easy the ordinary one should win about two in three. `check/sport.mjs ADDRESS golf` plays them in the page by the buttons.
 
 ### Walls beside the roads (`around/walls.mjs`, `around/roadsides.json`)
 
@@ -198,7 +198,7 @@ Credit: © OpenStreetMap contributors (ODbL); Department for Transport road traf
 
 ### What is switched off, and one thing at a time (`off.js`, `turn.js`)
 
-`off.js` lists what is written but not shown: the camera, the riddles, the narrowboat, bowls and cricket. Change `false` to `true` to bring one back, or try it with `?try=boat` in the address. `turn.js` sees that a race, a round, a game, the challenge with a ball and the dinghy never run together: a new game must `turn.add` how it is stopped and `turn.take` when it begins.
+`off.js` lists what is written but not shown: the camera, the riddles, the narrowboat and cricket (bowls is in the list too, and is on). Change `false` to `true` to bring one back, or try it with `?try=boat` in the address. `turn.js` sees that a race, a round, a game, the challenge with a ball and the dinghy never run together: a new game must `turn.add` how it is stopped and `turn.take` when it begins.
 
 ### Races, stunt jumps, the tractor, the narrowboat and the paraglider (`race.js`, `jumps.js`, `rivals.js`, `machines.js`)
 
