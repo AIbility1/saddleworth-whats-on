@@ -1,7 +1,7 @@
 // People. The bodies, faces and clothes are dressed and packed by scripts/street/movers/people.py from MakeHuman's CC0 parts; here they are dyed, bent at the joints and lit on the graphics card.
 // Nobody here is anybody: faces, clothes and builds are made up from dice.
 import * as T from './lib/three.street.js';
-import { fetchPack, fetchPicture } from './moverpack.js';
+import { fetchPack, fetchPicture, mend } from './moverpack.js';
 import { oldFolk } from './santa.js';
 import { WEAR, NAMES, HIP, KNEE, ANK, SHO, ELB } from './joints.js';
 export { WEAR };
@@ -56,7 +56,7 @@ export function makeFolk({ scene, U, noise, touch, lampAt = () => 0, dir = 'data
   const per = (g, n) => { const A = {}; for (const k of NAMES) { const a = new T.InstancedBufferAttribute(new Float32Array(n * 4), 4); a.setUsage(T.DynamicDrawUsage || 35048); g.setAttribute(k, a); A[k] = a.array; } g.instanceCount = 0; return A; };
   const show = (g, m) => { const o = new T.Mesh(g, m); o.frustumCulled = false; o.receiveShadow = true; o.layers.enable(1); o.visible = false; scene.add(o); return o; };
   async function load() { const [F, img] = await Promise.all([fetchPack(dir + 'movers/folk.gz'), fetchPicture(dir + 'movers/folk.webp')]); const t = new T.CanvasTexture(img); t.flipY = false; t.colorSpace = T.NoColorSpace; t.anisotropy = 4; t.premultiplyAlpha = false; t.needsUpdate = true; pic.value = t;
-    for (const x of 'mf') { const mt = stuff(F.head.meta[x]), L = [0, 1, 2].map((l) => { const P = Object.keys(F.head).filter((k) => k.startsWith(x + l)).map((k) => F.get(k)), n = P.reduce((s, p) => s + p.n, 0), m = P.reduce((s, p) => s + p.I.length, 0), pos = new Int16Array(n * 4), nor = new Int8Array(n * 4), uv = new Uint16Array(n * 2), aW = new Uint8Array(n * 4), aP = new Uint8Array(n * 4), I = new Uint16Array(m), R = []; let v = 0, j = 0;
+    for (const x of 'mf') { const mt = stuff(F.head.meta[x]), L = [0, 1, 2].map((l) => { const P = Object.keys(F.head).filter((k) => k.startsWith(x + l)).map((k) => F.get(k)), n = P.reduce((s, p) => s + p.n, 0), m = P.reduce((s, p) => s + p.I.length, 0), pos = new Int16Array(n * 4), nor = new Int8Array(n * 4), uv = new Uint16Array(n * 2), aW = new Uint8Array(n * 4), aP = new Uint8Array(n * 4), I = new Uint16Array(m), R = []; let v = 0, j = 0; if (!l) P.forEach(mend);
         for (const { n: c, I: ix, c16: [a, b, d, e, f], c8: [n0, n1, n2, ao, w0, w1, w2, w3, up], head: h } of P) { for (let i = 0; i < c; i++) { const k = (v + i) * 4; pos[k] = a[i]; pos[k + 1] = b[i]; pos[k + 2] = d[i]; nor[k] = n0[i]; nor[k + 1] = n1[i]; nor[k + 2] = n2[i]; uv[k / 2] = e[i]; uv[k / 2 + 1] = f[i]; aW[k] = w0[i]; aW[k + 1] = w1[i]; aW[k + 2] = w2[i]; aW[k + 3] = w3[i]; aP[k] = h.pal; aP[k + 1] = h.pt; aP[k + 2] = ao[i]; aP[k + 3] = up[i]; } for (let i = 0; i < ix.length; i++) I[j + i] = v + ix[i]; R.push([h.pt, j, ix.length]); v += c; j += ix.length; }
         const at = { position: new T.BufferAttribute(pos, 4), normal: new T.BufferAttribute(nor, 4, true), uv: new T.BufferAttribute(uv, 2, true), aW: new T.BufferAttribute(aW, 4), aP: new T.BufferAttribute(aP, 4) }; return { at, I, R }; });
       const geo = (l, ix) => { const g = new T.InstancedBufferGeometry(); for (const [k, a] of Object.entries(L[l].at)) g.setAttribute(k, a); g.setIndex(ix); return g; };

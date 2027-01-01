@@ -1,16 +1,17 @@
-// Nine nods to people and stories from round here: a cheeseboard on a barrel, two mugs of tea on a wall, a tree that is only there at dusk. They are things left about, never people:
-// nobody is named, here or on the cards, nobody is drawn, and none of them says where anybody lives. None is to be moved to another village for a reason like that.
-// Where each stands, and its card, is in data/finds.json, under refs. Each is made when you come near, by eggs.js, and they are counted by themselves (refs, in the progress), so a finished place stays finished.
+// Thirteen nods to people and stories from round here: a cheeseboard on a barrel, two mugs of tea on a wall, a tree that is only there at dusk. They are things left about, and one made-up busker:
+// nobody is named, here or on the cards, nobody is drawn to look like anyone, and none of them says where anybody lives. None is to be moved to another village for a reason like that.
+// The four that are to do with music, and the tune they share, are in music.js. Where each stands, and its card, is in data/finds.json, under refs. Each is made when you come near, by eggs.js, and they are counted by themselves (refs, in the progress), so a finished place stays finished.
 import * as T from './lib/three.street.js';
 import { ball } from './tippler.js';
 import { makeEggs } from './eggs.js';
+import { musicKinds, joined, tune } from './music.js';
 const TAU = Math.PI * 2, clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = (u) => u * u * (3 - 2 * u), H = (i, k = 0) => { const s = Math.sin(i * 127.1 + k * 311.7) * 43758.5453; return s - Math.floor(s); };
 // dusk: the sun going down or just gone, never the morning. The tree at Heights keeps to it
 export const dusk = (w) => !!w && w.hr > 12 && w.deg < 4 && w.deg > -9;
 
 export function makeNods(kit, L) {
   const { me, play, join, box, lathe, tube, many, flat, surf, sound, info, life, cam, ride, touch } = kit, seen = () => { const l = play.get('refs', []); return Array.isArray(l) ? l : []; }, far = (o) => Math.hypot(o.at[0] - me.x, o.at[1] - me.z), W = (o, x, z) => { const c = Math.cos(o.yaw), s = Math.sin(o.yaw); return [o.at[0] + x * c + z * s, o.at[1] - x * s + z * c]; };
-  const find = (o) => { if (!o || seen().includes(o.id)) return false; play.set('refs', [...seen(), o.id]); sound.with(({ X, note }) => [[660, 0], [990, .12]].forEach(([f, t]) => note(X.currentTime + t, f, f, .5, .10, 0, 'triangle'))); play.toast(o.title, { label: 'Read the card', go: () => kit.card(o.id) }); if (api.met) api.met(); return true; };
+  const find = (o) => { if (!o || seen().includes(o.id)) return false; play.set('refs', [...seen(), o.id]); sound.with(({ X, note }) => [[660, 0], [990, .12]].forEach(([f, t]) => note(X.currentTime + t, f, f, .5, .10, 0, 'triangle'))); play.toast(o.title, { label: 'Read the card', go: () => kit.card(o.id) }); if (api.met) api.met(); if (o.part && L.every((q) => !q.part || seen().includes(q.id))) joined(kit, L); return true; };
   // lettering, drawn on a small board: lines of [words, size, height up the board]
   const board = (w, h, bg, ink, lines, font = 'Georgia, serif') => { const c = document.createElement('canvas'), k = 512 / w; c.width = 512; c.height = Math.round(h * k); const q = c.getContext('2d'); q.fillStyle = bg; q.fillRect(0, 0, 512, c.height); q.fillStyle = ink; q.textAlign = 'center'; q.textBaseline = 'middle'; for (const [t, s, y] of lines) { q.font = `700 ${Math.round(s * 512)}px ${font}`; q.fillText(t, 256, c.height * y, 480); } const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return new T.MeshStandardMaterial({ map: t, roughness: .9 }); };
   const ellipse = (a, b, n = 24) => Array.from({ length: n }, (_, i) => [Math.cos(i / n * TAU) * a, Math.sin(i / n * TAU) * b]), loop = (r, t, y = 0, sz = 1) => tube(Array.from({ length: 25 }, (_, i) => [Math.cos(i / 24 * TAU) * r, y, Math.sin(i / 24 * TAU) * r * sz, t]), 6, 48), leg = (a, b, r = .02, r2 = r) => tube([[...a, r], [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2, (r + r2) / 2], [...b, r2]], 7, 6);
@@ -20,6 +21,7 @@ export function makeNods(kit, L) {
   const puff = new T.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .20, depthWrite: false });
 
   const KIND = ({ part, hear, glow }) => ({
+    ...musicKinds(kit, { part, glow }, { leg, loop }),
     cheese(o) { const wood = '#8a5a30', dark = '#5b3a20', iron = '#33363a', Y = '#f0b93a', R = '#c9542b', hole = '#c98d1f';
       const wedge = (r, h, a0, a1, top, side, rind, n = 8) => { const arc = Array.from({ length: n + 1 }, (_, i) => { const a = a0 + (a1 - a0) * i / n; return [Math.cos(a) * r, Math.sin(a) * r]; }); return [[flat([0, h, 0, ...arc.slice().reverse().flatMap(([x, z]) => [x, h, z])]), top], ...arc.slice(1).map(([x, z], i) => [flat([arc[i][0], 0, arc[i][1], arc[i][0], h, arc[i][1], x, h, z, x, 0, z]), rind]), [flat([0, 0, 0, 0, h, 0, arc[0][0], h, arc[0][1], arc[0][0], 0, arc[0][1]]), side], [flat([0, 0, 0, arc[n][0], 0, arc[n][1], arc[n][0], h, arc[n][1], 0, h, 0]), side]]; }, move = (S, x, y, z) => S.map(([g, c]) => [g, c, [x, y, z]]);
       const all = part(o, [[lathe([[0, 0], [.27, 0], [.33, .22], [.355, .45], [.33, .68], [.27, .90], [0, .90]], 1, 1, 24, 24), wood], ...[.10, .30, .60, .80].map((y) => [loop([.303, .346, .346, .303][[.10, .30, .60, .80].indexOf(y)], .016, y), iron]), ...Array.from({ length: 14 }, (_, i) => { const a = i / 14 * TAU; return [tube([[Math.cos(a) * .272, .01, Math.sin(a) * .272, .004], [Math.cos(a) * .357, .45, Math.sin(a) * .357, .004], [Math.cos(a) * .272, .89, Math.sin(a) * .272, .004]], 4, 12), dark]; }),
@@ -71,5 +73,5 @@ export function makeNods(kit, L) {
   if (cam) { const K = document.getElementById('c'), v = new T.Vector3(); let down = null; K.addEventListener('pointerdown', (e) => { down = [e.clientX, e.clientY]; }); K.addEventListener('pointerup', (e) => { if (!down || Math.hypot(e.clientX - down[0], e.clientY - down[1]) > 8 || busy()) return; for (const o of L) { const d = far(o); if (!o.tap || d > 9) continue; at(o, v).project(cam); if (v.z > 1) continue; const m = innerHeight / 2 * cam.projectionMatrix.elements[5] / Math.max(1, d); if (Math.hypot(e.clientX - (v.x + 1) / 2 * innerWidth, e.clientY - (1 - v.y) / 2 * innerHeight) < Math.max(36, m * .6)) { o.tap(); find(o); return; } } }); }
   // from a long way out at Churchill: any football there will do
   addEventListener('swo-goal', (e) => { const o = L.find((q) => q.kind === 'football'), d = e.detail || {}; if (o && d.id === o.pitch && d.k === 'foot' && d.far >= o.far) find(o); });
-  return Object.assign(api, { frame(t) { E.frame(t); if (me.aloft) return; for (const o of L) if (o.kind !== 'football' && Number.isFinite(o.y) && far(o) < (o.near || 3.2) + (ride && ride.riding ? 2.3 : 0) && (!o.there || o.there()) && !seen().includes(o.id)) { find(o); break; } } });
+  return Object.assign(api, { frame(t) { E.frame(t); tune(kit).tend(); if (me.aloft) return; for (const o of L) if (o.kind !== 'football' && Number.isFinite(o.y) && far(o) < (o.near || 3.2) + (ride && ride.riding ? 2.3 : 0) && (!o.there || o.there()) && !seen().includes(o.id)) { find(o); break; } } });
 }
