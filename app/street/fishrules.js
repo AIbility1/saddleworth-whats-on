@@ -1,6 +1,6 @@
 // Fishing: what lives in each water, when, how big, and how a bite and a fight go. Nothing here knows of the page or the map, so the game (fishing.js), the page of catches (sports.js) and check/fishing.mjs all use it.
 // The one table of fish. Every row says where it comes from:
-//   sourced  club news, a guide of 2026 or the Environment Agency's surveys of the river    old  match reports of about 2008 to 2014    Ryan  known by somebody local, in no survey    guess  ours
+//   sourced  club news, a guide of 2026 or the Environment Agency's surveys of the river    old  match reports of about 2008 to 2014    local  known by somebody who lives here, in no survey    guess  ours
 // Sources give kinds and some sizes and never how often, so every number out of 100 is a guess.
 // Sizes are [smallest, small ends, usual ends, good ends, biggest], in ounces, or for trout in centimetres from nose to tail, as the surveys and anglers measure them. sure: where they come from, one word for all five or a word for each
 export const TIERS = [50, 40, 9, 1]; // out of 100: small, usual, good, a specimen
@@ -17,14 +17,14 @@ export const FISH = {
   ide: { n: 'Ide', k: 1.25, oz: [6, 12, 24, 36, 50], sure: 'guess', say: 'Like a chub, but slimmer.' },
   pike: { n: 'Pike', k: .72, oz: [32, 64, 128, 256, 432], sure: ['guess', 'guess', 'guess', 'guess', 'sourced'], say: 'All teeth. Mind your fingers.' }, // 27 lb at Diggle
 };
-// Carp and tench (slow) feed less in the cold. How much less is the builder's own view, in no source, and waits for Ryan's word: until then half as often, and never not at all
+// Carp and tench (slow) feed less in the cold. How much less is the builder's own view, in no source, and waits for a local's word: until then half as often, and never not at all
 export const WINTER = { months: [11, 12, 1, 2, 3], part: .5, sure: 'guess' };
 // Each water: what it is, whose, when it is shut in life, and its fish as [how often, out of 100, where that comes from, its own sizes if they are not those above, and where those come from]
 export const WATERS = {
   diggle: { on: 'canal', fish: { roach: [34, 'sourced'], perch: [20, 'sourced'], carp: [14, 'sourced'], bream: [11, 'sourced'], tench: [10, 'old'], pike: [6, 'sourced'], chub: [5, 'old'] } },
   canal: { on: 'canal', fish: { roach: [38, 'sourced'], perch: [22, 'sourced'], carp: [16, 'sourced'], bream: [12, 'sourced'], tench: [7, 'old'], chub: [5, 'old'] } },
-  tanners: { on: 'lake', club: 'Diggle Angling Club, members only', fish: { carp: [30, 'sourced', [32, 64, 128, 192, 272], ['guess', 'old', 'old', 'guess', 'old']], roach: [26, 'Ryan'], skimmer: [18, 'old'], tench: [10, 'sourced'], chub: [8, 'sourced'], ide: [8, 'sourced'] } }, // match reports: carp mostly of 3 to 10 lb, worked out from the weight of whole catches, and one of 17 lb in about 2013
-  river: { on: 'river', club: 'Saddleworth Angling Society', season: [315, 930], fish: { trout: [90, 'sourced'], rainbow: [10, 'Ryan'] } }, // Delph to Uppermill. The surveys find nothing else there that would take a hook. Trout are shut on rivers from 1 October to 14 March; here they all go back, so it may be fished all year and the card gives the real season
+  tanners: { on: 'lake', club: 'Diggle Angling Club, members only', fish: { carp: [30, 'sourced', [32, 64, 128, 192, 272], ['guess', 'old', 'old', 'guess', 'old']], roach: [26, 'local'], skimmer: [18, 'old'], tench: [10, 'sourced'], chub: [8, 'sourced'], ide: [8, 'sourced'] } }, // match reports: carp mostly of 3 to 10 lb, worked out from the weight of whole catches, and one of 17 lb in about 2013
+  river: { on: 'river', club: 'Saddleworth Angling Society', season: [315, 930], fish: { trout: [90, 'sourced'], rainbow: [10, 'local'] } }, // Delph to Uppermill. The surveys find nothing else there that would take a hook. Trout are shut on rivers from 1 October to 14 March; here they all go back, so it may be fished all year and the card gives the real season
 };
 // the day, from the page's own clock: [month, month and day as one number]
 export const today = (info) => { const d = new Date((info && info.ms) || Date.now()); return [d.getMonth() + 1, (d.getMonth() + 1) * 100 + d.getDate()]; };
