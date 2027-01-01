@@ -18,31 +18,35 @@ export function makeAurora({ T, U, cam, axis, post, now, night, parts, info, lam
   // a dome of sky: how far round from north (east is positive) and how far up, both in radians, at every corner
   for (let j = 0; j <= B; j++) for (let i = 0; i <= A; i++) { const a = (i / A * 2 - 1) * Math.PI, h = -.02 + (Math.PI / 2 + .02) * j / B, e = Math.sin(a) * Math.cos(h), n = Math.cos(a) * Math.cos(h); P.push(e * dv[0] + n * dv[1], Math.sin(h), e * nv[0] + n * nv[1]); Q.push(a, h); if (i < A && j < B) { const o = j * (A + 1) + i; I.push(o, o + 1, o + A + 1, o + 1, o + A + 2, o + A + 1); } }
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(P), 3)); g.setAttribute('uv', new T.BufferAttribute(new Float32Array(Q), 2)); g.setIndex(I);
-  const u = { tD: post.u.tD, uPx: post.u.uPx, uWx: post.u.uWx, uK: { value: 0 }, uGreat: { value: 0 }, uRed: { value: 0 }, uAt: { value: 0 }, uNow: { value: 0 } };
-  const m = new T.ShaderMaterial({ uniforms: u, side: T.DoubleSide, depthTest: false, depthWrite: false, toneMapped: false, transparent: true, blending: T.CustomBlending, blendEquation: T.AddEquation, blendSrc: T.OneFactor, blendDst: T.OneMinusSrcColorFactor, // light laid over light: it can brighten the sky and the stars, and never burn out
+  const u = { tD: post.u.tD, uPx: post.u.uPx, uWx: post.u.uWx, uFog: post.u.uFog, uK: { value: 0 }, uGreat: { value: 0 }, uRed: { value: 0 }, uAt: { value: 0 }, uNow: { value: 0 } };
+  const m = new T.ShaderMaterial({ uniforms: u, side: T.DoubleSide, depthTest: false, depthWrite: false, toneMapped: false, transparent: true, blending: 5, blendEquation: 100, blendSrc: 201, blendDst: 203, // three's own numbers for one + (1 - colour), which the cut-down library does not name: light laid over light: it can brighten the sky and the stars, and never burn out
     vertexShader: 'varying vec2 q;varying vec3 d;void main(){q=uv;d=position;gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*position,1.);}',
-    fragmentShader: `uniform sampler2D tD;uniform vec2 uPx;uniform vec4 uWx;uniform float uK,uGreat,uRed,uAt,uNow;varying vec2 q;varying vec3 d;
+    fragmentShader: `uniform sampler2D tD;uniform vec2 uPx;uniform vec4 uWx;uniform float uK,uGreat,uRed,uAt,uNow,uFog;varying vec2 q;varying vec3 d;
     float hs(float n){n=fract(n*.1031);n*=n+33.33;n*=n+n;return fract(n);}
     float n1(float x){float i=floor(x),f=x-i;f=f*f*(3.-2.*f);return mix(hs(i+100.),hs(i+101.),f);}
     float rn(float x,float p){float i=floor(x),f=x-i;f=f*f*(3.-2.*f);return mix(hs(mod(i,p)+7.),hs(mod(i+1.,p)+7.),f);}
+    // the cloud that hangs in front of them: the same sums as the sky's own in styles.js (skyAt), which has to be followed here if it changes
+    float h2(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+    float ns(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return mix(mix(h2(i),h2(i+vec2(1,0)),f.x),mix(h2(i+vec2(0,1)),h2(i+vec2(1,1)),f.x),f.y);}
+    float cloud(vec3 v){vec2 p=v.xz/(max(v.y,0.)+.16);p=mat2(.8,.6,-.6,.8)*(p*.9+.9*vec2(ns(p*.6+3.),ns(p*.6+11.)));float n=ns(p)*.5+ns(p*2.1+3.)*.28+ns(p*4.3+7.)*.14+ns(p*8.7+1.)*.08,th=mix(.60,.36,uWx.x);return max(smoothstep(.0025,.013,uFog),min(1.,1.1*smoothstep(th,th+.07,n)*smoothstep(.015,.10,v.y)));}
     // one curtain: where its foot is, how tall its rays stand, and what is seen of it here. x: along it, h: height in the sky. Gives light in rgb
     vec3 curtain(float x,float h,float foot,float tall,float s,float red){float y=uAt+s*13.;
       foot+=.050*(n1(x*1.7+y+uNow*.016)-.5)+.014*sin(x*6.+y+uNow*.045);if(h<foot-.03)return vec3(0.);
       float ray=n1(x*13.+y+uNow*.060)*.55+n1(x*31.+y*3.-uNow*.085)*.45,lit=.35+.65*smoothstep(.25,.75,n1(x*2.1+y*2.-uNow*.035));
-      float up=(h-foot)/(tall*(.40+.95*ray*ray+.25*lit)),e=fwidth(h)*1.5;if(up>1.)return vec3(0.);
-      vec3 c=mix(vec3(.50,.90,.62),vec3(.30,.74,.56),smoothstep(.16,.24,up));c=mix(c,mix(vec3(.24,.56,.54),vec3(.74,.40,.54),red),smoothstep(.42,.52,up));c=mix(c,mix(vec3(.16,.40,.48),vec3(.55,.20,.38),red),smoothstep(.70,.80,up));
+      float crest=n1(x*5.+y-uNow*.04),up=(h-foot)/(tall*(.55+.38*crest+.16*ray+.16*lit)),e=fwidth(h)*1.5;if(up>1.)return vec3(0.);
+      vec3 c=mix(vec3(.47,.84,.58),vec3(.28,.68,.53),smoothstep(.16,.24,up));c=mix(c,mix(vec3(.24,.56,.54),vec3(.74,.40,.54),red),smoothstep(.42,.52,up));c=mix(c,mix(vec3(.16,.40,.48),vec3(.55,.20,.38),red),smoothstep(.70,.80,up));
       float a=mix(1.,.66,smoothstep(.16,.24,up));a=mix(a,.44,smoothstep(.42,.52,up));a=mix(a,.24,smoothstep(.70,.80,up));a*=1.-smoothstep(.90,1.,up);
-      return c*a*lit*(.50+.50*smoothstep(.25,.70,ray))*smoothstep(-.016-e,.016,h-foot);}
+      return c*a*lit*(.42+.58*smoothstep(.25,.70,ray))*smoothstep(-.016-e,.016,h-foot);}
     vec3 over(vec3 a,vec3 b){return a+b*(1.-a);}
     void main(){gl_FragColor=vec4(0.);if(texture2D(tD,gl_FragCoord.xy*uPx).r<=.999999)return;
       float a=q.x+.16,h=q.y;vec3 c=vec3(0.);float side=smoothstep(1.35,.45,abs(a));
-      if(uGreat<.5){if(side<=0.||h>1.05)return;float foot=.185-.075*a*a;c=curtain(a,h,foot,.34+.16*uRed,1.,uRed)*side;c=over(c,curtain(a*1.15+.3,h,foot+.13,.30,2.,uRed)*.42*side);c=over(c,vec3(.22,.52,.42)*.20*side*smoothstep(-.10,.06,h-foot)*smoothstep(.36,.02,h-foot));}
+      if(uGreat<.5){if(side<=0.||h>1.05)return;float foot=.185-.075*a*a;c=curtain(a,h,foot,.27+.13*uRed,1.,uRed)*side;c=over(c,curtain(a*1.15+.3,h,foot+.12,.24,2.,uRed)*.42*side);c=over(c,vec3(.22,.52,.42)*.20*side*smoothstep(-.10,.06,h-foot)*smoothstep(.36,.02,h-foot));}
       else{ // a great one: curtain over curtain, and overhead the rays draw together at a point a little south of straight up
         vec3 v=normalize(d);vec2 e=vec2(dot(v.xz,vec2(${dv[0].toFixed(5)},${nv[0].toFixed(5)})),dot(v.xz,vec2(${dv[1].toFixed(5)},${nv[1].toFixed(5)})));vec2 k=vec2(e.x,e.y*.927+v.y*.375);float rim=acos(clamp(v.y*.927-e.y*.375,-1.,1.)),ph=atan(k.x,k.y),wide=smoothstep(2.3,1.1,abs(a));
         c=curtain(a,h,.17-.05*a*a,.62,1.,1.)*wide;c=over(c,curtain(ph*1.1+.4,h,.40-.07*a*a,.72,2.,1.)*.80*wide);c=over(c,curtain(ph*1.3+2.,h,.74-.10*a*a,.70,3.,1.)*.62*wide);
         float x=ph/6.28319,ray=rn(x*22.+uNow*.03,22.)*.5+rn(x*57.-uNow*.05,57.)*.5,far=rim/(.38+.62*ray),crown=(1.-smoothstep(.85,1.05,far))*smoothstep(.02,.16,rim);vec3 w=mix(vec3(.46,.82,.62),vec3(.74,.38,.52),smoothstep(.16,.26,rim));w=mix(w,vec3(.52,.19,.38),smoothstep(.50,.62,far));
         c=over(c,w*crown*(.30+.45*smoothstep(.3,.7,ray)));c=over(c,vec3(.30,.16,.28)*.35*smoothstep(1.9,.5,rim));}
-      gl_FragColor=vec4(c*uK*smoothstep(.0,.10,h),1.);}` });
+      if(c.r+c.g+c.b<.004)return;gl_FragColor=vec4(c*uK*smoothstep(.0,.10,h)*(1.-cloud(normalize(d))),1.);}` });
   const mesh = new T.Mesh(g, m), scene = new T.Scene(); mesh.frustumCulled = false; scene.add(mesh); scene.matrixWorldAutoUpdate = false;
   let clock = 0, was = 0, checked = -9, want = 0, k = 0, last = 0, lit = 0, n = null;
   // a street's lamps wash them out: how well lit it is round where you stand
