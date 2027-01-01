@@ -1,7 +1,8 @@
 // Walks every named route both ways over the finished map without a browser, and says where it stopped:  node walk.mjs [route,route] [--all]
 // A quarter of a minute for the lot. It moves as the page moves you (street.js: slide) but knows only the map's own ground, walls and bridges
 // (around/ground.mjs): posts, bins, steps and landmarks are for the browser (walkpage.mjs). --all prints how far each one wandered too.
-import fs from 'node:fs'; import path from 'node:path'; import { DATA, PIECES, room, surf, load } from '../around/ground.mjs';
+import fs from 'node:fs'; import path from 'node:path'; import { pathToFileURL } from 'node:url'; import { DATA, PIECES, room as plan, surf, load, land, beside } from '../around/ground.mjs';
+const { reckon } = await import(pathToFileURL(path.join(import.meta.dirname, '../../../app/street/vault.js')).href); let tall = 0; const V = reckon({ here: () => PIECES.map(load), room: (x, z) => plan(x, z, tall), surf, land, deck: beside, clear: () => 1 }), room = (x, z, y) => { tall = y; return V.room(x, z); }; // off the fences as well, as the page keeps you
 const robot = new Function(fs.readFileSync(new URL('./robot.js', import.meta.url), 'utf8') + 'return robot')(), A = process.argv.slice(2), all = A.includes('--all'), want = A.filter((a) => a[0] !== '-').join().split(',').filter(Boolean), D = JSON.parse(fs.readFileSync(path.join(DATA, 'routes.json'))), RAD = .34;
 const lakes = PIECES.flatMap((t) => load(t).A.water || []), inside = (p, x, z) => { let c = false; for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) if ((p[i + 1] > z) !== (p[j + 1] > z) && x < (p[j] - p[i]) * (z - p[i + 1]) / (p[j + 1] - p[i + 1]) + p[i]) c = !c; return c; };
 const W = { hs: .1, y: 0, room: (x, z) => room(x, z, W.y), wet: (x, z) => lakes.some((l) => W.y < l.y - .05 && inside(l.p, x, z)), blocked: (x, z, y) => room(x, z, y) < .3,

@@ -235,7 +235,7 @@ export function makeRides({ scene, cam, me, U, room: room0, surf: surf0, yc, ker
   }
   function step(dt, f, r) {
     if (X[kind]) { if (G && G.held) f = r = 0; v = X[kind].step(dt, f, r, model, behind); fresh = false; P.light(1); const mph = Math.round(Math.abs(v) * 2.237); if ($('mph').textContent !== String(mph)) $('mph').textContent = mph; return; }
-    if (kind === 'car') return drive(dt, f, r); if (G) { if (G.held) { f = r = 0; v = 0; } G.wish = r; if (G.up) return soar(dt, f, r); }
+    if (kind === 'car') return drive(dt, f, r); if (G) { if (G.held) { f = r = 0; v = 0; } G.wish = r; if (G.up) return soar(dt, f, r); if (G.sport && G.sport.legs) f = G.sport.legs(dt, f); /* pedalling tires you in a race: race.js */ }
     const push = pushing() && !(G && G.ride(me.x, me.z)); step.p = push;
     const R = push ? { ...now, top: 1.5, back: Math.min(1, now.back) } : G && G.sport ? { ...now, ...G.sport } : now, want = f > 0 ? f * R.top : f < 0 ? (v > .3 ? 0 : f * R.back) : 0, rate = f < 0 && v > .3 ? 9 : f ? R.acc * (1.25 - .7 * Math.abs(v) / R.top) : 1.6; v += clamp(want - v, -rate * dt, rate * dt); if (!f && Math.abs(v) < .05) v = 0;
     steer = lerp(steer, r, 1 - Math.exp(-7 * dt)); const av = Math.abs(v); let w = av < .7 && (!f || shut) ? .9 * Math.min(1, 1 - av) : Math.min(R.turn, R.grip / Math.max(av, .1), av * .75 + (av > .1 ? .25 : 0)); me.yaw -= steer * w * dt * (v < -.1 ? -1 : 1);
