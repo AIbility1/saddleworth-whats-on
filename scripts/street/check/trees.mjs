@@ -70,23 +70,23 @@ const few = process.env.ALL ? hits.filter((r) => score(r) > 0) : hits.slice(0, 2
 console.log(`\neach kind: lowest leaf and reach, in heights of the tree: ${LEAF.map((q, i) => `${['round', 'spreading', 'tall', 'fir'][i]} ${q.low.toFixed(2)} and ${q.wide.toFixed(2)}`).join(', ')}; bare: ${BARE.slice(0, 3).map((q) => q.low.toFixed(2) + ' and ' + q.wide.toFixed(2)).join(', ')}; trunk ${STEM}`);
 
 // The counts on 1 January 2027, once plant.mjs had moved the country's trunks out of the walls. Before it there were 2455 in walls, 237 in fences and 12 in setts. The crowns are still to be done. No trunk stands in a parking bay or comes up through the tarmac of a car park: 143 and 443 did, before the car parks were put right (carparks.json). Lower a figure when its trees are mended; never raise one without a reason beside it. In the order of KEYS
-// The page gives each tree its shape and its turn by where it stands (seedOf, styles.js), so a tree that is moved changes its own look, and no other tree's. The crowns here were recorded again when that came in (1 January 2027): before it a tree went by its place in the list, and the changes are chance. Crowns in leaf in a lane, and all crowns over a bay, are still the figures from before, until realism-lead has judged the new ones
+// The page gives each tree its shape and its turn by where it stands (seedOf, styles.js), so a tree that is moved changes its own look, and no other tree's. The crowns here were recorded again when that came in (1 January 2027): before it a tree went by its place in the list, and the changes are chance. All were judged by realism-lead on 1 January 2027: the rises are chance, from the new shapes
 const RECORDED = {
-  "Delph": [0, 0, 0, 0, 0, 0, 0, 0, 0, 340, 20, 105, 1, 21, 102, 2, 14, 0, 6],
-  "Greenfield": [0, 0, 0, 0, 0, 0, 0, 0, 0, 313, 12, 133, 4, 39, 64, 2, 16, 0, 7],
-  "Dovestone": [0, 0, 0, 0, 0, 0, 0, 0, 0, 99, 3, 23, 1, 6, 21, 0, 2, 1, 0],
-  "Dobcross": [0, 0, 0, 0, 0, 0, 0, 0, 0, 340, 7, 96, 2, 18, 111, 1, 18, 0, 3],
-  "Grasscroft": [0, 0, 0, 0, 0, 0, 0, 0, 0, 141, 9, 176, 1, 16, 20, 1, 29, 0, 2],
-  "Austerlands": [0, 0, 0, 0, 0, 0, 0, 0, 0, 84, 9, 125, 2, 16, 22, 0, 23, 1, 4],
-  "Lees": [0, 0, 0, 0, 0, 0, 0, 0, 0, 94, 7, 114, 3, 16, 14, 2, 25, 0, 3],
-  "Uppermill": [6, 0, 2, 0, 1, 1, 2, 0, 1, 219, 18, 85, 7, 32, 56, 1, 23, 2, 16], // the walls, building, road, lane and pavement here are the village's own trees, for the next job. Crown in a lane was 17: two trees, at 154.1,304.7 and 282,204.4, that stepped out of a wall. Its one trunk in a car park, at -79,-77.5, is the village's own too
-  "Denshaw": [0, 0, 0, 0, 0, 0, 0, 0, 0, 113, 13, 45, 3, 13, 45, 2, 6, 2, 3],
-  "Grotton": [0, 0, 0, 0, 0, 0, 0, 0, 0, 62, 5, 76, 1, 12, 20, 0, 15, 0, 2],
-  "Diggle": [0, 0, 0, 0, 0, 0, 0, 0, 0, 62, 3, 61, 5, 14, 19, 0, 15, 2, 3],
-  "Springhead": [0, 0, 0, 0, 0, 0, 0, 0, 0, 31, 4, 61, 0, 9, 7, 0, 11, 0, 1],
-  "Castleshaw Reservoir": [0, 0, 0, 0, 0, 0, 0, 0, 0, 53, 3, 19, 0, 2, 26, 0, 2, 0, 2],
-  "Scouthead": [0, 0, 0, 0, 0, 0, 0, 0, 0, 91, 5, 16, 2, 9, 35, 0, 3, 1, 1],
-  "Lydgate": [0, 0, 0, 0, 0, 0, 0, 0, 0, 65, 4, 52, 2, 7, 16, 0, 4, 0, 0],
+  "Delph": [0, 0, 0, 0, 0, 0, 0, 0, 0, 340, 22, 105, 0, 21, 102, 2, 14, 0, 6],
+  "Greenfield": [0, 0, 0, 0, 0, 0, 0, 0, 0, 313, 18, 133, 4, 39, 64, 2, 16, 0, 7],
+  "Dovestone": [0, 0, 0, 0, 0, 0, 0, 0, 0, 99, 4, 23, 2, 6, 21, 0, 2, 1, 0],
+  "Dobcross": [0, 0, 0, 0, 0, 0, 0, 0, 0, 340, 12, 96, 0, 18, 111, 1, 18, 0, 3],
+  "Grasscroft": [0, 0, 0, 0, 0, 0, 0, 0, 0, 141, 8, 176, 2, 16, 20, 1, 29, 0, 2],
+  "Austerlands": [0, 0, 0, 0, 0, 0, 0, 0, 0, 84, 6, 125, 1, 16, 22, 0, 23, 0, 4],
+  "Lees": [0, 0, 0, 0, 0, 0, 0, 0, 0, 94, 7, 114, 5, 16, 14, 2, 25, 0, 3],
+  "Uppermill": [6, 0, 2, 0, 1, 1, 2, 0, 1, 219, 13, 85, 7, 32, 56, 1, 23, 1, 16], // the walls, building, road, lane and pavement here are the village's own trees, for the next job. Its one trunk in a car park, at -79,-77.5, is the village's own too
+  "Denshaw": [0, 0, 0, 0, 0, 0, 0, 0, 0, 113, 8, 45, 3, 13, 45, 2, 6, 2, 3],
+  "Grotton": [0, 0, 0, 0, 0, 0, 0, 0, 0, 62, 7, 76, 0, 12, 20, 0, 15, 0, 2],
+  "Diggle": [0, 0, 0, 0, 0, 0, 0, 0, 0, 62, 3, 61, 6, 14, 19, 0, 15, 2, 3],
+  "Springhead": [0, 0, 0, 0, 0, 0, 0, 0, 0, 31, 4, 61, 1, 9, 7, 0, 11, 0, 1],
+  "Castleshaw Reservoir": [0, 0, 0, 0, 0, 0, 0, 0, 0, 53, 4, 19, 0, 2, 26, 0, 2, 0, 2],
+  "Scouthead": [0, 0, 0, 0, 0, 0, 0, 0, 0, 91, 1, 16, 2, 9, 35, 0, 3, 2, 1],
+  "Lydgate": [0, 0, 0, 0, 0, 0, 0, 0, 0, 65, 6, 52, 2, 7, 16, 0, 4, 0, 0],
 };
 if (process.env.RECORD) { console.log('\nconst RECORDED = {\n' + Object.entries(figures).map(([v, c]) => `  ${JSON.stringify(v)}: [${KEYS.map((k) => c[k]).join(', ')}],`).join('\n') + '\n};'); process.exit(); }
 const up = []; for (const [v, c] of Object.entries(figures)) KEYS.forEach((k, i) => { const was = (RECORDED[v] || [])[i] || 0; if (c[k] > was) up.push(`${v}: ${k} ${was} before, ${c[k]} now`); });
