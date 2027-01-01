@@ -2,13 +2,16 @@
 // slowed by the same amount until its time is what it should be. So a hard rival is quick everywhere and never cheats: it does not wait for you and does not catch up by magic.
 // They look for room to pass, slow down behind one another, move over when they bump, and are drawn by the same fleet and wardrobe as the traffic and the people.
 import * as T from './lib/three.street.js';
-import { dress, pack, walk, still, stride } from './folk.js';
+import { dress, pack, walk, still, stride, reach } from './folk.js';
 import { slope } from './puff.js';
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t, turnBy = (a) => Math.atan2(Math.sin(a), Math.cos(a)), DS = 3;
 // made-up people, every one
 const CARS = [['Nan', 'small', '#e0a51c'], ['Big Trev', 'estate', '#1f6fae'], ['Our Kath', 'hatch', '#2f8f4e']], RIDERS = [['Nan', '#e0a51c'], ['Big Trev', '#1f6fae'], ['Our Kath', '#2f8f4e']];
 // how much longer than a clean run each one takes
 export const LEVELS = { easy: [1.26, 1.34, 1.45], hard: [1.03, 1.08, 1.14] };
+
+// arms bent so that the hands close on the bar, however tall the rider: worked out once for each. at: the bar from the rider's own feet, in metres, to the side, up and forward
+export function grip(pose, h, at) { const T = at.map((v) => v / h), off = (q) => { const p = reach({ ...pose, la: q, sway: 0, twist: 0, roll: 0 }, .228, .8, .045, 1); return Math.hypot(p[0] - T[0], p[1] - T[1], p[2] - T[2]) + .004 * Math.abs(q[1]) + .004 * Math.abs(q[3]); }; let q = [...pose.la], b = off(q); for (let d = .3; d > .004; d *= .7) for (let n = 0; n < 6; n++) for (let i = 0; i < 4; i++) for (const g of [-d, d]) { const t = [...q]; t[i] += g; if (t[0] < -2.4 || t[0] > .3 || Math.abs(t[1]) > .7 || t[2] > -.05 || t[2] < -2 || Math.abs(t[3]) > .9) continue; const o = off(t); if (o < b) { b = o; q = t; } } return { la: q, ra: [q[0], q[1], q[2], -q[3]], off: b }; }
 
 export function makeRivals({ scene, AR, me, cam, ride, bike, clean, traffic = () => null }) {
   let L = [], c = null, prof = null, tail = false, clock = 0; const bikes = [], HALF = { car: 1, bike: .42, scooter: .38, walk: .28 }, LONG = { car: 4.3, bike: 1.8, scooter: 1.35, walk: .6 }, TOP = { car: 29, bike: 11.2, scooter: 9.3, walk: 6.4 };
@@ -17,7 +20,7 @@ export function makeRivals({ scene, AR, me, cam, ride, bike, clean, traffic = ()
   const time = (q, V, k) => { const acc = q.ride === 'car' ? 9 : 3.2; let v = 0, t = 0; for (let s = q.a; s < q.b; s += DS) { const w = V[Math.min(V.length - 1, Math.floor(s / DS))] * k; v = Math.min(w, Math.sqrt(v * v + 2 * acc * DS)); t += DS / Math.max(v, 1); } return t; };
   // side by side from the line, you at the back on the left
   function begin(q, level) { end(); if (!LEVELS[level]) return; c = q; prof = profile(q); const car = q.ride === 'car', best = clean(q); LEVELS[level].forEach((m, i) => { let a = .3, b = 1.3; for (let j = 0; j < 22; j++) { const k = (a + b) / 2; if (time(q, prof, k) > best * m) a = k; else b = k; }
-      const [n, x, y] = car ? CARS[i] : RIDERS[i], s = q.a - (car ? [.2, .2, 8][i] + 1.8 : [.6, .6, 4][i] + .8), w = q.at(s)[2] - HALF[q.ride] - .15, o = clamp(car ? [1.35, -1.35, 1.35][i] : [.55, -.55, .55][i], -w, w); let seed = 7 + i * 31; const R = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+      const [n, x, y] = car ? CARS[i] : RIDERS[i], s = q.a - (car ? [.2, .2, 8][i] + 1.8 : [.6, .6, 2.7][i] + .8), w = q.at(s)[2] - HALF[q.ride] - .15, o = clamp(car ? [1.35, -1.35, 1.35][i] : [.55, -.55, .55][i], -w, w); let seed = 7 + i * 31; const R = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
       L.push({ n, k: x, paint: car ? y : x, q: b, s, o, want: o, v: 0, y: null, spin: 0, t: 0, done: 0, stuck: 0, thin: 0, i, look: car ? null : { ...dress(R, { temp: 12 }, 'runner'), coat: pack(x) } }); }); }
   // how far to the side of the middle one of them may be: on a road, clear of the walls that stand at its edge
   const side = (s) => Math.max(.1, c.at(s)[2] - HALF[c.ride] - (c.ride === 'walk' ? .35 : c.road && c.ride !== 'car' ? .75 : .15));
@@ -54,11 +57,12 @@ export function makeRivals({ scene, AR, me, cam, ride, bike, clean, traffic = ()
   const pose = (ph, seed) => { const p = Math.cos(ph), q = -p; return { ll: [-.86 - .36 * p, 1.05 + .52 * p, -.1], rl: [-.86 - .36 * q, 1.05 + .52 * q, -.1], la: [-1.02, .06, -.32, .1], ra: [-1.02, .06, -.32, -.1], lean: .62, lift: .06, look: 0, nod: -.45 + .02 * Math.sin(seed + ph * .3), sway: .015 * p, roll: 0, twist: 0 }; };
   // stood on a scooter, one foot behind the other, hands on the bar
   const perch = (r) => { const b = Math.sin(clock * 5 + r.i * 2) * .02; return { ll: [-.3, .38, -.06], rl: [.16, .2, -.34], la: [-.78 + b, .07, -.34, .08], ra: [-.78 + b, .07, -.34, -.08], lean: .12 + b, lift: -.02, look: 0, nod: -.05, sway: 0, roll: clamp(-(r.want - r.o) * .1, -.12, .12), twist: 0 }; };
+  const held = (r, on) => { const p = on ? perch(r) : pose(r.spin * 1.1, r.i * 9), a = (r.arm ||= grip(on ? { ...p, lean: .12 } : p, r.look.h, on ? [.2, .88, .39] : [.2, .99, .52])); p.la = a.la; p.ra = a.ra; return p; };
   // called while the fleet and the crowd are being drawn (traffic.js)
   function draw(cars, folk, night) { let bi = 0; for (const r of L) { const q = r.road && r.road.s !== undefined ? traffic().at(r.road.s, r.road.o) : null, p = c.at(r.s), yaw = q ? Math.atan2(-q.dx * r.road.dir, -q.dz * r.road.dir) : c.dirAt(r.s, c.ride === 'car' ? 2.5 : 1), k = Math.cos(yaw), s = Math.sin(yaw), x = q ? q.x : p[0] + k * r.o, z = q ? q.z : p[1] - s * r.o, d = Math.hypot(x - me.x, z - me.z); r.x = x; r.z = z; if (d > 240 || !AR.at(x, z)) continue; const e = c.ride === 'car' ? 1.3 : .52, y0 = AR.surf(x - s * e, z - k * e), y1 = AR.surf(x + s * e, z + k * e), y = (y0 + y1) / 2, sl = Math.atan2(y0 - y1, e * 2); r.y = r.y === null || Math.abs(r.y - y) > 1 ? y : lerp(r.y, y, .5); r.spin += r.v / 60 / .32;
       if (c.ride === 'car') { const bend = turnBy(c.dirAt(r.s + 6) - yaw); cars.put(r.k, 'move', x, r.y, z, yaw + Math.PI, sl, r.paint, r.spin % 6.28318, clamp(-(r.a || 0) / 9, 0, 1), night, clamp(bend * 1.2, -.5, .5), .13 + r.i * .3); if (d < 110) folk.shadow(x, r.y, z, yaw + Math.PI, 1.35, -2.1, r.y, .9); if (night && d < 200) cars.lamps(r.k, x, r.y, z, yaw + Math.PI, night * .9, 0, d); }
       else if (c.ride === 'walk') { if (d < 130) { folk.person(r.look, x, r.y, z, yaw + Math.PI, r.v > .3 ? walk(r.ph, r.v, r.look.h) : still(clock, r.look.seed), d); folk.shadow(x, r.y, z, yaw + Math.PI, .55, .001); } }
-      else { const b = bikes[bi] ||= new T.Mesh(bike(c.ride), new T.MeshStandardMaterial({ roughness: .5, metalness: .2 })); bi++; b.geometry = bike(c.ride); b.material.color.set(r.paint); if (!b.parent) scene.add(b); b.visible = true; b.rotation.order = 'YXZ'; b.position.set(x, r.y, z); b.rotation.set(sl, yaw, 0); if (d < 130) { const sit = .12, on = c.ride === 'scooter'; folk.person(r.look, x + s * sit, r.y + (on ? .17 : .02), z + k * sit, yaw + Math.PI, on ? perch(r) : pose(r.spin * 1.1, r.i * 9), d); folk.shadow(x, r.y, z, yaw + Math.PI, 1.7, .001); } } }
+      else { const b = bikes[bi] ||= new T.Mesh(bike(c.ride), new T.MeshStandardMaterial({ roughness: .5, metalness: .2 })); bi++; b.geometry = bike(c.ride); b.material.color.set(r.paint); if (!b.parent) scene.add(b); b.visible = true; b.rotation.order = 'YXZ'; b.position.set(x, r.y, z); b.rotation.set(sl, yaw, 0); if (d < 130) { const on = c.ride === 'scooter', sit = on ? .03 : .12; folk.person(r.look, x + s * sit, r.y + (on ? .17 : .02), z + k * sit, yaw + Math.PI, held(r, on), d); folk.shadow(x, r.y, z, yaw + Math.PI, 1.7, .001); } } }
     for (let i = bi; i < bikes.length; i++) bikes[i].visible = false; }
   // the race is over, the cars are back, and these are still riding: the traffic is told, as it is of anybody on foot in the road
   draw.road = () => (tail && c && c.ride !== 'car' && c.road ? L.filter((r) => r.x !== undefined) : []);
