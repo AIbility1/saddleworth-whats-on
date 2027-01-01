@@ -6,7 +6,7 @@ const { inside } = await import(new URL('canal.js', S)), { tidy } = await import
 // ---------- the figures
 export const STEM = .021; // a trunk's half width at its foot, in heights of the tree. The check measures the page's own shape and stops if this is not it
 export const AIR = .3; // metres of air between bark and stone
-export const REACH = 2; // the height survey is good to about this many metres, so a tree may be moved so far and no further
+export const REACH = 2, TALL = 10, FAR = 3, reach = (h) => (h > TALL ? FAR : REACH); // the height survey is good to about two metres, so a tree may be moved so far and no further; but it sees the top of a tree, and the stem of one over ten metres can stand off from that: three (realism-lead's judgement, not a measurement)
 export const DROPS = 80; // trees that may be taken out of the whole map for want of a clear spot
 
 // ---------- the files, and lines cut out of the page so that there is never an old copy of them here
