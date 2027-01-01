@@ -9,6 +9,7 @@
 //   here(code)                  the bus standing at that stop now, or null: { id, n, to, x, z, open }. open is true while people can get on. True to what is drawn when you are within 400 m, to the timetable otherwise
 //   now                         { date: '2027-01-04', sec } by the map's clock
 //   on(f)                       f({ code, id, n, to }) each time a bus you could see opens its doors at a stop. Gives back the way to stop being told
+//   hold = t                    a game waits for a bus: until the buses' clock reads t (now, in seconds), it is not put right for having stood still under the whole map. See time(), at the foot
 // Real buses pass a stop when they are behind and nobody is there. These do too, but never one you are standing at on foot.
 import * as T from './lib/three.street.js';
 import { onRoad } from './traffic.js';
@@ -107,5 +108,6 @@ export function makeTransport({ X, AR, cars, folk, people, touch, road, dir = 'd
     due(x, z) { const s = near(x, z, 3), n = s && next(s.code, 1)[0]; return n && n.wait < 3600 ? n.wait / 60 : null; },
     // the map's clock, whole minutes. It is told again now and then without having moved, and on a slow phone this clock falls behind it. A bus is only put somewhere else when the clock has really been changed (a quarter of
     // an hour is the least you can move it): when it has only drifted, the buses near you hurry or wait, and sort() puts right the ones you cannot see
-    time(d) { const on = d.date, key = on + '|' + d.hr; off = !!d.closed; if (!on || key === told) return; told = key; const s = d.hr * 3600; if (date) { const lag = now() - (day0(on) + s); if (lag > -20 && lag < 95) return; if (Math.abs(lag) < 600) { date = on; sec = s; beat = 0; return; } } date = on; sec = s; fresh = true; } };
+    // A game may hold the clock where it is (hold, above). It lets go at the time the game named, or once the clock is five minutes behind: that is still only drifted, so no bus is moved in front of you, and a clock really changed is still seen
+    time(d) { const on = d.date, key = on + '|' + d.hr; off = !!d.closed; if (!on || key === told) return; told = key; const s = d.hr * 3600; if (date) { const lag = now() - (day0(on) + s); if (lag > -20 && lag < 95) return; if (lag < 0 && lag > -300 && now() < api.hold) return; if (Math.abs(lag) < 600) { date = on; sec = s; beat = 0; return; } } date = on; sec = s; fresh = true; } };
 }
