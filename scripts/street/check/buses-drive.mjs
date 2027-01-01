@@ -31,7 +31,7 @@ const clockOf = (h) => String(h | 0).padStart(2, '0') + ':' + String(Math.floor(
 // What is known to stand, by place and time, and nothing else may: [seconds the longest stands, looks at which something touches, why, and what the live site (3597faa) had there], in six minutes. Never more than live had, and only ever made smaller: whatever is not here, or is over its figure, is new and fails
 const KNOWN = {
   'the school loop, 2027-01-06 08:12': [63, 0, 'a school bus waits behind another that stands at its stop until its time', '64 s and 6 looks'],
-  'Cooper Street, 2027-01-06 08:12': [87, 207, 'an 84 that has finished stands in the main road until its next run, the cars behind it cannot pass, and the next 84 squeezes by them', '283 s and 826 looks'],
+  'Cooper Street, 2027-01-06 08:12': [26, 0, 'an 84 that has finished stands in the main road until its next run or until another bus comes up behind it, and cars cannot pass it', '283 s and 826 looks'],
 };
 // race: the road is shut for a race within 130 m of the stop, or as [x, z, how far]. eye: where you stand, on foot, and what you look at while nothing is standing: [x, z, x, z]
 // quiet: nothing is printed or judged; what was seen is given back, for a table
