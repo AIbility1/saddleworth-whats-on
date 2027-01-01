@@ -1,6 +1,6 @@
 // node scripts/street/jumps.mjs [ID,ID]   the stunt jumps that go over something: puts them into app/street/data/race.json. Run it again when a piece of the map is rebuilt, then check/jumps.mjs.
 // PICKS is the hand-kept part: a name, a place in words, what is cleared, and the line (the foot of the ramp and the way up it). The rest is measured on the finished ground: how far there is to get up speed
-// and to land, where what is cleared begins and ends, the height of its water, and the medals, from what the real car does there. Lines were found by trying every way across every canal, pond, river, railway and lane on the map for
+// and to land, where what is cleared begins and ends, the height of its water, and the medals, from what the real car does there. Lines were found by jump-find.mjs, which tries every way across every canal, pond, river, railway and lane on the map for
 // 70 m or more of open, even ground before it and 38 m or more beyond it, no house within 9 m, no tree within 4, no pitch, and no railway or road on the run-up or the landing.
 import fs from 'node:fs'; import { driver } from './check/jumphand.mjs'; const F = new URL('../../app/street/data/race.json', import.meta.url), only = process.argv[2] && process.argv[2].split(',');
 const LEN = 8, W = 4.4, H = 2, n1 = (v) => Math.round(v * 10) / 10;
