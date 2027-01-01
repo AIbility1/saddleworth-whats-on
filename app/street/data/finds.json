@@ -171,5 +171,9 @@
 {"card":"card-knarr-hob","kind":"eyes","at":[-2048.2,3110.6],"yaw":1.22},
 {"card":"card-electric-night","kind":"white","at":[1177,-464.8],"yaw":3.14,"off":1},
 {"card":"card-alphin-alderman","kind":"pebble","at":[777.8,-2074],"yaw":2.1}
+],
+"nods": [
+{"id":"nod-bubbles","place":"uppermill","kind":"bubbles","at":[38,49],"n":"Bubbles in the park","line":"On a dry day with not much wind, somebody brings a bucket and a great big loop to the grass in Uppermill.","hint":"In the park at Uppermill, some dry days"},
+{"id":"nod-glasses","place":"uppermill","kind":"glasses","at":[12,3.2],"n":"The glasses on the sill","says":"Some people are part of a place, and stay part of it. This is for somebody who kept the glasses moving round here.","hint":"Outside a pub in Uppermill, and plainest of an evening"}
 ]
 }
