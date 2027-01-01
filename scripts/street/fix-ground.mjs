@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import zlib from 'node:zlib';
 import { png } from './around/png.mjs';
+import { village } from '../../app/street/villages.js';
 const dir = new URL('../../app/street/data/', import.meta.url), D = JSON.parse(fs.readFileSync(new URL('street.json', dir)));
 const f1 = new URL('ground1.png', dir), f2 = new URL('ground2.png', dir), A = png(f1), B = png(f2), { x0, z0 } = D.walk, P = D.path;
 const yc = (x) => { const f = Math.min(Math.max(x - P[0][0], 0), P.length - 1.001), i = Math.floor(f); return P[i][1] + (P[i + 1][1] - P[i][1]) * (f - i); };
@@ -24,6 +25,10 @@ paint([-81, 86, -74.5, 91.6], (x, z) => x > -80 + (z - 86) * .9, TAR); // the fo
 paint([65, -30, 70, -26.5], () => true, TAR); // a hole in Spring Street
 paint([25.2, -34, 32, 1.2], () => true, [[0, 255, 0], [0, 0, 0]]);
 paint([-146, 10, -122, 34], (x, z, o) => { const m = -130.7 + .728 * (z - 25); return o < .4 && z > 12 && x > m - 2.6 && x < m + (o < -1.5 ? 2.9 : 1.7); }, TAR);
+paint([-251.9, -48.5, -247.3, -46], (x, z) => x < -248.95 || z > -47.6, TAR); // a curl of painted flags out in the road at the end of Hawthorpe Grove
+// where a pavement is laid over what was only painted (`runs` in villages.js), no painted flags are left showing in the road beside its kerb
+for (const { p } of village('uppermill').runs) for (let i = 5; i < p.length; i += 5) { const [a, b, c, d] = [p[i - 5], p[i - 4], p[i], p[i + 1]], l = Math.hypot(c - a, d - b), u = (c - a) / l, v = (d - b) / l, s = (p[i - 3] + p[i + 2] - a - c) * -v + (p[i - 2] + p[i + 3] - b - d) * u > 0 ? -1 : 1; // s: the side the road is on
+  paint([Math.min(a, c) - 2, Math.min(b, d) - 2, Math.max(a, c) + 2, Math.max(b, d) + 2], (x, z) => { const t = (x - a) * u + (z - b) * v, o = ((z - b) * u - (x - a) * v) * s; return t > -.15 && t < l + .15 && o > -.1 && o < 1.1; }, TAR); }
 const crc = (b) => { let c = ~0; for (const v of b) { c ^= v; for (let k = 0; k < 8; k++) c = c & 1 ? (c >>> 1) ^ 0xedb88320 : c >>> 1; } return ~c >>> 0; }, chunk = (t, d) => { const b = Buffer.concat([Buffer.from(t), d]), l = Buffer.alloc(4), c = Buffer.alloc(4); l.writeUInt32BE(d.length); c.writeUInt32BE(crc(b)); return Buffer.concat([l, b, c]); };
 const write = (f, I) => { const st = I.W * I.ch, raw = Buffer.alloc((st + 1) * I.H); for (let y = 0; y < I.H; y++) { raw[y * (st + 1)] = y ? 2 : 0; for (let i = 0; i < st; i++) raw[y * (st + 1) + 1 + i] = (I.out[y * st + i] - (y ? I.out[(y - 1) * st + i] : 0)) & 255; } const h = Buffer.alloc(13); h.writeUInt32BE(I.W, 0); h.writeUInt32BE(I.H, 4); h[8] = 8; h[9] = { 1: 0, 3: 2, 4: 6 }[I.ch]; fs.writeFileSync(f, Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', h), chunk('IDAT', zlib.deflateSync(raw, { level: 9 })), chunk('IEND', Buffer.alloc(0))])); };
 write(f1, A); write(f2, B); console.log(n + ' dots corrected');
