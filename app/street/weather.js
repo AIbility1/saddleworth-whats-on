@@ -1,6 +1,7 @@
 // The real weather over the village, from the same forecast the main site uses (Open-Meteo, CC BY 4.0): three days back, a week ahead, and any earlier day from their record of past forecasts.
 // climate.js turns it into wet roads, frost and sunshine; this file fetches it and draws the rain and snow.
 import * as T from './lib/three.street.js';
+import { OVER } from './look.js';
 import { FIELDS, SLOW, makeRecord, blendNow, read, usual, nameOf } from './climate.js';
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t, DAY = 864e5, iso = (ms) => new Date(ms).toISOString().slice(0, 10);
 const ASK = ([la, lo]) => `latitude=${la}&longitude=${lo}&hourly=${[...FIELDS, ...SLOW]}&timeformat=unixtime&timezone=GMT`;
@@ -19,7 +20,7 @@ export function makeWeather({ where, lat, lon, scene, cam, axis, U, onNews }) {
   const N = 2600, P = new Float32Array(N * 12), C = new Float32Array(N * 8), I = new Uint32Array(N * 6); for (let i = 0; i < N; i++) { const p = [Math.random(), Math.random(), Math.random()]; for (let k = 0; k < 4; k++) { P.set(p, i * 12 + k * 3); C.set([k & 1 ? 1 : -1, k > 1 ? 1 : 0], i * 8 + k * 2); } I.set([0, 1, 2, 1, 3, 2].map((v) => v + i * 4), i * 6); }
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(P, 3)); g.setAttribute('uv', new T.BufferAttribute(C, 2)); g.setIndex(new T.BufferAttribute(I, 1));
   const V = { t: { value: 0 }, eye: { value: new T.Vector3() }, vel: { value: new T.Vector3(0, -8, 0) }, gone: { value: new T.Vector3() }, snow: { value: 0 }, size: { value: 1 }, lit: { value: new T.Color(1, 1, 1) } };
-  const m = new T.Mesh(g, new T.ShaderMaterial({ uniforms: V, transparent: true, depthWrite: false, side: T.DoubleSide,
+  const m = new T.Mesh(g, new T.ShaderMaterial({ uniforms: V, ...OVER, side: T.DoubleSide,
     vertexShader: `uniform float t,snow,size;uniform vec3 eye,vel,gone;varying float a;varying vec2 c;void main(){vec3 B=vec3(26.,13.,26.);float sp=1.+.25*position.x;vec3 v=vec3(vel.x,vel.y*sp,vel.z);vec3 w=position*B+vec3(gone.x,gone.y*sp,gone.z);w.xz+=snow*.35*vec2(sin(t*1.3+position.x*40.),cos(t*1.1+position.z*40.));vec3 p=mod(w-eye,B)-B*.5+eye;p.y+=1.5;
       vec3 d=normalize(v),e=normalize(cameraPosition-p),s=normalize(cross(d,e));c=uv;float L=mix(.10+.36*size,.03,snow),W=mix(.0035+.003*size,.016+.015*position.z,snow);p+=s*uv.x*W+(snow>.5?normalize(cross(e,s)):d)*(uv.y-.5)*L;float r=length(p-cameraPosition);a=smoothstep(.5,1.4,r)*smoothstep(13.,7.,r);gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
     fragmentShader: 'uniform vec3 lit;uniform float snow;varying float a;varying vec2 c;void main(){float k=snow>.5?.85*smoothstep(1.,.3,length(vec2(c.x,c.y*2.-1.))):.30*(1.-abs(c.x))*smoothstep(0.,.3,c.y)*1.7;gl_FragColor=vec4(lit,k*a);\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}' }));

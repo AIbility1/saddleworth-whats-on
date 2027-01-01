@@ -1,15 +1,21 @@
-// The landmarks you look up and see from the valley: the mast on Wharmton, the memorial on Pots and Pans, the spires. All of them in one drawing.
+// The landmarks you look up and see from the valley: the mast on Wharmton, the memorial on Pots and Pans. All of them in one drawing; which ones is settled by scripts/street/skyline.mjs.
 // Near to, the real thing is drawn by the piece of the map it stands in. From a couple of hundred metres it is thinner than a dot of a phone's screen, and the sky is painted in
 // over any dot whose middle it misses, so it went altogether; further off still its piece of the map is not there at all. From FROM metres on this stands in for it.
 // How it stays true. A phone's picture is about a third of the size things look in life, so a mast 1.6 m wide and 1.3 km off is a hairline there and plain to see here. It is drawn
-// a dot or two wide and never less, at its real height, and where that is wider than it should be, or it is a lattice, the sky shows through it by that much (styles.js, finish).
-// Against the sky it is hazed less than the hill it stands on, as a thing picked out there is; against the ground it is hazed as the ground is; and fog, grey days and night take it as they take the hill.
+// a dot or two wide and never less, at its real height, and where that is wider than it should be, or it is a lattice, the sky shows through it (styles.js, finish): by as much as it should,
+// down to FAINT, or a far mast would hardly be there. So every lattice is drawn at FAINT, whatever its share of metal in the list.
+// Against the sky it is hazed less than the hill it stands on on a clear day, as a thing picked out there is; against the ground it is hazed as the ground is; and rain, snow and fog take it as soon as they take the hill.
+// Its mark is the picture's fourth number, and only what is drawn with OVER (look.js) or hides it altogether may be drawn on top of it.
 import * as T from './lib/three.street.js';
 export const FROM = [130, 190], CODE = 8; // where it takes over, in metres; and its mark in the picture: 8, and then how much of the dot it fills
 const COLOUR = { steel: '#565c66', grit: '#5d5348', slate: '#3f4a57' }, FAINT = .62; // the faintest a dot of it may be
 
-// in the finish, before the haze. Against the ground a dot of it is seen through to what stands beside it, and takes the haze as that does; against the sky, which is not painted yet, both wait
-export const THROUGH = `float mk=step(${CODE - .1},m.a)*step(m.a,${CODE + 1.1}),solid=mix(1.,m.a-${CODE}.,mk),hz=-z*mix(1.,mix(1.,.18,smoothstep(250.,700.,-z)),mk);if(mk>.5){vec2 so=vec2(uPx.x*5.,0.);vec4 sa=textureLod(tC,p+so,0.),sb=textureLod(tC,p-so,0.);vec2 sd=vec2(textureLod(tD,p+so,0.).r,textureLod(tD,p-so,0.).r),sz=step(sd,vec2(.999999))*step(-uP.w/(sd*2.-1.+uP.z),vec2(z*.5))/* ground near it, and not a chimney by you */;float ga=sz.x*step(sa.a,7.),gb=sz.y*step(sb.a,7.);if(ga+gb>0.){c=mix((sa.rgb*ga+sb.rgb*gb)/(ga+gb)*uE,c,solid);solid=1.;hz=-z;}}`;
+// In the finish, before the haze: what a dot of a landmark is seen against. Against the ground it is seen through to what stands beside it, and takes the haze as that does (up is false).
+// Against the sky (up) it wears thin with the haze and lets the sky behind show, so in rain, snow and fog it goes into the sky it stands in and is never paler than it. The sky is not painted yet, so both wait.
+export const THROUGH = `float mk=step(${CODE - .1},m.a)*step(m.a,${CODE + 1.1}),solid=mix(1.,m.a-${CODE}.,mk),hz=-z*mix(1.,mix(1.,.18,smoothstep(250.,700.,-z)),mk);bool up=mk>.5;
+    if(up){vec2 so=vec2(uPx.x*5.,0.);vec4 sa=textureLod(tC,p+so,0.),sb=textureLod(tC,p-so,0.);vec2 sd=vec2(textureLod(tD,p+so,0.).r,textureLod(tD,p-so,0.).r);
+      vec2 sz=step(sd,vec2(.999999))*step(-uP.w/(sd*2.-1.+uP.z),vec2(z*.5));/* ground near it, and not a chimney by you */
+      float ga=sz.x*step(sa.a,7.),gb=sz.y*step(sb.a,7.);if(ga+gb>0.){c=mix((sa.rgb*ga+sb.rgb*gb)/(ga+gb)*uE,c,solid);solid=1.;hz=-z;up=false;}}`;
 
 export function makeSkyline({ scene, rd, U }) {
   const least = { value: 1 }, api = { mesh: null, frame: () => { least.value = rd.getPixelRatio() >= 1.3 ? 2 : 1; } };
