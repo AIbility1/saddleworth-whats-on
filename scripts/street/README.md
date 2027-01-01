@@ -101,6 +101,8 @@ Things in a tile's files, for whoever draws them: a building, tree, lamp, post, 
 
 - `node scripts/street/around/plant.mjs` (two or three minutes, `--try` writes nothing) moves every trunk out of a wall, fence, building, road or sett, and off the tarmac of a car park: at the edge on to the verge, further in into a bed of its own ground, where the bays it touches go. `build.mjs` runs it last. It changes nothing the second time. A tree it has taken out is gone from the file: to try other figures, start from the trees as the tile was built.
 - The figures are in `treerules.mjs`, which `check/trees.mjs` reads too. `carparks.json` is the outline of every car park, baked from the map by `node carparks.mjs all DOWNLOADS`.
+- `plant.mjs` leaves where the beds are in `beds.json`. `node scripts/street/around/beds.mjs` (under a minute, no downloads) gives each its outline, earth in `around2.png` and a kerb line in `beds` of `clutter.json`, which `app/street/beds.js` lays in the stone of the street's kerbs; `node scripts/street/around/posts.mjs` then takes telephone poles and name plates off the tarmac. `build.mjs` runs both after `plant.mjs`, and they change nothing the second time. `node scripts/street/check/beds.mjs` fails on a missing kerb, a kerb where none could be, or a pole on tarmac.
+- **Guesses:** that these trees have a kerb round them at all, and that a car park of which the map says nothing is surfaced (it is drawn as tarmac).
 - **Guesses:** a tree over 10 m may move 3 m and not 2; what the survey saw under 4 m high, more than 2 m inside a car park, is taken for a van and not a tree; a bed is 3.2 m across, and trees within 8 m of each other share one.
 
 ### Golf, tennis, bowls, cricket and skating (`around/games.mjs`, `around/game-facts.json`)
