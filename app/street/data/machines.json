@@ -1,5 +1,5 @@
 {
- "about": "Where the narrowboat can be taken from and where the paraglider starts. at: metres on the map, and for a hill which way it faces.",
+ "about": "Where the narrowboat can be taken from and where the paraglider starts. at: metres on the map, and for a hill which way it faces. rings: the middle of each ring, x, height, z; spot: the circle to land on. Both are worked out by scripts/street/rings.mjs.",
  "moorings": [
   {"id":"diggle","n":"Diggle, at the top of the locks","at":[-2150,440],"to":"down"},
   {"id":"wool","n":"Dobcross, by the viaduct","at":[-560,560],"to":"down"},
@@ -9,10 +9,10 @@
   {"id":"bottom","n":"Below the last lock, on the way to Mossley","at":[2330,370],"to":"up"}
  ],
  "hills": [
-  {"id":"pots","n":"Pots and Pans","say":"over Uppermill and Greenfield","at":[-247,-1357,3.4]},
-  {"id":"wharmton","n":"Wharmton","say":"over Greenfield, from the west side","at":[1240,640,5.24]},
-  {"id":"highmoor","n":"High Moor","say":"over Delph, from near Grains Bar","at":[-500,3240,1.31]},
-  {"id":"diggle","n":"The moor above Diggle","say":"over Diggle and the canal","at":[-2680,-820,2.88]},
-  {"id":"quick","n":"Quick Edge","say":"over the Tame valley, towards Mossley","at":[2920,960,0.4]}
+  {"id":"pots","n":"Pots and Pans","say":"over Uppermill and Greenfield","at":[-247,-1357,3.4],"rings":[[-185,248.5,-1125],[-105,224.1,-890],[-95,200.5,-650],[135,169.2,-430],[30,143.4,-190],[5,123.1,15],[-130,96.1,255],[-330,75.9,300],[-420,56.1,480]],"spot":[-390,795]},
+  {"id":"wharmton","n":"Wharmton","say":"over Greenfield, from the west side","at":[1240,640,5.24],"rings":[[1425,158.7,530],[1590,142.3,385],[1700,126.2,200],[1765,109,-20],[1560,89.1,-190],[1390,73.5,-310],[1410,57.8,-520],[1290,42.2,-690]],"spot":[1516,-894]},
+  {"id":"highmoor","n":"High Moor","say":"over Delph, from near Grains Bar","at":[-500,3240,1.31],"rings":[[-715,204.1,3180],[-890,188.4,3060],[-1060,171.1,2900],[-1295,149.6,2730],[-1220,132.4,2510],[-1375,113.7,2310],[-1255,97.7,2130],[-1215,84,1950]],"spot":[-1463,1942]},
+  {"id":"diggle","n":"The moor above Diggle","say":"over Diggle and the canal","at":[-2680,-820,2.88],"rings":[[-2735,225.5,-590],[-2760,205.2,-380],[-2570,179.4,-190],[-2590,158.2,30],[-2500,136.2,240],[-2340,114.5,400],[-2130,92,505],[-1930,72.8,510],[-1730,54.8,420]],"spot":[-1500,540]},
+  {"id":"quick","n":"Quick Edge","say":"over the Tame valley, towards Mossley","at":[2920,960,0.4],"rings":[[2850,93.8,765],[2790,82.9,630],[2650,70.8,545],[2570,58.5,400],[2440,47.6,330],[2290,35,250],[2150,24.2,290],[2050,14.7,210]],"spot":[1920,61]}
  ]
 }
