@@ -8,10 +8,11 @@ import { kindOf } from './trees.js';
 import { WEAR } from './country.js';
 import { pond } from './styles.js';
 import { makeSteps } from './steps.js';
-import { byteAt, colourAt, fetchSheets, repaint } from './sheets.js';
+import { byteAt, colourAt, fetchSheets, repaint, rewrite } from './sheets.js';
 import { PANES, ROOM, houseStuff, makeHouses, sortHouses, unshade } from './houses.js';
 import { canalEdges, inside, BORE, bore, headroom } from './canal.js';
-import { YARDS, yard, wayRoom, marks, tidy, level } from './yards.js';
+import { YARDS, PAVED, pavedAt, yard, wayRoom, marks, tidy, level } from './yards.js';
+import { mendStops } from './stopfix.js';
 
 // How far below the surveyed water the canal is drawn. The survey has the water only a hand or two under the grass, which from the towpath reads as a flooded
 // lawn. The banks, bridges, locks and towpath have to stay where they are, so the water goes down: with this the stone walls stand 80 cm to a metre out of it along a pool, and more below a lock.
@@ -22,7 +23,7 @@ const LISTS = ['b', 'lines', 'trees', 'lamps', 'decks', 'rails', 'canal', 'water
 export async function makeAround({ piece, world, rd, scene: stage, me, U, M, skin, trees, noise, core, touch, rest }) {
   const { dir, home } = piece, scene = new T.Group(); scene.matrixAutoUpdate = false; scene.updateMatrixWorld = () => {}; scene.visible = false; stage.add(scene); piece.group = scene;
   const pic = (f) => new Promise((ok, no) => new T.TextureLoader().load(dir + f + '.png', (t) => { t.colorSpace = T.NoColorSpace; t.flipY = false; t.generateMipmaps = false; t.minFilter = T.LinearFilter; ok(t); }, undefined, no));
-  const A = await fetch(dir + 'around.json').then((r) => { if (!r.ok) throw Object.assign(new Error(r.url + ' ' + r.status), { status: r.status }); return r.json(); }); for (const k of LISTS) A[k] ||= []; A.core ||= [1e9, 1e9, 1e9, 1e9]; if (home) tidy(A); await rest();
+  const A = await fetch(dir + 'around.json').then((r) => { if (!r.ok) throw Object.assign(new Error(r.url + ' ' + r.status), { status: r.status }); return r.json(); }); for (const k of LISTS) A[k] ||= []; A.core ||= [1e9, 1e9, 1e9, 1e9]; if (A.stops) mendStops(A.stops); if (home) tidy(A); await rest();
   // from here on `y`, `hi` and `lo` are the water as it is drawn: what floats on it sits at `y`
   for (const c of A.canal) c.y = +(c.y - SINK).toFixed(2); for (const l of A.locks) { l.hi = +(l.hi - SINK).toFixed(2); l.lo = +(l.lo - SINK).toFixed(2); }
   await sortHouses(piece.id, A.b);
@@ -68,7 +69,9 @@ export async function makeAround({ piece, world, rd, scene: stage, me, U, M, ski
     const M1 = [], deep = (x, z) => { let r = -9; for (const c of A.canal) { if (!c.l && !c.k && c.t.length < 12) continue; const p = c.p; let d = 9; for (let n = p.length, i = 0; i < n; i += 2) { const a = p[i], b = p[i + 1], u = p[(i + 2) % n] - a, v = p[(i + 3) % n] - b, t = clamp(((x - a) * u + (z - b) * v) / (u * u + v * v || 1), 0, 1); d = Math.min(d, Math.hypot(a + u * t - x, b + v * t - z)); } r = Math.max(r, inside(c, x, z) ? d : -d); } return r; }, seen = new Set();
     for (const [x, z] of A.mouths) for (let j = Math.max(0, Math.floor(z - Z0 - 8)); j <= Math.min(FZ - 1, z - Z0 + 8); j++) for (let i = Math.max(0, Math.floor(x - X0 - 8)); i <= Math.min(FX - 1, x - X0 + 8); i++) { const k = j * FX + i; if (seen.has(k)) continue; seen.add(k); const r = deep(i + X0, j + Z0), v = colourAt(SH.G[1], i, j), n = Math.round(clamp(.5 + r / 2, 0, 1) * 255); if (Math.abs(r) < 4 && Math.abs(n - (v >> 16 & 255)) > 6) M1.push([i, j, (v & 0xff00ffff | n << 16) >>> 0]); } if (M1.length) repaint(SH.G[1], M1); }
   // the small roads into the car parks (yards.js) are tarmac from edge to edge: the map's sheet has them narrower than the gap they run in
-  if (home) { const L = []; for (const y of YARDS) for (let j = Math.floor(y.box[2] - Z0); j <= y.box[3] - Z0 + 1; j++) for (let i = Math.floor(y.box[0] - X0); i <= y.box[1] - X0 + 1; i++) { const d = yard(i + X0, j + Z0); if (d <= 0) continue; const v = colourAt(SH.G[0], i, j), r = Math.round(clamp(.55 + d / 1.2, 0, 1) * 255); if (r > (v & 255)) L.push([i, j, (v & 0xffffff00 | r) >>> 0]); } if (L.length) repaint(SH.G[0], L); }
+  if (home) { const L = []; for (const y of YARDS) for (let j = Math.floor(y.box[2] - Z0); j <= y.box[3] - Z0 + 1; j++) for (let i = Math.floor(y.box[0] - X0); i <= y.box[1] - X0 + 1; i++) { const d = yard(i + X0, j + Z0); if (d <= 0) continue; const v = colourAt(SH.G[0], i, j), r = Math.round(clamp(.55 + d / 1.2, 0, 1) * 255); if (r > (v & 255)) L.push([i, j, (v & 0xffffff00 | r) >>> 0]); } if (L.length) repaint(SH.G[0], L);
+    // and paving right up to a front, where the map leaves grass between (yards.js): painted, and brought up to the pavement it joins
+    const F_ = [], B_ = []; for (const q of PAVED) { const xs = q.p.filter((_, i) => !(i % 2)), zs = q.p.filter((_, i) => i % 2); for (let j = Math.floor(Math.min(...zs) - Z0) - 1; j <= Math.max(...zs) - Z0 + 1; j++) for (let i = Math.floor(Math.min(...xs) - X0) - 1; i <= Math.max(...xs) - X0 + 1; i++) { const d = pavedAt(q, i + X0, j + Z0); if (d < -.5) continue; const v = colourAt(SH.G[0], i, j), n = Math.round(clamp(.5 + d, 0, 1) * 255), r = v & 255; if (n > (v >> 8 & 255) && r < 128) F_.push([i, j, (v & 0xff0000ff | n << 8) >>> 0]); if (r < 60 && n > byteAt(SH.PV, i, j)) B_.push([i, j, Math.min(200, n)]); } } if (F_.length) repaint(SH.G[0], F_); if (B_.length) rewrite(SH.PV, B_); }
 
   // ---------- bridges: what you stand on depends on whether you came over or under
   const DK = A.decks.map((d) => { const p = []; for (let i = 0; i < d.p.length; i += 3) p.push([d.p[i], d.p[i + 1], d.p[i + 2]]); const xs = p.map((q) => q[0]), zs = p.map((q) => q[2]), g = d.w + .6; return { ...d, p, b: [Math.min(...xs) - g, Math.max(...xs) + g, Math.min(...zs) - g, Math.max(...zs) + g] }; });

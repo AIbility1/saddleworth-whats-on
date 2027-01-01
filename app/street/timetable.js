@@ -13,6 +13,7 @@
 //
 // Times are the map's own clock, in seconds after midnight. A bus that sets out after midnight belongs to the day before, so both days are always looked at.
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, t) => a + (b - a) * t, DAY = 86400;
+import { mendTable } from './stopfix.js';
 export const dayOn = (date, n) => new Date(Date.parse(date + 'T12:00Z') + n * 864e5).toISOString().slice(0, 10);
 export const clock = (s) => { s = ((Math.floor(s) % DAY) + DAY) % DAY; return String(s / 3600 | 0).padStart(2, '0') + ':' + String((s / 60 | 0) % 60).padStart(2, '0'); };
 const back = (L) => { let a = 0; return L.map((v) => (a += v)); };
@@ -21,7 +22,7 @@ export const FAST = 13.4, MOST = 17.8, PULL = 1.15, SLOW = 1.25, SIDEWAYS = 1.7,
 
 export function makeTimetable(D, { fix = null } = {}) {
   const runsOn = (id, date) => { const [dow, L, also] = D.days[id], w = (new Date(date + 'T12:00Z').getUTCDay() + 6) % 7; return (dow[w] !== '-' && L.some((r) => date >= r[0] && date <= r[1])) || !!(also && also.includes(date)); };
-  const stops = D.stops.map(([code, name, x, z, pole, face], i) => ({ i, code, name, x, z, pole, face, inside: x !== undefined })), byCode = new Map(stops.map((s) => [s.code, s]));
+  const stops = mendTable(D.stops.map(([code, name, x, z, pole, face], i) => ({ i, code, name, x, z, pole, face, inside: x !== undefined }))), byCode = new Map(stops.map((s) => [s.code, s]));
   const roads = D.roads.map(([w, ...p]) => { const L = []; let x = 0, z = 0; for (let i = 0; i < p.length; i += 2) { x += p[i]; z += p[i + 1]; L.push([x / 10, z / 10, w / 10]); } return L; }), strung = (r) => { const o = []; for (const k of r) { const L = k > 0 ? roads[k - 1] : roads[-k - 1].slice().reverse(); for (const p of L) { const l = o[o.length - 1]; if (l && l[0] === p[0] && l[1] === p[1]) { l[2] = Math.min(l[2], p[2]); continue; } o.push(p.slice()); } } return o; };
   const ways = D.ways.map((w, i) => ({ i, n: w.n, to: w.to.split(' via ')[0].replace('Ashton-under-Lyne', 'Ashton'), full: w.to, via: w.to.split(' via ')[1] || '', st: w.st, pre: w.pre, post: w.post, parts: w.p.map((p) => ({ r: p.r, k: p.k, s: back(p.s).map((v) => v / 10), a: (p.a || 0) / 10, b: (p.b || 0) / 10 })), runs: w.runs.map(([days, g, at]) => ({ days, gap: D.gaps[g], sum: [0, ...back(D.gaps[g])], at: back(at) })), ends: !!w.post, begins: !!w.pre }));
 
