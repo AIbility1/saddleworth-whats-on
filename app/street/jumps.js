@@ -15,7 +15,7 @@ export function makeJumps({ scene, AR, me, U, ride, touch, list, landed, back, s
   const g = {
     held: false, fence: null,
     // on a run-up and pointing up it the car is driven as in a race: with the everyday help a thumb held over was taken for a turn into a side road, in the middle of a field, and the car braked and swung off. Somebody only driving by on the road keeps the help
-    get sport() { return race || (dash && !up && act && act.gap && ride.kind === 'car' ? DASH : null); }, set sport(v) { race = v; }, wish: 0, scraped: 0, get up() { if (left()) drop(); return !!up; }, get on() { return on; },
+    get sport() { return race || (dash && !up && act && act.gap && ride.kind === 'car' ? DASH : null); }, set sport(v) { race = v; }, wish: 0, scraped: 0, get up() { if (left()) quit(); return !!up; }, get on() { return on; },
     // the foot of the ramp and the top of it, on the ground as it lies
     surf(x, z, y) { if (!act || !lane) return y; const [u, v] = place(act, x, z); if (u < 0 || u > act.len + 2.4 || Math.abs(v) > act.w / 2 + .6) return y; return Math.max(y, height(act, u)); },
     room(x, z, r) { if (act && lane) { const [u, v] = place(act, x, z); if (u > -3 && u < act.len + 4 && Math.abs(v) < act.w / 2 + .3) return 1; } return g.fence ? Math.min(r, g.fence(x, z)) : r; },
@@ -39,7 +39,10 @@ export function makeJumps({ scene, AR, me, U, ride, touch, list, landed, back, s
   function launch(x, z, y, out, rise, yaw, pitch, r) { up = { kind: ride.kind, x, z, y, vx: -Math.sin(yaw) * out, vz: -Math.cos(yaw) * out, vy: rise, v: out, pitch, roll: 0, r, x0: x, z0: z, y0: y, top: y, t: 0, down: false, hit: 0, bump: 0 }; lost = 0; me.aloft = true; /* nothing on the lane below is in your way, nor you in its */ }
   const landing = () => { up = null; me.aloft = false; };
   // a flight that is left and not landed: you got off, took something else, or were put down somewhere else (Go to, a race, the way back). However it was, the flight is over, or nobody would ever see you again
-  const left = () => !!up && (ride.kind !== up.kind || Math.hypot(me.x - up.x, me.z - up.z) > 6), drop = () => { if (up) landing(); on = null; lost = 0; spray(-1); };
+  const left = () => !!up && (ride.kind !== up.kind || Math.hypot(me.x - up.x, me.z - up.z) > 6), drop = () => { if (up) landing(); on = gone = null; lost = 0; spray(-1); };
+  // got out of in the air, where you were in it and not somewhere else: if that is over what there is to clear, or anywhere you could not walk away from, it is a miss like any other and ends as one. Said in the next picture, when whoever moved you has done with you
+  let gone = null; const quit = () => { const { r, x, z } = up; drop(); if (Math.hypot(me.x - x, me.z - z) <= 6) gone = [x, z, r]; }, stands = (r, x, z) => { if (within(r, x, z) || !(free(x, z) > .34)) return false; for (let k = 0; k < 8; k++) { const s = Math.sin(k * Math.PI / 4), c = Math.cos(k * Math.PI / 4); let d = .4; while (d <= 5 && free(x + s * d, z + c * d) > .34) d += .4; if (d > 5) return true; } return false; };
+  const ended = () => { const [x, z, r] = gone, here = Math.hypot(me.x - x, me.z - z) < 6; gone = null; if (here && !stands(r, me.x, me.z)) back(r, { quit: true, miss: within(r, me.x, me.z) }); };
   // what is not open ground is taken to be this high: a house far more than any jump, a wall or a hedge about two metres, water nothing
   const WALL = 1.5, LOST = .9, SUNK = 1.5; // the walls of a lane and the coping of the cut are about as high as a chest; how long you look at a miss, and at a splash
   // over what there is to clear: 'wet' over its water, 'gap' over the rest of it, its banks and walls
@@ -81,5 +84,5 @@ export function makeJumps({ scene, AR, me, U, ride, touch, list, landed, back, s
   // they stand when their piece of the map does, solid to walk round, and are drawn from near enough to matter
   AR.on((t, here) => { for (const r of R) { if (here) { if (r.t || AR.at(r.x, r.z) !== t) continue; r.t = t; const s = Math.sin(r.yaw), c = Math.cos(r.yaw); r.y0 = AR.surf(r.x, r.z); r.y1 = AR.surf(r.x - s * r.len, r.z - c * r.len); r.o = model(r); r.o.visible = false; scene.add(r.o); AR.block(r.x - s * r.len / 2, r.z - c * r.len / 2, r.w, r.len, r.yaw, 'ramp-' + r.id); } else if (r.t === t) { scene.remove(r.o); r.o.traverse((m) => { if (m.geometry) m.geometry.dispose(); }); r.o = r.t = null; AR.world.unblock('ramp-' + r.id); } } scan = 0; });
   return { g, list: R, place, approach: (x, z) => R.some((r) => { if (Math.hypot(x - r.x, z - r.z) > r.run + 20) return false; const [u, v] = place(r, x, z); return u < 2 && u > -r.run - 9 && Math.abs(v) < 4.4; }), get by() { return act && !up && (inside || on) ? act : null; }, /* the whole line of it, over what it clears too, with `more` metres to spare: nobody walks there while you jump */ line: (r) => (x, z, more = 0) => { const [u, v] = place(r, x, z); return Math.abs(v) < 7 + more && u > -r.run - 4 - more && u < r.len + r.land + more; },
-    frame() { if (left()) drop(); if (--scan > 0) return; scan = 15; near = []; for (const r of R) { if (!r.o) continue; const d = Math.hypot(r.x - me.x, r.z - me.z); r.o.visible = d < REACH; if (d < 160) near.push(r); } if (!up) look(); }, now() { scan = 0; this.frame(); }, drop };
+    frame() { if (gone) ended(); if (left()) quit(); if (--scan > 0) return; scan = 15; near = []; for (const r of R) { if (!r.o) continue; const d = Math.hypot(r.x - me.x, r.z - me.z); r.o.visible = d < REACH; if (d < 160) near.push(r); } if (!up) look(); }, now() { scan = 0; this.frame(); }, drop };
 }
