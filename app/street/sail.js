@@ -5,6 +5,7 @@ import { Build } from './build.js';
 import { turn } from './turn.js';
 import { standIn } from './routes.js';
 import { figure } from './sportkit.js';
+import { hold, EDGE } from './folk.js';
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), lerp = (a, b, k) => a + (b - a) * k, wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a)), $ = (i) => document.getElementById(i);
 export const PIECE = 'greenfield-2', SLIP = [1126, -2829], ASHORE = [1132.5, -2832.5, 1.1];
 // how well she goes at each angle to the wind, 0 head on: nothing within about 35 degrees, best with it across her, a little less dead before it
@@ -34,7 +35,7 @@ export async function makeSail({ scene, cam, me, U, AR, ride, go, play, touch, m
     for (const s of [-1, 1]) wake.quad([.35 * s, 0, 1.6], [.55 * s, 0, 1.6], [2.1 * s, 0, 9], [1.55 * s, 0, 9], [0, 1, 0], [[0, 0], [1, 0], [1, 1], [0, 1]]); const foam = new T.MeshBasicMaterial({ color: '#eef4f2', transparent: true, opacity: 0, depthWrite: false, side: T.DoubleSide }), wk = wake.mesh(foam, false), root = new T.Group(); wk.position.y = .03; root.add(g, wk); root.rotation.order = 'YXZ'; root.visible = false; scene.add(root); return { root, g, boom, front, foam }; }
   const place = () => { const y = lake.y + Math.sin(U.uT.value * 1.3 + at.x) * .025 * Math.min(2, .5 + U.uWind.value.z); boat.root.position.set(at.x, y, at.z); boat.root.rotation.y = yaw; boat.g.rotation.set(Math.sin(U.uT.value * 1.1) * .012, 0, heel); boat.boom.rotation.y = -side * let_; boat.boom.scale.x = boat.front.scale.x = -side; boat.foam.opacity = on ? clamp(v / 6, 0, .5) : 0; };
   // you, sat on the side deck away from the sail with a hand on the tiller, and across to the other side when it changes over
-  const sit = () => { const s = clamp(seat, -1, 1), lx = s * .56, lz = 1.05, c = Math.cos(yaw), n = Math.sin(yaw), fx = -s, fz = -(1 - Math.abs(s)) - .15, aft = [-.55, .5, -.35], fore = [-.95, .1, -.55]; who.set(at.x + lx * c + lz * n, boat.root.position.y - .37 + lx * Math.sin(heel), at.z - lx * n + lz * c, Math.atan2(fx * c + fz * n, -fx * n + fz * c), { ll: [-1.55, 1, 0], rl: [-1.46, .92, 0], la: s > 0 ? aft : fore, ra: s > 0 ? fore : aft, lean: .1 - Math.abs(heel) * .5, lift: 0, roll: 0 }); };
+  const sit = () => { const s = clamp(seat, -1, 1), lx = s * .56, lz = 1.05, c = Math.cos(yaw), n = Math.sin(yaw), fx = -s, fz = -(1 - Math.abs(s)) - .15, aft = [-.55, .5, -.35], fore = [-.95, .1, -.55]; const l = Math.hypot(fx, fz), ux = fx / l, uz = fz / l, p = { la: s > 0 ? aft : fore, ra: s > 0 ? fore : aft, lean: .1 - Math.abs(heel) * .5, lift: 0, roll: 0 }; hold(p, s > 0 ? 1 : -1, [-lx * uz - .15 * ux, .935 - lx * Math.sin(heel), .15 * uz - lx * ux], EDGE); who.set(at.x + lx * c + lz * n, boat.root.position.y - .35 + lx * Math.sin(heel), at.z - lx * n + lz * c, Math.atan2(fx * c + fz * n, -fx * n + fz * c), { ...p, ll: [-1.55, 1, 0], rl: [-1.46, .92, 0] }); };
   const moor = () => { [at.x, at.z] = off(...SLIP); yaw = 1.2; v = heel = 0; let_ = .15; };
 
   AR.on((t, here) => { if (t.id !== PIECE) return; if (!here) { if (on) ashore(); if (boat) boat.root.visible = false; lake = null; return; } lake = (t.A.water || []).reduce((a, b) => (!a || b.p.length > a.p.length ? b : a), null); if (!lake) return; boat ||= build(); moor(); boat.root.visible = true; place(); });
