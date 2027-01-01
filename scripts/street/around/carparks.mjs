@@ -1,0 +1,6 @@
+// The outline of every car park on the map, once: node carparks.mjs all DOWNLOADS   (all: the whole map. DOWNLOADS: the folders with the map in, with commas between)
+// Writes carparks.json beside this file, for plant.mjs and ../check/trees.mjs: the page itself has only the paint, and cannot tell a car park from a farmyard. Run it again when the map is downloaded again.
+// Only those that are painted as tarmac (around.mjs) are kept: none underground or of several floors. id: the map's own number. p: the outline, x and z by turns. It is not in facts/, where a file more renumbers the houses.
+import fs from 'node:fs'; import { W, pts } from './lib.mjs'; import { world } from './tile.mjs';
+const parks = [...W.values()].filter((w) => w.tags?.amenity === 'parking' && !/underground|multi/.test(w.tags.parking || '') && w.nodes[0] === w.nodes.at(-1)).map((w) => ({ id: w.id, p: pts(w).slice(0, -1) })).filter((k) => k.p.length > 2 && k.p.some(([x, z]) => world(x, z))).sort((a, b) => a.id - b.id);
+fs.writeFileSync(new URL('./carparks.json', import.meta.url), '{"about":"Car parks with tarmac, from OpenStreetMap (ODbL), by carparks.mjs","parks":[\n' + parks.map((k) => JSON.stringify({ id: k.id, p: k.p.flat().map((v) => Math.round(v * 10) / 10) })).join(',\n') + '\n]}\n'); console.log(parks.length, 'car parks');
