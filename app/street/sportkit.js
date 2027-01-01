@@ -1,7 +1,7 @@
 // What the ball and all the other games share: messages, progress, sounds, the big button for the thumb, the bar that shows power and timing, a line of dots,
 // a figure for whoever is on the other side, and keeping balls off people. Fetched with the first pitch, green or tee you come near.
 import * as T from './lib/three.street.js';
-import { dress, pack } from './folk.js';
+import { dress, pack, reach } from './folk.js';
 export const $ = (i) => document.getElementById(i), clamp = (v, a, b) => Math.min(b, Math.max(a, v)), D = Math.PI / 180, wrap = (a) => Math.atan2(Math.sin(a), Math.cos(a));
 
 // ---------- messages, progress and sound: the game's own (play.js) when it is there, and a plain stand-in when it is not
@@ -67,10 +67,8 @@ let ST = null; export function sticks() { if (ST) return ST; const el = $('stick
   addEventListener('keydown', (e) => held.add(e.code)); addEventListener('keyup', (e) => held.delete(e.code)); addEventListener('blur', () => held.clear()); const k = (...n) => (n.some((q) => held.has(q)) ? 1 : 0); return ST = { read: () => [clamp(at[0] + k('ArrowRight', 'KeyD', 'KeyE') - k('ArrowLeft', 'KeyA', 'KeyQ'), -1, 1), clamp(at[1] + k('ArrowUp', 'KeyW') - k('ArrowDown', 'KeyS'), -1, 1)], keys: () => k('ArrowRight', 'KeyE', 'ArrowLeft', 'KeyQ') }; }
 
 // ---------- somebody to play against or bowl at you: drawn as the map's own people are (folk.js), dressed for the game, stood where the game says. kit is the colour of the top and of the legs. yaw 0 looks to +z, as the map's people do
-const rx = (p, a, oy, oz) => { const c = Math.cos(a), s = Math.sin(a), y = p[1] - oy, z = p[2] - oz; p[1] = y * c - z * s + oy; p[2] = y * s + z * c + oz; }, ry = (p, a, ox, oz) => { const c = Math.cos(a), s = Math.sin(a), x = p[0] - ox, z = p[2] - oz; p[0] = x * c + z * s + ox; p[2] = -x * s + z * c + oz; }, rz = (p, a, ox, oy) => { const c = Math.cos(a), s = Math.sin(a), x = p[0] - ox, y = p[1] - oy; p[0] = x * c - y * s + ox; p[1] = x * s + y * c + oy; };
 export function figure(k = 3, kit = null, bare = false) { const life = (window.STREET || {}).life, stand = () => ({ ll: [0, 0, 0], rl: [0, 0, 0], la: [0, .1, -.2], ra: [0, .1, -.2], lean: 0, lift: 0 }), look = { ...dress(chance(k * 7919 + 11), { temp: bare ? 22 : 15 }, 'runner'), h: 1, girth: 1, ...(kit ? { coat: pack(kit[0]), legs: pack(kit[1]) } : {}) }, A = { at: { x: 0, z: 0, yaw: 0 }, g: new T.Group(), lamps: [], notes: [], game: true }, id = 'game ' + k + Math.random(); let now = stand(); A.cast = { forEach() { const p = A.g.position, m = window.STREET.me; life.folk.person(look, p.x, p.y, p.z, A.g.yaw, now, Math.hypot(p.x - m.x, p.z - m.z)); life.folk.shadow(p.x, p.y, p.z, A.g.yaw, 1.75, .001); } }; /* life.js draws whoever is in its acts by asking each to draw itself */ if (life) life.acts.set(id, A);
-  // where a point of the arm is: the same turns, in the same order, as the bodies are drawn with (folk.js)
-  const arm = (x, y, z, s) => { const P = [s * x, y, z], a = s > 0 ? now.la : now.ra, J = .186, E = .205; rz(P, a[4] || 0, s * E, 1.11); rx(P, a[2], 1.11, .025); rz(P, s * (a[1] - .05), s * J, 1.39); ry(P, a[3] || 0, s * J, .025); rx(P, a[0], 1.39, .025); ry(P, now.twist || 0, 0, 0); rz(P, now.roll || 0, 0, .905); rx(P, now.lean || 0, .905, 0); P[0] += now.sway || 0; P[1] += now.lift || 0; ry(P, A.g.yaw, 0, 0); return new T.Vector3(A.at.x + P[0], A.g.position.y + P[1], A.at.z + P[2]); };
+  const arm = (x, y, z, s) => { const P = reach(now, x, y, z, s), c = Math.cos(A.g.yaw), q = Math.sin(A.g.yaw); return new T.Vector3(A.at.x + P[0] * c + P[2] * q, A.g.position.y + P[1], A.at.z - P[0] * q + P[2] * c); };
   return { set(x, y, z, yaw, pose) { now = pose || now; A.g.yaw = yaw; A.at.x = x; A.at.z = z; A.g.position.set(x, y, z); A.g.visible = true; }, hand: (s = -1) => [arm(.235, .845, .035, s), arm(.215, .98, .03, s)], hide() { A.g.visible = false; }, drop() { if (life) life.acts.delete(id); } }; } // hand: the palm, and the wrist above it: a bat or a racket points from the second to the first
 
 // ---------- looking after a ball: the eye turns to it, and narrows as it goes away so it can still be seen. Nothing here moves the walker
