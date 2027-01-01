@@ -21,6 +21,7 @@ for (const c of F.bowls) { const P = c.level || way(c.way), m = mid(P); let r = 
 for (const c of F.cricket) { const m = mid(way(c.way)), q = { id: c.id, n: c.name, p: c.place, x: r1(m[0]), z: r1(m[1]) }; if (c.nets) q.nets = box(way(c.nets)); out.cricket.push(q); }
 for (const c of F.skate) out.skate.push({ id: c.id, n: c.name, p: c.place, ...box(way(c.way)), edge: flat(way(c.way)) });
 out.chess = F.chess.map((c) => ({ id: c.id, n: c.name, p: c.place, x: c.at[0], z: c.at[1], f: c.facing })); // after the rest, which are read from the map
+out.fishing = F.fishing.map((c) => { const l = Math.hypot(...c.facing); return { id: c.id, n: c.name, p: c.place, x: c.at[0], z: c.at[1], f: c.facing.map((v) => Math.round(v / l * 1000) / 1000), w: c.water, d: c.cast }; }); // a peg: where you stand, the way you face, whose fish (fishrules.js), and how far out the float lands
 fs.writeFileSync(path.join(data, 'games.json'), JSON.stringify(out).replace(/\{"(id|n)":/g, '\n{"$1":') + '\n'); console.log('games.json', fs.statSync(path.join(data, 'games.json')).size, 'bytes'); for (const k of ['bowls', 'cricket', 'skate']) for (const q of out[k]) console.log(k, q.id, q.x, q.z, q.r || '', q.nets ? JSON.stringify(q.nets) : '');
 right();
 
