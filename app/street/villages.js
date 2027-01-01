@@ -3,7 +3,7 @@
 // start: where you begin · x: how far the model runs along the street · pub: whose hours light the pub lamps
 // square, spots: where acts stand when it is not simply outside the door · mine: which events belong to it · top: how high a name sign floats
 const UPPERMILL = {
-  id: 'uppermill', around: true, cut: [{ of: ['flag', 'kerb', 'yellow'], at: (x, z, out, edge, up) => x > -122.5 && (out > edge + .1 || (out > edge - 1.45 && up > .135)) && z < 43 && x < -114.0 + (z - 32.7) * .47 },
+  id: 'uppermill', around: true, cut: [{ of: ['dark'], at: (x, z) => x > 116 && x < 131 && z > 74 && z < 98 && Math.abs(Math.abs((x - 121.2) * .9637 - (z - 76.5) * .2669) - 3.38) < .22 }, /* the walls of the Moorgate Street bridge, built again with an arch for the canal (canal.js, vault) */ { of: ['flag', 'kerb', 'yellow'], at: (x, z, out, edge, up) => x > -122.5 && (out > edge + .1 || (out > edge - 1.45 && up > .135)) && z < 43 && x < -114.0 + (z - 32.7) * .47 },
     { of: ['flag', 'kerb'], at: (x, z) => x > 98.3 && x < 103.2 && z < 67 && z > 65.2 - .276 * (x - 96.6) }, { of: ['yellow'], at: (x, z) => x > 101.8 && x < 103.6 && z > 62.8 && z < 67 }, { of: ['yellow'], at: (x, z) => x > 98.3 && x < 103.6 && z < 67 && z > 65.62 - .276 * (x - 96.6) },
     { of: ['flag', 'kerb'], at: (x, z, out) => x > 252 && out > -1 && out < 4.8 }, { of: ['yellow'], at: (x, z, out) => x > 252.3 && out > 0 && out < 6 }], dir: 'data/', name: 'Uppermill', title: 'Uppermill High Street', lat: 53.548, lon: -2.006, wx: [53.55, -2.005], x: [-330, 250],
   start: { x: 25, z: 9.3, yaw: 1.02, pitch: .06 }, side: (x, o) => x > 18.6 && x < 26.8 && o < 4.7, pub: 'hare-and-hounds',
