@@ -5,6 +5,7 @@ import * as T from './lib/three.street.js';
 import { clamp, D, wrap, play, say, tone, blob, ring, dots, controls, figure, watch, chance, rod, hoop } from './sportkit.js';
 import { within, rim, lie, pace, today } from './greens.js';
 import * as WINS from './bowlswins.js';
+import { pressed } from './press.js';
 const G = 9.81, R = .063, RJ = .05, STEP = 1 / 60, EYE = 1.75, TOP = .03, OUT = .35; // TOP: how far the mown green is drawn above the ground (lay, in sports.js). OUT: how far past the mat a bowl leaves the hand
 // the bar is the push of the hand, not metres: one place on it is one speed on every green. Its top runs 30 m on the heaviest grass. It fills evenly in metres of fair green, 17 a second
 const FILL = 2.6, FULL = Math.sqrt(2 * pace('heavy').slow * 30), push = (p) => FULL * Math.sqrt(p), hand = (v) => (v / FULL) ** 2;
@@ -22,8 +23,6 @@ export function makeGreen({ x, z, r, edge, slope, slow }) { let steps = 0;
   return { x, z, r, bowl, sent, step, moving, speed, roll, solve, over, get steps() { return steps; } }; }
 export const count = (B, jack) => { const L = B.filter((b) => !b.off).map((b) => [Math.hypot(b.x - jack.x, b.z - jack.z), b.who]).sort((a, b) => a[0] - b[0]); if (!L.length) return [null, 0]; const w = L[0][1]; let n = 0; for (const q of L) { if (q[1] !== w) break; n++; } return [w, n]; };
 
-// when a thumb went down or came up: the press's own time, not when a slow phone got round to it
-const pressed = () => { const now = performance.now(), e = window.event, t = e && e.timeStamp; return t > now - 1000 && t <= now ? t : now; };
 // what each level shows. line: how far the dots go, from the mat, for a jack d metres off in the given end; mark: where to let go, for this very line or only for a level green; told: how far things are, in metres. off: how far out the other player is, about, in metres, and the one thing that makes a level harder to beat
 export const LEVELS = [
   { n: 'Easy', off: 1.8, line: (end, d) => (end ? d / 2 : d), mark: () => 'true', told: true },
