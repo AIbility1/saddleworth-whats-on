@@ -1,7 +1,7 @@
 // Where a side road runs into the main street: the pavement and its kerb stop, the tarmac carries straight on,
 // and the kerbs and yellow lines turn the corner. Each one is [far side?, x at the back of the pavement, x and z of the way
 // the road points, left and right edges of its tarmac from that x, 1 for yellow lines round the corner, how its extra height fades, and
-// fit: where the old kerbs and lines beyond it are, measured by scripts/street/check/fit-mouths.js].
+// fit: where the old kerbs and lines beyond it are, measured by scripts/street/check/fit-mouths.js. Its ease lays that one side road to an even slope for so many metres].
 import * as T from './lib/three.street.js';
 import { Build } from './build.js';
 
@@ -15,13 +15,13 @@ export function makeMouths({ list, yc, gz, kerbs, crown, ground, marks = () => [
     if (wall) { const edge = [l, r], cut = [0, 0]; for (const i of [0, 1]) for (let t = .8; t < deep + 1.3; t += .15) { const u = x + s * (t - deep) + edge[i], z = yc(u) + kerbs(u)[far ? 1 : 0] + (far ? t : -t); for (let o = 0; o <= 1.8; o += .05) if (!wall(u + (i ? -o : o), z) && !wall(u + (i ? -o - .15 : o + .15), z)) { if (o) cut[i] = Math.max(cut[i], o + .1); break; } }
       const most = Math.max(0, r - l - 1.6), all = cut[0] + cut[1], f = all > most ? most / all : 1; l += cut[0] * f; r -= cut[1] * f; }
     const Rs = fit.r || Array(2).fill(Math.min(deep - .2, r - l > 4.2 ? 2.4 : 1.1)), R = Math.max(...Rs); // fit.r: a tighter corner where a wall is close
-    const lean = Math.abs(dx / (dz - (yc(x + .5) - yc(x - .5)) * dx)), ease = lean > 1.5 ? 0 : Math.min(reach, 60 / (r - l)); // a wide one, with several roads in it, is eased over less, as they part. One that comes in almost along the street is left alone
+    const lean = Math.abs(dx / (dz - (yc(x + .5) - yc(x - .5)) * dx)), ease = lean > 1.5 ? 0 : Math.min(fit.ease ?? reach, 60 / (r - l)); // a wide one, with several roads in it, is eased over less, as they part. One that comes in almost along the street is left alone
     // t is how far in from the main road's kerb line; the sides open out to meet it
     const flare = (t, i) => (t >= Rs[i] ? 0 : Rs[i] - Math.sqrt(Math.max(0, Rs[i] ** 2 - (Rs[i] - Math.max(0, t)) ** 2))), mid = (t) => x + s * (t - deep), ez = (t) => { const f = Math.min(1, Math.max(0, (t - R) / Math.max(.3, deep - R))); return f * f * (3 - 2 * f); }, sh = (i) => (fit.k && fit.k[i] ? fit.k[i][1] : 0), q = { far, x, at, deep, R, Rs, yellow, fade, quiet, more: Math.max(0, r - l - 8), fit, ez, left: (t) => mid(t) + l - flare(t, 0) + sh(0) * ez(t), right: (t) => mid(t) + r + flare(t, 1) + sh(1) * ez(t), z: (u, t) => yc(u) + kerbs(u)[far ? 1 : 0] + (far ? t : -t), t: (u, v) => (v - yc(u) - kerbs(u)[far ? 1 : 0]) * (far ? 1 : -1) };
     const raw = ground(x, q.z(x, deep + .7)); // levels.js brings the side road down to meet it
     // or, where the survey has humps and dips there, it is laid to one even slope this far in, each strip of its width on its own
     if (ease) { const n = Math.max(1, Math.ceil((r - l) * 2)), col = Array.from({ length: n + 1 }, (_, i) => { const c = l + (r - l) * i / n, u = mid(deep + ease) + c, z = q.z(u, deep + ease); return [gz(mid(deep) + c) - .01, (ground(u - 1, z) + ground(u, z) + ground(u + 1, z)) / 3]; });
-      q.ease = { len: ease, clamp: (x, t) => Math.min(r, Math.max(l, x - mid(t))), at: (c, t) => { const i = (Math.min(r, Math.max(l, c)) - l) / (r - l) * n, j = Math.min(n - 1, Math.floor(i)), k = i - j, y0 = col[j][0] * (1 - k) + col[j + 1][0] * k, y1 = col[j][1] * (1 - k) + col[j + 1][1] * k, g = Math.min(1, Math.max(0, t / (deep + ease))); return y0 + (y1 - y0) * g * g * (2 - g); }, mid }; }
+      const from = fit.ease ? deep : 0; /* there the climb only begins behind the pavement, which has no slope of its own */ q.ease = { len: ease, clamp: (x, t) => Math.min(r, Math.max(l, x - mid(t))), at: (c, t) => { const i = (Math.min(r, Math.max(l, c)) - l) / (r - l) * n, j = Math.min(n - 1, Math.floor(i)), k = i - j, y0 = col[j][0] * (1 - k) + col[j + 1][0] * k, y1 = col[j][1] * (1 - k) + col[j + 1][1] * k, g = Math.min(1, Math.max(0, (t - from) / (deep + ease - from))); return y0 + (y1 - y0) * g * g * (2 - g); }, mid }; }
     const out = raw - Math.min(.22, Math.max(0, raw - gz(x) + .01));
     q.y = (u, t) => { const f = Math.min(1, Math.max(0, t / deep)), a = gz(u) - .02 + (t < 0 ? crown(kerbs(u)[far ? 1 : 0] + (far ? t : -t), kerbs(u)) : 0), b = ease ? q.ease.at(u - mid(t), deep) : gz(u) + (out - gz(x)); return a + (b - a) * f * f * (3 - 2 * f); };
     return q;
