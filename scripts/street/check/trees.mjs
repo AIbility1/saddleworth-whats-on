@@ -7,7 +7,7 @@
 import path from 'node:path'; import { png } from '../around/png.mjs'; import { segD, inside as within, clamp } from './ground.mjs';
 import { DATA, PIECES, load, land, grid, deck, inCore } from '../around/ground.mjs'; import { STEM, AIR, OFF_CANAL, json, widths, page, cut, survey } from '../around/treerules.mjs';
 const S = new URL('../../../app/street/', import.meta.url);
-const T = await import(new URL('lib/three.street.js', S)), { kindOf } = await import(new URL('trees.js', S)), { lookOf } = await import(new URL('styles.js', S)), { inside } = await import(new URL('canal.js', S)), { tidy } = await import(new URL('yards.js', S));
+const T = await import(new URL('lib/three.street.js', S)), { kindOf } = await import(new URL('trees.js', S)), { lookOf, seedOf } = await import(new URL('styles.js', S)), { spanOf } = await import(new URL('faraway.js', S)), { inside } = await import(new URL('canal.js', S)), { tidy } = await import(new URL('yards.js', S));
 const Later = (async () => {}).constructor, t0 = Date.now();
 
 // ---------- how tall the things are that a crown must clear: the page's own bus and van
@@ -19,12 +19,13 @@ const KNOWN = [[-125, 37.5], [-129.3, 39.9], [-135.8, 44.1], [-142.5, 48.2], [-1
 // ---------- the trees, as the page lays them
 const D = json('street.json'), J3 = json('trees.json'), shots = { wide: widths() };
 const kit = { kinds: J3, sets: () => [] }, grove = { sets: new Set(), add(L) { const q = { L }; this.sets.add(q); return () => { q.gone = true; }; } }, trees = { kit: () => kit, grove };
-const shape = new Function('T', 's', 'inst', 'trees', `${cut('styles.js', 'const shape = ', '\nconst lin = ')}${cut('styles.js', 'const lump = ', 'const cell = ')}${cut('styles.js', 'const M4 = ', ', col = ')}${cut('styles.js', "let now = 'full'", ' const shut = ')}${cut('styles.js', 'const mat4 = ', ', tintOf = ')}return { crowns, twigs, trunk, kind, mat4 };`)(T, lookOf('', 3), D.inst, trees);
+const shape = new Function('T', 's', 'inst', 'trees', 'seedOf', 'spanOf', `${cut('styles.js', 'const shape = ', '\nconst lin = ')}${cut('styles.js', 'const lump = ', 'const cell = ')}${cut('styles.js', 'const M4 = ', ', col = ')}${cut('styles.js', "let now = 'full'", ' const shut = ')}${cut('styles.js', 'const mat4 = ', ', tintOf = ')}${cut('styles.js', 'const cell = ', '\n')}${cut('styles.js', 'const LEAF = crowns.map(spanOf)', ', crownAt = ')}return { crowns, twigs, trunk, kind, mat4, cell, spans: { leaf: LEAF, bare: [...BARE, LEAF[3]] } };`)(T, lookOf('', 3), D.inst, trees, seedOf, spanOf);
+const grown = (L) => shape.cell(320, L).flatMap((c) => c.L); // the page's own line gives each tree its seed, from where it stands, and its lift
 const core = [...grove.sets][0], lay = new Later('A', 'home', 'kit', 'shots', 'trees', 'rest', 'land', 'onDeck', 'kindOf', 'colourAt', 'SH', 'X0', 'Z0', 'FX', 'FZ', 'clamp', 'inside', `${OFF_CANAL}${cut('around.js', '{ const keep = [], off = [[0, 0]', '\n')}${cut('around.js', 'const wallsNear = new Map();', '\n')}${cut('around.js', 'const offWall = ', '\n')}${cut('around.js', 'const TN = A.trees.length / 3', '\n')}${cut('around.js', 'let fell = null; if (trees.grove)', '\n')}`);
 const LISTS = ['b', 'lines', 'trees', 'decks', 'canal', 'roads'];
 let dropped = 0; for (const p of PIECES) { const A = load(p).A, home = p.id === 'home', wood = png(path.join(DATA, p.dir, 'around3.png')); for (const k of LISTS) A[k] ||= []; if (home) tidy(A); const n = A.trees.length / 3, was = grove.sets.size;
   const SH = { G: [0, 1, { out: wood.out, ch: wood.ch }] }, colourAt = (s, i, j) => s.out[(j * A.fx + i) * s.ch]; await lay(A, home, kit, shots, trees, async () => {}, land, deck, kindOf, colourAt, SH, A.x0, A.z0, A.fx, A.fz, clamp, inside); const q = [...grove.sets][was]; if (!q) throw new Error(p.id + ' laid no trees'); q.id = p.id; dropped += n - q.L.length; }
-const ALL = []; for (const q of grove.sets) { if (q.gone) continue; const own = q === core || (!q.id); q.L.forEach((t, i) => ALL.push({ t: [...t, i], own })); } const OWN = ALL.filter((o) => o.own).length; if (!OWN) throw new Error("Uppermill's own trees are missing");
+const ALL = []; for (const q of grove.sets) { if (q.gone) continue; const own = q === core || (!q.id); for (const t of grown(q.L)) ALL.push({ t, own }); } const OWN = ALL.filter((o) => o.own).length; if (!OWN) throw new Error("Uppermill's own trees are missing");
 // each shape as its points and the lines between them, less the repeats
 const thin = (g) => { const P = g.attributes.position.array, at = new Map(), pts = [], ends = new Set(), ix = []; for (let i = 0; i < P.length; i += 3) { const k = P[i].toFixed(4) + ',' + P[i + 1].toFixed(4) + ',' + P[i + 2].toFixed(4); if (!at.has(k)) { at.set(k, pts.length); pts.push([P[i], P[i + 1], P[i + 2]]); } ix.push(at.get(k)); } const order = pts.map((_, i) => i).sort((a, b) => pts[a][1] - pts[b][1]), rank = []; order.forEach((o, i) => { rank[o] = i; }); pts.sort((a, b) => a[1] - b[1]); /* the lowest first */ ix.forEach((v, i) => { ix[i] = rank[v]; }); for (let i = 0; i < ix.length; i += 3) for (const [a, b] of [[0, 1], [1, 2], [2, 0]]) { const u = Math.min(ix[i + a], ix[i + b]), v = Math.max(ix[i + a], ix[i + b]); if (u !== v) ends.add(u * 65536 + v); } return { pts, ends: [...ends].map((e) => [e >> 16, e & 65535]), low: pts[0][1], wide: Math.max(...pts.map((q) => Math.hypot(q[0], q[2]))) }; };
 const LEAF = shape.crowns.map(thin), BARE = [...shape.twigs.map(thin), LEAF[3]]; if (Math.abs(thin(shape.trunk).wide - STEM) > .0005) throw new Error(`the page's trunk is now ${thin(shape.trunk).wide} of a tree's height through, not ${STEM}: put it right in treerules.mjs`);
@@ -49,9 +50,9 @@ function reach(t, S_, E) { const [x0, y0, z0] = t, out = {}, hit = (k, by, n, up
       let u = 1; for (const o of homes) for (let i = 0, j = o.p.length - 2; i < o.p.length; j = i, i += 2) { const [a, b, c, d] = [o.p[j], o.p[j + 1], o.p[i], o.p[i + 1]], ex = x - x0, ez = z - z0, dx = c - a, dz = d - b, det = ex * dz - ez * dx; if (Math.abs(det) < 1e-9) continue; const q = ((a - x0) * dz - (b - z0) * dx) / det, s = ((a - x0) * ez - (b - z0) * ex) / det; if (q >= 0 && q < u && s >= 0 && s <= 1) u = q; } const deep = Math.hypot(x - x0, z - z0) * (1 - u); if (deep > DEEP) hit('building', deep); break; } }
   for (const w of walls) for (const [a, b] of S_.ends) { const y = cross(a * 3, b * 3, w); if (y !== null && y > w.low && y < w.top) hit('wall', w.top - y, w.k); }
   return out; }
-for (const { t, own } of ALL) { const [x, y, z, h, , w] = t, k = shape.kind(t), E = shape.mat4(t).elements.slice(), v = village(x, z), rec = { x: +x.toFixed(1), z: +z.toFixed(1), h, k, own, v, n: [] }, c = count[v] ||= Object.fromEntries(['trees', ...KEYS, ...SHOWN].map((q) => [q, 0])), add = (q, by, n, up) => { c[q]++; rec.n.push([q, by, n, up]); }; c.trees++; const r = STEM * h * w;
+for (const { t, own } of ALL) { const [x, y, z, h, , w] = t, k = shape.kind(t), v = village(x, z), rec = { x: +x.toFixed(1), z: +z.toFixed(1), h, k, own, v, n: [] }, c = count[v] ||= Object.fromEntries(['trees', ...KEYS, ...SHOWN].map((q) => [q, 0])), add = (q, by, n, up) => { c[q]++; rec.n.push([q, by, n, up]); }; c.trees++; const r = STEM * h * w;
   for (const q of ['wall', 'fence']) { const W = WALL.near(x, z, 1).filter((o) => o.k === q && segD(x, z, o.a, o.b, o.c, o.d) < r + o.half && o.top > y); if (W.length) add('trunk in ' + q, r + .2); } if (!rec.n.length && WALL.near(x, z, 1).some((o) => segD(x, z, o.a, o.b, o.c, o.d) < r + o.half + AIR - .005 && o.top > y)) c['trunk by a wall']++; if (inHouse(x, z)) add('trunk in building', 1); if (BAY.near(x, z, r).some((b) => { const dx = x - b.x, dz = z - b.z; return Math.hypot(Math.max(0, Math.abs(dx * b.c - dz * b.s) - .97), Math.max(0, Math.abs(dx * b.s + dz * b.c) - 2.55)) < r; })) add('trunk in bay', 1); const on = standsIn(x, z); if (on === 'yard' && parkAt(x, z)) add('trunk in car park', 1); else if (on && !(on === 'pavement' && known(x, z))) add('trunk in ' + on, 1, on === 'road' ? street(x, z).n : undefined);
-  for (const [name, Q] of [['crown in ', LEAF], ['bare boughs in ', BARE]]) for (const [q, o] of Object.entries(reach(t, Q[k], E))) if (o.by >= DEEP || q === 'wall') add(name + q, o.by, o.n, o.up); else c[name.replace('in ', 'at an edge')]++; if (rec.n.length) hits.push(rec); if (about.length > 1 && Math.hypot(x - about[0], z - about[1]) < (about[2] || 10)) console.log(JSON.stringify(rec)); }
+  for (const [name, Q, span] of [['crown in ', LEAF, shape.spans.leaf], ['bare boughs in ', BARE, shape.spans.bare]]) for (const [q, o] of Object.entries(reach(t, Q[k], shape.mat4(t, span[k]).elements))) if (o.by >= DEEP || q === 'wall') add(name + q, o.by, o.n, o.up); else c[name.replace('in ', 'at an edge')]++; if (rec.n.length) hits.push(rec); if (about.length > 1 && Math.hypot(x - about[0], z - about[1]) < (about[2] || 10)) console.log(JSON.stringify(rec)); }
 
 // ---------- what came of it
 // the worst first: a trunk where traffic or people go, then how much of a bus, a van or a house a crown goes through, in metres
@@ -64,23 +65,23 @@ const few = process.env.ALL ? hits.filter((r) => score(r) > 0) : hits.slice(0, 2
 console.log(`\neach kind: lowest leaf and reach, in heights of the tree: ${LEAF.map((q, i) => `${['round', 'spreading', 'tall', 'fir'][i]} ${q.low.toFixed(2)} and ${q.wide.toFixed(2)}`).join(', ')}; bare: ${BARE.slice(0, 3).map((q) => q.low.toFixed(2) + ' and ' + q.wide.toFixed(2)).join(', ')}; trunk ${STEM}`);
 
 // The counts on 1 January 2027, once plant.mjs had moved the country's trunks out of the walls. Before it there were 2455 in walls, 237 in fences and 12 in setts. The crowns are still to be done. No trunk stands in a parking bay or comes up through the tarmac of a car park: 143 and 443 did, before the car parks were put right (carparks.json). Lower a figure when its trees are mended; never raise one without a reason beside it. In the order of KEYS
-// The page gives each tree its shape and its turn by its place in the list, so building the map again changes those of every tree after the first new one, and a few counts elsewhere go up or down by one or two: look with ALL=1, then record again. plant.mjs, which moves trees and takes a few out, leaves the rest as they were
+// The page gives each tree its shape and its turn by where it stands (seedOf, styles.js), so a tree that is moved changes its own look, and no other tree's. The crowns here were recorded again when that came in (1 January 2027): before it a tree went by its place in the list, and the changes are chance. Crowns in leaf in a lane, and all crowns over a bay, are still the figures from before, until realism-lead has judged the new ones
 const RECORDED = {
-  "Delph": [0, 0, 0, 0, 0, 0, 0, 0, 0, 366, 20, 104, 1, 23, 100, 1, 10, 0, 11],
-  "Greenfield": [0, 0, 0, 0, 0, 0, 0, 0, 0, 303, 12, 123, 4, 34, 68, 1, 20, 0, 3], // Crown in a house was 33: one tree, at 1225.3,-916.2, that stepped off a car park
-  "Dovestone": [0, 0, 0, 0, 0, 0, 0, 0, 0, 97, 3, 27, 1, 1, 22, 0, 0, 1, 2],
-  "Dobcross": [0, 0, 0, 0, 0, 0, 0, 0, 0, 346, 7, 97, 2, 22, 117, 1, 13, 0, 4],
-  "Grasscroft": [0, 0, 0, 0, 0, 0, 0, 0, 0, 141, 9, 173, 1, 15, 17, 1, 36, 0, 1],
-  "Austerlands": [0, 0, 0, 0, 0, 0, 0, 0, 0, 81, 9, 125, 2, 12, 24, 0, 23, 1, 3], // Bare boughs in a pavement were 22: one tree, at 1947.4,2544.1, that stepped off a car park
-  "Lees": [0, 0, 0, 0, 0, 0, 0, 0, 0, 89, 7, 106, 3, 11, 17, 1, 15, 0, 1], // Crown in a road was 88: one tree, at 3311.5,2914.1, that stepped off a car park
-  "Uppermill": [6, 0, 2, 0, 1, 1, 2, 0, 1, 213, 18, 80, 7, 40, 49, 1, 25, 2, 13], // the walls, building, road, lane and pavement here are the village's own trees, for the next job. Crown in a lane was 17: two trees, at 154.1,304.7 and 282,204.4, that stepped out of a wall. Its one trunk in a car park, at -79,-77.5, is the village's own too
-  "Denshaw": [0, 0, 0, 0, 0, 0, 0, 0, 0, 119, 13, 46, 3, 12, 39, 1, 7, 2, 3], // Crown in a pavement was 45: one tree, at -3067.2,4488.4, that stepped off a car park
-  "Grotton": [0, 0, 0, 0, 0, 0, 0, 0, 0, 60, 5, 74, 1, 14, 15, 0, 14, 0, 1],
-  "Diggle": [0, 0, 0, 0, 0, 0, 0, 0, 0, 71, 3, 60, 5, 15, 22, 0, 11, 2, 1], // crown in a house was 14: one tree, at -1927,662.5, that stepped out of a wall
-  "Springhead": [0, 0, 0, 0, 0, 0, 0, 0, 0, 32, 4, 57, 0, 10, 6, 0, 8, 0, 1],
-  "Castleshaw Reservoir": [0, 0, 0, 0, 0, 0, 0, 0, 0, 60, 3, 20, 0, 2, 21, 0, 2, 0, 1],
-  "Scouthead": [0, 0, 0, 0, 0, 0, 0, 0, 0, 92, 5, 19, 2, 5, 32, 0, 3, 1, 0],
-  "Lydgate": [0, 0, 0, 0, 0, 0, 0, 0, 0, 67, 4, 48, 2, 9, 12, 0, 6, 0, 2],
+  "Delph": [0, 0, 0, 0, 0, 0, 0, 0, 0, 340, 20, 105, 1, 21, 102, 2, 14, 0, 6],
+  "Greenfield": [0, 0, 0, 0, 0, 0, 0, 0, 0, 313, 12, 133, 4, 39, 64, 2, 16, 0, 7],
+  "Dovestone": [0, 0, 0, 0, 0, 0, 0, 0, 0, 99, 3, 23, 1, 6, 21, 0, 2, 1, 0],
+  "Dobcross": [0, 0, 0, 0, 0, 0, 0, 0, 0, 340, 7, 96, 2, 18, 111, 1, 18, 0, 3],
+  "Grasscroft": [0, 0, 0, 0, 0, 0, 0, 0, 0, 141, 9, 176, 1, 16, 20, 1, 29, 0, 2],
+  "Austerlands": [0, 0, 0, 0, 0, 0, 0, 0, 0, 84, 9, 125, 2, 16, 22, 0, 23, 1, 4],
+  "Lees": [0, 0, 0, 0, 0, 0, 0, 0, 0, 94, 7, 114, 3, 16, 14, 2, 25, 0, 3],
+  "Uppermill": [6, 0, 2, 0, 1, 1, 2, 0, 1, 219, 18, 85, 7, 32, 56, 1, 23, 2, 16], // the walls, building, road, lane and pavement here are the village's own trees, for the next job. Crown in a lane was 17: two trees, at 154.1,304.7 and 282,204.4, that stepped out of a wall. Its one trunk in a car park, at -79,-77.5, is the village's own too
+  "Denshaw": [0, 0, 0, 0, 0, 0, 0, 0, 0, 113, 13, 45, 3, 13, 45, 2, 6, 2, 3],
+  "Grotton": [0, 0, 0, 0, 0, 0, 0, 0, 0, 62, 5, 76, 1, 12, 20, 0, 15, 0, 2],
+  "Diggle": [0, 0, 0, 0, 0, 0, 0, 0, 0, 62, 3, 61, 5, 14, 19, 0, 15, 2, 3],
+  "Springhead": [0, 0, 0, 0, 0, 0, 0, 0, 0, 31, 4, 61, 0, 9, 7, 0, 11, 0, 1],
+  "Castleshaw Reservoir": [0, 0, 0, 0, 0, 0, 0, 0, 0, 53, 3, 19, 0, 2, 26, 0, 2, 0, 2],
+  "Scouthead": [0, 0, 0, 0, 0, 0, 0, 0, 0, 91, 5, 16, 2, 9, 35, 0, 3, 1, 1],
+  "Lydgate": [0, 0, 0, 0, 0, 0, 0, 0, 0, 65, 4, 52, 2, 7, 16, 0, 4, 0, 0],
 };
 if (process.env.RECORD) { console.log('\nconst RECORDED = {\n' + Object.entries(figures).map(([v, c]) => `  ${JSON.stringify(v)}: [${KEYS.map((k) => c[k]).join(', ')}],`).join('\n') + '\n};'); process.exit(); }
 const up = []; for (const [v, c] of Object.entries(figures)) KEYS.forEach((k, i) => { const was = (RECORDED[v] || [])[i] || 0; if (c[k] > was) up.push(`${v}: ${k} ${was} before, ${c[k]} now`); });
