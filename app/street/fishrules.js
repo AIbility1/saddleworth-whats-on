@@ -23,7 +23,7 @@ export const WINTER = { months: [11, 12, 1, 2, 3], part: .5, sure: 'guess' };
 export const WATERS = {
   diggle: { on: 'canal', fish: { roach: [34, 'sourced'], perch: [20, 'sourced'], carp: [14, 'sourced'], bream: [11, 'sourced'], tench: [10, 'old'], pike: [6, 'sourced'], chub: [5, 'old'] } },
   canal: { on: 'canal', fish: { roach: [38, 'sourced'], perch: [22, 'sourced'], carp: [16, 'sourced'], bream: [12, 'sourced'], tench: [7, 'old'], chub: [5, 'old'] } },
-  tanners: { on: 'lake', club: 'Diggle Angling Club, members only', fish: { carp: [30, 'sourced', [32, 64, 128, 192, 272], ['guess', 'old', 'old', 'guess', 'old']], roach: [26, 'Ryan'], skimmer: [18, 'old'], tench: [10, 'sourced'], chub: [8, 'sourced'], ide: [8, 'sourced'] } }, // match reports: carp of about 4 to 10 lb each, and one of 17 lb in about 2013
+  tanners: { on: 'lake', club: 'Diggle Angling Club, members only', fish: { carp: [30, 'sourced', [32, 64, 128, 192, 272], ['guess', 'old', 'old', 'guess', 'old']], roach: [26, 'Ryan'], skimmer: [18, 'old'], tench: [10, 'sourced'], chub: [8, 'sourced'], ide: [8, 'sourced'] } }, // match reports: carp mostly of 3 to 10 lb, worked out from the weight of whole catches, and one of 17 lb in about 2013
   river: { on: 'river', club: 'Saddleworth Angling Society', season: [315, 930], fish: { trout: [90, 'sourced'], rainbow: [10, 'Ryan'] } }, // Delph to Uppermill. The surveys find nothing else there that would take a hook. Trout are shut on rivers from 1 October to 14 March; here they all go back, so it may be fished all year and the card gives the real season
 };
 // the day, from the page's own clock: [month, month and day as one number]
@@ -31,7 +31,8 @@ export const today = (info) => { const d = new Date((info && info.ms) || Date.no
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'], day = (md) => `${md % 100} ${MONTHS[Math.floor(md / 100) - 1]}`;
 export const season = (water) => (WATERS[water].season || []).map(day).join(' to '); // in words, or nothing
 export const shut = (water, md) => { const s = WATERS[water].season; return !!s && (md < s[0] || md > s[1]); };
-const often = (kind, w, month) => (FISH[kind].slow && WINTER.months.includes(month) ? w * WINTER.part : w);
+export const slow = (kind, month) => !!FISH[kind].slow && WINTER.months.includes(month); // the page of catches says so too
+const often = (kind, w, month) => (slow(kind, month) ? w * WINTER.part : w);
 const ounces = (kind, cm) => FISH[kind].k * cm ** 3 / 100 / 28.35; // weight from length, by how stout the kind is (k)
 export const long = (kind, oz) => Math.cbrt(oz * 28.35 * 100 / FISH[kind].k) / 100; // metres, nose to tail
 export const sizes = (water, kind) => { const f = FISH[kind], own = WATERS[water].fish[kind][2]; return own || f.oz || f.cm.map((c) => ounces(kind, c)); }; // in ounces

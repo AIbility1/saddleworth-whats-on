@@ -2,9 +2,13 @@
 import fs from 'node:fs'; import path from 'node:path'; import { pathToFileURL } from 'node:url'; import { DATA } from './ground.mjs';
 // a page that is not there, as in early.mjs: every part of it can be asked for, called or written to
 const blank = (own = {}) => { const o = Object.assign(() => blank(), own), made = new Map(); return new Proxy(o, { get: (t, k) => { if (Object.hasOwn(own, k) || Object.hasOwn(t, 'set ' + String(k))) return t['set ' + String(k)] ?? own[k]; if (k === Symbol.toPrimitive) return () => 0; if (k === Symbol.iterator) return [][Symbol.iterator].bind([]); if (typeof k === 'symbol' || k === 'then') return undefined; if (!made.has(k)) made.set(k, blank()); return made.get(k); }, set: (t, k, v) => { t['set ' + String(k)] = v; return true; } }); };
-export async function sportPlaces() {
+export async function sports() { // sports.js itself, running without a page
   const G = globalThis, page = { window: G, addEventListener() {}, removeEventListener() {}, innerWidth: 390, innerHeight: 844, requestAnimationFrame: () => 0, matchMedia: () => ({ matches: false }), localStorage: { getItem: () => null, setItem() {}, removeItem() {} }, document: blank({ body: blank({ classList: { add() {}, remove() {}, toggle() {}, contains: () => false }, append() {}, matches: () => false }), head: { append() {} }, createElement: () => blank(), getElementById: () => blank(), querySelector: () => null, querySelectorAll: () => [], addEventListener() {}, activeElement: null }), STREET: { info: { doy: 175 }, play: { get: (k, d) => d, set() {}, add() {}, unlock() {}, toast() {} } }, fetch: async (u) => { const f = path.join(DATA, String(u).replace(/^.*data\//, '')); return { ok: fs.existsSync(f), status: 200, json: async () => JSON.parse(fs.readFileSync(f)) }; } }; for (const [k, v] of Object.entries(page)) G[k] = v;
   const app = (f) => import(pathToFileURL(path.join(import.meta.dirname, '../../../app/street', f)).href), T = await app('lib/three.street.js'), { makeSports } = await app('sports.js'), { measure } = await app('pitches.js'), P = JSON.parse(fs.readFileSync(path.join(DATA, 'pitches.json'))).pitches.map((p) => measure(p)), zero = () => 0;
   const S = await makeSports({ dir: 'data/', scene: new T.Group(), AR: { at: () => null, land: zero, surf: zero, room: () => 1, car: zero, clear: () => 1, stands: () => false, pieces: [], here: [], world: {}, parted: { value: new T.Vector4() }, block() {}, on() {} }, me: { x: 1e5, y: 0, z: 1e5, yaw: 0, pitch: 0, vx: 0, vz: 0 }, cam: new T.PerspectiveCamera(), touch: true, ride: { riding: false, set() {} }, canvas: blank({ clientWidth: 390, clientHeight: 844 }), pitches: { all: P, near: () => null, up: new Map() } });
+  return S;
+}
+export async function sportPlaces() {
+  const S = await sports();
   return S.places.map((q) => ({ kind: q.kind, id: q.id, n: q.n, p: q.p, at: q.at, look: q.look }));
 }
