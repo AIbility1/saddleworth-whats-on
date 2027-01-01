@@ -24,7 +24,7 @@ export function makeVisit({ water, month, rnd = Math.random }) {
     else if (V.s === 'wait') { V.nib = tease > 0 && V.t > tease && V.t < tease + .5 ? 1 : 0; if (V.t > due) { V.nib = 0; to('dip'); } }
     else if (V.s === 'dip') { if (V.t > (first ? 2 : 1.3)) { to('wait'); V.why = 'missed'; wait(3, 4); } }
     else if (V.s === 'fight') { if ((turn -= dt) < 0) { V.run = V.run || V.hook.kind === 'boot' ? 0 : 1; turn = V.run ? .7 + rnd() * .9 : 1.1 + rnd() * 1.6; }
-      const want = held ? .5 + .75 * strong + V.run * .85 * strong : .05 + V.run * .4 * strong; V.pull += (want - V.pull) * Math.min(1, dt * (held ? 1.6 : 2.4)); V.far = clamp(V.far + dt * (held ? -(.27 - .11 * strong) * (V.run ? .4 : 1) : V.run ? .12 * strong : .015), 0, 1.15);
+      /* while it is quiet no fish can break the line; when it runs there is about a second to let go, and only a big one breaks it if nobody does */ const want = held ? .46 + .05 * strong + V.run * (.39 + .24 * strong) : .05 + V.run * .4 * strong; V.pull += (want - V.pull) * Math.min(1, dt * (held ? 1.6 : 2.4)); V.far = clamp(V.far + dt * (held ? -(.27 - .11 * strong) * (V.run ? .4 : 1) : V.run ? .12 * strong : .015), 0, 1.15);
       slack = V.pull < .14 ? slack + dt : 0; if (V.pull >= 1) { V.why = 'broke'; to('lost'); } else if (slack > 3.5) { V.why = 'off'; to('lost'); } else if (V.far <= 0) { V.landed++; to('up'); } }
     else if (V.s === 'up') { if (V.t > 5.5) to('ready'); } else if (V.s === 'lost') { if (V.t > 2.6) to('ready'); } };
   return V; }
