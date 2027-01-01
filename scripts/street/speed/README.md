@@ -144,6 +144,16 @@ The same kit on the same laptop, as busy, an hour after the first table; no real
 
 The price is the last line: longer stretches bring in more that is out of sight.
 
+**Put right the same afternoon** (`c92bb6d`, one reading, 15:48 to 15:55, the same laptop, busy, no real phone). That version left on the screen the old grass that the country takes away, and could turn round shapes that lie in one plane. Mended, and watched by `check/joined.mjs`. What it gave back, the clear day, live / as first joined / mended:
+
+| | |
+| --- | --- |
+| Draws a picture for the modelled street, mean of six views | 266 / 104 / 121 |
+| Draws a picture, walking: usual, most | 765, 1245 / 607, 887 / 619, 937 |
+| Draws a picture, by car: usual, most | 670, 1177 / 454, 787 / 480, 826 |
+| Triangles in the whole picture | 687,000 / 748,000 / 713,000 |
+| Memory, MB: arrived, walked, driven | 459, 463, 515 / 460, 463, 502 / 461, 461, 470 |
+
 ## To take again on a quiet computer
 
 Every figure marked "busy computer": seconds to the first picture, pictures a second, work in a picture while walking, freezes, the car's arrival, the step by car, and reading a map file. Held to a quarter most of all: the fixed sum should take four times as long there, and on this run it took from 0.7 to 6 times. Draws, megabytes, files and memory can stand.
