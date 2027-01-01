@@ -2,7 +2,7 @@
 // The buttons that were along the top are still in the page, under their own names, and a desktop shows them as before. On a phone they are out of sight, and each line of the Menu presses the one it stands for. A new feature that says play.add() gets its line here by itself: nothing new goes on the screen.
 const $ = (i) => document.getElementById(i), esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export const PHONE = '(pointer: coarse), (max-width: 620px)';
-const ORDER = ['races', 'jumps', 'ball', 'sport', 'games', 'sail', 'wing']; // things to play first; the rest, which are things to find, after them
+const ORDER = ['races', 'jumps', 'ball', 'sport', 'games', 'sail', 'wing', 'chess']; // things to play first; the rest, which are things to find, after them
 // what is being played, as the body's classes have it: a sport, a race, the dinghy, a round of a challenge, a ball
 const GAME = 'body:is(.sport, .racing, .sailing, .dared, .balled)', L = (n = 12) => `max(${n}px, env(safe-area-inset-left))`, R = (n = 12) => `max(${n}px, env(safe-area-inset-right))`, TOP = (n = 0) => `calc(max(12px, env(safe-area-inset-top)) + ${n}px)`, FOOT = (n) => `calc(${n}px + env(safe-area-inset-bottom))`, SIDE = 'calc(22px + env(safe-area-inset-right))';
 const LOOKS = `#menu-b, #menu { display: none; } ${GAME} #place { visibility: hidden; } #race-x .q { display: none; }

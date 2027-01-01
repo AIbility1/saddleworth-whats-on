@@ -34,5 +34,6 @@
     { "way": 250700236, "id": "springhead-cricket", "name": "Springhead cricket ground", "place": "Springhead" },
     { "way": 250700238, "id": "austerlands-cricket", "name": "Austerlands Cricket Club", "place": "Austerlands" }
   ],
-  "skate": [{ "way": 936301983, "id": "churchill-skate", "name": "Churchill skate park", "place": "Uppermill", "sure": "concrete, lit and its outline from the map; the ramps on it are a guess" }]
+  "skate": [{ "way": 936301983, "id": "churchill-skate", "name": "Churchill skate park", "place": "Uppermill", "sure": "concrete, lit and its outline from the map; the ramps on it are a guess" }],
+  "chess": [{ "id": "railway-chess", "name": "The Railway", "place": "Greenfield", "at": [1175.07, -80.31], "facing": [0.588, -0.809], "sure": "the club: app/data/events.json, railway-chess, Monday nights. The table outside is ours, on the open ground in front of the pub" }]
 }
