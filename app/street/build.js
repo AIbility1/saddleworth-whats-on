@@ -30,7 +30,7 @@ export class Build {
   geo() { const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(this.p), 3)); g.setAttribute('normal', new T.BufferAttribute(new Int8Array(this.n), 4, true)); g.setAttribute('uv', new T.BufferAttribute(new Float32Array(this.u), 2)); g.setAttribute('aA', new T.BufferAttribute(new Uint8Array(this.a), 4, true)); if (this.c) g.setAttribute('color', new T.BufferAttribute(new Uint8Array(this.c), 4, true)); g.setIndex(this.p.length / 3 > 65535 ? new T.BufferAttribute(new Uint32Array(this.i), 1) : new T.BufferAttribute(new Uint16Array(this.i), 1)); g.computeBoundingSphere(); return g; }
   mesh(m, cast = true) { const o = new T.Mesh(this.geo(), m); o.castShadow = cast; o.receiveShadow = true; o.matrixAutoUpdate = false; return o; }
 }
-// ---------- many things in one draw. Every draw costs a phone about the same, however little is in it
+// ---------- many things in one draw. A draw costs about the same however little is in it
 // several shapes as one, with only the corners they use. L: [shape, number of its paint] each; the number goes in the fourth part of aB, which nothing else uses. `marks` is kept between calls that take stretches of the same shapes.
 // whole is the one that is drawn. Each share is one of them still by itself: the same corners, and its own part of the whole's list, so that what is cut from a share is gone from the whole
 export function gather(L, marks = new Map()) {

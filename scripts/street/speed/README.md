@@ -19,6 +19,7 @@ It serves the site itself (port 8141, or `--port`), opens it at phone size (390x
 | `page.mjs`, `browser.mjs` | opens the street under a row's conditions; starts, slows and ends the browser |
 | `inpage.js` | what counts and times, put into the page from outside: nothing in `app/` knows of it |
 | `table.mjs` | the readings as tables |
+| `gather.mjs` | no browser, two seconds: pieces of the street joined into one draw (`build.js`) still hold every triangle |
 
 ## How to read it
 
@@ -125,6 +126,23 @@ The modelled street, by its own parts: grass 18, dark 14, slate 14, buff 13, grd
 - **Every 9 m you move, the shadows are drawn again:** 310 to 560 more draws in that one picture, which is where "most" comes from. By car that is more than once a second.
 - **The wet road and the windows mirror nothing in the look visitors get,** so there is nothing to save there.
 - **Moving yourself costs next to nothing:** a step on foot is about 0.02 ms and by car 0.3 to 0.8 ms, so a steady clock that takes several steps in a slow picture can be afforded on foot, and by car needs watching.
+
+## The village centre joined, 1 January 2027, 14:38 to 14:47
+
+The same kit on the same laptop, as busy, an hour after the first table; no real phone. `d2b53c5` against `3597faa`. Paints that differ only in colour share a draw, and the stretches are 60 m.
+
+|  | Clear day, before / after | Rainy night, before / after |
+| --- | --- | --- |
+| Draws a picture for the modelled street, mean of six views | 266 / 104 | 266 / 104 |
+| Different materials in it | 48 / 19 | 48 / 19 |
+| Draws for it in the picture that renews the shadows | 230 / 63 | 270 / 71 |
+| Draws a picture, walking: usual, most | 765, 1245 / 607, 887 | 758, 1304 / 596, 915 |
+| Draws a picture, by car: usual, most | 670, 1177 / 454, 787 | 684, 1233 / 480, 831 |
+| MB before the first picture, once downloads stop | 7.01, 15.34 / the same | 7.02, 15.33 / 7.02, 15.34 |
+| Memory, MB: arrived, walked, driven | 459, 463, 515 / 460, 463, 502 | 466, 470, 494 / 464, 468, 512 |
+| Triangles in the whole picture | 687,000 / 748,000 | 609,000 / 661,000 |
+
+The price is the last line: longer stretches bring in more that is out of sight.
 
 ## To take again on a quiet computer
 
