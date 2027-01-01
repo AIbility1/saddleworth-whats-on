@@ -74,3 +74,12 @@ export function nameOf(w) { const c = w.code, r = w.wetRate ?? w.rain; if (c >= 
 
 // with no record at all: an ordinary day for the time of year. Nothing is claimed about it on the page
 export function usual(ms, win) { const day = Math.floor(ms / 864e5); return { usual: true, code: 1, cloud: 35, low: 14 + 24 * hash(day), mid: 14 * hash(day + 9), high: 40 * hash(day + 5), rain: 0, showers: 0, snow: 0, vis: 24000, wind: 14, gust: 24, dir: 236, temp: null, rh: 78, dew: 3, sfc: 8, depth: 0, kb: null, kt: null, film: .26 * ss(.2, .8, win), pud: .9 * ss(.25, .85, win), frost: 0, road: 0, snowing: false, sleet: false, raining: false, showery: false, fall: 0 }; }
+
+// ---------- the northern lights. Made up, not a forecast: eight evenings a year, drawn by lot from the date alone, so that they are the same for everybody. aurora.js draws them, and is fetched on those evenings only.
+// tickets in the draw for an evening in each half of each month: most near the equinoxes, a few in winter, none in the light nights. Whole numbers only, so that every browser draws the same
+const TICKETS = [1, 1, 1, 2, 4, 5, 5, 2, 0, 0, 0, 0, 0, 0, 0, 1, 3, 5, 5, 3, 1, 1, 1, 1], drawn = new Map();
+export function northern(year) { if (drawn.has(year)) return drawn.get(year); const hat = [], out = []; for (let i = 0; i < 366; i++) { const t = new Date(Date.UTC(year, 0, 1 + i)), m = t.getUTCMonth(), d = t.getUTCDate(); if (t.getUTCFullYear() === year) for (let k = TICKETS[m * 2 + (d > 15 ? 1 : 0)]; k > 0; k--) hat.push([i, m + 1, d]); }
+  let s = Math.imul(year, 2654435761) >>> 0; const lot = (n) => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return ((s ^ (s >>> 15)) >>> 3) % n; }; let great = 1 + lot(2); // one or two great ones, near an equinox
+  while (out.length < 8) { const [i, month, day] = hat[lot(hat.length)]; if (out.some((o) => Math.abs(o.i - i) < 4)) continue; out.push({ i, month, day, seed: lot(1e6), great: [3, 4, 9, 10].includes(month) && great-- > 0 }); } out.sort((a, b) => a.i - b.i); drawn.set(year, out); return out; }
+// the evening a UK date and time belongs to, if it has them: up to two in the morning counts as the night before
+export function northernAt({ year, month, day, hour }) { if (hour >= 2 && hour < 20) return null; const e = new Date(Date.UTC(year, month - 1, day - (hour < 2 ? 1 : 0))), m = e.getUTCMonth() + 1, d = e.getUTCDate(); return northern(e.getUTCFullYear()).find((o) => o.month === m && o.day === d) || null; }
