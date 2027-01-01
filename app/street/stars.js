@@ -5,7 +5,7 @@ import * as T from './lib/three.street.js';
 import { LUMPS, lumps } from './air.js';
 import { clamp, lerp, ss, starTurn } from './climate.js';
 import { readStars, planets } from './heavens.js';
-import { makeMoon, SIZE } from './moon.js';
+import { makeMoon, SIZE, LIGHT } from './moon.js';
 const PL = 4, DARK = 5.4, LIT = 3.9, FULL = 3.9; // the faintest to be seen from a moor, under the lamps, and with a full moon high up
 export function makeStars({ lat, lon, axis, SU, drawn = false, dir = 'data/' }) {
   const [dv, nv] = axis, f = (v) => v.toFixed(5), U = { turn: { value: 0 }, px: { value: 1 }, lim: { value: DARK }, way: { value: 0 }, uNse: { value: lumps } }; for (const k of ['uT', 'night', 'cut', 'full', 'drift', 'drift2', 'cover', 'haze', 'moonD', 'moonK', 'sunD']) U[k] = SU[k];
@@ -14,7 +14,7 @@ export function makeStars({ lat, lon, axis, SU, drawn = false, dir = 'data/' }) 
     // what is left of the light after the cloud, the haze and the thick air low down
     float through(vec3 v){${drawn ? 'return 1.;' : ''}float h=max(v.y,0.),k=1.-max(smoothstep(cut.x-.05,cut.x+.05,heap(v.xz/(h+.13)*.62-drift.xy,4)),full.x);k*=1.-max(smoothstep(cut.y-.05,cut.y+.05,flock(v.xz/(h+.2)*1.5-drift.zw)),full.y);return k*(1.-.8*cover.z);}
     float clear(vec3 v){float h=max(v.y,0.);return night*through(v)*smoothstep(.01,.26,h)*exp(-haze/max(h,.06));}`;
-  const END = '\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}', add = (o) => new T.ShaderMaterial({ uniforms: U, depthTest: false, depthWrite: false, blending: T.AdditiveBlending, ...o }), lay = (m) => { m.frustumCulled = false; m.renderOrder = -9; m.raycast = () => {}; m.visible = false; return m; };
+  const END = '\n#include <tonemapping_fragment>\n#include <colorspace_fragment>\n}', add = (o) => new T.ShaderMaterial({ uniforms: U, depthTest: false, depthWrite: false, ...LIGHT, ...o }), lay = (m) => { m.frustumCulled = false; m.renderOrder = -9; m.raycast = () => {}; m.visible = false; return m; };
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array(3), 3)); g.setAttribute('uv', new T.BufferAttribute(new Float32Array(2), 2));
   const mesh = new T.Group(), dots = lay(new T.Points(g, add({
     vertexShader: `uniform float px,uT,lim;varying vec3 c;varying float big;${SKY}
@@ -24,7 +24,7 @@ export function makeStars({ lat, lon, axis, SU, drawn = false, dir = 'data/' }) 
     fragmentShader: 'varying vec3 c;varying float big;void main(){float r=length(gl_PointCoord-.5)*2.,R=r*(1.+.8*big);gl_FragColor=vec4(c*(smoothstep(1.,.45,R)+.14*big*(1.-r)*(1.-r)),1.);' + END })));
   // the Milky Way: a soft band along the plane of our galaxy, brightest from the Swan down to the south, split by its dark lane, thin in winter
   const way = lay(new T.Mesh(new T.BufferGeometry(), add({ side: T.DoubleSide, vertexShader: `uniform float way;attribute float glow;varying float a;${SKY}\nvoid main(){vec3 v=stand(position.xy);a=glow*way*clear(v);gl_Position=v.y<-.2?vec4(2.,2.,2.,1.):projectionMatrix*vec4(mat3(viewMatrix)*v,1.);}`,
-    fragmentShader: 'varying float a;void main(){float n=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5;gl_FragColor=vec4(max(vec3(0.),vec3(.42,.62,1.)*a*(1.+.10*n)),1.);' + END })));
+    fragmentShader: 'varying float a;void main(){float n=fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5;gl_FragColor=vec4(max(vec3(0.),vec3(.58,.64,1.)*a*(1.+.10*n)),1.);' + END })));
   { const A = 180, B = 16, R = Math.PI / 180, P = [], G = [], I = [], gp = [192.86 * R, 27.13 * R], bump = (l, at, w) => { const d = ((l - at + 540) % 360) - 180; return Math.exp(-d * d / w / w); }; let s = 5; const rnd = Array.from({ length: 400 }, () => (s = (s * 16807) % 2147483647) / 2147483647), soft = (x, k, o) => { const i = Math.floor(x), t = x - i, q = t * t * (3 - 2 * t), at = (j) => rnd[(j % k) + o]; return at(i) * (1 - q) + at(i + 1) * q; };
     for (let i = 0; i <= A; i++) for (let j = 0; j <= B; j++) { const l = i * 2, b = (j / B * 2 - 1) * 16, sd = Math.sin(gp[1]) * Math.sin(b * R) + Math.cos(gp[1]) * Math.cos(b * R) * Math.cos((122.93 - l) * R), ra = gp[0] + Math.atan2(Math.cos(b * R) * Math.sin((122.93 - l) * R), Math.cos(gp[1]) * Math.sin(b * R) - Math.sin(gp[1]) * Math.cos(b * R) * Math.cos((122.93 - l) * R)); P.push(ra, Math.asin(sd), 0);
       const wide = 5.5 + 2.5 * bump(l, 20, 60), mid = 2 * (soft(l / 12, 30, 0) - .5), lane = .8 * Math.max(bump(l, 45, 32), 0) * Math.exp(-(((b - 1.5 - 3 * (soft(l / 8, 45, 40) - .5)) / 2) ** 2)); G.push((.34 + .55 * bump(l, 75, 24) + .6 * bump(l, 25, 35) + .18 * bump(l, 125, 25)) * (.75 + .5 * soft(l / 6, 60, 100)) * Math.exp(-(((b - mid) / wide) ** 2)) * (1 - lane) * ss(16, 12, Math.abs(b))); if (i < A && j < B) { const a = i * (B + 1) + j; I.push(a, a + 1, a + B + 1, a + 1, a + B + 2, a + B + 1); } }
@@ -37,5 +37,5 @@ export function makeStars({ lat, lon, axis, SU, drawn = false, dir = 'data/' }) 
   // how lit the place is: lamps within about 40 metres of the eye
   const look = () => { if (!lamp) return lit; let v = 0; for (const [x, z] of [[0, 0], [14, 0], [-14, 0], [0, 14], [0, -14], [24, 24], [-24, 24], [24, -24], [-24, -24]]) v += lamp(at.x + x, at.z + z); return clamp(v / 9 * 3, 0, 1); };
   return { mesh, U, lamps: (fn) => { lamp = fn; lit = look(); show(); }, get lim() { return U.lim.value; },
-    set(ms, night, moonlight, px, eye) { at.x = eye.x; at.z = eye.z; U.turn.value = starTurn(ms, lon); U.px.value = px; moon = Math.pow(moonlight, .7); dark = night > .005; if (dark && !all && performance.now() - asked > 6e4) load(); if (dark && Math.abs(ms - seen) > 6e5) { seen = ms; wander(ms); } lit = look(); ball.visible = SU.moonD.value.y > -.03; show(); },
+    set(ms, night, moonlight, px, eye) { at.x = eye.x; at.z = eye.z; U.turn.value = starTurn(ms, lon); U.px.value = px; moon = Math.pow(moonlight, .7) * clamp(.4 + 1.2 * SU.moonD.value.y, 0, 1); dark = night > .005; if (dark && !all && performance.now() - asked > 6e4) load(); if (dark && Math.abs(ms - seen) > 6e5) { seen = ms; wander(ms); } lit = look(); ball.visible = SU.moonD.value.y > -.03; show(); },
     frame(t, eye) { at.x = eye.x; at.z = eye.z; if (!dark || (t < next && next - t < 1)) return; next = t + .25; const want = look(); if (Math.abs(want - lit) > .01) { lit = lerp(lit, want, .2); show(); } } }; }

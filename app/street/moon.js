@@ -2,10 +2,12 @@
 // Drawn 1.7 degrees across, where the real one is half a degree: at its true size it is five dots wide on a phone. Its light side, place and tilt are true.
 import * as T from './lib/three.street.js';
 export const SIZE = .0148, ROUND = 7; // half its width, in radians, and how many times that its glow reaches
+// light laid over light. It leaves the fourth number alone, so the finish (styles.js) can tell a spot with only stars in it from one with something in front (custom mixing; 200 is none, 201 is all: our cut-down three.js does not export the names)
+export const LIGHT = { blending: 5, blendSrc: 201, blendDst: 201, blendSrcAlpha: 200, blendDstAlpha: 201 };
 const SEAS = [[-.25, .53, .32], [.28, .46, .2], [.48, .14, .24], [.83, .29, .11], [.73, -.1, .17], [.53, -.26, .11], [-.62, .3, .3], [-.64, -.02, .26], [-.58, -.4, .13], [-.24, -.33, .24], [.02, .2, .12]], n = (v) => v.toFixed(3);
 export function makeMoon({ pole, U, sky, end }) { // pole: which way the top of the world points
   const g = new T.BufferGeometry(); g.setAttribute('position', new T.BufferAttribute(new Float32Array([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0].map((v) => v * ROUND)), 3)); g.setIndex([0, 1, 2, 0, 2, 3]);
-  return new T.Mesh(g, new T.ShaderMaterial({ uniforms: U, side: T.DoubleSide, depthTest: false, depthWrite: false, blending: T.AdditiveBlending,
+  return new T.Mesh(g, new T.ShaderMaterial({ uniforms: U, side: T.DoubleSide, depthTest: false, depthWrite: false, ...LIGHT,
     vertexShader: `varying vec2 q;varying vec3 R,Y;varying float a;${sky}\nvoid main(){vec3 P=vec3(${pole.map(n)});Y=normalize(P-moonD*dot(P,moonD));R=cross(moonD,Y);q=position.xy;a=through(moonD);gl_Position=projectionMatrix*vec4(mat3(viewMatrix)*(moonD+(R*q.x+Y*q.y)*${SIZE}),1.);}`,
     fragmentShader: `varying vec2 q;varying vec3 R,Y;varying float a;uniform vec3 moonD,sunD;uniform float night,moonK;${'uniform sampler2D uNse;'}
       float lump(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return texture2D(uNse,(i+f+.5)/256.).r;}
