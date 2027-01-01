@@ -7,7 +7,7 @@ export const PULL = 10.5, BEND = 1.5; // metres a second, each second, downwards
 
 // a ramp: x, z the middle of its foot, yaw the way you ride up it, len, w, h (its rise over the ground at the lip); run and land the open ground kept clear before and after it, wide the half width of that
 // one with something to clear has also over: what it is, in words; gap: how far past the lip that begins and ends, walls and banks with it: coming down in there is a miss; wet: [from, to, height] the water in it; medal: metres for gold and silver, bronze for getting over
-// RULE: the number of the rule that decides how long a jump is. Put it up by one whenever the same go would no longer reach as far: the car on the run-up (DASH and KERB below, rides.js), PULL, BEND. If only one jump changes (its ramp, its gap), put up remade for that one in jump-picks.json instead. New medals alone change neither.
+// RULE: the number of the rule that decides how long a jump is. Put it up by one whenever the same go would no longer reach as far: the car on the run-up (DASH and KERB below, rides.js), PULL, BEND. If only one jump changes (its ramp, its gap), put up remade for that one in jump-picks.json instead. New medals alone change neither. Forgotten, scripts/street/check/jumps.mjs fails.
 // A best is saved as [metres, height, rule, ...bests under other rules, each as it was]. Only one made under today's rule is ever compared, counted or given a medal; another is an "old ramp" until the first landing under today's. Rule 1 is the first these jumps are published with, so no visitor has a best on any of them without a number.
 // The record also holds the twelve ramps there were before them, [metres, height] under ids no longer used: left alone, and there for the old code if it ever comes back.
 export const RULE = 1, ruleOf = (r) => RULE + (r.remade || 0);
@@ -21,7 +21,7 @@ export function makeJumps({ scene, AR, me, U, ride, touch, list, landed, back, s
   const R = list.map((r) => ({ ...r })), REACH = touch ? 170 : 320; const DASH = { turn: 1.1, grip: 17, rad: .9, help: 2.2, scrub: .25, scrape: .2, full: .9 }; let race = null, near = [], act = null, on = null, up = null, scan = 0, lost = 0;
   const g = {
     held: false, fence: null,
-    // how long a jump is: the speed you carry to the lip, and nothing in the air. Steering costs speed (DASH.scrub, more than in a race), and from DASH.full out the stick is flat out, so that how hard it is pressed is not the skill (rides.js). Medals are worked out from these: after a change, scripts/street/jumps.mjs
+    // how long a jump is: the speed you carry to the lip, and nothing in the air. Steering costs speed (DASH.scrub, less than in a race by car: SPORT in race.js), and from DASH.full out the stick is flat out, so that how hard it is pressed is not the skill (rides.js). Medals are worked out from these: after a change, scripts/street/jumps.mjs
     // on a run-up and pointing up it the car is driven as in a race: with the everyday help a thumb held over was taken for a turn into a side road, in the middle of a field, and the car braked and swung off. Somebody only driving by on the road keeps the help
     get sport() { return race || (dash && !up && act && act.gap && ride.kind === 'car' ? DASH : null); }, set sport(v) { race = v; }, wish: 0, scraped: 0, get up() { if (left()) quit(); return !!up; }, get on() { return on; },
     // the foot of the ramp and the top of it, on the ground as it lies

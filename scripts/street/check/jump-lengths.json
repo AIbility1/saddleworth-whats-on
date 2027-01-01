@@ -1,0 +1,18 @@
+{ "about": "How far a dead straight go and a weaving one reach at each stunt jump, in metres, and the rule number they were recorded under: [rule, straight, weaving]. Written by: node scripts/street/check/jumps.mjs rule record. Not edited by hand.",
+  "jumps": {
+    "cut": [1,42.61,40.15],
+    "tame": [1,52.61,52.25],
+    "rails": [1,79.04,78.09],
+    "ducking": [1,45.33,45.06],
+    "works": [1,55.69,55.33],
+    "bradbury": [1,58.9,58.53],
+    "carrhead": [1,55.86,55.24],
+    "roughhey": [1,44.65,44.35],
+    "slackgate": [1,53.57,53.22],
+    "shiloh": [1,50.2,49.87],
+    "quickedge": [1,50.77,50.77],
+    "lanehead": [1,45.92,44.37],
+    "thornley": [1,41.13,40.83],
+    "woodbrook": [1,50.43,50.09],
+    "ryefields": [1,48.98,48.65]
+  } }
