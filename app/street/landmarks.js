@@ -24,7 +24,7 @@ const norm = (a, b) => { const l = Math.hypot(a, b); return [a / l, b / l]; };
 const PATH = [243.2, 253.9, -4.75, -3.2];
 export const flagged = (x, z) => x > PATH[0] - .1 && x < PATH[1] + .1 && z > PATH[2] - .1 && z < PATH[3] + .2;
 // the low front of the Civic Hall stands further out than the map's plan of it: how far a car is from it, in metres
-export const offFront = (x, z) => { if (Math.abs(x - 27) > 12 || Math.abs(z + 92) > 12) return 9; const a = x - 16.01, b = z + 88.6, u = a * .949 - b * .315, d = a * .315 + b * .949; return Math.hypot(Math.max(0, 9.5 - u, u - 15.2), Math.max(0, -d, d - 2.66)); };
+export const offFront = (x, z) => { if (Math.abs(x - 27) > 12 || Math.abs(z + 92) > 12) return 9; const a = x - 16.01, b = z + 88.6, u = a * .949 - b * .315, d = a * .315 + b * .949; return Math.min(Math.hypot(Math.max(0, 9.5 - u, u - 15.2), Math.max(0, -d, d - 2.66)), Math.hypot(Math.max(0, -.1 - u, u - 9.5), Math.max(0, -d, d - 1.55))); };
 export function makeLandmarks({ M, MAT, FAR, land, surf, skin }) {
   const list = [];
   // ---------- stone gone black, and one sheet of painted signs
