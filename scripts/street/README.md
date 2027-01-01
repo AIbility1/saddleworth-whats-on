@@ -201,7 +201,7 @@ Credit: © OpenStreetMap contributors (ODbL); Department for Transport road traf
 
 ### What is switched off, and one thing at a time (`off.js`, `turn.js`)
 
-`off.js` lists what is written but not shown: the narrowboat and cricket (the camera, the riddles and bowls are in the list too, and are on). Change `false` to `true` to bring one back, or try it with `?try=boat` in the address. `turn.js` sees that a race, a round, a game, the challenge with a ball and the dinghy never run together: a new game must `turn.add` how it is stopped and `turn.take` when it begins.
+`off.js` lists everything that can be switched off in one place: the camera, the riddles, the narrowboat, bowls and cricket. All of them are on. Change `true` to `false` to take one off the map, and try one that is off with `?try=boat` in the address. `turn.js` sees that a race, a round, a game, the challenge with a ball and the dinghy never run together: a new game must `turn.add` how it is stopped and `turn.take` when it begins.
 
 ### Races, stunt jumps, the tractor, the narrowboat and the paraglider (`race.js`, `jumps.js`, `rivals.js`, `machines.js`)
 
