@@ -50,6 +50,8 @@ Weather, for anyone changing the street:
 
 `app/street/openings.js` uses the result when a village has `openings: true` in `villages.js`: it curves the kerbs round each opening, joins the pavements and yellow lines, lays each side road to one even slope as it meets the main street, kerbs the short side pavements that were only painted, takes away paving that ran across a road, and keeps grass out of the flags. Uppermill does not use it.
 
+Uppermill was modelled before that, so its missing side pavements are lines of data: `runs` and `aprons` in `villages.js`, drawn by `app/street/runon.js`. A run carries a raised pavement on, with its kerb, where the model only painted one on the ground. An apron is tarmac across the mouth of a road where the model had pavement (Bridge Street). Both answer for the height underfoot.
+
 To check a village: `node scripts/street/check/world.mjs "http://localhost:8130/street/index.html?still&v=lees"`. Reasons in `check/known.json` carry a `village`; one without it is for Uppermill.
 
 Roads, steps and crossings: © OpenStreetMap contributors, ODbL. Heights: Environment Agency LIDAR, Open Government Licence v3.
