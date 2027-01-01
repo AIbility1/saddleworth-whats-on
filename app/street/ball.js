@@ -11,8 +11,8 @@ const LOOKS = `#kick { right: calc(16px + env(safe-area-inset-right)); bottom: c
 body.carded #kick, body.carded #drop, body.carded #pitch { visibility: hidden; } body.sport #drop { display: none !important; }
 @media (pointer: coarse) { #kick { bottom: calc(192px + env(safe-area-inset-bottom)); right: calc(22px + env(safe-area-inset-right)); min-width: 104px; height: 72px; } #drop { bottom: calc(204px + env(safe-area-inset-bottom)); right: calc(138px + env(safe-area-inset-right)); } } @media (max-height: 430px) { #drop { right: calc(262px + env(safe-area-inset-right)); bottom: calc(64px + env(safe-area-inset-bottom)); } #kick { right: calc(142px + env(safe-area-inset-right)); bottom: calc(52px + env(safe-area-inset-bottom)); } #pitch { left: 50%; transform: translateX(-50%); top: calc(12px + env(safe-area-inset-top)); } }`;
 
-  const drawn = (q) => { const g = (window.STREET || {}).gate, G = pitches.up.get(q); return !!G && (!g || g.ready(G)); }; // no ball on a pitch whose lines and goals are still on their way
 export function makeBall({ pitches, scene, AR, me, cam, ride, canvas }) {
+  const drawn = (q) => { const g = (window.STREET || {}).gate, G = pitches.up.get(q); return !!G && (!g || g.ready(G)); }; // no ball on a pitch whose lines and goals are still on their way
   const kept = () => { const d = play().get('ball', {}); return { ...d, n: { ...(d && d.n) }, best: { ...(d && d.best) } }; };
 
   // ---------- on the screen
